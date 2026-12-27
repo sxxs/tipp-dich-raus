@@ -22,6 +22,7 @@
 # Doppeldeutig und wiederkehrend, und wo es zündet:
 #   Klappe zu              klappe, getippt: die Klappe am Eiswagen > sofort hält er den Mund, und die Klappe bleibt offen > gurt, Lehne meint die Ladeklappe, und er hält wieder den Mund. Diesmal berichtigt ihn keiner > getippt, dass sie offen bleibt: „Danke!“
 #   umziehen               donner: Die Mutter meint die Wohnung, das Kind redet sich mit der Weste heraus > sofort versteht die Mutter es falsch
+#   Und jetzt?             klappe: Er hat die Klappe brav zugemacht > fussweg, der letzte Satz: Alles ist gelöst, und es sind noch anderthalb Stunden
 #   eingefallen            klappe: der Einfall bis elf > donner: „Nein. Umgefallen.“ > torte: „Ja. Die Torte.“
 #   keiner gesagt          kreis: Alle sollen seit gestern mitdenken > Zwischentitel vor gaeste: Alle sind noch angeschnallt, obwohl es längst trocken ist
 #   nicht aus Zucker       kreis: Lehne lässt keinen ins Trockene > torte, getippt über einen, der sich auflöst: „Doch. Die Braut auch.“
@@ -170,10 +171,11 @@ LEHNE (streng): Die sind doch nicht aus Zucker. Ich lade nur Stühle.
 # Lehne nimmt die Frau mit dem Kompott unter den Arm, trägt sie die Rampe hinauf, stellt sie im Laster ab und rückt sie gerade. Ihr Stuhl bleibt draußen im Kreis stehen, geladen werden ja jetzt Leute.
 @lehne laedt
 LEHNE (froh): Eine. Schon eingeladen.
-# Der Bräutigam strahlt, stellt sich allen in den Weg und schüttelt ihnen die Hand.
+# Der Bräutigam strahlt und zeigt mit dem Strauß nach rechts, zur Ampel. Alle nicken, drehen sich um und marschieren los, von der Rampe weg.
 BRÄUTIGAM (froh): Eingeladen? Ja, alle! Um elf, da drüben!
+@leute mit
 > Erst in den Laster, dann zur Hochzeit.
-# Alle nicken und stellen sich an. Lehne trägt einen nach dem anderen hinauf und schnauft.
+# Alle halten an, nicken, kommen zurück und stellen sich an. Lehne trägt einen nach dem anderen hinauf und schnauft.
 @leute schlange
 LEHNE (muede): Zwei. Drei.
 > Nehmt ihm doch mal etwas ab.
@@ -548,8 +550,10 @@ OPA (prueft): Wen bringen die denn mit?
 @warte .5
 LEHNE (streng): Stehplätze.
 @warte .9
-# Das letzte Bild, im Laster: zwei Füße in Socken baumeln von drei Stühlen herunter. Der große Zeh wackelt. Dann wird es dunkel.
+# Das letzte Bild, im Laster: zwei Füße in Socken baumeln von drei Stühlen herunter. Es ist noch lange nicht elf. Der große Zeh wackelt. Man hört nur seine Stimme, genau wie am Anfang durch das Blech. Dann wird es dunkel.
 @schuss socken13
 @braeutigam socken
-@warte 1.6
+@warte 1.4
+BRÄUTIGAM (prueft): Und jetzt?
+@warte .7
 @schwarz
