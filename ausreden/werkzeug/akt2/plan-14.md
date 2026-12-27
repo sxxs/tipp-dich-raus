@@ -1,3 +1,5 @@
+> Überholt, wo das Drehbuch `folgen/folge-14.txt` etwas anderes sagt: Nach diesem Plan wurden Anfang, Jawort, Orte und der Weg `schirme` umgearbeitet und die Folge gekürzt.
+
 # Folge 14 „Nur draußen“: der Plan
 
 **Problem in einem Satz:** Um elf will der Bräutigam drüben heiraten, hier ist Rot, und du hast ihm bis dahin einen Einfall versprochen.
