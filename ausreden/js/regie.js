@@ -38,10 +38,11 @@ function neueBlase(wer, text, art) { // art: 'dino', the audioguide reads out wh
   $('#blasen').append(b); blase = b; blaseWer = wer; setzBlase(); return sp;
 }
 /* Like B.schirm, also for somebody who lies in bed (episode 10): there the whole figure is turned about its feet */
-const schirm = (k, h = B.fig[k].kopfH) => { const f = B.fig[k], w = f.g.rotation.z, s = h * f.g.scale.y; return f.liegt ? B.punkt(f.Z.x - Math.sin(w) * s, f.Z.y + Math.cos(w) * s, f.g.position.z) : B.schirm(k, h); };
+/* quer: turned about its feet, but not in the bed of episode 10 */
+const schirm = (k, h = B.fig[k].kopfH) => { const f = B.fig[k], w = f.g.rotation.z, s = h * f.g.scale.y; return f.liegt || f.quer ? B.punkt(f.Z.x - Math.sin(w) * s, f.Z.y + Math.cos(w) * s, f.g.position.z) : B.schirm(k, h); };
 const liegend = k => { const f = B.fig[k], [x, y] = schirm(k, f.headY + .7), [, o] = B.punkt(f.Z.x, f.Z.y + f.g.scale.y, f.g.position.z), e = B.punkt(f.Z.x, f.Z.y, f.g.position.z)[1] - o; return { k, x, r: e * .8, haar: y - e * .72, stirn: y - e * .62, augen: y, kinn: y + e * .6 }; };
 /* the head of a character on the screen: middle, half width, top of the hair, forehead, eyes, chin */
-const kopf = k => { if (B.fig[k].liegt) return liegend(k); const f = B.fig[k], y = h => schirm(k, h)[1], h = f.headY; return { k, x: schirm(k)[0], r: (y(0) - y(1)) * .55, haar: y(f.scheitel ?? h + 1.3), stirn: y(h + 1.25), augen: y(h + .8), kinn: y(h) }; };
+const kopf = k => { if (B.fig[k].liegt || B.fig[k].quer) return liegend(k); const f = B.fig[k], y = h => schirm(k, h)[1], h = f.headY; return { k, x: schirm(k)[0], r: (y(0) - y(1)) * .55, haar: y(f.scheitel ?? h + 1.3), stirn: y(h + 1.25), augen: y(h + .8), kinn: y(h) }; };
 /* On the long street of act 2 only those count whom the picture shows */
 const strasse = () => B.ortIst() === 'strasse', imBild = k => { const x = schirm(k)[0]; return x > -innerWidth * .06 && x < innerWidth * 1.06; };
 /* also called after a change of shot, so that the strip never covers a face */
@@ -161,9 +162,9 @@ export function schriftzug(zeilen = ZEILEN, { gag = false } = {}) {
   nach(2700, () => t.richtig()); return t; // it hangs still after about a second
 }
 export function unterzeile(klein, gross, ohne) { const z = el('div', 'zettel unter' + (ohne ? ' ohne' : '')), p = el('div', 'p'); if (klein) { const s = el('small'); s.textContent = klein; p.append(s); } p.append(gross); z.append(p); return z; }
-export async function titelBild(name, klein, gross) {
+export async function titelBild(name, klein, gross, ms = 4300) { // ms: how long it hangs there at most
   const n = el('div', 'name-in'); n.textContent = `${name} in:`; const t = schriftzug(); tafel(n, t, unterzeile(klein, gross)); for (let i = 0; i < 9; i++) setTimeout(() => fx.klatsch(), 420 + i * 60); setTimeout(() => fx.tusch(), 1050);
-  await warte(.6); await wartetAufTaste(4300); t.classList.add('weg'); fx.wusch(1); await warte(.55); tafel();
+  await warte(.6); await wartetAufTaste(ms); t.classList.add('weg'); fx.wusch(1); await warte(.55); tafel();
 }
 /* what was just made up is now a brass plate on the wall */
 export async function schild(text) { const z = el('div', 'messing'), p = el('div', 'p'); p.textContent = text; z.append(el('small', '', 'MUSEUM FÜR FAST ALLES'), p); tafel(z); fx.rums(); fx.stempel(); await wartetAufTaste(2300); z.classList.add('weg'); await warte(.25); tafel(); }

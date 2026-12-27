@@ -9,7 +9,7 @@
 #
 # Neu zum Tippen: nichts. Aus der Lage kommen trocken, draußen, drinnen, dürfen, brauchen, trotzdem, weil, ohne, dazu du und dir am Funk im Wechsel mit Sie und Ihrer und einmal „Sie sie“: erst groß, dann klein. Sechs getippte Ausrufezeichen je Weg. 38 getippte Sätze auf jedem Weg.
 #
-# SICHERHEIT: wie Folge 11. Alles steht, Motoren aus, niemand auf der Fahrbahn. Die Rampe führt auf die Wiese, der Laderaum bleibt hinten offen, und zwar durch einen getippten Satz. Opa ist immer neben dem Kind, im Eiswagen wie im Laster. Wer mit eingezogenem Kopf losläuft, läuft nach links auf die Wiese, nie zur Straße. Die Klappe am Eiswagen macht Opa auf, nicht der Bräutigam, und der bleibt draußen. Die Gurte gehen über den Bauch, nie an den Hals. Ein Gewitter gibt es nicht: Was donnert, sind Stühle. Die Eltern wissen Bescheid, Opa hat die Mutter am Telefon. Das Kabel fasst nur Kurz an. Bei Rot geht nur einer weiter, und zwar auf dem Fußweg: Vorher steht das Schild groß im Bild, und der getippte Satz nennt den Fußweg.
+# SICHERHEIT: wie Folge 11. Alles steht, Motoren aus, niemand auf der Fahrbahn. Die Rampe führt auf die Wiese, der Laderaum bleibt hinten offen, und zwar durch einen getippten Satz. Opa ist immer neben dem Kind, im Eiswagen wie im Laster. Wer mit eingezogenem Kopf losläuft, läuft auf der Wiese vor dem Laster vorbei, nie zur Straße. Die Klappe am Eiswagen macht Opa auf, nicht der Bräutigam, und der bleibt draußen. Die Gurte gehen über den Bauch, nie an den Hals. Ein Gewitter gibt es nicht: Was donnert, sind Stühle. Die Eltern wissen Bescheid, Opa hat die Mutter am Telefon. Das Kabel fasst nur Kurz an. Bei Rot geht nur einer weiter, und zwar auf dem Fußweg: Vorher steht das Schild groß im Bild, und der getippte Satz nennt den Fußweg.
 #
 # Was hier NIEMAND sagt:
 # Das Kind freut sich nicht auf das Umziehen. Es antwortet mit der Weste.
@@ -59,28 +59,34 @@
 # Figuren: HELD, OPA, DRÜBEN, LEHNE, KURZ, BRÄUTIGAM, HUHN und LEUTE wie bisher. Stumm: DINO mit Koffer und die alte Ente. Der Bräutigam ist nass und noch immer in Socken. HELD im Kostüm schlaf, ab kreis im Kostüm weste.
 #
 # Befehle dieser Folge (js/regie14.js; was hier fehlt, machen regie13.js, regie12.js und regie11.js):
-#   @ort strasse regen|nachher     grau, die Wiese glänzt, eine Regenschicht vor allem, das Rot spiegelt sich in den Pfützen | dasselbe ohne Regen, heller, es tropft
-#   @ort laderaum                  neu: eine Kiste, von der Seite gesehen, ausgerichtet wie auf der Straße. Rechts die Wand zum Fahrerhaus, links die offene Klappe zur Wiese. Dort steht der Himmel, davor beginnt die Rampe
-#   @regen leise|laut|aus          unter den Gesprächen | in torte, sobald Kurz unter der Klappe hockt (auf ihren Helm), und in jawort (auf das Blechdach) bis zum Jawort | im selben Moment still, danach tropft es nur noch
+#   @ort strasse regen|nachher     grau, die Wiese glänzt, das Rot spiegelt sich in den Pfützen | dasselbe ohne Regen, gewaschen und hell
+#   @ort laderaum [nachher]        dieselbe Straße, aber im Bild ist der Laster von der Seite (laderaum14.js). Die Plätze in @auf und @rueck zählen dann im Laster: Rampe unten -6.9, Ladeklappe -4.4, Wand 5.2. Sonst heißt derselbe Platz „@auf … laster“
+#   @regen leise|laut|aus          unter den Gesprächen | trommelt auf Helm und Dach | im selben Moment still, im Laster wird es warm
 #   @glas leer|voll                das Kompottglas vor der Ampel
-#   @luke auf|zu                   aus Folge 13. Offen regnet es in klappe aufs Bett. Wer hinter der geschlossenen Luke spricht, klingt dumpf
-#   @braeutigam presst|redet|klopft|liegt|winkt|jawort|socken   Lippen zu, Backen dick | der Mund kommt zurück | man hört ihn klopfen | er liegt am Boden, um ihn drei Stühle | er wringt seinen Ärmel aus und winkt | er steht auf und zieht am Gurt die ganze Reihe mit hoch | der große Zeh wackelt (aus Folge 13)
-#   @leute …                       alle Leute sind EINE Karte je Haltung und bewegen sich als Block:
-#     kreis|auf|setzt              im Kreis von gestern, Kinn in der Hand, Wasser läuft vom Kinn | alle stehen auf | alle setzen sich wieder
-#     schlange|nimmt|gestaut|hinaus   sie stellen sich an | drei gehen mit Lehnes Liste, seinem Bleistift und Stuhl dreiundfünfzig davon | sie stehen gleich hinter der Klappe | die Karte dreht sich um und geht die Rampe hinunter
-#     dach|kopfhoch|kopfein|umgedreht|hinein   jeder trägt einen Stuhl verkehrt herum über dem Kopf | alle Köpfe gehen hoch, klonk, die Stühle ragen höher als die Klappe (drinnen dieselbe Bewegung gegen das Dach) | die Köpfe sind weg, nur noch Stühle mit Beinen, sie gehen an der Rampe vorbei | sie halten die Stühle mit dem Sitz nach oben und stellen sie ab | sie nicken und gehen in den Laster
-#     klemmt|hoch|luecke|gurt|rumpelt|nickt   zwischen den Stapeln | jeder auf drei Stühlen, die Köpfe unter dem Dach, Blick nach rechts | dasselbe mit zwei leeren Plätzen | ein Gurt über jeder Reihe | alle rutschen ein Stück, die Stapel rollen gegeneinander. Dieselbe Bewegung, wenn der Bräutigam hüpft | sie schauen auf ihre Gurte und nicken
-#   @lehne rettet|laedt|zaehlt|rampe|fuehlt|prueft|gurtet   er rennt mit einem Stapel zum Laster | er trägt die Frau mit dem Kompott hinauf wie einen Stuhl, stellt sie ab und rückt sie gerade | man sieht nur zwei, die Frau und Kurz, dazwischen seinen Rücken | er steht davor, Hand hoch | er fühlt an jeder Sitzfläche | er rüttelt an einem Stapel, und der steht fest | ratsch, ein Gurt quer über jede Reihe
-#   @kurz getragen|hockt|taucht|kabel|blaettert  unter Lehnes Arm, waagerecht | sie hockt genau unter der Klappe des Eiswagens und hält das Kabel aus der Pfütze, das Kind sieht sie nicht | erst steigt der Helm hoch, dann ihr Gesicht | sie steht auf der Rampe, die Kabelrolle im Arm | wie in Folge 12
-#   @opa hut|telefon|muetze        er lüftet den Stuhl wie einen Hut, ein Guss | Telefon am Ohr | er nimmt die Mütze ab
-#   @stempel haucht                die Frau mit dem Kompott holt einen Stempel heraus und haucht ihn an
-#   @dino kommt|schaut|geht        mit Koffer, dahinter die Ente | er bleibt vor dem Schild stehen und schaut an sich hinunter | er geht weiter
-#   @huhn fuesse|ab                es schaut auf seine Füße | es geht den beiden nach
-#   Aus Folge 11 bis 13: @funk, @stimme, @blinkt, @bett, @tafel11, @telefon11, @lehne stuhl53. Während Lehne die Hände voll hat, steht Stuhl dreiundfünfzig sichtbar gleich hinter der Ladeklappe (gehört zu rampe14 und zum Anfang von kasten14)
-#   Töne, neu: trommeln (zwei Stärken), stuehle (Rücken, das wie Donner rollt), knuspern, guss, klonk (einmal, dann zwölfmal schnell hintereinander), klick. Vorhanden: ratsch, klack, tropf
-#   Einstellungen: bank13, klappe13, ampel11, schild11, huhn11 und socken13 wie bisher. In klappe13 sitzt das Kind in der offenen Klappe wie ein Eisverkäufer, das Funkgerät auf der Theke, neben ihm Opa und das angeschnallte Huhn. Neu: kreis14 (der Kreis im Regen, am linken Rand der Laster, rechts Ampel und Fußweg; dasselbe Bild ist mit leeren Stühlen das letzte), rampe14 (Klappe und Rampe von der Wiese aus, innen erkennt man Stapel, ab donner gleich hinter der Klappe den Bräutigam, in gaeste im hellen Licht auch die Reihen dahinter), kasten14 (der Laderaum ganz, von der Seite), kante14 (das Kind an der Ladeklappe mit dem Funkgerät, dahinter der Bräutigam), saal14 (alle Gesichter von vorn)
+#   @luke auf|zu                   aus Folge 13. Wer hinter der geschlossenen Luke spricht, klingt dumpf und hat eine Blase ohne Gesicht
+#   @vorhang auf los               wer spricht, spricht schon, während er aufgeht, und Lehne rennt
+#   @titel 1400                    der Titel hängt nur so viele Tausendstel lang
+#   @braeutigam strauss|klopft|presst|redet|liegt|winkt|ohr|jawort|socken   der Strauß | dreimal, höflich | Backen dick | der Mund kommt zurück | er liegt, beide Socken nach oben | er wringt den Ärmel aus und winkt | Hand hinterm Ohr, er schaut auf den Mund des Kindes | er steht auf und zieht am Gurt die ganze Reihe mit hoch | die Fersen klopfen wie in klappe, dann wackelt der Zeh
+#   @leute …                       alle Leute sind EIN Block: alle gehen im selben Bild los und halten im selben Bild an
+#     kreis|auf|setzt|leer         im Kreis von gestern, Kinn in der Hand | alle stehen auf | alle setzen sich | nur nasse Stühle
+#     schlange|mit|nimmt|gestaut|hinaus   sie stehen an | sie hüpfen dem Bräutigam nach, bis der Satz getippt ist | drei gehen mit Liste, Bleistift und Stuhl dreiundfünfzig in drei Richtungen davon | gleich hinter der Klappe | die Rampe wieder hinunter
+#     dach|kopfhoch|kopfein|umgedreht|hinein   Stühle überm Kopf | erst Opa, klonk, dann alle (im Laster gegen das Dach) | Stühle mit Beinen gehen rechts aus dem Bild | Sitz nach oben | nicken und hinein
+#     klemmt|hoch [gurt]|rumpelt|nickt   zwischen den Stapeln | jeder auf drei Stühlen, mit gurt schon angeschnallt | die Reihen rücken und rumpeln | alle schauen auf ihre Gurte
+#   @lehne rettet|laedt [KURZ]|rampe|fuehlt|prueft|gurtet|stuhl53   mit einem Stapel zum Laster | die Frau mit dem Kompott waagerecht hinauf, abstellen, gerade rücken; mit KURZ: sie waagerecht unter seinem Arm | Hand hoch | drei Sitze | er rüttelt | ratsch, ratsch | sein Stuhl
+#   @kurz hockt|taucht|kabel|blaettert  sie hockt genau unter der Klappe, das Kind sieht sie nicht | erst der Helm, dann ihr Gesicht | sie steht auf der Rampe, die Kabelrolle im Arm | wie in Folge 12
+#   @opa hut                       er lüftet den Stuhl wie einen Hut, und der Guss trifft Lehne. telefon und muetze wie in Folge 13 und 11
+#   @frau l|r|tennis|stempel       die Frau mit dem Kompott schaut | immer zu dem, der gerade spricht | sie holt einen Stempel heraus und haucht ihn an
+#   @wolke 1 bis 4|aus             was der Bräutigam sich denkt: Die Braut strahlt | neigt den Kopf | wird gestützt | steht allein. Kommt erst mit seiner Antwort
+#   @torte 1 bis 3|aus             was Drüben meint, klein am Funkgerät: gerade | schief | oben leer
+#   @reihe setzt                   die Reihe sinkt zurück
+#   @dino unten|schild|fern N      nur seine Füße, unter den Autos | er liest das Schild, schaut auf seine Füße, nickt und geht | so viele Rücken auf dem Fußweg
+#   @huhn fuesse|ab                dieselbe Bewegung wie beim Dino | es geht den beiden nach
+#   @funk, @funk ohr               auf der Theke der Klappe | im Laster am linken Ohr des Kindes
+#   Aus Folge 11 bis 13: @stimme, @blinkt, @bett, @tafel11, @telefon11. Während Lehne die Hände voll hat, steht Stuhl dreiundfünfzig gleich hinter der Ladeklappe
+#   Töne, neu: trommeln (zwei Stärken), stuehle, knuspern, guss, klonk, klick
+#   Einstellungen: bank13, klappe13, ampel11, schild11, huhn11 und socken13 wie bisher. Neu: kreis14 (der Kreis, links Eiswagen, rechts Ampel und Fußweg), rampe14 (Rampe und offene Seite des Lasters), kasten14 (der Laderaum ganz), kante14 (das Kind an der Ladeklappe mit dem Funkgerät, daneben die Frau und der Bräutigam), saal14 (alle von vorn), fuesse14 (zwei Füße vor dem Schild), theke14 (klappe13, etwas tiefer)
 #   Pausen: Zwischen zwei getippten Sätzen stehen höchstens drei kurze gesprochene, nie mehr als etwa zehn Sekunden.
-#   Für VORHER in pruefen.mjs: „Sind meine dreizehn wieder weggelaufen?“ braucht „Meine Stühle laufen weg!“. Die Plätze in donner, torte, gaeste und fussweg sind geschätzt und werden am Bild nachgemessen.
+#   Für VORHER in pruefen.mjs: „Sind meine dreizehn wieder weggelaufen?“ braucht „Meine Stühle laufen weg!“.
 
 == klappe Und jetzt?
 @ort strasse regen
@@ -88,10 +94,10 @@
 @tafel11 haengt
 @glas leer
 @luke zu
-@bett hinein
 @auf HELD .3 sofort z=1
 @auf OPA -1.2 sofort z=.8
 @auf BRÄUTIGAM .8 sofort z=1
+@bett hinein
 @braeutigam strauss
 @regen leise
 @schuss ampel11 sofort
@@ -112,12 +118,13 @@ BRÄUTIGAM (froh): Bis elf! Sehr gut! Zu Fuß darf ich nämlich nicht, meine Bra
 @braeutigam presst
 @warte .9
 > Nicht Ihre. Unsere.
-# Er schaut die Klappe an, nickt und macht sie von außen zu. Endlich Ruhe. Das Kind greift nach der Weste. Dann hört man ihn durch das Blech.
+# Er schaut die Klappe an, nickt und macht sie von außen zu. Endlich Ruhe. Dann klopft es, dreimal und höflich, und man hört ihn durch das Blech. Das letzte Bild der Folge klopft genauso.
 @luke zu
 @braeutigam redet
-@warte .8
+@warte .4
+@braeutigam klopft
 BRÄUTIGAM (prueft): Und jetzt?
-@titel
+@titel 1400
 
 == kreis Sitzen bleiben
 @ort strasse regen
@@ -125,17 +132,17 @@ BRÄUTIGAM (prueft): Und jetzt?
 @tafel11 haengt
 @glas leer
 @leute kreis
-@auf HELD -1 sofort z=1
-@auf OPA -2.8 sofort z=.9
-@auf KURZ 1.4 sofort z=.8
-@auf BRÄUTIGAM 2.9 sofort z=1
-@auf LEHNE -5 sofort z=.5
+@auf HELD -.8 sofort z=1.4
+@auf OPA -2.6 sofort z=1.2
+@auf KURZ .7 sofort z=1.4
+@auf BRÄUTIGAM 1.95 sofort z=1.2
+@auf LEHNE -5.3 sofort z=.5
 @lehne rettet
 @regen leise
 @schuss kreis14 sofort
 @musik stillepost
-@vorhang auf
-# Der Kreis von gestern Abend. Jeder hat noch das Kinn in der Hand, und vom Kinn läuft das Wasser. Lehne rennt mit einem Stapel Stühle nach links zu seinem Laster.
+@vorhang auf los
+# Der Kreis von gestern Abend. Jeder hat noch das Kinn in der Hand, und vom Kinn läuft das Wasser. Lehne rennt schon, während der Vorhang aufgeht, mit einem Stapel Stühle nach links zu seinem Laster, und Kurz spricht schon.
 # Das Kind bleibt vor ihnen stehen und staunt.
 KURZ (neutral): Wir sollen seit gestern mitdenken. Es hat keiner gesagt, dass wir aufhören dürfen.
 > Ihr dürft aufhören. Kommt ins Trockene.
@@ -155,15 +162,16 @@ LEHNE (streng): Die sind doch nicht aus Zucker. Ich lade nur Stühle.
 
 == laster Eingeladen
 @merke laster
-@ort strasse regen
+@ort laderaum
 @kostuem weste
 @tafel11 haengt
 @glas leer
-@auf LEHNE -12.2 sofort z=.6
-@auf BRÄUTIGAM -10.9 sofort z=.7
-@auf OPA -9.6 sofort z=.8
-@auf HELD -8.2 sofort z=1
-@auf KURZ -6.6 sofort z=.8
+@auf LEHNE -7.4 sofort z=.6
+@auf BRÄUTIGAM -8.6 sofort z=1.4
+@auf OPA -9.8 sofort z=1.5
+@auf HELD -11 sofort z=1.6
+@auf KURZ -12.2 sofort z=1.2
+@leute schlange
 @regen leise
 @schuss rampe14 sofort
 @musik stillepost
@@ -171,7 +179,7 @@ LEHNE (streng): Die sind doch nicht aus Zucker. Ich lade nur Stühle.
 # Lehne nimmt die Frau mit dem Kompott unter den Arm, trägt sie die Rampe hinauf, stellt sie im Laster ab und rückt sie gerade. Ihr Stuhl bleibt draußen im Kreis stehen, geladen werden ja jetzt Leute.
 @lehne laedt
 LEHNE (froh): Eine. Schon eingeladen.
-# Der Bräutigam strahlt und zeigt mit dem Strauß nach rechts, zur Ampel. Alle nicken, drehen sich um und marschieren los, von der Rampe weg.
+# Der Bräutigam strahlt und zeigt mit dem Strauß nach rechts, zur Ampel. Alle nicken und hüpfen ihm nach, von der Rampe weg, am Laster vorbei. Sie halten mit der letzten getippten Taste an.
 BRÄUTIGAM (froh): Eingeladen? Ja, alle! Um elf, da drüben!
 @leute mit
 > Erst in den Laster, dann zur Hochzeit.
@@ -188,8 +196,7 @@ LEHNE (schreck): Alles, aber nicht meinen Stuhl!
 > Bitte alle nach hinten durchgehen.
 # Alle nicken, drehen sich um und gehen hinten die Rampe wieder hinunter in den Regen. Lehne hat die nächste schon unter dem Arm und trägt alle dreizehn noch einmal hinauf, zuletzt Kurz, waagerecht.
 @leute hinaus
-@lehne zaehlt
-@kurz getragen
+@lehne laedt KURZ
 LEHNE (muede): Fünfundzwanzig. Sechsundzwanzig.
 KURZ (stutzt): Wir sind doch nur dreizehn.
 > Halt, die waren alle schon mal drin!
@@ -199,16 +206,16 @@ LEHNE (stutzt): Die kamen mir gleich so bekannt vor.
 
 == schirme Kopf hoch
 @merke schirme
-@ort strasse regen
+@ort laderaum
 @kostuem weste
 @tafel11 haengt
 @glas leer
+@auf LEHNE -6.9 sofort z=.6
+@auf OPA -8.2 sofort z=1.3
+@auf HELD -9.5 sofort z=1.7
+@auf KURZ -10.8 sofort z=1.3
+@auf BRÄUTIGAM -12 sofort z=1.2
 @leute dach
-@auf LEHNE -12.2 sofort z=.6
-@auf OPA -9.8 sofort z=.9
-@auf HELD -8.2 sofort z=1
-@auf KURZ -6.8 sofort z=.8
-@auf BRÄUTIGAM -5.6 sofort z=.7
 @lehne rampe
 @regen leise
 @schuss rampe14 sofort
@@ -217,28 +224,28 @@ LEHNE (stutzt): Die kamen mir gleich so bekannt vor.
 # Dreizehn Leute gehen im Gänsemarsch zum Laster, jeder hat einen Stuhl verkehrt herum über dem Kopf. Zwischen den Stuhlbeinen sammelt sich Wasser. Opa geht voran und lüftet seinen Stuhl vor Lehne wie einen Hut. Der ganze Guss geht auf ihn. Er lässt den Kopf hängen.
 @warte .5
 @opa hut
-@ton guss
-@warte .8
 > Kopf hoch, Opa, gleich sind wir drin.
 # Opa hebt den Kopf. Klonk, gegen den Stuhl. Alle anderen heben ihn auch, zwölfmal klonk, und jetzt ragen die Stühle weit über die Klappe hinaus.
 @leute kopfhoch
-@ton klonk
-@warte .5
 LEHNE (streng): Halt. Zu hoch.
 > Dann zieht mal alle den Kopf ein.
-# Alle Köpfe verschwinden. Man sieht nur noch dreizehn Stühle mit Beinen. Sie gehen hintereinander an der Rampe vorbei, auf die Wiese hinaus.
+# Alle Köpfe verschwinden. Man sieht nur noch dreizehn Stühle mit Beinen. Sie gehen an der Rampe vorbei und rechts aus dem Bild, über die Wiese vor dem Laster, weit weg von der Straße.
 @leute kopfein
-@warte .9
 LEHNE (schreck): Meine Stühle laufen weg!
 > Falsche Richtung! Bitte alle umdrehen.
 # Alle bleiben stehen und drehen ihren Stuhl um. Dreizehn Sitzflächen schauen zum Himmel, und es regnet hinein. Lehne fühlt an jeder.
 @schuss kreis14
 @leute umgedreht
-@ton guss
-@warte .5
 @lehne fuehlt
 LEHNE (traurig): Nass. Nass. Nass. Die bleiben draußen.
 # Alle tragen ihren Stuhl brav zurück in den Kreis und kommen ohne wieder.
+@schuss rampe14
+@auf LEHNE -6.9 sofort z=.6
+@auf OPA -8.2 sofort z=1.3
+@auf KURZ -10.8 sofort z=1.3
+@auf BRÄUTIGAM -12 sofort z=1.2
+@leute schlange
+@lehne rampe
 LEHNE (streng): Ich lade nur Stühle. Ohne Stuhl kommt keiner rein.
 > Dann nehmt euch drinnen einen anderen.
 # Alle nicken erfreut und gehen tropfend hinein.
@@ -250,11 +257,11 @@ LEHNE (schreck): Halt! Die waren noch trocken!
 @ort laderaum
 @kostuem weste
 @leute klemmt
-@auf HELD .4 sofort z=1
-@auf OPA 1.8 sofort z=.9
-@auf BRÄUTIGAM -1.4 sofort z=.9
-@auf LEHNE -3.3 sofort z=.7
-@auf KURZ -4.8 sofort z=.6
+@auf HELD -3.3 sofort z=1
+@auf OPA .9 sofort z=.9
+@auf BRÄUTIGAM -.7 sofort z=.9
+@auf LEHNE 4.2 sofort z=.8
+@auf KURZ -5.2 sofort z=.6
 @regen leise
 @schuss kasten14 sofort
 @musik stillepost
@@ -273,8 +280,6 @@ LEHNE (froh): Das ist kein Sitzen. Das ist Ladungssicherung.
 LEHNE (froh): Gurte habe ich.
 # Ein Gurt quer über jede Reihe, ratsch, ratsch. Dann klemmt er sich Stuhl dreiundfünfzig wieder unter den Arm.
 @lehne gurtet
-@leute gurt
-@ton ratsch
 @lehne stuhl53
 OPA (froh): Wohin fahren wir denn?
 > Nirgendwohin. Aber sicher.
@@ -294,13 +299,12 @@ BRÄUTIGAM (froh): Danke!
 @tafel11 haengt
 @glas leer
 @luke auf
-@bett hinein
-@leute luecke
-@leute gurt
+@leute hoch gurt
 @auf OPA -1.2 sofort z=.8
 @auf HELD .3 sofort z=1
-@auf BRÄUTIGAM -10.9 sofort z=.7
-@auf LEHNE -12.2 sofort z=.6
+@bett hinein
+@auf BRÄUTIGAM -.7 sofort z=0 laster
+@auf LEHNE 4.2 sofort z=.8 laster
 @lehne stuhl53
 @opa telefon
 @regen leise
@@ -323,13 +327,12 @@ OPA (froh): Eine Nacht noch, sagt sie. Aber wenn es donnert, steht sie hier.
 LEHNE (schreck): Hier fehlen zwei Leute! Alles wackelt!
 # Das Kind ruft es zur Klappe hinaus.
 > Dann rückt doch einfach zusammen.
-# Schnitt auf den Laster von außen. Neununddreißig Stühle rücken, und es rollt über die Wiese wie ein Gewitter. Gleich hinter der offenen Klappe ist der Gurt für den Letzten zu kurz: Der Bräutigam kippt mit seinen drei Stühlen um. Lehne beugt sich über ihn.
+# Schnitt auf den Laster von außen. Neununddreißig Stühle rücken, und es rollt über die Wiese wie ein Gewitter. Gleich hinter der offenen Klappe ist der Gurt für den Letzten zu kurz: Der Bräutigam kippt mit seinen drei Stühlen um, und seine beiden Socken zeigen zum Himmel. Lehne beugt sich über ihn.
 @musik aus
-@schuss rampe14
-@leute rumpelt
+@schuss kasten14
 @ton stuehle
+@leute rumpelt
 @braeutigam liegt
-@warte .6
 BRÄUTIGAM (froh): Ist Ihnen jetzt etwas eingefallen?
 LEHNE (muede): Nein. Umgefallen.
 # Opa hat noch immer das Telefon am Ohr. Er ist ein ehrlicher Mensch.
@@ -351,16 +354,15 @@ OPA (froh): Drinnen darf es.
 @tafel11 haengt
 @glas leer
 @luke auf
-@leute luecke
-@leute gurt
+@leute hoch gurt
 @auf HELD .3 sofort z=1
 @auf OPA -1.2 sofort z=.8
-@auf KURZ 1.2 sofort z=2
-@auf BRÄUTIGAM -10.9 sofort z=.7
+@auf KURZ -1.2 sofort z=1.2
+@auf BRÄUTIGAM -.7 sofort z=0 laster
 @funk
 @blinkt
 @regen leise
-@schuss klappe13 sofort
+@schuss theke14 sofort
 @musik funk
 @vorhang auf
 # Die Klappe des Eiswagens von außen. Das Kind sitzt darin wie ein Eisverkäufer, neben ihm Opa und das angeschnallte Huhn. Auf der Theke steht das Funkgerät, das Lämpchen ist blass, und das Kabel hängt in eine Pfütze.
@@ -379,10 +381,10 @@ DRÜBEN (traurig): Ja. Die Torte.
 @warte .6
 DRÜBEN (schreck): Oben ist sie schon ganz flach! Und der Bräutigam löst sich auf!
 # Schnitt auf den Laster: Hinter der Klappe sitzt der Bräutigam wieder auf seinen drei Stühlen, wringt seinen Ärmel aus und winkt.
-@schuss rampe14
+@schuss kasten14
 @braeutigam winkt
-@warte .9
-@schuss klappe13
+@warte .3
+@schuss theke14
 > Aber er ist doch nicht aus Zucker!
 DRÜBEN (neutral): Doch. Die Braut auch.
 > Dann bring die zwei schnell ins Trockene.
@@ -408,16 +410,17 @@ KURZ (neutral): Der kann nicht kommen. Der ist angeschnallt.
 @ort laderaum
 @kostuem weste
 @stimme DRÜBEN funk
-@leute hoch
-@leute gurt
-@auf HELD -3.3 sofort z=1
-@auf BRÄUTIGAM -1.3 sofort z=.8
-@auf OPA .6 sofort z=.9
-@auf LEHNE 4.4 sofort z=.6
+@leute hoch gurt
+@auf HELD -3.3 sofort z=0
+@auf BRÄUTIGAM -.7 sofort z=0
+@auf OPA .9 sofort z=0
+@auf LEHNE 4.2 sofort z=.8
 @lehne stuhl53
-@auf KURZ -5 sofort z=.6
+@auf KURZ -5.2 sofort z=.6
 @kurz kabel
-@funk
+@funk ohr
+@frau tennis
+@braeutigam ohr
 @blinkt
 @regen laut
 @schuss kante14 sofort
@@ -425,16 +428,22 @@ KURZ (neutral): Der kann nicht kommen. Der ist angeschnallt.
 @vorhang auf
 # Auf das Blechdach trommelt es so laut wie nie. Lehne hat Opa und das Kind sofort wieder angeschnallt. Das Funkgerät steht vor dem Kind an der Klappe. Zwei Plätze weiter hält der Bräutigam die Hand ans Ohr und hört von jedem Satz nur die Hälfte.
 > Ihre Braut hat eine Frage wegen der Torte.
+@wolke 1
 BRÄUTIGAM (froh): Meine Braut! Der Regen ist so laut! Wie geht es ihr denn?
+@torte 2
 DRÜBEN (neutral): Die Torte steht ganz schief. Ende.
 # Das Kind hat jetzt ein Ohr am Gerät und redet mit Drüben.
 > Schief? Seit wann ist sie denn schief?
+@wolke 2
 BRÄUTIGAM (stutzt): Schief? Sie ist wunderschön!
 DRÜBEN (neutral): Seit dem Regen. Drei Leute halten sie fest. Ende.
 > So viele? Kann sie denn nicht mehr allein stehen?
+@wolke 3
 BRÄUTIGAM (froh): Das ist die Aufregung! Ich kann es auch nicht!
+@torte 3
 DRÜBEN (neutral): Und oben fehlt ihr jetzt der Bräutigam. Ende.
 > Ohne Bräutigam? So kann sie doch nicht zur Hochzeit!
+@wolke 4
 BRÄUTIGAM (schreck): Das weiß ich! Aber hier ist Rot!
 DRÜBEN (streng): Die Braut fragt: Will er sie trotzdem? Ende.
 # Das Kind dreht sich zu ihm um.
@@ -443,16 +452,15 @@ DRÜBEN (streng): Die Braut fragt: Will er sie trotzdem? Ende.
 # Der Bräutigam steht auf. Er ist angeschnallt, also steht die ganze Reihe mit ihm auf.
 @schuss saal14
 @braeutigam jawort
-@warte .3
+@regen aus
 BRÄUTIGAM (froh): Ja! Ich will!
 # Im selben Moment hört der Regen auf. Alle Gesichter schauen nach vorn, Reihe hinter Reihe. Opa nimmt die Mütze ab. Die Frau mit dem Kompott holt einen Stempel aus der Tasche und haucht ihn an.
-@regen aus
-@opa muetze
-@stempel haucht
 @warte .7
+@opa muetze
+@frau stempel
 DRÜBEN (glaubt): Verstanden. Er will sie. Mit Kirschen?
-@warte .3
 BRÄUTIGAM (stutzt): Habe ich das eben laut gesagt?
+@reihe setzt
 > Ja, und um elf sagen Sie es einfach noch mal.
 @musik rotphase
 BRÄUTIGAM (froh): Das ging ja leicht!
@@ -460,25 +468,22 @@ BRÄUTIGAM (traurig): Aber sie steht drüben, und ich sitze hier.
 OPA (froh): Kopf hoch.
 # Der Bräutigam hebt den Kopf. Klonk, gegen das Dach. Die ganze Reihe hebt ihn mit.
 @leute kopfhoch
-@ton klonk
-@warte .4
 > Dann heiraten Sie eben über Funk.
 @vorhang zu
 @zwischentitel Halb zehn|Es hat keiner gesagt, dass sie aussteigen dürfen|1900|ohne
 
 == gaeste Ausgeladen
-@ort strasse nachher
+@ort laderaum nachher
 @kostuem weste
 @tafel11 haengt
 @glas voll
-@leute hoch
-@leute gurt
-@auf HELD -9.9 sofort z=.9
-@auf BRÄUTIGAM -10.9 sofort z=.7
-@auf OPA -11.5 sofort z=.6
-@auf LEHNE -12.2 sofort z=.6
+@leute hoch gurt
+@auf HELD -3.3 sofort z=0
+@auf BRÄUTIGAM -.7 sofort z=0
+@auf OPA .9 sofort z=0
+@auf LEHNE 4.2 sofort z=.8
 @lehne stuhl53
-@auf KURZ -8.2 sofort z=1
+@auf KURZ -8.4 sofort z=1
 @kurz blaettert
 @schuss rampe14 sofort
 @musik rotphase
@@ -504,13 +509,13 @@ KURZ (muede): Jedes Wort kostet Strom.
 @tafel11 haengt
 @glas voll
 @luke auf
-@leute hoch
-@leute gurt
+@leute hoch gurt
+@leute leer
 @auf HELD .3 sofort z=1
 @auf OPA -1.2 sofort z=.8
-@auf LEHNE 1.2 sofort z=2
+@auf LEHNE -.4 sofort z=1.2
 @lehne stuhl53
-@auf BRÄUTIGAM -10.9 sofort z=.7
+@auf BRÄUTIGAM -.7 sofort z=0 laster
 @schuss klappe13 sofort
 @musik rotphase
 @vorhang auf
@@ -519,24 +524,25 @@ KURZ (muede): Jedes Wort kostet Strom.
 [schirme] LEHNE (schreck): Sind meine dreizehn wieder weggelaufen?
 > Keine Sorge, die sind nur draußen.
 # Das Kind zeigt hinter ihn, und Lehne dreht sich um. Im Gras steht der Kreis von gestern, leer, und jeder Stuhl hat eine Pfütze auf dem Sitz.
+@rueck LEHNE -3.4 z=.6
 @schuss kreis14
+@dino unten
 LEHNE (traurig): Nass liefere ich nicht.
-# Auf dem Fußweg kommt ein Dino mit einem Koffer, hinter ihm eine Ente. Groß im Bild das Schild „Fußgänger frei“. Er bleibt davor stehen, schaut an sich hinunter, sieht zwei Füße, nickt und geht weiter. Über ihm leuchtet die Ampel rot.
+# Hinter dem Kreis sieht man unter den Autos schon zwei große Füße aus Knochen gehen und zwei kleine orange. Auf dem Fußweg kommt ein Dino mit einem Koffer, hinter ihm eine Ente. Groß im Bild das Schild „Fußgänger frei“. Er bleibt davor stehen, schaut an sich hinunter, sieht zwei Füße, nickt und geht weiter. Über ihm leuchtet die Ampel rot.
 @schuss schild11
-@dino kommt
-@dino schaut
-@warte .8
-@dino geht
+@dino schild
+@schuss kreis14
+@dino fern 2
 LEHNE (stutzt): Bei Rot? Der darf das?
 > Das ist der Fußweg. Wer Füße hat, darf.
 # Im Eiswagen schaut das Huhn an sich hinunter. Klick, der Gurt ist offen. Es geht den beiden nach.
 @musik aus
 @schuss huhn11
 @huhn fuesse
-@warte .5
 @ton klick
 @huhn ab
 @schuss ampel11
+@dino fern 3
 OPA (stutzt): Aber Sie waren doch angeschnallt!
 @musik rotphase
 > Kommt wieder, und bringt ruhig jemanden mit!
@@ -545,15 +551,14 @@ OPA (prueft): Wen bringen die denn mit?
 > Egal wen. Draußen ist noch Platz.
 # Vorn dreizehn leere, nasse Stühle im Kreis, daneben Lehne mit seinem trockenen unter dem Arm, rechts die rote Ampel mit dem vollen Glas, und auf dem Fußweg, schon ganz klein, drei Rücken hintereinander.
 @musik aus
-@rueck LEHNE -3.4 z=.6
 @schuss kreis14
+@dino fern 3
 @warte .5
 LEHNE (streng): Stehplätze.
 @warte .9
 # Das letzte Bild, im Laster: zwei Füße in Socken baumeln von drei Stühlen herunter. Es ist noch lange nicht elf. Der große Zeh wackelt. Man hört nur seine Stimme, genau wie am Anfang durch das Blech. Dann wird es dunkel.
 @schuss socken13
 @braeutigam socken
-@warte 1.4
 BRÄUTIGAM (prueft): Und jetzt?
 @warte .7
 @schwarz

@@ -19,7 +19,7 @@ export function starte(ctx) {
   halle = ac.createConvolver(); halle.buffer = ir; const hv = ac.createGain(); hv.gain.value = .5; halle.connect(hv).connect(comp);
   for (const [n, v, h] of [['musik', GRUND.musik * PEGEL.musik, 0], ['fx', GRUND.fx * PEGEL.fx, .2], ['stimme', GRUND.stimme * PEGEL.stimme, .1]]) { const g = ac.createGain(); g.gain.value = v; g.connect(comp); const s = ac.createGain(); s.gain.value = h; g.connect(s).connect(halle); bus[n] = g; }
   bus.halle = halle; ac.resume?.();
-  if (regnet) regen(true);
+  if (regnet) regen(true); if (trommelt) trommle(trommelt);
   fetch('musik/tusch.mp3?v=' + MEDIEN).then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).then(b => { tuschBuf = b; }).catch(() => { });
 }
 const GRUND = { musik: .5, fx: 1.2, stimme: 1.1 };
@@ -165,6 +165,13 @@ export const fx = {
   plaettchen(f = 1047, x = -.4) { const t = ac.currentTime; klang(t, { f, a: .002, d: .55, v: .1, x }); klang(t, { f: f * 2.76, a: .001, d: .16, v: .04, x }); rausch(t, { f: 3000, q: 2, d: .01, v: .1, x }); }, // one plate of the glockenspiel in the van
   wischt(x = -.2) { const t = ac.currentTime; for (const z of [0, .12]) rausch(t + z, { f: z ? 1900 : 1300, f2: z ? 1100 : 2100, q: .8, a: .03, d: .09, v: .32, x }); }, // cloth on a board
   schluesselbund(x = -.1) { const t = ac.currentTime; for (const [z, f] of [[0, 2700], [.07, 3300], [.17, 2500], [.36, 2900], [.6, 2600]]) klang(t + z, { typ: 'triangle', f, d: .08, v: .13 - z * .12, x }); }, // hung on its hook, it swings
+  /* episode 14. The thunder that is only chairs: it rolls through the lorry on wooden legs, and one of them clicks at the end */
+  stuehle(x = .1) { const t = ac.currentTime; for (let i = 0; i < 17; i++) { const z = t + i * .068 + Math.random() * .025, v = Math.sin((i + 1) / 18 * Math.PI) * .75 + .2, q = x - .5 + (i % 5) * .25; klang(z, { f: 150 + (i * 47) % 90, f2: 84, a: .003, d: .1, v: .34 * v, x: q }); rausch(z, { f: 620 + (i * 211) % 700, q: 2.4, d: .04, v: .34 * v, x: q }); } rausch(t, { typ: 'lowpass', f: 420, f2: 160, a: .25, d: .95, v: .22, x }); for (const z of [1.3, 1.42]) { klang(t + z, { typ: 'triangle', f: z > 1.4 ? 460 : 540, f2: 330, a: .001, d: .05, v: .26, x: x + .2 }); rausch(t + z, { f: 1500, q: 4, d: .02, v: .2, x: x + .2 }); } },
+  knuspern(x = .1) { const t = ac.currentTime; for (let i = 0; i < 13; i++) { const z = t + i * .075 + Math.random() * .03; rausch(z, { f: 1900 + Math.random() * 1600, q: 1.6, a: .001, d: .018, v: .2 + (i % 4 === 0) * .16, x }); if (i % 3 === 0) rausch(z + .02, { f: 900, q: 1.2, a: .002, d: .03, v: .16, x }); } }, // paper bag, or somebody who eats next to a radio
+  guss(x = .1) { const t = ac.currentTime; rausch(t, { f: 700, f2: 2300, q: .6, a: .02, d: .16, v: .4, x }); rausch(t + .13, { typ: 'lowpass', f: 2600, f2: 500, a: .01, d: .34, v: .62, x }); klang(t + .14, { f: 170, f2: 70, a: .005, d: .14, v: .34, x }); for (const [z, f] of [[.46, 900], [.6, 1150], [.82, 820]]) klang(t + z, { f, f2: f * 1.5, a: .002, d: .05, v: .07, x }); },
+  /* n heads against n chairs: one, or a wave that ends in one place */
+  klonk(n = 1, x = 0) { const t = ac.currentTime, m = Math.min(12, n); for (let i = 0; i < m; i++) { const z = t + i * .045, v = m > 1 ? .5 : 1, f = 330 + (i * 73) % 150, q = m > 1 ? .5 - i * .09 : x; klang(z, { typ: 'triangle', f, f2: f * .74, a: .001, d: .11, v: .5 * v, x: q }); klang(z, { f: 165, f2: 92, a: .001, d: .08, v: .5 * v, x: q }); rausch(z, { f: 1300, q: 3, d: .018, v: .3 * v, x: q }); } },
+  klick(x = -.2) { const t = ac.currentTime; rausch(t, { f: 3000, q: 4, a: .001, d: .014, v: .55, x }); klang(t + .012, { typ: 'triangle', f: 1420, f2: 1180, a: .001, d: .05, v: .22, x }); rausch(t + .09, { typ: 'lowpass', f: 1900, f2: 700, a: .01, d: .12, v: .14, x }); }, // the belt is open
   // "Griffe": one paper or wood sound per family, unpitched so that it fits any music; k = chain length
   griff(art, k) {
     const t = ac.currentTime, v = Math.min(1, .55 + k * .07), h = 1 + Math.min(k, 8) * .045;
@@ -190,6 +197,16 @@ let sauger = null; export function saugen(an) {
   const o = [98, 196.7, 295].map((f, i) => { const q = ac.createOscillator(), k = ac.createGain(); q.type = 'sawtooth'; q.frequency.setValueAtTime(f * .4, t); q.frequency.setTargetAtTime(f, t, .16); k.gain.value = [.5, .28, .14][i]; q.connect(k).connect(lp); q.start(); return q; }); lp.connect(g); n.connect(bp).connect(ng).connect(g); n.start(); g.connect(pan(-.65, bus.fx)); sauger = { g, L: [...o, n], o };
 }
 
+/* Rain on a helmet and on a roof, episode 14. 0: silent in the same moment, 1: below the talk, 2: it drums. Remembered also without sound, so that it is there after resuming */
+let trommelt = 0, fell = null;
+function trommle(n) {
+  trommelt = n; if (!ac) return; const t = ac.currentTime; if (!n) { if (fell) { const { g, q, uhr } = fell; fell = null; clearInterval(uhr); g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + .03); q.stop(t + .1); } return; }
+  if (fell) { fell.g.gain.setTargetAtTime([0, .034, .075][n], t, .12); return; }
+  const q = ac.createBufferSource(), a = ac.createBiquadFilter(), b = ac.createBiquadFilter(), g = ac.createGain(); q.buffer = weiss; q.loop = true; a.type = 'highpass'; a.frequency.value = 500; b.type = 'lowpass'; b.frequency.value = 3900; g.gain.value = 0; g.gain.setTargetAtTime([0, .034, .075][n], t, .25); q.connect(a).connect(b).connect(g).connect(pan(0, bus.fx)); q.start();
+  fell = { g, q, uhr: setInterval(() => { if (ac.state !== 'running') return; const z = ac.currentTime, laut = trommelt > 1; for (let i = 0; i < (laut ? 7 : 2); i++) { const s = z + Math.random() * .24, x = Math.random() * 1.4 - .7; if (laut) klang(s, { f: 260 + Math.random() * 190, f2: 150, a: .001, d: .035, v: .05 + Math.random() * .07, x }); rausch(s, { f: 1000 + Math.random() * 1500, q: 4, a: .001, d: .022, v: (laut ? .06 : .028) + Math.random() * .04, x }); } }, 240) };
+}
+
 // before the first key press there is no audio context: effects stay silent instead of failing
 let still = false; export function lautlos(f) { still = true; try { return f(); } finally { still = false; } } // sets the stage without its noises
 for (const k in fx) { const f = fx[k]; fx[k] = (...a) => { if (ac && !still) f(...a); }; }
+fx.trommeln = n => trommle(Math.min(2, n | 0)); // a state, not a noise: it also counts while the stage is set in silence

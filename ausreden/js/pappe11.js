@@ -15,7 +15,12 @@ export const ZEIT = {
     licht: { himmel: ['#ffe9d2', '#e2b48c', 2.35], warm: ['#ffb066', 24, 5, 3.2, 4.2], kalt: ['#c4c8f0', 6, -3.8, 5, 3.6], spot: ['#ffcf90', 28], bg: '#0d1a22' } },
   // episode 13: dark blue with small stars and no moon. Red comes from the lamp on the right; what else is lit: licht13 in nacht13.js
   nacht: { himmel: ['#1b2858', '#48609c'], wolke: '#33467c', fern: ['#34487c', '#2b3f6c', '#24385c'], gras: ['#2c5558', '#34625f', '#203f47'], weg: '#444c66', dx: 0, sterne: true, schatten: 'rgba(6,10,30,.34)',
-    licht: { himmel: ['#c3ccff', '#6f74a8', 1.5], warm: ['#ffd9a0', 9, -.6, 2.4, 6.4], kalt: ['#ff6a50', 7, 3.6, 5, 2.4], spot: ['#d8dcff', 11], bg: '#060a18' } }
+    licht: { himmel: ['#c3ccff', '#6f74a8', 1.5], warm: ['#ffd9a0', 9, -.6, 2.4, 6.4], kalt: ['#ff6a50', 7, 3.6, 5, 2.4], spot: ['#d8dcff', 11], bg: '#060a18' } },
+  // episode 14: rain, clouds like a lid, no shadows, the red lamp is the only strong colour. And after it: everything washed, short sharp shadows
+  regen: { himmel: ['#8e9aa8', '#c5ccd0'], wolke: '#a9b2ba', fern: ['#a9b5b6', '#8fa39c', '#76927f'], gras: ['#4f8f52', '#5b9a59', '#3f7a48'], weg: '#8f949c', dx: 0, nass: true, schatten: 'rgba(28,48,56,.13)',
+    licht: { himmel: ['#eef4f8', '#b6c4ba', 2.6], warm: ['#dfe8ee', 5, -3.6, 4.6, 4.2], kalt: ['#dce9f5', 7, 3.8, 5, 3.6], spot: ['#e6eef4', 17], bg: '#101a22' } },
+  nachher: { himmel: ['#6fc0ea', '#f2f7e4'], wolke: '#ffffff', fern: ['#a5d6cb', '#86c78c', '#69b45a'], gras: ['#6cc34a', '#84d456', '#55ad3f'], weg: '#b9bcb8', dx: -.25, glitzer: true, schatten: 'rgba(16,52,44,.4)',
+    licht: { himmel: ['#ffffff', '#f2f0cc', 3.0], warm: ['#fff0b8', 12, 4.2, 4.6, 4.2], kalt: ['#e6f6ff', 7, -3.8, 5, 3.6], spot: ['#fff0c4', 32], bg: '#0d1a22' } }
 };
 
 /* a rectangle with round corners, cut with scissors. r: one radius or [bottom left, bottom right, top right, top left] */

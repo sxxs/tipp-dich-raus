@@ -2,7 +2,7 @@
 
 Ein Papptheater für die Tastatur. Ein Kind steckt nachts im Museum fest und redet sich mit immer neuen Ausreden heraus. Getippt werden ganze deutsche Sätze aus häufigen Wörtern, mit beliebigen Fingern.
 
-**[Play](https://tippdichraus.de/)** | v0.22.1 (dreizehn Folgen)
+**[Play](https://tippdichraus.de/)** | v0.23.0 (dreizehn Folgen)
 
 ![Ein Nachtwächter leuchtet einer verdächtig lebendigen Statue ins Gesicht](ausreden/bilder/vorschau-1.jpg)
 

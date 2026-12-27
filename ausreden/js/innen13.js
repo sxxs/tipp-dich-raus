@@ -28,7 +28,7 @@ export function innen13(g) {
   const lamellen = [];
 
   /* ---------- the bench under the hatch ---------- */
-  reseed(1900); put(B, card(3.6, 3, k => { // what is seen through the hatch
+  reseed(1900); const nacht = put(B, card(3.6, 3, k => { // what is seen through the hatch
     const G = k.g, l = G.createLinearGradient(0, 3, 0, .7); l.addColorStop(0, '#182556'); l.addColorStop(1, '#3d5490'); G.fillStyle = l; G.fillRect(-1.8, 0, 3.6, 3); for (let i = 0; i < 26; i++) k.dot(-1.7 + (i * .618 % 1) * 3.4, 1.45 + (i * .37 % 1) * 1.5, .011 + (i % 3) * .006, 'rgba(230,236,255,.85)');
     k.kurve([[-2, 0], [2, 0], [2, 1.2], [1, 1.34], [-.4, 1.16], [-2, 1.36]], '#26396a', { edge: 0, shade: 0 }); k.kurve([[-2, 0], [2, 0], [2, .95], [0, 1.04], [-2, .96]], '#2a5257', { edge: 0, shade: 0 }); kreisSchatten(k, -.25, .62, .82);
     k.g.translate(-.42, .3); k.rect(1.28, .46, .05, 1.2, '#2a3352', { edge: 0 }); rund(k, 1.17, 1.6, .27, .66, .05, '#0e1426', { edge: 0 }); k.dot(1.305, 2.09, .2, 'rgba(255,70,40,.32)'); k.dot(1.305, 2.09, .085, '#ff4a30'); k.dot(1.305, 1.9, .06, '#33303a'); k.dot(1.305, 1.73, .06, '#1c2c30'); }, { solid: true, cast: false, px: 150 }), LUKE.x + LUKE.w / 2, 1.05, -1.25); hell(B.children.at(-1)); B.children.at(-1).material.color.set('#c9cde0');
@@ -80,9 +80,12 @@ export function innen13(g) {
   r.blinkt = an => { blinkt = !!an; if (!an) { r.puls(0); } }; r.puls = p => { hs.material.opacity = blinkt ? .35 + p * .65 : 0; }; r.lampeKurz = an => { kl.visible = !!an; }; let fu = 0; r.funkel = () => { fu = 14; };
   /* the lamps are out: the walls go back into the dark, and only the small light is left */
   r.spaet = an => { for (const m of B.children) if (m.isMesh && m !== kl) { m.userData.farbe13 ??= m.material.color.clone(); m.material.color.copy(m.userData.farbe13); if (an) m.material.color.multiply(DUNKEL); } for (const m of [rollo.children[0]]) m.material.color.set(an ? '#8b82b4' : '#ffffff'); };
+  /* episode 14: by day the hatch shows the wet meadow, further away, so that somebody can stand before it. Drawn when it is needed */
+  const tags = {}; r.wetter = zeit => { for (const z in tags) tags[z].visible = false; const Z = zeit && ZEIT[zeit]; nacht.visible = !Z; rollo.position.z = Z ? -.76 : -.95; ritzen.position.z = rollo.position.z + .02 + (Z ? 0 : .03); if (!Z) return; (tags[zeit] ??= hell(put(B, card(6, 4.4, k => { const G = k.g, l = G.createLinearGradient(0, 4.4, 0, 1.4); l.addColorStop(0, Z.himmel[0]); l.addColorStop(1, Z.himmel[1]); G.fillStyle = l; G.fillRect(-3, 0, 6, 4.4);
+    [Z.fern[0], Z.fern[1], Z.fern[2]].forEach((c, i) => k.kurve([[-3.4, 0], [3.4, 0], [3.4, 1.9 - i * .3], [1.4, 2.15 - i * .34], [-.8, 1.75 - i * .22], [-3.4, 2.1 - i * .3]], c, { edge: 0, shade: 0 })); k.kurve([[-3.4, 0], [3.4, 0], [3.4, 1.1], [0, 1.2], [-3.4, 1.08]], Z.gras[0], { edge: 0, shade: 0 }); }, { solid: true, cast: false, px: 90 }), LUKE.x + LUKE.w / 2, .75, -2.3))).visible = true; };
   /* where the radio stands until the child asks for it */
   r.brett = gruppe(B, LUKE.x + .42, LUKE.y + .02, -.7);
   r.tick = n => { if (fu) { fu--; const a = 1 + 1.1 * Math.sin(fu / 14 * Math.PI); kl.scale.set(a, a, 1); kl.position.y = 1.52 - .35 * (a - 1); } if (zw) { zeh.rotation.z = [0, .5, -.25, .45, -.15, 0][zw] ?? 0; if (++zw > 5) { zw = 0; zeh.rotation.z = 0; } } if (N.visible && latschen.visible) { if (ow > .02) ow *= .86; ohren.forEach((o, i) => { o.rotation.z = Math.sin(n * .9 + i) * .16 * ow; }); } };
-  r.zurueck = () => { nr++; hn++; zw = 0; r.zeig(null); rollo.scale.y = H.auf; luke = 'auf'; ritzen.visible = huegel.visible = false; haube = 0; r.blinkt(false); r.lampeKurz(false); };
+  r.zurueck = () => { nr++; hn++; zw = 0; r.zeig(null); rollo.scale.y = H.auf; luke = 'auf'; ritzen.visible = huegel.visible = false; haube = 0; r.blinkt(false); r.lampeKurz(false); r.wetter(null); };
   r.zustand = () => ({ luke, haube }); r.zurueck(); return r;
 }

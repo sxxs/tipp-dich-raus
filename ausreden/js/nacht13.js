@@ -52,7 +52,7 @@ export const schutz13 = Q => { const s = Q.schuss, L = []; if (['ampel11', 'krei
   if (s === 'bank13') { L.push([X13 + 1.25, X13 + 3.6, 1.7, 3.1, -1, 6], [X13 - 3.3, X13 - 1.25, 3.05, 4.3, -.9, 14], [X13 - 1, X13 + .8, 2.5, 3.6, 0, 6], [X13 - 2.9, X13 - 1.5, 1.4, 2.7, .1, 60]); } if (s === 'decke13') L.push([X13 - 2.7, X13 - 1.4, 1.2, 2.5, .1, 90], [X13 - .45, X13 + .75, .35, 1.2, .4, 20]); if (s === 'wache13') L.push([-17.6, 3.8, .4, 6, 0, 8]); if (s === 'klappe13') L.push([-4.8, -2.8, 2.0, 3.9, -1.1, 14]); return L; };
 
 /* somebody on a chair, from behind; denkt: his head leans on his hand */
-function sitztDa(k, i, x, y, denkt) {
+export function sitztDa(k, i, x, y, denkt) {
   if (!denkt) return rueckenBild(k, i, x, y, true); const L = LEUTE[i], { b, B } = L, s = i % 2 ? 1 : -1, q = P => P.map(([a, c]) => [x + a, y + c]);
   for (const z of [-1, 1]) k.kurve(q([[z * .5, -1.0], [z * .78, -.7], [z * .8, -.3], [z * .62, -.22], [z * .44, -.6]]), L.t, { edge: .03 }); k.kurve(q([[s * .5, -.5], [s * .86, -.42], [s * .74, -.02], [s * .56, .32], [s * .34, .28]]), L.c2, { edge: .03 }); k.ell(x + s * .47, y + .3, .14, .13, L.h, { edge: .026, n: 11 });
   k.kurve(q([[-B, -1.0], [B, -1.0], [B, -.7], [b, -.24], [b * .5, -.02], [-b * .5, -.02], [-b, -.24], [-B, -.7]]), L.c); k.line(q([[0, -.24], [0, -.95]]), L.c2, .024); const G = k.g; G.save(); G.translate(x + s * .04, y - .08); G.rotate(-s * .2); kopfHinten(k, i, 0, 0); G.restore();

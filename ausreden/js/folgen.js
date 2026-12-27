@@ -40,6 +40,9 @@ export const ALLE = [
     wege: [['fenster', 'Flüstern geht schnell. Nur kommt hinten etwas anderes an.'], ['zettel', 'Was geschrieben ist, bleibt. Es sei denn, jemand stellt etwas darauf ab.']] },
   { nr: 13, wort: 'Leitung', datei: 'folge-13.txt', held: 'eiswagen', titel: 'Die Bauleitung muss ins Bett', vorgabe: ['genau'], frage: 'Was darf der Bräutigam sagen?', beruf: 'Bauleitung (nur bis acht)', stempel: 'NICHT STÖREN', amt: 'BAUSTELLE AN DER AMPEL · AUSWEIS', lob: 'Du hast alles gestanden. Die Autos auch.',
     kurz: { freigabe: 'Dasselbe', feierabend: 'Feierabend', genau: 'Genau', schoener: 'Schöner', kommen: 'Kommen', acht: 'Acht', nacht: 'Nacht' },
-    wege: [['genau', 'Wort für Wort. Auch die Worte, die er lieber behalten hätte.'], ['schoener', 'Etwas mehr Gefühl. Drüben nimmt es genau.']] }
+    wege: [['genau', 'Wort für Wort. Auch die Worte, die er lieber behalten hätte.'], ['schoener', 'Etwas mehr Gefühl. Drüben nimmt es genau.']] },
+  { nr: 14, probt: true, wort: 'Torte', datei: 'folge-14.txt', held: 'eiswagen', titel: 'Nur draußen', vorgabe: ['laster'], frage: 'Wer darf ins Trockene?', beruf: 'Bauleitung (jetzt auch für Hochzeiten)', stempel: 'ANGESCHNALLT', amt: 'BAUSTELLE AN DER AMPEL · AUSWEIS', lob: 'Alle sitzen im Trockenen. Nur die Stühle nicht.',
+    kurz: { klappe: 'Klappe', kreis: 'Regen', laster: 'Laster', schirme: 'Stühle', gurt: 'Gurt', donner: 'Donner', torte: 'Torte', jawort: 'Jawort', gaeste: 'Eingeladen', fussweg: 'Fußweg' },
+    wege: [['laster', 'Lehne lädt nur Stühle. Aber einladen kann er auch.'], ['schirme', 'Ein Stuhl hält den Regen ab. Es kommt nur darauf an, wie herum.']] }
 ];
 export const FOLGEN = ALLE.filter(f => !f.probt || /[?&](vorschau|probe)\b/.test(globalThis.location?.search ?? ''));
