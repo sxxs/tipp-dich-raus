@@ -4,9 +4,10 @@
 # Only kinds of files that a browser plays are copied. No .htaccess: a change to that is reported, and a person installs it.
 set -eu
 umask 022
-QUELLE=${QUELLE:-https://github.com/sxxs/misc-public.git}; ZWEIG=${ZWEIG:-main}; KOPIE=${KOPIE:-/var/lib/tippdichraus/kopie}; ZIEL=${ZIEL:-/var/www/tippdichraus}
+QUELLE=${QUELLE:-https://github.com/sxxs/tipp-dich-raus.git}; ZWEIG=${ZWEIG:-main}; KOPIE=${KOPIE:-/var/lib/tippdichraus/kopie}; ZIEL=${ZIEL:-/var/www/tippdichraus}
 [ -d "$KOPIE/.git" ] || { git clone -q --depth 1 --filter=blob:none --sparse --branch "$ZWEIG" "$QUELLE" "$KOPIE"; git -C "$KOPIE" sparse-checkout set ausreden; }
 cd "$KOPIE"
+git remote set-url origin "$QUELLE" # the copy may come from an older address
 git fetch -q --depth 1 origin "$ZWEIG"
 NEU=$(git rev-parse FETCH_HEAD:ausreden); ALT=$(cat "$ZIEL/stand.txt" 2>/dev/null || true)
 [ "$NEU" != "$ALT" ] || exit 0
