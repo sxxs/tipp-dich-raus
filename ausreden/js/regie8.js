@@ -113,8 +113,10 @@ const GAST = {
   async klopft(zack) {
     const g = f('FREMDER'), steht = () => { halte(g, null); stell(g, { ...POSE(), y: 0, lean: 0, sq: 0, nod: 0, lookX: 1, lookY: 0, lid: .3 }, zack); hin(g, HOCKT[0], zack ? .4 : undefined); }; if (zack) return steht(); still(); if (!await hoert(.35)) return; if (!await geht('FAHRGAST', ...HOCKT, .35)) return;
     halte(g, { y: -.8, lean: -.1 }); g.setz({ armR: .62, foreR: .1, armL: -.4, foreL: .9, lookX: 1, lookY: -1, nod: -.1 }); if (!await ruhe(.5)) return; const q = Q, x = HOCKT[0] + 1.35, z = HOCKT[1] + .12;
-    (async () => { for (let i = 0; i < 3; i++) { g.sofort({ armR: .5 }); Da.klopfstaub(x + (i - 1) * .16, z); await warte(.1); if (Q !== q) return; g.sofort({ armR: .78 }); await warte(.09); if (Q !== q) return; } g.sofort({ armR: .5 }); await warte(.45); if (Q !== q) return; steht(); g.setz(LAUNE.froh); lauf(4, p => { g.g.position.z = HOCKT[1] + (.4 - HOCKT[1]) * p; }); })();
+    Q.klopft = (async () => { for (let i = 0; i < 3; i++) { g.sofort({ armR: .5 }); Da.klopfstaub(x + (i - 1) * .16, z); await warte(.1); if (Q !== q) return; g.sofort({ armR: .78 }); await warte(.09); if (Q !== q) return; } g.sofort({ armR: .5 }); await warte(.45); if (Q !== q) return; steht(); g.setz(LAUNE.froh); await lauf(4, p => { g.g.position.z = HOCKT[1] + (.4 - HOCKT[1]) * p; }); })();
   },
+  /* two seconds for the knocking, and on slow computers as long as it takes: nobody speaks before he stands again */
+  async ausgeklopft(zack) { if (!zack) await Promise.all([ruhe(2), Q.klopft]); },
   /* in the armchair. While the heads look through the ceiling, his disappears instead */
   async sitzt(zack) {
     const g = f('FREMDER'); if (Q.koepfe) { if (zack) { g.g.visible = false; return; } still(); if (!await hoert(.3)) return; const y0 = g.P.y; if (!await lauf(5, p => g.sofort({ y: y0 - De.KOPF.tief * p * p }))) return; g.g.visible = false; g.sofort({ y: y0 }); wolke(g.P.x, 5.75, g.g.position.z + .1, 6, { hoch: .9, breit: 1.1, boden: 5.2, tief: .3 }); for (const n of ['KOWALKE', 'HELD', 'MUTTER']) f(n).setz({ ...LAUNE.stutzt, lookX: Math.sign(g.Z.x - f(n).Z.x), lookY: -.3 }); return; }

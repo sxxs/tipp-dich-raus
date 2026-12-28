@@ -4,20 +4,20 @@ import { waehle, tippe, eingabe, hinweis } from './tippen.js';
 import { profil, name, namen, hatName, waehleProfil, gastModus, sichern, abgleich, beiAenderung } from './speicher.js';
 import { stand, weiterBei } from './folge.js';
 import { neue } from './sammlung.js';
-import { FOLGEN } from './folgen.js';
+import { FOLGEN, aktVon, aktName } from './folgen.js';
 import { TITEL, SPRUCH } from './titel.js';
 
 const T = document.querySelector('#tippen'), { el } = R;
 /* Which board is up: heim, plan, folge, namen, tafel, ausweis, erst, klopfen, handy, or spiel for the play itself. The style sheet and the pause go by it */
 export const ort = o => { document.body.dataset.ort = o; }, imSpiel = () => document.body.dataset.ort === 'spiel';
 
-/* Menu items are typed (or clicked), like everything else. bei: patzer(n) while typing, buchstabe(share, n, text), fertig(result of tippe, null after a click; whether it was a real click and not Enter), ungezaehlt, anders(f) and platz(k) as in waehle,
+/* Menu items are typed (or clicked), like everything else. bei: patzer(n) while typing, buchstabe(share, n, text), fertig(result of tippe, null after a click; whether it was a real click and not Enter), ungezaehlt, gewaehlt(k): the first letter is there, anders(f) and platz(k) as in waehle,
    zurueck: result for Esc (by itself the strip that leads back, if there is one). While a word is being typed, Esc and Backspace lead back to the choice */
 export const HEIM = ['Zurück', 'Später', 'Hauptmenü'];
 export async function menue(liste, fuss = profil().menueKlar ? '' : 'Lostippen oder anklicken', bei = {}) {
   const zurueck = bei.zurueck ?? HEIM.find(x => liste.includes(x)), ende = x => { T.classList.remove('menue'); T.replaceChildren(); hinweis(''); if (hatName() && !profil().menueKlar) { profil().menueKlar = true; sichern(); } return x; };
   for (; ;) {
-    T.classList.add('menue'); T.classList.toggle('viele', liste.length > 4); const w = await waehle(liste.map(text => ({ text })), { cls: 'menue', klick: true, fuss, anders: bei.anders, platz: bei.platz, zurueck }); if (w.k < 0) return ende(w.x);
+    T.classList.add('menue'); T.classList.toggle('viele', liste.length > 4); const w = await waehle(liste.map(text => ({ text })), { cls: 'menue', klick: true, fuss, anders: bei.anders, platz: bei.platz, zurueck }); if (w.k < 0) return ende(w.x); bei.gewaehlt?.(w.k);
     const text = liste[w.k]; let e = null; if (w.t0) e = await tippe(text, { ab: 1, t0: w.t0, streifen: w.streifen, milde: true, menue: true, beiPatzer: bei.patzer, beiBuchstabe: bei.buchstabe, ungezaehlt: bei.ungezaehlt });
     if (e?.grund === 'zurueck') { bei.buchstabe?.(0, 0, text); continue; } w.streifen.remove(); bei.fertig?.(e?.klick ? null : e, w.maus || !!e?.maus); return ende(text);
   }
@@ -61,13 +61,20 @@ export async function heim(szenen) {
 
 /* ---------- programme and page of an episode: { f, ab }, or null for the way back ---------- */
 export async function spielplan(szenen) {
+  let akt = 0;
   for (; ;) {
-    const p = profil(), W = weiterBei(p), viele = FOLGEN.length > 6, r = el('div', 'raster' + (viele ? ' zwei' : '')), P = [], unten = platz(); r.style.setProperty('--n', viele ? Math.ceil(FOLGEN.length / 2) : FOLGEN.length);
-    for (const f of FOLGEN) {
-      const da = W?.lauf && W.f === f, k = el('div', 'folge' + (da ? ' da' : '')), q = platz(), s = da ? 'HIER BIST DU' : fertig(f, p) ? 'GESEHEN' : ''; k.append(foto('folge-' + f.nr), text('span', 'nr', f.nr)); if (s) k.append(text('i', '', s)); k.append(text('h3', '', f.titel), q); r.append(k); P.push(q);
+    const p = profil(), W = weiterBei(p), r = el('div', 'raster'), rolle = el('div', 'rolle'), kopf = el('div', 'umschalter'), P = [], unten = platz(), akte = [...new Set(FOLGEN.map(aktVon))], hier = akt ||= aktVon(W?.f ?? FOLGEN[0]), L = FOLGEN.filter(f => aktVon(f) === hier), andere = akte.filter(a => a !== hier); let da0;
+    for (const f of L) {
+      const da = W?.lauf && W.f === f, k = el('div', 'folge' + (da ? ' da' : '')), q = platz(), s = da ? 'HIER BIST DU' : fertig(f, p) ? 'GESEHEN' : ''; if (da) da0 = k; k.append(foto('folge-' + f.nr), text('span', 'nr', f.nr)); if (s) k.append(text('i', '', s)); k.append(text('h3', '', f.titel), q); r.append(k); P.push(q);
     }
-    brett('plan', zettel('Was wird heute gegeben?'), r, unten); const x = await menue([...FOLGEN.map(f => f.wort), 'Zurück'], undefined, { platz: k => P[k] ?? unten }); R.tafel(); if (x === 'Zurück') return null;
-    const y = await seite(szenen, FOLGEN.find(f => f.wort === x)); if (y) return y;
+    /* the switch between the acts: the one on show is a sheet of paper, the other one a strip. 1 and 2 are its keys */
+    const reiter = akte.map(a => { if (a === hier) return text('div', 'reiter', aktName(a)); const q = platz('reiter'); P.push(q); return q; }); kopf.append(reiter[0], zettel('Was wird heute gegeben?'), ...reiter.slice(1)); rolle.append(r); brett('plan', kopf, rolle, unten);
+    /* in a small window the posters scroll, the switch and the way back stay. A shadow says where there is more */
+    const mehr = () => { rolle.classList.toggle('drueber', rolle.scrollTop > 4); rolle.classList.toggle('drunter', rolle.scrollTop + rolle.clientHeight < rolle.scrollHeight - 4); };
+    rolle.addEventListener('scroll', mehr); addEventListener('resize', mehr); da0?.scrollIntoView({ block: 'center' }); mehr();
+    const x = await menue([...L.map(f => f.wort), ...andere.map(aktName), 'Zurück'], undefined, { platz: k => P[k] ?? unten, gewaehlt: k => { if (k < L.length) P[k].parentNode.scrollIntoView({ block: 'center' }); } }); removeEventListener('resize', mehr); R.tafel(); if (x === 'Zurück') return null;
+    const n = andere.find(a => aktName(a) === x); if (n) { akt = n; continue; }
+    const y = await seite(szenen, L.find(f => f.wort === x)); if (y) return y;
   }
 }
 async function seite(szenen, f) {

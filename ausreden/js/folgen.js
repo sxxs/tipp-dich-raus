@@ -1,5 +1,5 @@
 // The episodes: script, title, what the menus and the staff card say about them. No DOM.
-// wort: typed in the programme (Spielplan), all with different first letters, none with Z. kurz: the scenes on the page of the episode, no first letter twice, none with H, V or Z
+// wort: typed in the programme (Spielplan), different first letters within an act, none with Z. kurz: the scenes on the page of the episode, no first letter twice, none with H, V or Z
 // vorgabe: remembered answers when somebody starts in the middle; wege: optional routes with a hint for the staff card while one is missing
 // held: who plays the hero, `eiswagen` from act 2 on; without it the one from the museum, see heldIst in buehne.js
 // probt: true hides an episode from home, programme and staff card. It then plays only on the rehearsal stage and with ?vorschau in the address
@@ -48,4 +48,6 @@ export const ALLE = [
     kurz: { vorsagen: 'Nachsprechen', gasse: 'Reihen', ohr: 'Flüstern', vorrat: 'Tafel', versprechen: 'Elf Uhr', ja: 'Ja', schleifen: 'Schleifen' },
     wege: [['ohr', 'Ganz leise ins Ohr. Was dann laut wird, hört auch die Braut.'], ['vorrat', 'Groß auf die Tafel. Es hängt aber noch ein größeres Schild da.']] }
 ];
+/* ten episodes make an act; the programme shows one act at a time */
+export const aktVon = f => Math.ceil(f.nr / 10), aktName = a => a + '. Akt';
 export const FOLGEN = ALLE.filter(f => !f.probt || /[?&](vorschau|probe)\b/.test(globalThis.location?.search ?? ''));

@@ -41,6 +41,7 @@ addEventListener('keydown', e => {
   if (pausiert() || auf(e, 'input, textarea, select')) return;
   if (e.key === 'Enter' && auf(e, KNOPF)) { const s = auf(e, '.streifen'); if (s && !e.repeat) { e.preventDefault(); s.click(); } return; } // buttons and links do it by themselves
   if ([' ', ':', 'Backspace', "'", '/', 'Enter', 'ArrowDown', 'ArrowUp'].includes(e.key)) e.preventDefault();
+  const rollt = { ArrowDown: .5, ArrowUp: -.5, PageDown: .9, PageUp: -.9 }[e.key], rolle = rollt && document.querySelector('.rolle'); if (rolle) { rolle.scrollBy({ top: rollt * rolle.clientHeight, behavior: e.repeat ? 'auto' : 'smooth' }); return; } // the programme in a small window
   if (e.repeat || ['Shift', 'CapsLock', 'Dead', 'Control', 'Alt', 'Meta', 'AltGraph'].includes(e.key)) return;
   if (ziel) ziel(e); else if (ueberspringen) { const f = ueberspringen; ueberspringen = null; blaettern?.(); f(e); }
 });

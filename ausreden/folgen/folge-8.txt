@@ -351,7 +351,7 @@ KOWALKE (glaubt): Mutig. Den habe ich repariert.
 @warte .5
 @fahrgast klopft
 @ton klopf
-@warte 2
+@fahrgast ausgeklopft
 SCHACHT (stutzt): Mama, hast du gerade geklopft?
 > Nicht mehr klopfen, sie will doch wissen, ob hier jemand ist.
 @schuss blick
