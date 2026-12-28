@@ -600,8 +600,10 @@ MUTTER (muede): Nur noch fünf Minuten.
 @schwarz
 
 == applaus Applaus
-# Hier endet der erste Akt. Es ist nicht mehr Geschichte, sondern Theater: Im Dunkeln wird geklatscht, der Vorhang geht noch einmal auf, und alle stehen in einer Reihe, auch der Fremde ganz außen. Alle verbeugen sich, nur die Statue nicht.
+# Hier endet der erste Akt. Es ist nicht mehr Geschichte, sondern Theater: Der Vorhang geht noch einmal auf, und alle stehen in einer Reihe, auch der Fremde ganz außen. Alle verbeugen sich, nur die Statue nicht.
+# Erst sagt eine Tafel vor dem Vorhang, warum geklatscht wird. Dann beginnt das Klatschen.
 @ort halle abend
+@zwischentitel Applaus!|Das war der erste Akt|2600|ohne
 @reihe steht
 @schuss reihe10 sofort
 @musik polka
