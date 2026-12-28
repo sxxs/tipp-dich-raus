@@ -76,6 +76,7 @@ export function innen13(g) {
   r.zeh = () => { zw = 1; };
   const H = { auf: .07, spalt: 1 - .34 / LUKE.h, zu: 1 };
   r.luke = async (w, zack) => { const ich = ++nr, von = rollo.scale.y, z = H[w] ?? H.auf; luke = w; ritzen.visible = false; if (zack || !B.visible) { rollo.scale.y = z; ritzen.visible = w === 'zu'; return; } fx.stoff?.(.4); for (const p of [.2, .5, .8, 1.03, 1]) { if (ich !== nr) return; rollo.scale.y = von + (z - von) * p; await warte(TAKT); } ritzen.visible = w === 'zu'; };
+  /* episode 14: somebody knocks, and the slats of the blind jump */ r.ruckt = d => { rollo.position.x = ritzen.position.x = LUKE.x + LUKE.w / 2 + d * .6; if (luke === 'zu') rollo.scale.y = 1 - Math.abs(d) * .9; r.brett.position.y = LUKE.y + .02 + Math.abs(d) * .7; };
   let hn = 0; r.decke = async (an, zack) => { const ich = ++hn; haube = an ? 1 : 0; if (zack || !B.visible) { huegel.visible = !!an; huegel.scale.set(1, 1, 1); return; } fx.stoff?.(-.1); huegel.visible = true; for (const p of an ? [.25, .6, .95, 1.06, 1] : [.9, .6, .3, .1]) { if (ich !== hn) return; huegel.scale.set(1.1 - p * .1, p, 1); await warte(TAKT); } if (!an) huegel.visible = false; };
   r.blinkt = an => { blinkt = !!an; if (!an) { r.puls(0); } }; r.puls = p => { hs.material.opacity = blinkt ? .35 + p * .65 : 0; }; r.lampeKurz = an => { kl.visible = !!an; }; let fu = 0; r.funkel = () => { fu = 14; };
   /* the lamps are out: the walls go back into the dark, and only the small light is left */

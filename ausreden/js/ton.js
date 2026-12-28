@@ -22,9 +22,9 @@ export function starte(ctx) {
   if (regnet) regen(true); if (trommelt) trommle(trommelt);
   fetch('musik/tusch.mp3?v=' + MEDIEN).then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).then(b => { tuschBuf = b; }).catch(() => { });
 }
-const GRUND = { musik: .5, fx: 1.2, stimme: 1.1 };
+const GRUND = { musik: .5, fx: 1.2, stimme: 1.1 }; let geduckt = 1;
 export const PEGEL = { musik: 1, fx: 1, stimme: 1 }; try { Object.assign(PEGEL, JSON.parse(lesen('ausreden:pegel'))); } catch { }
-export function pegel(n, v) { PEGEL[n] = v; schreiben('ausreden:pegel', JSON.stringify(PEGEL)); if (ac) bus[n].gain.setTargetAtTime(GRUND[n] * v, ac.currentTime, .03); }
+export function pegel(n, v) { PEGEL[n] = v; schreiben('ausreden:pegel', JSON.stringify(PEGEL)); if (ac) bus[n].gain.setTargetAtTime(GRUND[n] * v * (n === 'musik' ? geduckt : 1), ac.currentTime, .03); }
 /* muted or not is known here from the start: the very first click must not be loud */
 let leise = lesen('ausreden:stumm') === '1'; export const istStumm = () => leise;
 export function stumm(v) { leise = !!v; schreiben('ausreden:stumm', leise ? '1' : '0'); if (ac) bus.aus.gain.setTargetAtTime(v ? 0 : .8, ac.currentTime, .03); }
@@ -74,7 +74,7 @@ export const fx = {
   zisch() { const t = ac.currentTime; rausch(t, { typ: 'highpass', f: 3800, a: .03, d: 1.5, v: .28, x: .5 }); rausch(t, { f: 6200, q: 1.5, a: .1, d: 1, v: .14, x: .5 }); },
   applaus(v = 1, n = 90) { const t = ac.currentTime; for (let i = 0; i < n; i++) rausch(t + Math.random() * 1.5, { f: 900 + Math.random() * 1500, q: 1.3, a: .001, d: .035, v: (.16 + Math.random() * .16) * v, x: Math.random() * 1.2 - 1 }); },
   tapp(x = 0) { const t = ac.currentTime; klang(t, { f: 150 + Math.random() * 50, f2: 80, d: .045, v: .13, x }); rausch(t, { f: 800, q: 1, d: .025, v: .06, x }); }, // one foot in a sock
-  trappel() { const t = ac.currentTime; for (let i = 0; i < 26; i++) { const x = -1 + i / 13; klang(t + i * .085 + Math.random() * .03, { f: 130 + Math.random() * 60, f2: 70, d: .06, v: .34, x }); rausch(t + i * .085, { f: 700, q: 1, d: .03, v: .14, x }); } },
+  trappel(v = 1) { const t = ac.currentTime; for (let i = 0; i < 26; i++) { const x = -1 + i / 13; klang(t + i * .085 + Math.random() * .03, { f: 130 + Math.random() * 60, f2: 70, d: .06, v: .34 * v, x }); rausch(t + i * .085, { f: 700, q: 1, d: .03, v: .14 * v, x }); } },
   wuff() { const t = ac.currentTime; for (const k of [0, .2]) { klang(t + k, { typ: 'sawtooth', f: 420, f2: 210, a: .008, d: .09, v: .3, cut: 1700 }); rausch(t + k, { f: 1100, q: 1.5, d: .06, v: .2 }); } },
   quassel() { const t = ac.currentTime; for (let i = 0; i < 11; i++) { const f = 260 + Math.random() * 240; klang(t + i * .115 + Math.random() * .03, { typ: 'sawtooth', f, f2: f * (.8 + Math.random() * .5), a: .012, d: .075, v: .09, cut: 2400, x: .4 }); } }, // somebody upset at the other end of the line
   // episode 5
@@ -198,12 +198,16 @@ let sauger = null; export function saugen(an) {
 }
 
 /* Rain on a helmet and on a roof, episode 14. 0: silent in the same moment, 1: below the talk, 2: it drums. Remembered also without sound, so that it is there after resuming */
-let trommelt = 0, fell = null;
+let trommelt = 0, fell = null, spricht = false; const FELL = () => [0, .034, spricht ? .04 : .075][trommelt];
+/* Where it drums loudly, rain and music step back while somebody speaks, quickly down and slowly up again. Called by stimme.js */
+const ducke = () => { if (!ac) return; const t = ac.currentTime, tief = spricht && trommelt > 1, f = tief ? .71 : 1; if (fell && trommelt > 1) fell.g.gain.setTargetAtTime(FELL(), t, tief ? .08 : .3); if (f !== geduckt) { geduckt = f; bus.musik.gain.setTargetAtTime(GRUND.musik * PEGEL.musik * f, t, tief ? .08 : .3); } };
+export const esSpricht = an => { if (spricht === !!an) return; spricht = !!an; ducke(); };
+export const trommeln = () => trommelt; // for the test
 function trommle(n) {
-  trommelt = n; if (!ac) return; const t = ac.currentTime; if (!n) { if (fell) { const { g, q, uhr } = fell; fell = null; clearInterval(uhr); g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + .03); q.stop(t + .1); } return; }
-  if (fell) { fell.g.gain.setTargetAtTime([0, .034, .075][n], t, .12); return; }
-  const q = ac.createBufferSource(), a = ac.createBiquadFilter(), b = ac.createBiquadFilter(), g = ac.createGain(); q.buffer = weiss; q.loop = true; a.type = 'highpass'; a.frequency.value = 500; b.type = 'lowpass'; b.frequency.value = 3900; g.gain.value = 0; g.gain.setTargetAtTime([0, .034, .075][n], t, .25); q.connect(a).connect(b).connect(g).connect(pan(0, bus.fx)); q.start();
-  fell = { g, q, uhr: setInterval(() => { if (ac.state !== 'running') return; const z = ac.currentTime, laut = trommelt > 1; for (let i = 0; i < (laut ? 7 : 2); i++) { const s = z + Math.random() * .24, x = Math.random() * 1.4 - .7; if (laut) klang(s, { f: 260 + Math.random() * 190, f2: 150, a: .001, d: .035, v: .05 + Math.random() * .07, x }); rausch(s, { f: 1000 + Math.random() * 1500, q: 4, a: .001, d: .022, v: (laut ? .06 : .028) + Math.random() * .04, x }); } }, 240) };
+  trommelt = n; if (!ac) return; ducke(); const t = ac.currentTime; if (!n) { if (fell) { const { g, q, uhr } = fell; fell = null; clearInterval(uhr); g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + .03); q.stop(t + .1); } return; }
+  if (fell) { fell.g.gain.setTargetAtTime(FELL(), t, .12); return; }
+  const q = ac.createBufferSource(), a = ac.createBiquadFilter(), b = ac.createBiquadFilter(), g = ac.createGain(); q.buffer = weiss; q.loop = true; a.type = 'highpass'; a.frequency.value = 500; b.type = 'lowpass'; b.frequency.value = 3900; g.gain.value = 0; g.gain.setTargetAtTime(FELL(), t, .25); q.connect(a).connect(b).connect(g).connect(pan(0, bus.fx)); q.start();
+  fell = { g, q, uhr: setInterval(() => { if (ac.state !== 'running') return; const z = ac.currentTime, laut = trommelt > 1; for (let i = 0; i < (laut ? 7 : 2); i++) { const s = z + Math.random() * .24, x = Math.random() * 1.4 - .7, h = laut && spricht ? .5 : 1; if (laut) klang(s, { f: 260 + Math.random() * 190, f2: 150, a: .001, d: .035, v: (.05 + Math.random() * .07) * h, x }); rausch(s, { f: 1000 + Math.random() * 1500, q: 4, a: .001, d: .022, v: ((laut ? .06 : .028) + Math.random() * .04) * h, x }); } }, 240) };
 }
 
 // before the first key press there is no audio context: effects stay silent instead of failing

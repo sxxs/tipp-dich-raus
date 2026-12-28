@@ -35,7 +35,7 @@ export function eiswagen(g) {
   }, { px: 120, cast: false }), 0, 0, 0);
   const vorn = (a, b, malen, h = 1.62) => { const m = (a + b) / 2, w = b - a; return put(W, card(w + .3, h + .1, k => { const p = rund(k, -w / 2, .03, w, h - .05, .05, ROSA, { edge: .03 }); innen(k, p, () => { k.g.translate(0, -.42); guss(k, q => q - m, a - .3, b + .3, 2.3); k.g.translate(0, .42); }); malen(k, w); }, { px: 150, cast: false }), x(m), .42, .4); };
   put(W, card(2.5, .56, k => k.cut([[-1.12, .22], [1.12, .22], [1.2, .54], [-1.2, .54]], '#5f5a63', { edge: 0 }), { px: 60, cast: false }), .08, 0, .37); // the dark under the van: nobody sees the feet of whoever looks out of the hatch
-  vorn(-4.9, -2.6, (k, w) => { k.text('Opas Eis', 0, .42, .42, '#8d2f52'); k.text('Opas Eis', -.018, .438, .42, '#fff6e2'); k.rect(-w / 2 - .12, 1.5, w + .24, .13, HOLZ, { edge: .03 }); });
+  const schild = vorn(-4.9, -2.6, (k, w) => { k.text('Opas Eis', 0, .42, .42, '#8d2f52'); k.text('Opas Eis', -.018, .438, .42, '#fff6e2'); k.rect(-w / 2 - .12, 1.5, w + .24, .13, HOLZ, { edge: .03 }); });
   vorn(-1.58, -.42, k => { k.dot(-.36, .98, .05, '#8d6b4a'); k.line([[-.42, 1.0], [-.26, 1.0]], '#f4efe0', .06); }, 1.58);
   // the horn on the roof looks down the queue; it can swell
   const h = gruppe(W, x(-2.55), 4.52, .1), s = gruppe(h, 0, .5, 0); put(h, card(.5, .6, k => { k.rect(-.04, .02, .08, .5, '#6b6f76', { edge: .02 }); k.rect(-.16, .0, .32, .09, '#6b6f76', { edge: .02 }); }, { px: 150, cast: false }), 0, 0, -.03); put(s, card(1.35, 1.1, k => { k.kurve([[.34, .42], [.6, .42], [.6, .7], [.34, .7]], '#8d9299', { edge: .03 }); k.cut([[.38, .47], [.38, .66], [-.36, 1.02], [-.36, .08]], '#f2c14e', { edge: .035 }); k.line([[.3, .52], [-.3, .28]], 'rgba(120,70,20,.4)', .03); k.ell(-.38, .55, .15, .48, '#fff1cf', { n: 20, edge: .035 }); k.ell(-.38, .55, .075, .3, '#5b4a44', { n: 16, edge: 0 }); }, { px: 170, cast: false }), 0, -.55, 0); const lampe = hell(put(h, card(.2, .2, k => k.dot(0, .1, .07, '#8effa8'), { px: 160 }), .3, .28, .02));
@@ -47,7 +47,7 @@ export function eiswagen(g) {
   const wanne = put(W, card(1.5, .95, k => { k.kurve([[-.55, .38], [-.45, .66], [-.15, .78], [.2, .76], [.5, .62], [.56, .38]], '#ffc2d2', { edge: .03 }); k.kurve([[-.3, .48], [-.1, .68], [.2, .62], [.1, .46]], '#ffdbe4', { edge: 0 }); k.kurve([[.56, .4], [.66, .34], [.64, .1], [.57, .16]], '#ffc2d2', { edge: .02 }); k.cut([[-.62, .44], [.62, .44], [.52, .04], [-.52, .04]], '#c9d3d8', { edge: .035 }); k.line([[-.56, .36], [.56, .36]], '#8f9ba2', .03); k.line([[-.4, .1], [-.44, .3]], '#fff', .04); }, { px: 170, cast: false }), x(-3.7), 2.02, .55);
 
   let glocke = 'aus', takt = 0, wackel = 0, nr = 0; const NOTEN = [1047, 0, 1319, 1568, 0, 1397, 0, 1175, 1047, 0, 0, 1319, 1568, 0, 1047, 0]; // the holes are heard as a clack
-  const r = { g: W, waffel: e, horn: s };
+  const r = { g: W, waffel: e, horn: s, schild };
   const LANG = [2.6, 3.1, 2.75, 3.25, 2.8, 3.2, 2.7, 3.3, 2.85, 3.2, 2.75, 3.25, 2.8, 3.1];
   /* an: it is switched on, a small green lamp and a crackle */
   r.lautsprecher = (an, zack) => { if (an && !lampe.visible && !zack) fx.lautan(); lampe.visible = !!an; };

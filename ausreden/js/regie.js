@@ -96,7 +96,7 @@ function setzQuelle(b, { p: [px, py], unten, hinten, frei, nah, streng, r = 0 })
 const mag = (wer, ziel) => { const q = herkunft(wer), x = q?.x ?? B.fig[wer].Z.x; for (const k in B.fig) if (k !== wer && B.fig[k].g.visible) B.fig[k].setz({ lookX: Math.sign(x - B.fig[k].Z.x) || .3, ...(q?.blick === undefined || quellen[k] ? {} : { lookY: q.blick }) }); };
 
 /* A supporting character speaks. The letters appear with the recording; without one they appear at reading pace. weiter: another spoken line follows, so leave time to read. */
-export async function sag(wer, laune, roh, { weiter = false, kurz = false } = {}) {
+export async function sag(wer, laune, roh, { weiter = false, kurz = false, kurzVor = null } = {}) { // kurzVor: called during the last syllable
   const rest = tuschRest(); if (rest > .05) await warte(rest); // never speak into the fanfare
   const text = roh.replaceAll('{NAME}', name()), f = B.fig[wer], dino = wer === 'AUDIOGUIDE' && laune === 'dino'; B.fig.AUDIOGUIDE.kralle(dino);
   if (dino) { stille(); let halt = false; aufUeberspringen(() => { halt = true; }); status.weiter = true; for (const k in B.fig) if (B.fig[k].g.visible && !k.startsWith('DINO')) B.fig[k].setz({ lookX: Math.sign(-6 - B.fig[k].Z.x) }); const D = B.fig.DINO.g.visible ? B.fig.DINO : B.fig.DINOKOPF; await D.tippt('kurz', () => halt); aufUeberspringen(null); status.weiter = false; } // first the claw, then the voice
@@ -105,6 +105,7 @@ export async function sag(wer, laune, roh, { weiter = false, kurz = false } = {}
   const ton = await sprich(wer, roh, wer === 'HELD' ? .2 : -.2), stumm = (sp.length * 34 + 200) / 1000; let i = 0, zeit = 0, takt = 0, mund = 0;
   for (; ;) {
     const s = ton?.stand(), p = schnell ? 1 : ton ? s.anteil * 1.04 + .02 : zeit / stumm, bis = Math.min(sp.length, Math.ceil(p * sp.length)); for (; i < bis; i++) sp[i].className = '';
+    if (kurzVor && (schnell || (ton ? s.rest : stumm - zeit) < .3)) { kurzVor(); kurzVor = null; }
     if (schnell || (ton ? s.fertig : zeit >= stumm)) break; const c = text[Math.max(0, i - 1)], offen = ton ? s.laut > .13 : /[a-zäöüß]/i.test(c);
     if (zeit >= mund) { mund = zeit + .085; f.sagMund(offen ? B.mundFuer(c) : 'zu'); if (offen && ++takt % 4 === 1) f.impuls({ nod: .03, tilt: (Math.random() - .5) * .05, foreL: (Math.random() - .5) * .35 }); }
     await warte(.03); zeit += .03;
@@ -162,11 +163,12 @@ export function schriftzug(zeilen = ZEILEN, { gag = false } = {}) {
   nach(2700, () => t.richtig()); return t; // it hangs still after about a second
 }
 export function unterzeile(klein, gross, ohne) { const z = el('div', 'zettel unter' + (ohne ? ' ohne' : '')), p = el('div', 'p'); if (klein) { const s = el('small'); s.textContent = klein; p.append(s); } p.append(gross); z.append(p); return z; }
-export async function titelBild(name, klein, gross, ms = 4300) { // ms: how long it hangs there at most
+export async function titelBild(name, klein, gross, ms = 4300, los = false) { // ms: how long it hangs there at most. los: the play goes on while the letters still fly away
   const n = el('div', 'name-in'); n.textContent = `${name} in:`; const t = schriftzug(); tafel(n, t, unterzeile(klein, gross)); for (let i = 0; i < 9; i++) setTimeout(() => fx.klatsch(), 420 + i * 60); setTimeout(() => fx.tusch(), 1050);
-  await warte(.6); await wartetAufTaste(ms); t.classList.add('weg'); fx.wusch(1); await warte(.55); tafel();
+  await warte(.6); await wartetAufTaste(ms); t.classList.add('weg'); fx.wusch(1); const ab = warte(.55).then(() => { if (t.isConnected) tafel(); }); if (!los) await ab;
 }
 /* what was just made up is now a brass plate on the wall */
 export async function schild(text) { const z = el('div', 'messing'), p = el('div', 'p'); p.textContent = text; z.append(el('small', '', 'MUSEUM FÜR FAST ALLES'), p); tafel(z); fx.rums(); fx.stempel(); await wartetAufTaste(2300); z.classList.add('weg'); await warte(.25); tafel(); }
-export async function zwischentitel(klein, gross, ms = 1700) { const u = unterzeile(klein, gross, true); if (gross.length > 40) u.classList.add('lang'); tafel(u); await wartetAufTaste(ms); tafel(); }
+export async function zwischentitel(klein, gross, ms = 1700, uhr = false) { // uhr: the small line is a time that matters
+  const u = unterzeile(klein, gross, true); if (gross.length > 40) u.classList.add('lang'); if (uhr) u.classList.add('uhr'); tafel(u); await wartetAufTaste(ms); tafel(); }
 export { wartetAufTaste, warte, el };

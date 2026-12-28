@@ -1,5 +1,5 @@
 // Recorded voices of the supporting characters (rendered in advance, see werkzeug/stimmen). The hero stays silent: that is the player.
-import { ac, bus, MEDIEN } from './ton.js';
+import { ac, bus, MEDIEN, esSpricht } from './ton.js';
 import { kennung } from './skript.js';
 import { jetzt } from './uhr.js';
 // The list grows with every new sentence, so it is asked for again each time: with ?v= the browser keeps it for a year, and whoever had played before did not hear the new sentences
@@ -16,7 +16,7 @@ function kurve(b) {
   const laut = L.map(v => v / (max || 1)), summe = []; let s = 0; laut.forEach(v => { if (v > .07) s++; summe.push(s); }); return { laut, anteil: summe.map(v => v / (s || 1)) };
 }
 let laeuft = null;
-export function still() { if (!laeuft) return; const { q, g } = laeuft; laeuft = null; g.gain.setTargetAtTime(0, ac.currentTime, .025); try { q.stop(ac.currentTime + .15); } catch { } }
+export function still() { if (!laeuft) return; const { q, g } = laeuft; laeuft = null; esSpricht(false); g.gain.setTargetAtTime(0, ac.currentTime, .025); try { q.stop(ac.currentTime + .15); } catch { } }
 /* A voice may keep the play waiting for a moment, list and recording together, and less for the list, which has been on its way since the page was loaded. Once that was in vain the next lines hardly wait at all, until one arrives in time again */
 const GEDULD = 1500; let geduld = GEDULD;
 async function rechtzeitig(wer, text) {
@@ -30,6 +30,6 @@ export const klang = wer => farbe[wer] ?? null; // for the test: how somebody so
 export async function sprich(wer, text, x = 0) {
   if (!ac) return null; const p = await rechtzeitig(wer, text); if (!p) return null;
   still(); const q = ac.createBufferSource(), g = ac.createGain(), pan = ac.createStereoPanner(); q.buffer = p.buf; pan.pan.value = x; const { v = 1, tief, hoch } = farbe[wer] ?? {}; g.gain.value = v; let ende = q.connect(g); if (tief) { const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = tief; lp.Q.value = .5; ende = ende.connect(lp); } if (hoch) { const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = hoch; hp.Q.value = .9; ende = ende.connect(hp); } ende.connect(pan).connect(bus.stimme); q.start(); const t0 = jetzt(), spaet = Math.min(.4, ac.outputLatency || ac.baseLatency || 0); // lips wait for the loudspeaker, wireless ones are late
-  laeuft = { q, g };
-  return { dauer: p.buf.duration, stand() { const t = Math.max(0, (jetzt() - t0) / 1000 - spaet), i = Math.min(p.kurve.laut.length - 1, t * 50 | 0); return { laut: t < p.buf.duration ? p.kurve.laut[i] : 0, anteil: p.kurve.anteil[i], fertig: t >= p.buf.duration }; } };
+  laeuft = { q, g }; esSpricht(true); q.onended = () => { if (laeuft?.q === q) esSpricht(false); };
+  return { dauer: p.buf.duration, stand() { const t = Math.max(0, (jetzt() - t0) / 1000 - spaet), i = Math.min(p.kurve.laut.length - 1, t * 50 | 0); return { laut: t < p.buf.duration ? p.kurve.laut[i] : 0, anteil: p.kurve.anteil[i], fertig: t >= p.buf.duration, rest: p.buf.duration - t }; } };
 }
