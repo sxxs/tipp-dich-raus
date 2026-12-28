@@ -21,7 +21,7 @@ Das Kind schützt die Stille. Seine Regeln werden zu gut befolgt, und genau zwei
 | weiss | Alles ist aufgeflogen, aber nur die Vögel. Das Huhn hat ein Ei gelegt | alles weiß getupft | 5 |
 | schein | Der Leihschein. Alle gehen schlafen, das Kind nicht | rotes Gesicht, Uhr, ein helles Fenster | 6 |
 
-Die Wahl des Weges zählt als sechster Satz zu `rede`. Das sind 38 getippte Sätze je Weg.
+Die Wahl des Weges zählt als sechster Satz zu `rede`. Das sind 39 getippte Sätze je Weg.
 
 ## Wiederkehrende Sätze
 
@@ -69,6 +69,6 @@ Das Lämpchen ist aus. Die Uhr von Kurz hängt an der Ampel: Um kurz nach zehn s
 
 1. **Die Kette in `tanz`.** Ein Kind muss in drei Sekunden verstehen: Freude, Hände hoch, Töne fallen. Der große Satz erinnert zwei Zeilen vorher daran, und die Platten müssen sehr groß sein. Zuerst mit einem Kind prüfen.
 2. **Die Rede.** Hört man vor dem Ausruf nicht, dass etwas nicht stimmt, wirkt sie einen Moment lang nur süß. Sein Kopfschütteln muss deutlich sein.
-3. **Der falsche Schreck in `weiss`** braucht den Satz von Drüben aus `fremde`, und dazwischen liegen etwa fünf Minuten. „Mein Vater steht vor mir!“ hilft. Wer ihn trotzdem vergessen hat, lacht nur über den Eimer.
+3. **Der falsche Schreck in `weiss`** hängt am Doppelsinn von „auffliegen“. Drüben sagt ihn in `fremde` und noch einmal am Anfang von `tanz` („Wenn er die Weste sieht, fliege ich auf!“), knapp zwei Minuten vor dem Schreck.
 4. **Wer alle schlafen gehen sieht, kann fragen:** Warum gehen sie nicht zu Fuß? Das beantwortet erst 17.
 5. **Die längsten Wartezeiten** liegen bei geschätzt zehn bis elf Sekunden: auf dem Weg stopfen am Anfang von `tanz`, dazu vor „Nicht klatschen! Hände hoch!“, vor „Kann das vielleicht auch ohne Ton spielen?“ und in `tanz` beim ersten Tanzversuch.

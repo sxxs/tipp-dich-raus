@@ -6,7 +6,7 @@
 # Es ist spät am Abend, kurz nach halb zehn bis kurz nach zehn, schwarzviolett. Es hat noch einmal geregnet, von den Lampions tropft es. Ein Fest, bei dem man nichts hören darf.
 # Die Kette, der ein Kind folgen muss, besteht aus drei getippten Sätzen: „Wer sich freut, hebt beide Hände.“ (statt Klatschen). „Jeder nimmt einen Ton und hält ihn gut fest.“ „Von mir aus nie.“ Darauf sagt Lehne: „Das freut mich.“ Der große Satz sagt die ersten beiden kurz vorher noch einmal nebeneinander, und keiner merkt, dass sie nicht zusammenpassen.
 #
-# Neu zum Tippen: nichts. Aus der Lage kommen schlafen, geweckt, solange, keiner, keinen, niemand, nie, ohne, sonst, vielleicht, kann, müssen, dürfen, werden, sollte, fest, auf dem Weg schnarchen auch wecken, auf dem Weg stopfen zwischen und damit. 38 getippte Sätze auf jedem Weg. Getippte Ausrufezeichen: fünf auf dem Weg schnarchen, sechs auf dem Weg stopfen.
+# Neu zum Tippen: nichts. Aus der Lage kommen schlafen, geweckt, solange, keiner, keinen, niemand, nie, ohne, sonst, vielleicht, kann, müssen, dürfen, werden, sollte, fest, auf dem Weg schnarchen auch wecken, auf dem Weg stopfen zwischen und damit. 39 getippte Sätze auf jedem Weg. Getippte Ausrufezeichen: fünf auf dem Weg schnarchen, sechs auf dem Weg stopfen.
 #
 # DER TIPPFEHLER, ohne ein Wort: Solange die Vögel schlafen (landen bis tanz), öffnet bei jedem Tippfehler ein Vogel im Bild ein Auge oder tritt von einem Fuß auf den anderen. Beim nächsten richtigen Buchstaben schläft er weiter. Ist gerade keiner im Bild, geschieht nichts. Nichts geht verloren, nichts wird gezählt. In weiss und schein ist es das Huhn.
 #
@@ -22,17 +22,17 @@
 # Dass das Lämpchen ausgeht, nachdem Opa „gleich morgen früh“ gesagt hat. Nur der Spieler sieht es (17).
 #
 # Doppeldeutig und wiederkehrend, und wo es zündet:
-#   auffliegen               landen, Kurz: Ein lauter Ton, und alle fliegen auf > fremde, Drüben: „Wenn einer merkt, dass wir Kinder sind und keine Bauleitung, fliegen wir auch auf.“ Der Satz erklärt das Wort selbst, und zugleich, was unter der Weste steckt > getippt: „hier fliegt heute niemand auf“, und Kurz hört nur die Vögel > weiss: „Hier ist alles aufgeflogen!“, und der Vater steht davor. Das Kind erschrickt über das Falsche. Aufgelöst wird es getippt: „Ach so, nur die Vögel.“
+#   auffliegen               landen, Kurz: Ein lauter Ton, und alle fliegen auf > fremde, Drüben: „Wenn einer merkt, dass wir Kinder sind und keine Bauleitung, fliegen wir auch auf.“ Der Satz erklärt das Wort selbst, und zugleich, was unter der Weste steckt > getippt: „hier fliegt heute niemand auf“, und Kurz hört nur die Vögel > tanz, zur Erinnerung kurz vor dem Schreck, Drüben: „Wenn er die Weste sieht, fliege ich auf!“ > weiss: „Hier ist alles aufgeflogen!“, und der Vater steht davor. Das Kind erschrickt über das Falsche. Aufgelöst wird es getippt: „Ach so, nur die Vögel.“
 #   Alle! Auf einmal!        weiss: Das Kind fragt, wer aufgeflogen ist, und meint die Kinder. Drüben redet von den Vögeln
 #   weiß                     weiss: „Und er ist ganz weiß!“ Vor Schreck, fragt das Kind, getippt > „Hol einen Eimer.“, und jetzt sieht man die ganze Wiese
 #   Wer schläft, wird nicht geweckt.   landen, getippt für die Vögel, Kurz schreibt es ins Buch > rede: Sie hält ihm die Seite stumm unter die Nase > schein: Kurz liest es dem Kind vor, das alle wecken will
 #   Besuch                   landen, Opa: Das Huhn bringt welchen mit > fremde, getippt: Der Besuch schläft auf seinem Auto. Der Bräutigam denkt an Leute. Vier Antworten lang wird es schlimmer, ausgesprochen wird es von ihm selbst: „dreißig Fremde ohne Kopf“
-#   ohne Ton                 landen, getippt als Frage > tanz: „Es spielt. Man hört es nur nicht.“
+#   ohne Ton                 landen, getippt als Frage (Opa: Es klingelt schon beim Wegtragen, darum trägt es keiner weg) > tanz: „Es spielt. Man hört es nur nicht.“
 #   Hände hoch               fremde: nicht klatschen > sofort sieht es aus wie ein Überfall: „Wir haben nur Torte! Nicht mal Schuhe!“
 #   beide Hände heben        fremde, getippt: Applaus ohne Ton > rede, einmal zur Erinnerung: Alle freuen sich über eine Rede, die keine ist > tanz: „Das freut mich.“, und alle lassen los
 #   sie                      rede: Das Kind übersetzt seine Hände und meint die Braut > Er meint die Schuhe. Jeder der drei Sätze stimmt für beide: überall gesucht, kein Schritt ohne sie, immer kalt. Ausgesprochen wird es von ihm: „Das ist keine Rede!“
 #   einen Ton halten         tanz, getippt: eine Platte vom Glockenspiel > dann fallen sie, und alle hören ihn
-#   keinen Ton sagen         tanz: die Töne > weiss, getippt: Das Huhn hat still ein Ei gelegt
+#   keinen Ton sagen         tanz, getippt für Drüben > sofort, pling: Opa hat acht davon im Arm > weiss, getippt: Das Huhn hat still ein Ei gelegt
 #   schnarchen               Weg schnarchen: Lehne tut es, und das hilft > getippt: alle tun es > Davon wacht nur einer auf, und der beschwert sich darüber
 #   ablecken, brauchen       Weg stopfen: Die Torte ist der Schalldämpfer, dann ist sie weg: „Welche Torte?“ > tanz: „Zum Ablecken mussten die Töne raus.“
 #   nie                      tanz, getippt, das Schönste, was man einem Paar sagen kann > schein, Kurz: „Die? Nie mehr.“ > getippt: „nicht nie“
@@ -74,7 +74,7 @@
 #   Töne, neu: fluegel (viele, weich), pling (ein Tropfen auf einer Platte), tanz (acht Platten, vier Löcher), quietsch, schnarch, kurbel, gaehn
 #   Einstellungen: ampel11 wie bisher. Neu: abend16 (von der Seite, weit: Ampel, Lampions, Wiese, die Reihe der dunklen Autos mit Buckeln), funk16 (Kind und Gerät, nah, dahinter Platz für Kurz), weg16 (Fußweg aus dem Dunkel, vorn Kind und Opa, der Eiswagen mit den Vögeln liegt im Rücken des Bräutigams), auto16 (ganz hinten das Auto des Bräutigams, nur Buckel ohne Köpfe, dann im Licht der Helmlampe dreißig Vögel), ring16 (von vorn: alle Gesichter unter den Lampions), schuhe16 (zwei Schuhe unter einem Stuhl, tief und groß), tisch16 (Klapptisch und Glockenspiel), opa16 (Opa von vorn, nah, acht Platten im Arm, darüber ein tropfender Lampion), hammer16 (nur die Hämmerchen), tanz16 (von vorn, tief, die ganze Wiese, Beine und Lampions, das schönste Bild), hand16 (zwei Hände, die loslassen), himmel16 (nur Flügel), stuhl16 (Stuhl dreiundfünfzig), seite16 (die letzte Seite im Buch), nah16 (das Kind, rot beleuchtet), bank16 (Opa und das Kind auf dem Trittbrett vom Eiswagen), fenster16 (Haus und Fenster, unten klein das Kind und der schlafende Opa)
 #   Pausen: Zwischen zwei getippten Sätzen höchstens drei kurze gesprochene, nie viel mehr als zehn Sekunden.
-#   Für VORHER in pruefen.mjs: „Welche Torte?“ braucht „Da haben wir nur noch die Torte.“, „Zum Ablecken mussten die Töne raus.“ braucht „ablecken“, „Steht hier. „Wer schläft, wird nicht geweckt.““ braucht „Das schreibe ich auf.“, „Hier ist alles aufgeflogen!“ braucht „fliegen wir auch auf“, „Das freut mich.“ braucht „Wer sich freut, hebt beide Hände.“
+#   Für VORHER in pruefen.mjs: „Welche Torte?“ braucht „Da haben wir nur noch die Torte.“, „Zum Ablecken mussten die Töne raus.“ braucht „ablecken“, „Steht hier. „Wer schläft, wird nicht geweckt.““ braucht „Das schreibe ich auf.“, „Hier ist alles aufgeflogen!“ braucht „fliege ich auf“, „Das freut mich.“ braucht „Wer sich freut, hebt beide Hände.“
 
 == landen Ein lauter Ton
 @ort strasse lampions
@@ -113,7 +113,7 @@ OPA (froh): Und übermorgen fängt hinter der Ampel deine neue Schule an! Freust
 OPA (froh): Du darfst bis zehn aufbleiben, sagt deine Mutter. Da spielt mein Glockenspiel den Hochzeitstanz!
 KURZ (schreck): Dann sind um zehn alle wach.
 > Kann das vielleicht auch ohne Ton spielen?
-OPA (traurig): Abstellen geht nicht mehr. Und ein Eiswagen kann nur laut.
+OPA (traurig): Abstellen geht nicht mehr. Und wenn man es wegträgt, klingelt es sofort!
 @titel 1000 los
 
 == fremde Dreißig Stück
@@ -367,6 +367,7 @@ LEHNE (streng): Und wer hat hier so geschnarcht?
 == tanz Von mir aus nie
 @ort strasse lampions
 @kostuem weste
+@stimme DRÜBEN funk
 @tafel11 haengt
 @fluester an
 @schwarm sitzt
@@ -381,13 +382,19 @@ LEHNE (streng): Und wer hat hier so geschnarcht?
 @auf BRAUT 2 sofort z=1.1
 @opa toene
 @vertipper auge
-@schuss opa16 sofort
+@funk held
+@lampe 1
+@schuss funk16 sofort
 @musik nachtfunk
 @vorhang auf los
-# Opa ganz nah, von vorn: Er hat die acht Platten im Arm, jede so groß wie ein Schneidebrett. Über ihm hängt ein nasser Lampion. Ein Tropfen fällt auf die oberste Platte, pling, und hinter ihm gehen überall Augen auf und langsam wieder zu.
-[stopfen] KURZ (neutral): Zum Ablecken mussten die Töne raus.
+# Nah: das Kind mit dem Funkgerät, das Lämpchen ist nur ein Punkt. Drüben flüstert, so leise sie kann.
+DRÜBEN (schreck): Mein Vater läuft hier herum. Wenn er die Weste sieht, fliege ich auf!
+> Dann bleib sitzen und sag keinen Ton.
+# Mit dem letzten Buchstaben: pling. Opa ganz nah, von vorn: Er hat die acht Platten im Arm, jede so groß wie ein Schneidebrett. Über ihm hängt ein nasser Lampion. Ein Tropfen fällt auf die oberste Platte, pling, und hinter ihm gehen überall Augen auf und langsam wieder zu.
+@schuss opa16 sofort
 @ton pling
 @schwarm auge
+[stopfen] KURZ (neutral): Zum Ablecken mussten die Töne raus.
 OPA (schreck): Hinlegen geht nicht, es tropft. Und acht kann keiner halten!
 @schwarm zu
 > Jeder nimmt einen Ton und hält ihn gut fest.
