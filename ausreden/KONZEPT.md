@@ -173,7 +173,7 @@ Bis 0.13 war im Verhör immer die kurze Antwort die sichere. Man konnte es spiel
 
 ## Ideen
 
-- Veröffentlicht sind die Folgen 1 bis 13, Folge 14 ist fertig gebaut. Mit Folge 8 ist die Frage der ersten Folgen („Wie komme ich hier raus?“) beantwortet: Held und Mutter kommen nach Hause.
+- Veröffentlicht sind die Folgen 1 bis 14, zuletzt „Nur draußen“. Mit Folge 8 ist die Frage der ersten Folgen („Wie komme ich hier raus?“) beantwortet: Held und Mutter kommen nach Hause.
 - Folge 9 „Bitte nicht berühren“ ist veröffentlicht. Das Museum stellt das Zimmer des Helden aus. Was ihn morgens vor dem Aufräumen schützt, verbietet ihm abends den Keks, den Stuhl und die Hand der Mutter. Drehbuch und Regie stehen in `folgen/folge-9.txt`. Offen bleibt, wer sich im Museum in sein Bett legt: Damit fängt Folge 10 an.
 - Folge 10 „Nur noch fünf Minuten“ ist veröffentlicht. Der Held will zum ersten Mal freiwillig ins Bett, aber darin liegt die Statue und kann nicht einschlafen. Drehbuch und Regie stehen in `folgen/folge-10.txt`. Beim Zusehen achten auf: Versteht ein Kind ohne Hilfe, wer das Bett zieht und warum?
 - Folge 10 endet den ersten Akt. Was geschieht, wenn das Bett vor der Schule ankommt, bleibt bis Folge 20 offen.
