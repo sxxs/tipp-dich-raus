@@ -40,6 +40,7 @@ export function rumpfBild(k, i, x, y, sitzt = 0, o = {}) {
   }
   for (const s of [-1, 1]) { k.cut(q([[s * .06, .14 - S], [s * .27, .14 - S], [s * .31, 1.15 - S], [s * .03, 1.15 - S]]), L.t, { edge: .035 }); k.kurve(q([[s * .01, .02 - S], [s * .44, .02 - S], [s * .3, .24 - S], [s * .05, .23 - S]]), '#54463a', { edge: .032 }); }
   const u = (L.rock ? .62 : 1) - S; k.kurve(q([[-B * (L.rock ? 1.12 : .96), u], [B * (L.rock ? 1.12 : .96), u], [B, (u - .5) / 2], [b, -.2], [b * .5, .02], [-b * .5, .02], [-b, -.2], [-B, (u - .5) / 2]]), L.c); kragen(k, i, x, y); knoepfe(k, i, x, y, u);
+  if (o.armlos) return; // for whoever draws both arms himself (leute15.js)
   /* the left arm belongs to the card. In front of the belly it holds what makes this person this person */
   const arm = (hx, hy) => { k.kurve(q([[-b + .06, -.1], [-b - .1, -.2], [-B - .14, -.75], [hx - .02, hy - .1], [hx, hy + .12], [-B + .08, -.7]]), L.c2, { edge: .03 }); };
   if (L.art === 'kompott') { const z = q([[-.5, -.98], [.44, -.98]]); for (const [gx, c] of [[-.32, '#c98a3a'], [-.03, '#8f9a4a'], [.26, '#7a6488']]) { k.rect(x + gx - .125, y - .98, .25, .34, c, { edge: .022 }); k.rect(x + gx - .13, y - .68, .26, .09, '#f3e6c8', { edge: .018 }); k.line([[x + gx - .07, y - .92], [x + gx - .07, y - .74]], 'rgba(255,255,255,.5)', .03); } k.rect(z[0][0], y - 1.2, .94, .32, '#b58a55', { edge: .035 }); k.line([[x - .46, y - 1.04], [x + .4, y - 1.04]], '#8a643a', .02); arm(-.42, -1.05); hand(-.4, -1.02); }

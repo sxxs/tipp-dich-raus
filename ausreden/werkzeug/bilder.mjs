@@ -22,6 +22,7 @@ const BILDER = {
   'folge-12': { folge: 12, szene: 'kino', ab: /Und\? Geht sie gut aus/, sek: 1.2 },
   'folge-11': { folge: 11, szene: 'gerecht', ab: /Hier ist immer noch Rot/, sek: 1.2 },
   'folge-13': { folge: 13, szene: 'kommen', ab: /Ihnen fällt doch bestimmt/, sek: 1.2 },
+  'folge-15': { folge: 15, szene: 'schleifen', ab: /^@schuss guss15/, sek: 2.6, stell: ({ fig }) => { const b = fig['BRÄUTIGAM']; b.g.visible = true; b.sofort({ x: -2.4, y: .12, lookX: 1 }); b.g.position.set(-2.4, .12, 1.75); } /* in the middle of the arch */ },
   'folge-14': { folge: 14, szene: 'schirme', ab: /Halt\. Zu hoch/, sek: 1.2 },
   verhoer: { sek: 5, kamera: [.15, 2.6, 11.2, .15, 2.4, 0] }
 };
@@ -38,7 +39,7 @@ const schreib = (name, url) => { const d = Buffer.from(url.split(',')[1], 'base6
 /* one page with the game standing at the given place. The player is called "?", so that no name is on any sign */
 async function stelle({ folge, szene, ab, sek, kamera, stell }) {
   const g = await b.newPage({ viewport: { width: 800, height: 500 } }); g.on('pageerror', e => console.error('page:', e.message));
-  const zeile = folge ? await (async () => { const { lies } = await import('../js/skript.js'), s = lies(fs.readFileSync(path.join(WURZEL, `folgen/folge-${folge}.txt`), 'utf8')).find(x => x.id === szene), i = s.zeilen.findIndex(z => ab.test(z.text ?? '')); if (i < 0) throw Error(`${szene}: ${ab} not found`); return i; })() : 0;
+  const zeile = folge ? await (async () => { const { lies } = await import('../js/skript.js'), s = lies(fs.readFileSync(path.join(WURZEL, `folgen/folge-${folge}.txt`), 'utf8')).find(x => x.id === szene), i = s.zeilen.findIndex(z => ab.test(z.text ?? (z.b ? `@${[z.b, ...z.a ?? []].join(' ')}` : ''))); if (i < 0) throw Error(`${szene}: ${ab} not found`); return i; })() : 0;
   const p = { iv: Array(60).fill(230), fertig: 3, fertig2: 1, fertig3: 1, fertig4: 1, fertig5: 1, best: 9, gesehen: ['nase'], tage: {}, lauf: folge ? { [folge]: { szene, zeile, merk: ['depot', 'mechaniker', 'diktat', 'specht', 'rundgang', 'genau', 'schirme'], quer: false } } : {}, zuletzt: folge ?? null };
   await g.addInitScript(x => { localStorage.setItem('ausreden:v1', x); localStorage.setItem('ausreden:stumm', '1'); }, JSON.stringify({ schema: 2, wer: '?', profile: { '?': p } }));
   await g.goto(URL0 + '?low&vorschau'); await g.locator('.streifen.menue', { hasText: folge ? 'Weiter' : 'Verhör' }).first().click({ timeout: 40000 });
