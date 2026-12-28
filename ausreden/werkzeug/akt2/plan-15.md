@@ -17,10 +17,10 @@ Zwei Dinge machen aus dem Nachsprechen eine Handlung. Die Frau mit dem Kompott i
 | ohr (Weg fluestern) | Er soll etwas Nettes sagen, und alle anderen tun es | zwei Köpfe, nah, am Schluss die vordere Reihe in der Hocke | 5 |
 | vorrat (Weg tafel) | Erst liest Drüben vor, was dort steht, dann er das falsche Schild, dann die Eistafel mit dem Kleingedruckten | die Tafel, groß | 5 |
 | versprechen | Der Ring ist eine Schraubenmutter. Elf Uhr: Die Sätze aus gasse werden vorgelesen | eine Hand, groß, dann der Gang von vorn, das Formular darin | 8 |
-| ja | Die Frage trifft zuerst die Falschen, dann fragt er selbst | Gerät und Hände, nah | 8 |
+| ja | Die Frage trifft zuerst die Falschen, dann fragt er selbst | Gerät und Hände, nah | 10 |
 | schleifen | Er bindet sich die Schleifen um und läuft durch das Wasser aus dreizehn Stühlen. Drähte leer, Auto ohne Fahrer | tief durch das Wasser, Hügel, Himmel, Ende der Reihe | 7 |
 
-Das sind 38 getippte Sätze je Weg (die Wahl am Ende von gasse zählt zu gasse), fünf davon mit Ausrufezeichen.
+Das sind 40 getippte Sätze je Weg (die Wahl am Ende von gasse zählt zu gasse), sieben davon mit Ausrufezeichen.
 
 ## Wiederkehrende Sätze
 
@@ -61,9 +61,12 @@ nicht … sondern (dreimal je Weg), wer, wenn, will, muss, sollen, können (Weg 
 - **„Nicht mal ein Spatz.“ ersetzt „Wo sind eigentlich die Vögel?“** Opa merkt es erst beim Horchen.
 - **Gestrichen:** Lehne als Bräutigam, der falsche Name im Formular, die Mutter auf der Antenne, der Kuss am Funkgerät, die Streusel, „versprochen“ als Versprecher.
 
+- **Der falsche Antrag wird aufgelöst.** Drüben fühlt sich gemeint, und beide Kinder sind entsetzt. Es wird ausgesprochen, wer wen heiraten soll.
+- **Vier Echos weniger.** Solange er den Ring sucht, antwortet das Kind selbst.
+
 ## Aufwand
 
-Kein neuer Ort und keine neue Stimme, 98 Aufnahmen. Neu zu zeichnen: Formular in vier Längen und eingerollt, Schleifen am Bräutigam (vorn und hinten), Schraube und Mutter, Wasserbögen, kleiner Druck auf der Tafel, das Schild am Bauzaun. Neue Haltungen des Blocks: Schatten, Knäuel, im Gras, wringen, Gang von der Seite und von vorn, Hocke, Hüte, heben, kippen. Am teuersten sind der Lauf durch das Wasser und das Bild von vorn.
+Kein neuer Ort und keine neue Stimme, rund 95 Aufnahmen. Neu zu zeichnen: Formular in vier Längen und eingerollt, Schleifen am Bräutigam (vorn und hinten), Schraube und Mutter, Wasserbögen, kleiner Druck auf der Tafel, das Schild am Bauzaun. Neue Haltungen des Blocks: Schatten, Knäuel, im Gras, wringen, Gang von der Seite und von vorn, Hocke, Hüte, heben, kippen. Am teuersten sind der Lauf durch das Wasser und das Bild von vorn.
 
 ## Womit 16 beginnt
 

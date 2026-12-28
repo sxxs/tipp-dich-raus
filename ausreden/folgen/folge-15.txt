@@ -7,13 +7,13 @@
 # Zwei Dinge machen aus dem Nachsprechen eine Handlung: Die Frau mit dem Kompott ist vom Standesamt, sie schreibt jeden Satz auf ein Formular und stempelt ihn, TOCK. Und jedes Wort kostet Strom. Das Formular wird immer länger, das Lämpchen immer blasser.
 # Das Kind sagt nur Praktisches an, für nasse Leute auf einer nassen Wiese. Aus dem Mund des Bräutigams richtet jeder Satz etwas anderes an. Um elf liest Kurz sie als Versprechen an die Braut vor, und sie passen.
 #
-# Neu zum Tippen: nichts. Aus der Lage kommen nicht … sondern (dreimal, jedes Mal hängt die Handlung daran), wer, wenn, muss, sollen, will, ohne, neben, ihn, mich, selbst, niemand, auf dem Weg tafel auch können, und der Wechsel zwischen Sie, ihr und du. Fünf getippte Ausrufezeichen je Weg. 38 getippte Sätze auf jedem Weg.
+# Neu zum Tippen: nichts. Aus der Lage kommen nicht … sondern (dreimal, jedes Mal hängt die Handlung daran), wer, wenn, muss, sollen, will, ohne, neben, ihn, mich, selbst, niemand, auf dem Weg tafel auch können, und der Wechsel zwischen Sie, ihr und du. Sieben getippte Ausrufezeichen je Weg. 40 getippte Sätze auf jedem Weg.
 #
 # SICHERHEIT: wie Folge 11. Alles steht, Motoren aus, niemand auf der Fahrbahn. Der Gang liegt auf der Wiese. Ausgerutscht wird im weichen Gras, alle sitzen und lachen. Opa steht neben dem Kind, vom ersten Bild an und ab gasse durch einen getippten Satz. Getraut wird von einer Erwachsenen vom Standesamt, das Kind sagt nur vor und liest vor, was auf ihrem Formular steht. Das Kabel fasst nur Kurz an. Der Bräutigam geht auf dem Fußweg, das Schild „Fußgänger frei“ steht vorher groß im Bild und wird vorgelesen. Niemand bittet das Kind um ein Geheimnis.
 #
-# Wen hört Drüben? Nur den, der am Gerät ist. In ohr, vorrat und versprechen hält es der Bräutigam, und wenn Kurz vorliest, hält er es ihr hin. Beim großen Satz nimmt das Kind es selbst, und in ja hält es das Kind zwischen beide Münder. Was vom Formular vorgelesen wird, gilt als sein Versprechen, wer es auch liest: erst Kurz, dann das Kind. Deshalb wundert sich beim großen Satz niemand über die Stimme.
+# Wen hört Drüben? Nur den, der am Gerät ist. In ohr, vorrat und versprechen hält es der Bräutigam (nur solange er den Ring sucht, antwortet das Kind), und wenn Kurz vorliest, hält er es ihr hin. Beim großen Satz nimmt das Kind es selbst, und in ja hält es das Kind zwischen beide Münder. Was vom Formular vorgelesen wird, gilt als sein Versprechen, wer es auch liest: erst Kurz, dann das Kind. Deshalb wundert sich beim großen Satz niemand über die Stimme.
 #
-# Wann spricht er NICHT nach? Er schaut dem Kind auf den Mund und spricht jeden Satz nach, den es sagt. Damit man die Ausnahme im Herzstück merkt, hat jede davor einen Grund, den man sieht: Er rutscht gerade aus (gasse), das Kind dreht ihm den Rücken zu (gasse, die Wahl), er liest vor (vorrat), der Strom reicht nicht (großer Satz). Erst bei „Willst du mich heiraten?“ hält ihn nichts ab. Er macht den Mund auf, schaut das Gerät an, macht den Mund wieder zu und schüttelt den Kopf. Von da an redet er selbst. Zweimal spricht er noch nach, weil er es will: „Ja. Ohne Ende.“ und den Gruß vom Hügel.
+# Wann spricht er NICHT nach? Er schaut dem Kind auf den Mund und spricht jeden Satz nach, den es sagt. Damit man die Ausnahme im Herzstück merkt, hat jede davor einen Grund, den man sieht: Er rutscht gerade aus (gasse), das Kind dreht ihm den Rücken zu (gasse, die Wahl), er liest vor (vorrat), er sucht den Ring in allen Taschen und lauscht der Glocke (versprechen), der Strom reicht nicht (großer Satz). Erst bei „Willst du mich heiraten?“ hält ihn nichts ab. Er macht den Mund auf, schaut das Gerät an, macht den Mund wieder zu und schüttelt den Kopf. Von da an redet er selbst. Zweimal spricht er noch nach, weil er es will: „Ja. Ohne Ende.“ und den Gruß vom Hügel.
 #
 # Was hier NIEMAND sagt:
 # Dass die Sätze über nasse Leute schöne Versprechen sind. Kurz liest sie vor, das genügt.
@@ -39,7 +39,7 @@
 #   er, Sie, mir, mich       Wer nachspricht, dreht jedes kleine Wort um: vorsagen („Nicht Opa, sondern Sie.“ sagt er zu Opa), gasse („zu mir“), vorrat („Lesen Sie einfach ab“ trifft Drüben), ohr („Das sollen Sie sagen, nicht Drüben.“ trifft Opa, „Und jetzt er.“ trifft Lehne), ja („Willst du ihn heiraten?“ „Wen denn?“)
 #   aufheben                 Weg tafel: Die Braut will, dass man ihr den letzten Bräutigam aufhebt. Lehne hebt ihn auf
 #   Mutter                   versprechen: eine Schraubenmutter als Ring, groß im Bild > „Zieht die mit ein?“ > „Wie klein ist die denn?“
-#   Willst du mich heiraten? ja: Das Kind sagt es ihm vor, und die Falsche hört es, nämlich Drüben > Er fragt selbst
+#   Willst du mich heiraten? ja: Das Kind sagt es ihm vor, und Drüben fühlt sich gemeint > sofort Entsetzen auf beiden Seiten, getippt und ausgesprochen: „Igitt, nein, doch nicht ich, der Bräutigam!“ „Den will ich auch nicht!“ „Du doch auch nicht, die Braut!“ „Ach so. Puh!“ > Er fragt selbst
 #   Ende                     Funkschluss, seit der ersten Zeile von Drüben > ja: „Ende? Jetzt schon?“ > getippt „ohne Ende“ meint das Wort am Funk > „Sie sagt: Ja. Ohne Ende.“
 #   kein Fahrer mehr         schleifen, getippt, damit er gehen darf > letztes Bild: „Und wer fährt jetzt sein Auto?“
 #   nachsprechen             schleifen, vom Hügel: „Grüßen Sie die Braut von uns.“ Opa: „Machen wir!“
@@ -61,10 +61,11 @@
 #   @lehne hebt|stellt             er nimmt den Bräutigam waagerecht unter den freien Arm (traegt aus 14) | er stellt ihn am Tisch ab und rückt ihn gerade, während der Vorhang aufgeht
 #   @frau schreibt|tock            sie schreibt mit, solange er spricht | der Stempel, mit Ton. Hält nichts auf
 #   @formular 1 bis 4|rolle        ein Blatt | bis zur Tischkante | bis ins Gras | den Gang entlang | sie hat es eingerollt unter dem Arm
-#   @braeutigam rennt|dreht|strauss|haengt wie in 13. Neu: nach (er schaut auf den Mund des Kindes) | stumm (Mund auf, Blick aufs Gerät, Mund zu, Kopfschütteln) | luft (er holt Luft, Kurz zeigt aufs Lämpchen, er lässt sie wieder ab) | geraet (er nimmt das Funkgerät in beide Hände) | schleifen (Bauch, Arme, Socken, die größte auf dem Rücken wie bei einem Geschenk) | laeuft (durch den Gang) | fern N (auf dem Fußweg den Hügel hinauf, wie @dino fern, die Rückenschleife bleibt zu sehen)
+#   @braeutigam rennt|dreht|strauss|haengt wie in 13. Neu: nach (er schaut auf den Mund des Kindes) | stumm (Mund auf, Blick aufs Gerät, Mund zu, Kopfschütteln) | luft (er holt Luft, Kurz zeigt aufs Lämpchen, er lässt sie wieder ab) | sucht (er zieht die Taschen heraus, aus jeder kommt Wasser) | entsetzt (beide Hände hoch, weg vom Gerät) | geraet (er nimmt das Funkgerät in beide Hände) | schleifen (Bauch, Arme, Socken, die größte auf dem Rücken wie bei einem Geschenk) | laeuft (durch den Gang) | fern N (auf dem Fußweg den Hügel hinauf, wie @dino fern, die Rückenschleife bleibt zu sehen)
 #   @lampe 3|2|1|zuckt             das Lämpchen am Funkgerät: blass | sehr blass, es flackert | nur noch ein Punkt | es zuckt einmal und bleibt, wie es war
 #   @funk held|mitte               das Kind hat das Gerät selbst in der Hand | es hält es zwischen beide Münder
 #   @leise BRÄUTIGAM               sein nächster Satz ist geflüstert (klangfarbe wie in 8)
+#   @held entsetzt|puh             das Kind hält das Gerät am ausgestreckten Arm weg und schüttelt sich | es atmet aus und lässt die Schultern fallen
 #   @umdreh HELD wie in Folge 11: der Rücken mit „Bauleitung“
 #   @draht                         die leeren Drähte
 #   Schreibfläche: tafel wie in 11, die Eistafel an der Ampel. „Heute:“ ist gedruckt, ebenso ganz klein unten „Nur solange der Vorrat reicht.“ Dazwischen schreibt das Kind, jeder Satz unter den vorigen. „Rot.“ ist weggewischt. Daneben am Bauzaun, viel größer, das Schild „Betreten verboten. Eltern haften für ihre Kinder.“
@@ -320,18 +321,18 @@ DRÜBEN (froh): Den bitte aufheben. Ende.
 @vorhang auf los
 # Am Tisch. Der Bräutigam hat das Funkgerät am Mund, Opa steht zwischen ihm und dem Kind. Auf dem Weg tafel kommt er noch waagerecht an: Lehne stellt ihn ab und rückt ihn gerade.
 DRÜBEN (prueft): Sie fragt: Was bringt er denn mit? Ende.
-> Keinen Ring, keine Schuhe und kein Wort mehr. | sofort
-BRÄUTIGAM (froh): Keinen Ring, keine Schuhe und kein Wort mehr.
+# Der Bräutigam drückt dem Kind das Funkgerät in die Hand und zieht eine Tasche nach der anderen heraus. Aus jeder kommt nur Wasser. Er sucht den Ring und spricht deshalb nichts nach, das Kind antwortet selbst.
+@funk held
+@braeutigam sucht
+> Keinen Ring, keine Schuhe und kein Wort mehr.
 DRÜBEN (froh): Sie sagt: Das ist er. Ende.
 # Kurz greift in ihre Hosentasche. Groß im Bild: eine Schraube. Sie dreht die Mutter herunter und hält sie in die Sonne. Sie glänzt wie ein Ring.
 @schuss mutter15
 KURZ (neutral): Ich habe nur Schraube und Mutter.
-> Er hat keinen Ring, aber eine Mutter. | sofort
+> Er hat keinen Ring, aber eine Mutter.
 @schuss tisch15
-BRÄUTIGAM (froh): Er hat keinen Ring, aber eine Mutter.
 DRÜBEN (stutzt): Die Braut fragt: Zieht die mit ein? Ende.
-> Nein, die kommt nur an den Finger. | sofort
-BRÄUTIGAM (froh): Nein, die kommt nur an den Finger.
+> Nein, die kommt nur an den Finger.
 @musik aus
 DRÜBEN (stutzt): Wie klein ist die denn? Ende.
 # Weit weg, aus dem Funkgerät, schlägt eine Glocke. Von vorn: der weiße Gang in der Sonne, links und rechts Stühle, von denen es dampft, dahinter alle Gesichter. Das Formular liegt wie ein Teppich im Gang, und am Ende des Gangs stehen klein das Kind, Opa und der Bräutigam.
@@ -339,9 +340,9 @@ DRÜBEN (stutzt): Wie klein ist die denn? Ende.
 @formular 4
 @schuss reihen15
 @musik nachtfunk
-> Elf Uhr. Was muss er versprechen? | sofort
-BRÄUTIGAM (schreck): Elf Uhr. Was muss er versprechen?
-# Kurz hebt das obere Ende des Formulars auf. Er hält ihr höflich das Funkgerät hin, und sie liest.
+> Elf Uhr. Was muss er versprechen?
+# Der Bräutigam schaut noch dem Glockenschlag nach. Kurz hebt das obere Ende des Formulars auf. Er nimmt das Funkgerät wieder, hält es ihr höflich hin, und sie liest.
+@funk
 KURZ (neutral): Steht da. „Keine Angst, sprechen Sie mir einfach alles nach.“
 DRÜBEN (streng): Sie sagt: Das werden wir ja sehen. Ende.
 > Das war doch gar nicht für die Braut. | sofort
@@ -415,6 +416,16 @@ DRÜBEN (streng): Jetzt sind es schon zwei. Ende.
 @koepfe HELD
 @warte .9
 DRÜBEN (schreck): Ich? Dich? Ich muss doch um acht ins Bett!
+# Entsetzen. Das Kind hält das Gerät weit von sich weg, als würde es beißen, und schüttelt sich.
+@held entsetzt
+> Igitt, nein, doch nicht ich, der Bräutigam!
+DRÜBEN (schreck): Den will ich auch nicht! Ende.
+# Jetzt schaut der Bräutigam entsetzt das Gerät an. Er hebt beide Hände: Er auch nicht.
+@braeutigam entsetzt
+> Du doch auch nicht, die Braut!
+DRÜBEN (froh): Ach so. Puh! Ende.
+# Beide atmen aus. Kurz nicht, sie hat mitgeschrieben.
+@held puh
 KURZ (prueft): Um acht ins Bett?
 ? Drüben ist nur sehr aufgeregt. | luege
   OPA (glaubt): Heiraten macht müde.
