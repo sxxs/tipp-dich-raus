@@ -43,7 +43,7 @@ export const schutz14 = Q => {
   if (['kasten14', 'kante14'].includes(s)) L.push([X - 4.1, X + 3.8, 4.1, 5.9, 0, 5]); if (s === 'kante14') { L.push([X - 3.0, X - 1.35, 4.1, 5.5, .1, 20], [X + .5, X + 1.7, 4.2, 5.7, .3, 30]); if (Q.wolke) L.push([X + .2, X + 2.4, 5.1, 7.0, 1.5, 60], [X - 5.5, X - 3.8, 4.8, 6.5, 1.5, 60]); }
   if (s === 'rampe14' && Q.hell) L.push([X - 11.1, X - 9.3, 1.2, 3.4, 5, 80]); if (s === 'trag14' && Q.dichtGetragen) L.push([X - 6.3, X - 4.3, 1.6, 5, .6, 50]);
   if (s === 'nass14') L.push([-2.2, .2, 1, 2.6, 1.8, 40]);
-  if (s === 'saal14') L.push([SAAL - 3.8, SAAL + 3.8, 3.4, 5.6, .3, 8], [SAAL - .8, SAAL + .8, 3.2, 5.7, .3, 40]);
+  if (s === 'saal14') L.push([SAAL - 3.8, SAAL + 3.8, 3.4, 5.6, .3, 8], [SAAL - .8, SAAL + .8, 3.2, 5.7, .3, 40]); if (s === 'saal14' && Q.wolke) L.push([SAAL + 1.4, SAAL + 3.6, 5.1, 7.0, 1.5, 60]);
   if (s === 'theke14' || s === 'klappe13') L.push([-4.8, -2.8, 2, 3.9, -1.1, 14]); if (Q.hockt14) L.push([-4.6, -2.3, 0, 2.5, .6, 90]);
   if (s === 'socken13') L.push([NAH_X - 1.4, NAH_X + 1.4, 0, 2.2, 0, 60]); if (s === 'fuesse14') L.push([1, 4.5, 0, 1.6, 0, 60]); return L;
 };
