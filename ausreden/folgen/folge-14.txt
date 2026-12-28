@@ -7,7 +7,7 @@
 # Die Frist sagen der erste Satz und die Zwischentitel. Das leere Kompottglas vor der Ampel läuft dazu still voll, niemand spricht davon.
 # Den Einfall hat keiner. Er entsteht, weil am Funk von einer Torte die Rede ist und der Bräutigam bei „sie“ an seine Braut denkt.
 #
-# Neu zum Tippen: nichts. Aus der Lage kommen trocken, draußen, drinnen, dürfen, brauchen, trotzdem, weil, ohne, dazu du und dir am Funk im Wechsel mit Sie und Ihrer und einmal „Sie sie“: erst groß, dann klein. Sechs getippte Ausrufezeichen je Weg. 38 getippte Sätze auf jedem Weg.
+# Neu zum Tippen: nichts. Aus der Lage kommen trocken, draußen, drinnen, dürfen, brauchen, trotzdem, weil, ohne, dazu du und dir am Funk im Wechsel mit Sie und Ihrer und einmal „Sie sie“: erst groß, dann klein. Sechs getippte Ausrufezeichen je Weg. 42 getippte Sätze auf jedem Weg.
 #
 # SICHERHEIT: wie Folge 11. Alles steht, Motoren aus, niemand auf der Fahrbahn. Die Rampe führt auf die Wiese, der Laderaum bleibt hinten offen, und zwar durch einen getippten Satz. Opa ist immer neben dem Kind, im Eiswagen wie im Laster. Wer mit eingezogenem Kopf losläuft, läuft auf der Wiese vor dem Laster vorbei, nie zur Straße. Die Klappe am Eiswagen macht Opa auf, nicht der Bräutigam, und der bleibt draußen. Die Gurte gehen über den Bauch, nie an den Hals. Ein Gewitter gibt es nicht: Was donnert, sind Stühle. Die Eltern wissen Bescheid, Opa hat die Mutter am Telefon. Das Kabel fasst nur Kurz an. Bei Rot geht nur einer weiter, und zwar auf dem Fußweg: Vorher steht das Schild groß im Bild, und der getippte Satz nennt den Fußweg.
 #
@@ -24,6 +24,7 @@
 #   umziehen               donner: Die Mutter meint die Wohnung, das Kind redet sich mit der Weste heraus > sofort versteht die Mutter es falsch
 #   Und jetzt?             klappe: Er hat die Klappe brav zugemacht > fussweg, der letzte Satz: Alles ist gelöst, und es sind noch anderthalb Stunden
 #   eingefallen            klappe: der Einfall bis elf > donner: „Nein. Umgefallen.“ > torte: „Ja. Die Torte.“
+#   Kühlschrank            jawort, getippt: Die Torte soll kühl stehen > sofort friert die Braut > nach dem Ja: „Dann steht sie gar nicht im Kühlschrank?“ So wird das Missverständnis ausgesprochen, und auch das ist ein Witz
 #   keiner gesagt          kreis: Alle sollen seit gestern mitdenken > Zwischentitel vor gaeste: Alle sind noch angeschnallt, obwohl es längst trocken ist
 #   nicht aus Zucker       kreis: Lehne lässt keinen ins Trockene > torte, getippt über einen, der sich auflöst: „Doch. Die Braut auch.“
 #   geladen, einladen      kreis und Weg schirme: „Ich lade nur Stühle.“ > Weg laster: „Eine. Schon eingeladen.“ Lehne meint den Laster, der Bräutigam die Hochzeit > gaeste: „Ausgeladen? Von meiner eigenen Hochzeit?“ > der große Satz lädt alle ein
@@ -78,7 +79,7 @@
 #   @umsehen                       das Kind schaut nach links und nach rechts, nicht nach unten
 #   @opa hut                       er lüftet den Stuhl wie einen Hut, und der Guss trifft Lehne. telefon und muetze wie in Folge 13 und 11
 #   @frau l|r|tennis|stempel       die Frau mit dem Kompott schaut | immer zu dem, der gerade spricht | sie holt einen Stempel heraus und haucht ihn an
-#   @wolke 1 bis 4|aus             was der Bräutigam sich denkt: Die Braut strahlt | neigt den Kopf | wird gestützt | steht allein. Kommt erst mit seiner Antwort
+#   @wolke 1 bis 7|aus             was der Bräutigam sich denkt: Die Braut strahlt | neigt den Kopf | wird gestützt | steht allein | friert im Kühlschrank | passt mit dem Kleid nicht durch die Tür | im Kühlschrank steht nur die Torte. Kommt erst mit seiner Antwort
 #   @torte 1 bis 3|aus             was Drüben meint, klein am Funkgerät: gerade | schief | oben leer
 #   @reihe setzt                   die Reihe sinkt zurück
 #   @dino unten|schild|fern N S    nur seine Füße, unter der nassen Decke | er liest das Schild, schaut auf seine Füße und nickt | so viele gehen auf dem Fußweg den Hügel hinauf, S 1 bis 3: wie weit oben sie schon sind (pfad14.js)
@@ -462,6 +463,14 @@ DRÜBEN (neutral): Seit dem Regen. Drei Leute halten sie fest. Ende.
 > So viele? Kann sie denn nicht mehr allein stehen?
 @wolke 3
 BRÄUTIGAM (froh): Das ist die Aufregung! Ich kann es auch nicht!
+DRÜBEN (prueft): Sollen wir sie in den Kühlschrank stellen? Ende.
+> Ja, stellt sie bis elf in den Kühlschrank.
+@wolke 5
+BRÄUTIGAM (schreck): Aber sie friert doch so leicht!
+DRÜBEN (traurig): Sie passt nicht durch die Tür. Ende.
+> Dann macht die Tür doch einfach weiter auf.
+@wolke 6
+BRÄUTIGAM (froh): Das liegt am Kleid!
 @torte 3
 DRÜBEN (neutral): Und oben fehlt ihr jetzt der Bräutigam. Ende.
 > Ohne Bräutigam? So kann sie doch nicht zur Hochzeit!
@@ -481,9 +490,18 @@ BRÄUTIGAM (froh): Ja! Ich will!
 @opa muetze
 @frau stempel
 DRÜBEN (glaubt): Verstanden. Er will sie. Mit Kirschen?
-BRÄUTIGAM (stutzt): Habe ich das eben laut gesagt?
+BRÄUTIGAM (stutzt): Meine Braut? Mit Kirschen?
 @reihe setzt
+> Drüben meint die Torte, und Sie meinen die Braut.
+# Über seinem Kopf steht noch einmal die Braut im Kühlschrank. Dann sagt es ihm jemand, und an derselben Stelle steht die Torte.
+@wolke 5
+BRÄUTIGAM (stutzt): Dann steht sie gar nicht im Kühlschrank?
+> Nein, da steht nur die Torte.
+@wolke 7
+@warte .3
+BRÄUTIGAM (stutzt): Und ich habe Ja gesagt?
 > Ja, und um elf sagen Sie es einfach noch mal.
+@wolke aus
 @musik rotphase
 BRÄUTIGAM (froh): Das ging ja leicht!
 BRÄUTIGAM (traurig): Aber sie steht drüben, und ich sitze hier.
