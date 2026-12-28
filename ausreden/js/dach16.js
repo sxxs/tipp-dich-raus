@@ -1,0 +1,78 @@
+// Episode 16: the edge of a roof from close by, a set of its own (dach16). In `landen` wet, tired birds come down here, one after the other, yawn and put their heads away: whoever has seen it knows for the whole evening what the humps on the cars are. In `fremde` the same birds are all awake at once, and with every typed letter one more goes back to sleep.
+// Setters are states and take zack last, a movement returns a promise.
+import { card, put, gruppe, reseed } from './papier.js';
+import { fx } from './ton.js';
+import { warte } from './uhr.js';
+import { SET16, TAKT16 as TAKT, matt16, lampion16, schnur16, glanz16 } from './fest16.js';
+
+const O = { cast: false }, GOLD = '#f0a63a', TU = '#1b1430', RAND = '#e6dbff';
+/* body, wing, breast: pale like the sleepers on the cars */
+const KLEID = [['#e9d9b4', '#c4a878', '#fff4dc'], ['#b3c6e2', '#7b92ba', '#dbe7f6'], ['#e9c3cc', '#bd8e9f', '#f9e4ea'], ['#d6d3e4', '#9c97b8', '#f0eefa'], ['#bcd8c6', '#84a592', '#e0f0e4'], ['#dcc3a0', '#a98a62', '#f3e2c6']];
+/* one bird, a metre wide, its feet at 0. wie: matt (head up, eyelids heavy) | gaehnt | wach | auge (asleep, one eye open) | schlaf */
+function vogel(k, i, wie) {
+  const [c, c2, c3] = KLEID[i % KLEID.length], schlaf = ['schlaf', 'auge', 'halb'].includes(wie), G = k.g; G.save(); if (i % 2) G.scale(-1, 1);
+  k.kurve([[-.4, .4], [-.86, .3], [-1.0, .16], [-.84, .1], [-.34, .2]], c2, { edge: .032, shade: 0 }); for (const y of [.2, .28]) k.line([[-.9, y - .02], [-.5, y + .06]], c, .022);
+  for (const q of [-.12, .16]) { k.line([[q, .2], [q, .03]], GOLD, .05); for (const d of [-.09, 0, .09]) k.line([[q, .05], [q + d, -.05]], GOLD, .042); }
+  k.kurve([[-.54, .34], [-.46, .62], [-.16, .86], [.2, .88], [.48, .66], [.52, .36], [.3, .14], [-.28, .13]], c, { edge: .038 });
+  k.kurve([[.2, .72], [.44, .6], [.47, .36], [.28, .18], [.12, .3]], c3, { edge: 0, shade: 0 });
+  if (!schlaf) {
+    const hoch = wie === 'wach', y = hoch ? 1.12 : .98, x = .34, r = .27; /* neck */ k.kurve([[.06, .72], [.08, y], [.52, y], [.5, .62]], c, { edge: 0, shade: 0 }); k.line([[.06, .74], [x - r + .01, y]], '#7d5a35', .03);
+    /* a wet tuft: hangs into the face when tired, stands up when frightened */ for (let j = 0; j < 3; j++) k.line(hoch ? [[x - .06 + j * .07, y + .22], [x - .14 + j * .13, y + .44]] : [[x - .02 + j * .06, y + .22], [x + .1 + j * .09, y + .28], [x + .16 + j * .09, y + .17]], c2, .05);
+    k.ell(x, y, r, r * .98, c, { edge: .036, n: 24 });
+    if (wie === 'gaehnt') { k.kurve([[x + .1, y + .1], [x + .5, y + .27], [x + .2, y - .02]], GOLD, { edge: .024, shade: 0 }); k.kurve([[x + .1, y - .06], [x + .46, y - .34], [x + .02, y - .2]], GOLD, { edge: .024, shade: 0 }); k.kurve([[x + .11, y + .06], [x + .36, y + .1], [x + .33, y - .18], [x + .1, y - .12]], '#a63a52', { edge: 0, shade: 0 }); k.line([[x + .14, y - .09], [x + .28, y - .11]], '#ff8fa8', .045); k.line([[x - .16, y + .08], [x - .06, y + .02], [x + .05, y + .09]], TU, .04); }
+    else { k.cut([[x + .2, y + .07], [x + .47, y - .03], [x + .2, y - .11]], GOLD, { edge: .024, shade: 0 }); const e = hoch ? .15 : .125; k.dot(x + .06, y + .05, e, '#ffffff'); k.dot(x + .09, y + (hoch ? .05 : .0), hoch ? .055 : .06, TU); if (!hoch) { /* the lid */ G.save(); G.beginPath(); G.ellipse(x + .06, y + .05, e * 1.08, e * 1.08, 0, 0, 7); G.clip(); k.flat(x - .12, y + .03, .4, .2, c2); G.restore(); k.line([[x - .07, y + .035], [x + .19, y + .035]], TU, .026); } }
+  } else k.kurve([[.12, .82], [.3, .95], [.46, .84], [.46, .66], [.2, .66]], c, { edge: .034 }); /* where the head has gone: a lump below the wing */
+  /* the wing, asleep it is higher and has the beak below it */
+  G.save(); if (schlaf) { G.translate(.1, .1); G.rotate(.12); } k.kurve([[.34, .66], [.1, .76], [-.22, .64], [-.52, .36], [-.3, .28], [.0, .3], [.28, .42]], c2, { edge: .03, shade: 0 }); for (const [a, b] of [[.16, .6], [-.02, .52], [-.2, .43]]) k.line([[a - .02, b + .08], [a - .1, b - .02], [a + .1, b - .07]], c, .03); G.restore();
+  if (schlaf) k.cut([[.44, .62], [.66, .54], [.44, .5]], GOLD, { edge: .022, shade: 0 });
+  if (wie === 'auge' || wie === 'halb') { k.ell(.36, .8, .15, .15, '#ffe04a', { edge: .028, n: 20, shade: 0 }); k.dot(.38, .8, .075, TU); k.dot(.4, .83, .022, '#fff'); if (wie === 'halb') { G.save(); G.beginPath(); G.ellipse(.36, .8, .16, .16, 0, 0, 7); G.clip(); k.flat(.18, .77, .4, .2, c2); G.restore(); k.line([[.21, .775], [.51, .775]], TU, .03); } }
+  k.line([[-.44, .66], [-.16, .89], [.08, .92]], RAND, .032); /* still wet */ for (const [x, y] of [[-.96, .06], [-.3, .04]]) k.kurve([[x, y + .1], [x + .035, y], [x, y - .05], [x - .035, y]], '#d8eeff', { edge: 0, shade: 0 });
+  G.restore();
+}
+/* in the air, wings up or down, already looking for its place */
+function fliegt(k, i, hoch) {
+  const [c, c2, c3] = KLEID[i % KLEID.length], G = k.g, x = -.4, y = .06; G.save(); /* always from the right, so all look left */ k.kurve([[.36, .06], [.86, .22], [.94, .04], [.8, -.06], [.34, -.12]], c2, { edge: .032, shade: 0 });
+  const F = q => hoch ? [[-.08 + q, .1], [.0 + q, .62], [.2 + q, .98], [.44 + q, .84], [.42 + q, .42], [.28 + q, .06]] : [[-.1 + q, .04], [-.02 + q, -.4], [.14 + q, -.8], [.42 + q, -.78], [.42 + q, -.34], [.28 + q, .04]]; k.kurve(F(.12), c2, { edge: .032 });
+  k.kurve([[-.42, .1], [-.2, .26], [.2, .22], [.44, .02], [.2, -.24], [-.2, -.26], [-.42, -.1]], c, { edge: .036 }); k.ell(x, y, .24, .23, c, { edge: .034, n: 22 }); k.cut([[x - .18, y + .05], [x - .42, y - .04], [x - .18, y - .1]], GOLD, { edge: .022, shade: 0 }); k.dot(x - .05, y + .05, .1, '#fff'); k.dot(x - .08, y + .02, .05, TU); k.line([[x - .15, y + .1], [x + .05, y + .13]], TU, .03);
+  k.kurve(F(-.1), c2, { edge: .036 }); const A = F(-.1); for (let j = 1; j < 4; j++) k.line([[A[0][0] + .09 * j, A[0][1] * .6], [A[2][0] + .07 * j, A[2][1] * (.94 - j * .06)]], c, .026); for (const q of [.1, .24]) k.line([[q, -.22], [q + .06, -.42]], GOLD, .045); G.restore();
+}
+/* where they sit: x, foot, z, size. The first row on the roof, the second on the string of lanterns behind it. Order: who comes when */
+const REIHE = [[-2.75, 1.62, .1, 1.02], [-1.62, 1.62, .16, .92], [-.5, 1.62, .1, 1.06], [.66, 1.62, .18, .94], [1.8, 1.62, .1, 1.04], [2.92, 1.62, .16, .9], [-2.2, 3.62, -.9, .66], [-1.1, 3.4, -.9, .62], [.1, 3.34, -.9, .68], [1.25, 3.4, -.9, .6], [2.35, 3.62, -.9, .66]], FOLGE = [2, 7, 4, 9, 0, 6, 5, 10, 1, 8, 3], N = REIHE.length;
+export function dach16(ort) {
+  if (ort.dach16) return ort.dach16; const r = {}, Z = { wach: 0, ende: 0, art: 'schlaf', schuss: '', drei: null }, DREI = [1, 2, 3]; let S = null, nr = 0, tn = 0, zuckt = -1, dran = 0;
+  const stell = (v, w) => { if (v.wie === w) return; v.wie = w; for (const n in v.K) v.K[n].visible = n === w; if (!w) return; if (!v.K[w]) { reseed(5700 + v.i * 7); const luft = w === 'auf' || w === 'ab', s = v.s; v.K[w] = matt16(put(v.g, card(2.3 * s, (luft ? 2.4 : 1.8) * s, k => { k.g.translate(0, (luft ? 1.2 : .14) * s); k.g.scale(s, s); luft ? fliegt(k, v.i, w === 'auf') : vogel(k, v.i, w); }, { ...O, px: 150 }), 0, luft ? -.75 * s : -.14 * s, 0)); const m = v.K[w].material; m.emissive.set('#fff2e4'); m.emissiveMap = m.map; m.emissiveIntensity = .3; } v.K[w].visible = true; };
+  const bau = () => S ??= (() => {
+    const g = gruppe(ort.g, SET16.dach, 0, 0); reseed(5690); put(g, card(16, 10, k => { const G = k.g, l = G.createLinearGradient(0, 10, 0, 1); l.addColorStop(0, '#1a0f38'); l.addColorStop(1, '#5a3a86'); G.fillStyle = l; G.fillRect(-8, 0, 16, 10); for (let i = 0; i < 6; i++) glanz16(k, -5 + i * 2.1, 3.2 + (i % 2) * .5, 1.5, ['255,190,120', '255,150,190', '120,220,214'][i % 3], .2); }, { ...O, px: 36, solid: true }), 0, -2, -3);
+    /* the string they also sit on, with its lanterns below */ const Q = schnur16(-4.6, 4.3, 4.6, 4.3, 4, .98); put(g, card(10, 3, k => { const P = []; for (let i = 0; i <= 24; i++) { const p = i / 24; P.push([-4.6 + 9.2 * p, 1.9 - Math.sin(p * Math.PI) * .98]); } k.line(P, '#8f78b8', .05); Q.forEach(([x, y], i) => lampion16(k, x, y - 2.4 - .42, .32, i + 1)); }, { ...O, px: 100 }), 0, 2.4, -.95).material.emissive?.set('#000');
+    /* the roof of the van: a pink board, a turquoise edge, the awning in stripes */ matt16(put(g, card(11, 2.4, k => { k.kurve([[-5.3, 0], [5.3, 0], [5.3, 2.06], [4.9, 2.2], [-4.9, 2.2], [-5.3, 2.06]], '#e9b7bd', { edge: .05 }); k.rect(-5.3, 1.72, 10.6, .22, '#6fc3b4', { edge: .035 }); for (let i = 0; i < 14; i++) { const x = -5.3 + i * .76; k.kurve([[x, 1.02], [x + .76, 1.02], [x + .76, .5], [x + .56, .34], [x + .2, .34], [x, .5]], i % 2 ? '#fff1dc' : '#6fc3b4', { edge: .03, shade: 0 }); } }, { ...O, px: 90 }), 0, -.58, 0));
+    g.v = REIHE.map(([x, y, z, s], i) => { const q = gruppe(g, x, y, z); return { g: q, x, y, z, s, i, K: {}, wie: null }; }); /* drops when it hits the roof */
+    g.spritz = matt16(put(g, card(1.6, .8, k => { for (const [x, y, s] of [[-.6, .3, 1], [-.36, .52, .8], [.36, .52, .8], [.62, .3, 1], [0, .62, .7]]) k.kurve([[x, y + .11 * s], [x + .05 * s, y], [x, y - .06 * s], [x - .05 * s, y]], '#d8eeff', { edge: 0, shade: 0 }); }, { ...O, px: 120 }))); g.spritz.visible = false; return g;
+  })();
+  /* n of them have their heads up, in the order in which they came */
+  const auf = () => { if (Z.schuss !== 'dach16') { if (S) S.visible = false; return; } bau(); S.visible = true; S.spritz.visible = false; FOLGE.forEach((n, q) => { const v = S.v[n]; v.g.position.set(v.x, v.y, v.z); v.g.scale.set(1, 1, 1); v.g.rotation.z = 0; stell(v, Z.art === 'fern' ? null : N - q <= Z.wach ? Z.art === 'wach' ? 'wach' : 'matt' : Z.drei && DREI.includes(n) ? Z.drei : zuckt >= 0 && FOLGE[zuckt % N] === n ? 'auge' : 'schlaf'); }); };
+  /* three of them have heard something: auge | halb | null */
+  /* ende: how many are awake when the movement is over, for the state */ r.drei = w => { nr++; Z.drei = w; Z.art = 'schlaf'; Z.wach = Z.ende = 0; auf(); };
+  /* the same three on a small card in the corner of another picture, so that one sees whom it is about. x, y, z: its middle */
+  let E = null; const EK = {}; r.ecke = (w, x, y, z) => { if (E) E.visible = !!w; if (!w) return; E ??= gruppe(ort.g); E.visible = true; if (x !== undefined) E.position.set(x, y, z); for (const n in EK) EK[n].visible = n === w; if (!EK[w]) { reseed(5790); EK[w] = matt16(put(E, card(1.1, .74, k => { const G = k.g; k.cut([[-.5, .04], [.51, .02], [.5, .69], [-.51, .7]], '#fff6e4', { edge: .012 }); G.save(); G.beginPath(); G.rect(-.45, .09, .9, .55); G.clip(); k.flat(-.5, 0, 1, .74, '#3a2563'); k.flat(-.5, .02, 1, .16, '#e9b7bd'); k.flat(-.5, .13, 1, .045, '#6fc3b4'); [[-.29, 0], [.02, 1], [.33, 4]].forEach(([q, i]) => { G.save(); G.translate(q, .185); G.scale(.29, .29); vogel(k, i, w); G.restore(); }); G.restore(); }, { ...O, px: 300 }), 0, -.37, 0)); const m = EK[w].material; m.emissive.set('#ffffff'); m.emissiveMap = m.map; m.emissiveIntensity = .5; } EK[w].visible = true; };
+  /* they come down, thump, and are there. Then nothing but tired */
+  r.landen = async zack => {
+    const ich = ++nr, halt = () => ich !== nr; Z.art = 'matt'; Z.wach = zack ? 0 : N; Z.ende = 0; if (zack) return auf(); bau(); S.visible = true; S.v.forEach(v => stell(v, null)); const E = FOLGE.length * 1.5 + 9;
+    for (let t = 0; t < E; t++) { FOLGE.forEach((n, q) => { const v = S.v[n], p = t - Math.floor(q * 1.5), L = 5; if (p < 0) return; if (p < L) { const a = 1 - p / L; stell(v, p % 2 ? 'ab' : 'auf'); v.g.position.set(v.x + a * 3.6, v.y + .5 * v.s + a * 2.2 - Math.sin(p) * .06, v.z + .3); v.g.rotation.z = a * .2; } else if (p < L + 4) { stell(v, 'matt'); v.g.rotation.z = 0; v.g.position.set(v.x, v.y, v.z); const s = [.66, 1.14, .94, 1][p - L]; v.g.scale.set(2 - s > 1 ? 1 + (1 - s) * .5 : 1, s, 1); if (p === L) { fx.tapp?.(v.x * .2); if (n < 6) { S.spritz.visible = true; S.spritz.position.set(v.x, v.y - .02, v.z + .1); } } } }); if (t % 3 === 2) S.spritz.visible = false; await warte(TAKT); if (halt()) return; }
+    auf();
+  };
+  /* two of them yawn, and then one head after the other is gone. The last one looks round once more */
+  r.muede = async zack => {
+    const ich = ++nr, halt = () => ich !== nr; Z.ende = 0; if (zack) { Z.wach = 0; return auf(); } Z.art = 'matt'; Z.wach = N; auf(); const g = S.v; stell(g[4], 'gaehnt'); fx.gaehn?.(.2); await warte(.5); if (halt()) return; stell(g[1], 'gaehnt'); await warte(.45); if (halt()) return; stell(g[4], 'matt');
+    for (let q = 0; q < N; q++) { const v = g[FOLGE[q]]; if (q === N - 1) { stell(v, 'matt'); for (const s of [-1, 1]) { v.g.scale.x = s; await warte(TAKT * 3); if (halt()) return; } v.g.scale.x = 1; } stell(v, 'schlaf'); v.g.scale.y = .9; Z.wach = N - 1 - q; await warte(TAKT * (q < 4 ? 1.6 : 1)); if (halt()) return; v.g.scale.y = 1; } auf();
+  };
+  /* somebody has shouted: all heads up within a moment, eyes wide */
+  r.schreck = async zack => { const ich = ++nr; Z.art = 'wach'; Z.wach = Z.ende = N; if (zack) return auf(); Z.wach = 0; auf(); for (let q = N - 1; q >= 0; q--) { const v = S.v[FOLGE[q]]; stell(v, 'wach'); v.g.position.y = v.y + .16; if (q < N - 1) S.v[FOLGE[q + 1]].g.position.y = S.v[FOLGE[q + 1]].y; if (q % 3 === 0) { fx.stoff?.(.4); await warte(TAKT); if (ich !== nr) return; } } Z.wach = N; auf(); };
+  /* p from 0 to 1: how far the calming down has got */
+  r.ruhig = p => { nr++; const w = Math.ceil(N * (1 - Math.max(0, Math.min(1, p)))); Z.ende = w; if (w === Z.wach) return; Z.art = 'wach'; Z.wach = w; auf(); };
+  r.zuck = an => { if (Z.schuss !== 'dach16') return false; if (Z.wach >= N) return true; if (an) { zuckt = Z.wach ? dran++ % (N - Z.wach) : dran++ % N; } else zuckt = -1; auf(); return true; };
+  /* the head of the bridegroom full of noise, and behind him they are awake: large on the board and on the string of weg16 */
+  let HI = null; r.hinten = an => { if (HI) HI.visible = !!an; if (!an) return; HI ??= (() => { const g = gruppe(ort.g); g.v = [[2.62, 5.02, 0, .86], [3.5, 5.0, 1, .8], [4.95, 5.5, 3, .82], [-.1, 5.02, 4, .74]].map(([x, y, i, s], j) => { reseed(5780 + j); const q = gruppe(g, x, y, -.2), m = matt16(put(q, card(2.3 * s, 1.8 * s, k => { k.g.translate(0, .14 * s); k.g.scale(s, s); vogel(k, i, 'wach'); }, { ...O, px: 150 }), 0, -.14 * s, 0)); m.material.emissive.set('#fff2e4'); m.material.emissiveMap = m.material.map; m.material.emissiveIntensity = .4; return q; }); /* one wing is already up */ const f = matt16(put(g.v[1], card(1.2, 1.3, k => { k.kurve([[.1, .06], [.42, .3], [.52, .86], [.2, 1.14], [-.06, .8], [-.12, .3]], KLEID[1][1], { edge: .035 }); for (const y of [.5, .72]) k.line([[.0, y], [.36, y + .16]], KLEID[1][0], .03); }, { ...O, px: 130 }), -.05, .4, .02)); g.f = f; return g; })(); HI.visible = true; };
+  r.sicht = s => { const war = Z.schuss; Z.schuss = s; if (E) E.visible = false; if (s === 'dach16' || war === 'dach16') { if (s !== 'dach16') { nr++; Z.drei = null; } auf(); } else if (S) S.visible = false; };
+  r.tick = () => { tn++; if (HI?.visible) { HI.f.rotation.z = tn % 3 ? .1 : -.35; HI.v.forEach((q, i) => { q.position.y = [5.02, 5.0, 5.5, 5.02][i] + ((tn + i * 2) % 5 < 2 ? .06 : 0); }); } if (!S?.visible) return; /* the frightened ones do not sit still */ if (Z.art === 'wach') FOLGE.forEach((n, q) => { const v = S.v[n]; if (v.wie === 'wach') v.g.position.y = v.y + ((tn + q * 3) % 7 < 2 ? .05 : 0); }); else if (tn % 8 === 0) S.v.forEach((v, i) => { if (v.wie === 'schlaf') v.g.scale.y = (tn / 8 + i) % 3 < 1 ? 1.035 : 1; }); };
+  r.zustand = () => ({ wach: Z.ende, art: Z.art }); r.zurueck = () => { nr++; zuckt = -1; dran = 0; Object.assign(Z, { wach: 0, ende: 0, art: 'schlaf', schuss: '', drei: null }); if (E) E.visible = false; if (HI) HI.visible = false; auf(); }; r.zurueck(); return ort.dach16 = r;
+}

@@ -55,9 +55,11 @@
 # Befehle dieser Folge (js/regie16.js; was hier fehlt, machen regie15.js bis regie11.js):
 #   @ort strasse lampions          wie nacht aus Folge 13, aber schwarzviolett. Zwei Schnüre mit Lampions vom Eiswagen zur Ampel, darunter ein Ring aus leeren Stühlen, die Lehnen nach innen, die Wiese in der Mitte ist frei. Unter einem Stuhl stehen zwei Schuhe. Kein Mond. Autos und Laster sind nur Umrisse
 #   @fluester an|aus               alle Stimmen geflüstert (klangfarbe wie @leise in 8 und 15) | wieder normal. Gilt bis zum nächsten @ort
+#   @schwarm dach|muede|schreck    dasselbe aus der Nähe (dach16.js): elf nasse Vögel plumpsen aufs Dach | sie gähnen und stecken die Köpfe weg | alle Köpfe schießen hoch, beim Tippen von „Leise, sonst …“ sinkt mit jedem Buchstaben ein Stück
 #   @schwarm landet|sitzt|auge|fast|zu|auf|federn   Schatten über den Himmel, dann auf jedem Dach, jedem Spiegel und jedem Draht ein Buckel, die Köpfe verschwinden | sie sitzen schon | ein Auge im Bild geht auf | überall kommen Köpfe hoch, die ersten Flügel zucken | alle Köpfe wieder weg | alle auf einmal, der ganze Himmel voller Flügel (Technik aus schwarm.js) | nur noch Federn, alles ist weiß gefleckt
 #   @vertipper auge|huhn           siehe oben
 #   @huhn vornweg|wartet|stuhl|ei  es geht auf dem Fußweg voran | es sitzt neben Lehne und schaut Stuhl dreiundfünfzig an | es sitzt darauf | es steht auf, darunter liegt ein Ei, es setzt sich wieder
+#   @glocken schraube              in schraube16: ohne Sahne quietscht die Schraube, mit Sahne nicht (schraube16.js)
 #   @glocken da|torte|leer|zehn    das Glockenspiel auf dem Klapptisch, acht Platten, acht Hämmerchen, eine Kurbel, daneben der Rest der Torte, sobald sie da ist | es ist mit Sahne und Kirschen vollgestopft und sieht selbst aus wie eine Torte | blitzblank | die Hämmerchen schlagen im Takt in die leere Luft
 #   @opa schraubt|kurbelt|toene    eine Schraube, es quietscht | eine halbe Drehung, ganz langsam | acht Platten im Arm, sie klingen, sobald ein Tropfen darauf fällt
 #   @toene verteilt|oben N|fallen  je zwei halten eine Platte zwischen sich, so groß wie ein Schneidebrett, drei drücken ihre an die Brust | die Hände gehen auf und hoch, N Hundertstel, die Platten rutschen | die acht Platten fallen nacheinander auf acht leere Stühle am Rand und spielen den Tanz
@@ -73,7 +75,7 @@
 #   Zeile mit | sofort             wie in 13
 #   Töne, neu: fluegel (viele, weich), pling (ein Tropfen auf einer Platte), tanz (acht Platten, vier Löcher), quietsch, schnarch, kurbel, gaehn
 #   Einstellungen: ampel11 wie bisher. Neu: abend16 (von der Seite, weit: Ampel, Lampions, Wiese, die Reihe der dunklen Autos mit Buckeln), funk16 (Kind und Gerät, nah, dahinter Platz für Kurz), weg16 (Fußweg aus dem Dunkel, vorn Kind und Opa, der Eiswagen mit den Vögeln liegt im Rücken des Bräutigams), auto16 (ganz hinten das Auto des Bräutigams, nur Buckel ohne Köpfe, dann im Licht der Helmlampe dreißig Vögel), ring16 (von vorn: alle Gesichter unter den Lampions), schuhe16 (zwei Schuhe unter einem Stuhl, tief und groß), tisch16 (Klapptisch und Glockenspiel), opa16 (Opa von vorn, nah, acht Platten im Arm, darüber ein tropfender Lampion), hammer16 (nur die Hämmerchen), tanz16 (von vorn, tief, die ganze Wiese, Beine und Lampions, das schönste Bild), hand16 (zwei Hände, die loslassen), himmel16 (nur Flügel), stuhl16 (Stuhl dreiundfünfzig), seite16 (die letzte Seite im Buch), nah16 (das Kind, rot beleuchtet), bank16 (Opa und das Kind auf dem Trittbrett vom Eiswagen), fenster16 (Haus und Fenster, unten klein das Kind und der schlafende Opa)
-#   Beim Bauen anders geworden: Manches Bild zeigt je nach Szene ein anderes, ohne dass es hier steht (anders in regie16.js): ring16 zeigt bei @leute sahne die acht Gesichter (gesichter16), tisch16 im Weg schnarchen auch den Chor dahinter (chor16), funk16 in weiss nur Kind und Opa vor hellerem Grund (weiss16), @leute schlange16 bringt die Schlange als eigenes Bild (schlange16). @toene verteilt enthält @lehne legt53, das Huhn auf dem Stuhl und den Blick von Kurz auf die Uhr. @toene fallen spielt den Tanz selbst, @schwarm auf die Flügel. Dass der Bräutigam den Kopf schüttelt, die Hände in fremde hochgehen und alle in tanz ihre Platte ansehen, hängt an den Sätzen (nachZeile16), nicht an Befehlen. In rede stehen die vier in einer Reihe, damit man die Schuhe vom ersten Bild an sieht
+#   Beim Bauen anders geworden: Manches Bild zeigt je nach Szene ein anderes, ohne dass es hier steht (anders in regie16.js): ring16 zeigt bei @leute sahne die acht Gesichter (gesichter16), tisch16 im Weg schnarchen auch den Chor dahinter (chor16), funk16 in weiss nur Kind und Opa vor hellerem Grund (weiss16), @leute schlange16 bringt die Schlange als eigenes Bild (schlange16). Dazu gekommen: paar16 (das Paar tanzt vorn), lehne16 (Lehne freut sich, nah), niest16 (das Paar ganz nah, kommt mit @braeutigam niest), nacht16 (der Abend näher, die Autolichter gehen eins nach dem anderen aus). @toene verteilt enthält @lehne legt53, das Huhn auf dem Stuhl und den Blick von Kurz auf die Uhr. @toene fallen spielt den Tanz selbst, @schwarm auf die Flügel. Dass der Bräutigam den Kopf schüttelt, die Hände in fremde hochgehen und alle in tanz ihre Platte ansehen, hängt an den Sätzen (nachZeile16), nicht an Befehlen. In rede stehen die vier in einer Reihe, damit man die Schuhe vom ersten Bild an sieht
 #   Pausen: Zwischen zwei getippten Sätzen höchstens drei kurze gesprochene, nie viel mehr als zehn Sekunden.
 #   Für VORHER in pruefen.mjs: „Welche Torte?“ braucht „Da haben wir nur noch die Torte.“, „Zum Ablecken mussten die Töne raus.“ braucht „ablecken“, „Steht hier. „Wer schläft, wird nicht geweckt.““ braucht „Das schreibe ich auf.“, „Hier ist alles aufgeflogen!“ braucht „fliege ich auf“, „Das freut mich.“ braucht „Wer sich freut, hebt beide Hände.“
 
@@ -83,20 +85,26 @@
 @tafel11 haengt
 @fluester an
 @leute ring
-@auf HELD .4 sofort z=1.2
-@auf OPA -1.2 sofort z=1
-@auf KURZ 2.2 sofort z=1
-@auf LEHNE -3.2 sofort z=.8
+@auf HELD .7 sofort z=1.2
+@auf OPA -.85 sofort z=1
+@auf KURZ 2.4 sofort z=1
+@auf LEHNE -2.3 sofort z=.8
 @lehne stuhl53
 @glocken da
 @vertipper auge
 @huhn vornweg
-@schuss abend16 sofort
+@schuss dach16 sofort
 @musik nachtfunk
 @vorhang auf los
-# Spät am Abend. Vor einer roten Ampel stehen vierzehn dunkle Autos, auf der Wiese hängen Lampions, von denen es tropft. Auf dem Fußweg kommt ein Huhn heran, und hinter ihm wird der Himmel dunkel: Hunderte nasse, müde Vögel. Während Opa redet, landen sie auf jedem Dach, jedem Spiegel und jedem Draht und stecken sofort den Kopf unter den Flügel. Das Huhn setzt sich neben Lehne und schaut seinen Stuhl an.
+# Nah: ein leeres Dach und eine Schnur mit Lampions. Nasse Vögel plumpsen herunter, einer nach dem anderen, elf Stück.
+@schwarm dach
+# Weit: Vor einer roten Ampel stehen vierzehn dunkle Autos, auf der Wiese hängen Lampions, von denen es tropft. Auf dem Fußweg kommt ein Huhn heran, und hinter ihm wird der Himmel dunkel. Während Opa redet, landen Hunderte auf jedem Dach, jedem Spiegel und jedem Draht.
+@schuss ankunft16 sofort
 @schwarm landet
 OPA (froh): Da sind Sie ja wieder! Und so viel Besuch, ganz nass und müde!
+# Wieder nah: Zwei gähnen, dann steckt einer nach dem anderen den Kopf unter den Flügel. Der Letzte schaut sich noch einmal um. Das Huhn setzt sich neben Lehne und schaut seinen Stuhl an.
+@schuss dach16 sofort
+@schwarm muede
 # Alle bleiben stehen, wie sie sind. Kurz hebt einen Finger.
 @huhn wartet
 @schuss ampel11
@@ -146,16 +154,20 @@ DRÜBEN (prueft): Ganz viele. Und wenn einer merkt, dass wir Kinder sind und kei
 @rueck KURZ 1.7 z=.8
 KURZ (streng): Das will ich hoffen. Bei so vielen Vögeln.
 # Aus dem Dunkel kommt auf dem Fußweg das Brautpaar zurück, zu Fuß, er in Socken, sie in Gummistiefeln und mit dem Rest der Hochzeitstorte. Er reißt beide Arme hoch und ruft es, so laut er kann. Überall kommen Köpfe hoch, die ersten Flügel zucken. Hinter seinem Rücken, er sieht es nicht.
-@auf BRÄUTIGAM 4.4 sofort z=1.2
-@auf BRAUT 5.3 sofort z=1
+@auf BRÄUTIGAM 4.25 sofort z=1.2
+@auf BRAUT 6.3 sofort z=1
 @braut torte
 @schuss weg16 sofort
 @braeutigam jubelt
 @schwarm fast
 BRÄUTIGAM (froh): Wir sind verheiratet!
+# Dasselbe Dach wie am Anfang: Alle Köpfe schießen hoch, die Augen weit auf. Mit jedem getippten Buchstaben wird es ruhiger, mit dem letzten schläft auch der Letzte wieder.
+@schuss dach16 sofort
+@schwarm schreck
 > Leise, sonst wachen die alle auf.
-# Mit dem letzten Buchstaben sinken alle Köpfe zurück. Er schaut sich um und flüstert.
+# Er hat nichts davon gesehen, schaut sich um und flüstert.
 @schwarm zu
+@schuss weg16 sofort
 BRÄUTIGAM (prueft): Wer denn?
 > Unser Besuch. Auf Ihrem Auto schlafen vielleicht dreißig.
 BRÄUTIGAM (stutzt): Dreißig? Kenne ich die?
@@ -172,11 +184,10 @@ BRÄUTIGAM (schreck): Auf meinem Hochzeitsauto schlafen dreißig Fremde ohne Kop
 # Kurz dreht den Kopf. Ihre Helmlampe wandert die Reihe entlang, von Dach zu Dach, bis zu seinem. Im Licht: lauter Vögel, dicht an dicht. Einer steckt den Kopf heraus, schaut und steckt ihn wieder weg. Der Bräutigam zählt mit dem Finger nach und atmet aus.
 @schuss auto16
 @kurz leuchtet16
-@warte .2
 @braeutigam zaehlt
 BRÄUTIGAM (froh): Dreißig. Stimmt.
 # Alle atmen auf, und alle holen gleichzeitig zum Klatschen aus.
-@schuss ring16
+@schuss kreis16
 @leute ausholen
 @musik nachtfunk
 OPA (froh): Applaus!
@@ -189,8 +200,9 @@ BRÄUTIGAM (schreck): Wir haben nur Torte! Nicht mal Schuhe!
 # Jetzt strahlen alle, offene Hände, gespreizte Finger, und das Paar winkt genauso zurück. Die Torte steht auf dem Klapptisch.
 BRÄUTIGAM (froh): Grüße von der anderen Bauleitung! Die erkennt man auch nur an der Weste.
 # Alle nicken. Nur die Braut schaut nicht auf die Weste vor ihr, sondern darüber. Sie beugt sich hinunter, sieht dem Kind ins Gesicht und legt den Finger auf den Mund. Opa steht daneben und nickt ihr zu.
+@schuss geheim16 sofort
 @braut finger
-@warte .5
+@warte .2
 @vorhang zu
 
 == rede Mit den Händen
@@ -212,13 +224,13 @@ BRÄUTIGAM (froh): Grüße von der anderen Bauleitung! Die erkennt man auch nur 
 @glocken da
 @vertipper auge
 @braeutigam steht16
-@schuss ring16 sofort
+@schuss rede16 sofort
 @musik nachtfunk
 @vorhang auf los
 # Von vorn: alle Gesichter unter den Lampions, jeder hat ein Glas mit rotem Saft vom Kompott. Sie stoßen an und halten alle einen Fingerbreit vorher an. Der Bräutigam steht schon, schaut auf seine nassen Socken und holt tief Luft: Er will nur etwas fragen.
 OPA (froh): Er will eine Rede halten!
 > Sie werden zu laut, reden Sie nur mit den Händen.
-# Er macht den Mund wieder zu und nickt. Dann legt er die Hand über die Augen und schaut überall herum.
+# Er macht den Mund wieder zu und nickt. Näher: er, die Braut und neben ihr der Stuhl, unter dem die Schuhe stehen. Er legt die Hand über die Augen und schaut überall herum, nur nicht dorthin.
 @braeutigam schaut
 KURZ (prueft): Was sagt er?
 > Er hat sie überall gesucht.
@@ -237,16 +249,15 @@ LEHNE (prueft): Was hat er denn?
 @leute herz
 @braeutigam kriecht
 OPA (traurig): Jetzt kniet er sogar.
-# Der Kopf kommt zwischen zwei Stuhlbeinen hervor.
+# Er kommt unter einem Stuhl hervor, den Kopf zwischen den Beinen, den Sitz obendrauf.
 @musik aus
 BRÄUTIGAM (schreck): Das ist keine Rede! Ich suche meine Schuhe!
 # Alle lassen die Hände sinken. Die Schultern der Braut wackeln, sie lacht ohne einen Ton. Schnitt, tief und groß, direkt vor seiner Nase: Unter dem Stuhl stehen seine Schuhe, jemand hat sie dort zum Trocknen hingestellt. In jedem schläft ein Vogel, der linke hat den Schnürsenkel als Kissen. Seine Hand will zugreifen.
 @braut lacht
-@warte .4
 @schuss schuhe16 sofort
 > Nicht anziehen, da schläft jemand drin.
 # Die Hand zieht sich zurück. Kurz hält ihm trotzdem das Buch unter die Nase, darin steht groß: „Wer schläft, wird nicht geweckt.“ Er nickt.
-@schuss ring16 sofort
+@schuss rede16 sofort
 @kurz zeigt16
 @musik nachtfunk
 BRÄUTIGAM (traurig): Dann tanze ich eben in Socken.
@@ -290,16 +301,17 @@ KURZ (neutral): Erst eine Probe.
 # Er dreht ganz langsam. Acht Hämmerchen holen aus, ganz langsam. Schnitt: acht Gesichter nebeneinander, jedes mit einem Stück Torte darin. Es war kein Ton zu hören. Eine Sekunde rührt sich keiner, dann gehen acht Münder auf.
 @musik aus
 @opa kurbelt
-@warte .7
 @schuss ring16 sofort
 @leute sahne
 @warte 1.2
 > Nicht schreien, einfach ablecken.
-# Alle lecken, einmal rundherum. Lehne kaut und denkt nach.
+# Alle lecken, einmal rundherum. Lehne holt sich zuletzt die Kirsche von der Nase, kaut und denkt nach.
 @leute lecken
-@warte .8
 LEHNE (froh): Kirsche.
-# Im Glockenspiel klebt noch der ganze Rest, und alle stehen dafür an. Mit so viel Sahne quietscht keine Schraube: Opa nimmt eine Platte nach der anderen heraus und reicht sie zum Ablecken hinaus, wie am Eiswagen.
+# Ganz nah: Der Schraubenzieher dreht, es quietscht, und ein Vogel macht die Augen auf. Ein Löffel Sahne auf die Schraube. Jetzt dreht sie sich ohne einen Ton, und der Vogel schläft weiter.
+@schuss schraube16 sofort
+@glocken schraube
+# Im Glockenspiel klebt noch der ganze Rest, und alle stehen dafür an. Opa nimmt eine Platte nach der anderen heraus und reicht sie zum Ablecken hinaus, wie am Eiswagen.
 @musik nachtfunk
 @leute schlange16
 OPA (froh): Der Nächste, bitte.
@@ -335,9 +347,11 @@ KURZ (stutzt): Welche Torte?
 @schuss tisch16 sofort
 @musik nachtfunk
 @vorhang auf
-# Opa dreht die erste Schraube. Es quietscht, und auf dem Eiswagen gehen drei Augen auf. Alle erstarren. Da kommt von rechts ein tiefes, ruhiges Geräusch: Lehne schläft im Stehen, Stuhl dreiundfünfzig unter dem Arm. Die drei Augen gehen wieder zu.
+# Opa dreht die erste Schraube. Es quietscht. Schnitt aufs Dach vom Eiswagen: Drei Augen gehen auf, keiner rührt sich. Da kommt von rechts ein tiefes, ruhiges Geräusch: Lehne schläft im Stehen, Stuhl dreiundfünfzig unter dem Arm. Auf einem Kärtchen in der Ecke gehen die drei Augen wieder zu.
 @opa schraubt
+@schuss dach16 sofort
 @schwarm auge
+@schuss tisch16 sofort
 @ton schnarch
 @schwarm zu
 KURZ (neutral): Vom Schnarchen wacht keiner auf. Nicht mal er.
@@ -379,8 +393,8 @@ LEHNE (streng): Und wer hat hier so geschnarcht?
 @auf LEHNE 4.6 sofort z=1
 @lehne stuhl53
 @huhn wartet
-@auf BRÄUTIGAM 2.1 sofort z=1.2
-@auf BRAUT 1.1 sofort z=1.1
+@auf BRÄUTIGAM 1.85 sofort z=1.2
+@auf BRAUT .62 sofort z=1.1
 @opa toene
 @vertipper auge
 @funk held
@@ -410,32 +424,34 @@ OPA (schreck): Hinlegen geht nicht, es tropft. Und acht kann keiner halten!
 @glocken zehn
 OPA (froh): Zehn Uhr. Es spielt. Man hört es nur nicht.
 # Der Bräutigam verbeugt sich vor der Braut und hüpft los. Sie nickt und dreht sich. Er ist schon fast bei der Ampel.
-@schuss ring16 sofort
+@schuss paar16 sofort
 @braeutigam polka
 @braut walzer
-@warte .4
 OPA (stutzt): Das sind aber zwei verschiedene Tänze.
 > Ohne Musik müssen Sie beide an dasselbe Lied denken.
 # Beide bleiben stehen und sehen sich an. Er zählt mit dem Kopf, sie nickt im selben Takt. Dann machen sie einen Schritt, und es ist derselbe. Am Rand wippt Lehnes Fuß.
 @braeutigam walzer
-@warte 1.4
+@warte .8
 LEHNE (prueft): Und wir? Was dürfen wir?
 > Solange die schlafen, dürfen alle tanzen, aber ohne Musik, keiner klatscht, wer sich freut, hebt beide Hände, und jeder hält seinen Ton gut fest. | gross=nachtfunk
-# Von vorn, tief: Alle tanzen, zwischen je zweien ein Ton, den keiner loslässt, alle im selben Schritt, und man hört nur Stoff und Gras. Lehne tanzt mit Kurz, steif, genau eine Platte Abstand. Opa hält seine mit der Frau vom Kompott. Oben auf den Dächern atmen die Vögel. Im Haus tanzt hinter der Gardine ein Schatten allein. Am Rand steht das Kind und passt auf.
+# Mit dem getippten Wort „tanzen“ fangen alle an. Von vorn, ein wenig von oben: Alle tanzen, zwischen je zweien ein Ton, den keiner loslässt, alle im selben Schritt, und man hört nur Stoff und Gras. Lehne tanzt mit Kurz, steif, genau eine Platte Abstand. Opa hält seine mit der Frau vom Kompott. Oben auf den Dächern atmen die Vögel. Im Haus tanzt hinter der Gardine ein Schatten allein. Am Rand steht das Kind und passt auf.
 @musik aus
 @schuss tanz16
 @leute tanzen
 @haus schatten
-@warte 2.4
+@warte .5
 # Mitten hinein: Der Bräutigam bleibt stehen, der Kopf geht zurück, die Nase zuckt. Alle erstarren im Schritt, auf einem Bein. Die Braut hält ihm die Nase zu. Er wird rot, schluckt und nickt. Alle atmen aus, und der Tanz geht weiter. Die zwei tanzen nah am Kind vorbei, und beide schauen es an.
 @braeutigam niest
 @braut nase
-@warte 1.5
+@warte .3
 @braut strahlt
 BRÄUTIGAM (prueft): Und wann müssen wir aufhören?
 > Von mir aus nie. | ruhig
 # Alle bleiben stehen und strahlen. Lehne lächelt, zum ersten Mal an diesem Tag.
+@schuss lehne16 sofort
 LEHNE (froh): Das freut mich.
+@warte .8
+@schuss tanz16 sofort
 # Und wer sich freut, das wissen alle. In Zeitlupe öffnen sich die Hände und gehen hoch. Mit jedem getippten Buchstaben ein Stück höher, die Platten rutschen.
 @toene oben 40
 @schuss hand16 sofort
@@ -445,6 +461,7 @@ LEHNE (froh): Das freut mich.
 @ton tanz
 @toene fallen
 BRÄUTIGAM (froh): Unser Lied!
+@warte .5
 # Und dann nur noch Flügel, von Rand zu Rand. Die Lampions schaukeln.
 @schuss himmel16 sofort
 @ton fluegel
@@ -481,6 +498,7 @@ DRÜBEN (schreck): Alle! Auf einmal! Und er ist ganz weiß!
 DRÜBEN (traurig): „Hol einen Eimer.“
 # Das Bild geht auf, und man sieht, was hier auch passiert ist: Autos, Laster, Stühle, Mützen, alles ist weiß getupft.
 @schuss abend16
+@warte 1
 > Ach so, nur die Vögel.
 @musik nachtfunk
 # Kurz ist herangekommen und wischt sich den Helm ab.
@@ -534,7 +552,7 @@ KURZ (neutral): „Geliehen bis übermorgen früh um fünf. Dann wird der Kasten
 KURZ (neutral): Die? Nie mehr.
 # Nah: das Gesicht des Kindes, rot beleuchtet. Eine Feder sinkt vorbei. Es ist ganz still.
 @schuss nah16
-@warte 1.8
+@warte 2.6
 KURZ (neutral): Nächstes Jahr kommt eine neue.
 > Dann stehen wir ja alle ein ganzes Jahr hier!
 # Kurz nimmt ihre Uhr ab und hängt sie an die Ampel. Man hört sie ticken.
@@ -546,7 +564,7 @@ KURZ (neutral): Noch nicht. Noch einunddreißig Stunden.
 LEHNE (muede): Da kann man ja noch ausschlafen.
 @musik nachtfunk
 # Alle gehen zu ihren Autos und winken gute Nacht. Türen gehen leise zu. Ein Licht nach dem anderen geht aus.
-@schuss abend16
+@schuss nacht16
 @leute schlafen
 > Aufwachen! Bis dahin muss es doch grün werden.
 # Nur Kurz ist noch da. Sie legt den Finger auf den Mund, blättert ein paar Seiten zurück und flüstert. Dann geht auch sie.
