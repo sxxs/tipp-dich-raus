@@ -169,11 +169,11 @@ Bis 0.13 war im Verhör immer die kurze Antwort die sichere. Man konnte es spiel
 - Ab 0.22.0: Drehbücher, Stimmen, Musik und Bilder unter CC BY-NC 4.0, das Programm unter PolyForm Noncommercial 1.0.0. Bis 0.21.0 galt MIT.
 - Kein Versprechen über eine Wirkung: „Tippen üben, ganz ohne Zehnfingersystem.“ Auf der Seite für Erwachsene steht, was die KI entworfen hat und wer prüft.
 - Zusage auf der Seite für Erwachsene: „Was heute hier kostenlos ist, bleibt hier kostenlos.“ Ob spätere Folgen etwas kosten, ist offen. Eine geplante Zahl von Folgen steht dort nicht.
-- Auf Dauer bekommt das Spiel ein eigenes Repository.
+- Das Spiel hat seit Dezember 2026 ein eigenes Repository (`sxxs/tipp-dich-raus`).
 
 ## Ideen
 
-- Veröffentlicht sind die Folgen 1 bis 12, zuletzt „Stille Post“. Mit Folge 8 ist die Frage der ersten Folgen („Wie komme ich hier raus?“) beantwortet: Held und Mutter kommen nach Hause.
+- Veröffentlicht sind die Folgen 1 bis 13, Folge 14 ist fertig gebaut. Mit Folge 8 ist die Frage der ersten Folgen („Wie komme ich hier raus?“) beantwortet: Held und Mutter kommen nach Hause.
 - Folge 9 „Bitte nicht berühren“ ist veröffentlicht. Das Museum stellt das Zimmer des Helden aus. Was ihn morgens vor dem Aufräumen schützt, verbietet ihm abends den Keks, den Stuhl und die Hand der Mutter. Drehbuch und Regie stehen in `folgen/folge-9.txt`. Offen bleibt, wer sich im Museum in sein Bett legt: Damit fängt Folge 10 an.
 - Folge 10 „Nur noch fünf Minuten“ ist veröffentlicht. Der Held will zum ersten Mal freiwillig ins Bett, aber darin liegt die Statue und kann nicht einschlafen. Drehbuch und Regie stehen in `folgen/folge-10.txt`. Beim Zusehen achten auf: Versteht ein Kind ohne Hilfe, wer das Bett zieht und warum?
 - Folge 10 endet den ersten Akt. Was geschieht, wenn das Bett vor der Schule ankommt, bleibt bis Folge 20 offen.
