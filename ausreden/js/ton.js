@@ -205,6 +205,8 @@ let sauger = null; export function saugen(an) {
 let trommelt = 0, fell = null, spricht = false; const FELL = () => [0, .034, spricht ? .04 : .075][trommelt];
 /* Where it drums loudly, rain and music step back while somebody speaks, quickly down and slowly up again. Called by stimme.js */
 const ducke = () => { if (!ac) return; const t = ac.currentTime, tief = spricht && trommelt > 1, f = tief ? .71 : 1; if (fell && trommelt > 1) fell.g.gain.setTargetAtTime(FELL(), t, tief ? .08 : .3); if (f !== geduckt) { geduckt = f; bus.musik.gain.setTargetAtTime(GRUND.musik * PEGEL.musik * f, t, tief ? .08 : .3); } };
+/* silence for as long as somebody roars; only the music, and only until it is taken back */
+export const pst = an => { if (ac) bus.musik.gain.setTargetAtTime(an ? 0 : GRUND.musik * PEGEL.musik * geduckt, ac.currentTime, an ? .05 : .25); };
 export const esSpricht = an => { if (spricht === !!an) return; spricht = !!an; ducke(); };
 export const trommeln = () => trommelt; // for the test
 function trommle(n) {

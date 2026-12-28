@@ -44,7 +44,7 @@ export const ALLE = [
   { nr: 14, wort: 'Torte', datei: 'folge-14.txt', held: 'eiswagen', titel: 'Nur draußen', vorgabe: ['laster'], frage: 'Wer darf ins Trockene?', beruf: 'Bauleitung (jetzt auch für Hochzeiten)', stempel: 'ANGESCHNALLT', amt: 'BAUSTELLE AN DER AMPEL · AUSWEIS', lob: 'Alle sitzen im Trockenen. Nur die Stühle nicht.',
     kurz: { klappe: 'Klappe', kreis: 'Regen', laster: 'Laster', schirme: 'Stühle', gurt: 'Gurt', donner: 'Donner', torte: 'Torte', jawort: 'Jawort', gaeste: 'Eingeladen', fussweg: 'Fußweg' },
     wege: [['laster', 'Lehne lädt nur Stühle. Aber einladen kann er auch.'], ['schirme', 'Ein Stuhl hält den Regen ab. Es kommt nur darauf an, wie herum.']] },
-  { nr: 15, probt: true, wort: 'Hochzeit', datei: 'folge-15.txt', held: 'eiswagen', titel: 'Ja. Ende.', vorgabe: ['fluestern'], frage: 'Wer sagt ihm, was er sagen soll?', beruf: 'Bauleitung (sagt alles vor)', stempel: 'GILT', amt: 'BAUSTELLE AN DER AMPEL · AUSWEIS', lob: 'Er hat Ja gesagt. Du auch, aber das gilt nicht.',
+  { nr: 15, probt: true, wort: 'Hochzeit', datei: 'folge-15.txt', held: 'eiswagen', titel: 'Ja. Ende.', vorgabe: ['fluestern'], frage: 'Wo sind denn alle Vögel?', beruf: 'Bauleitung (sagt alles vor)', stempel: 'GILT', amt: 'BAUSTELLE AN DER AMPEL · AUSWEIS', lob: 'Er hat Ja gesagt. Du auch, aber das gilt nicht.',
     kurz: { vorsagen: 'Nachsprechen', gasse: 'Reihen', ohr: 'Flüstern', vorrat: 'Tafel', versprechen: 'Elf Uhr', ja: 'Ja', schleifen: 'Schleifen' },
     wege: [['ohr', 'Ganz leise ins Ohr. Was dann laut wird, hört auch die Braut.'], ['vorrat', 'Groß auf die Tafel. Es hängt aber noch ein größeres Schild da.']] }
 ];

@@ -58,6 +58,8 @@
 # Befehle dieser Folge (js/regie15.js; was hier fehlt, machen regie14.js, regie13.js, regie12.js und regie11.js):
 #   @leute gurt|heraus|draengt|rennt|rutscht|wringt|gasse|hocke|huete|heben|kippen   ein Block wie in 14: noch angeschnallt im Laster | sie stehen im Schatten vor der Rampe, Arme um sich | dicht an dicht um den Bräutigam, man sieht nur noch seinen Kopf | dasselbe Knäuel läuft nach rechts in die Sonne, er steckt mittendrin | alle sitzen im Gras und halten ihn | alle greifen nach seiner Jacke, und er dreht sich zweimal um sich selbst wie ein Handtuch (dreht aus 13), unten kommt ein Guss heraus | hinter der hinteren und vor der vorderen Stuhlreihe, in der Mitte der Gang | die vordere Reihe geht in die Knie und hält über den Pfützen an | alle Hüte fliegen | die Stühle gehen hoch | alle kippen, von links nach rechts
 #   Die Stühle folgen den Leuten: gasse stellt sie in zwei Reihen (sechs vorn, sieben hinten, auf jedem Sitz eine Pfütze), heben hebt sie hoch, kippen kippt sie. @lehne stuhl53 wie bisher
+#   @lehne fuehlt                  er fühlt an einem Sitz und schaut seine Hand an
+#   @opa hinten|zwischen           er geht im Gang zwei Schritte zurück (beginnt schon auf „ganz“) | er reicht jedem der beiden einen Arm
 #   @lehne hebt|stellt             er nimmt den Bräutigam waagerecht unter den freien Arm (traegt aus 14) | er stellt ihn am Tisch ab und rückt ihn gerade, während der Vorhang aufgeht
 #   @frau tock                     der Stempel, mit Ton. Sie schreibt von selbst mit, solange er nachspricht, und stempelt auf sein letztes Wort. Dann stellt der Befehl nichts mehr an. Nur wo er erst nach einer Pause oder nach einem anderen Satz steht, kommt der Ton vom Befehl
 #   Nachsprechen                   Geste des Kindes mit der letzten Taste, dieselbe Geste bei ihm einen Takt später, und was der Satz anrichtet, beginnt noch während er spricht (Tabelle ECHO in regie15.js). Der nächste Befehl @leute wartet nur noch, bis es fertig ist
@@ -75,6 +77,8 @@
 #   Zeile mit | sofort             wie in 13: Der Bräutigam spricht mit der letzten Taste nach
 #   Töne, neu: tock, glocke (weit weg, aus dem Funkgerät), platsch. guss ist vorhanden
 #   Einstellungen: ampel11, paar13, schild11 wie bisher. Neu: gasse15 (die zwei Reihen von der Seite, links der Laster mit seinem Schatten, rechts der Tisch vor der Ampel, dahinter der Fußweg), tisch15 (Tisch, Formular, Gerät, Kind, Opa, Bräutigam), reihen15 (von vorn: der Gang in der Mitte, links und rechts Stühle und Gesichter, alles weiß), mutter15 (eine Hand, eine Schraube, eine Mutter, groß), lampe15 (nur Gerät und Hände), guss15 (tief, durch das fliegende Wasser), huegel15 (die leere Gasse, der Hügel), draht15 (nur Himmel und leere Drähte), auto15 (zwei Autos ganz hinten: eins ohne Schleifen, davor zwei nasse Schuhe, dahinter Kurz, Kind und Opa klein daneben)
+#   Nah und kurz: ab15 (Lehne stellt ihn ab), heb15 (Lehne hebt ihn auf), schleife15 (er mit allen Schleifen), wort15 (sein Ja), gilt15 (Kurz). An der Tafel steht der Bräutigam rechts daneben und liest mit dem Finger mit
+#   Auf ein Wort genau: Was BEI in regie15.js nennt, beginnt mitten im Satz. Der Befehl dahinter wartet nur, bis es fertig ist
 #   Pausen: Zwischen zwei getippten Sätzen stehen höchstens drei gesprochene, nie mehr als etwa zehn Sekunden.
 #   Für VORHER in pruefen.mjs: „Der darf auch bleiben. Ende.“ braucht „Opa, bleib bitte neben mir.“ (gasse), „Ja. Ohne Ende.“ braucht „Ende? Jetzt schon?“, „Sie dürften sogar sitzen.“ braucht „Zum Trocknen. Nicht zum Sitzen.“
 
@@ -85,9 +89,9 @@
 @tafel11 haengt
 @glas voll
 @leute gurt
-@auf HELD 1.45 sofort z=1
-@auf OPA 2.55 sofort z=.8
-@auf KURZ 3.75 sofort z=1
+@auf HELD 2.85 sofort z=1.1
+@auf OPA 4.1 sofort z=.8
+@auf KURZ 5.35 sofort z=1
 @kurz blaettert
 @auf BRÄUTIGAM -5.5 sofort z=1.2
 @formular 1
@@ -98,6 +102,8 @@
 # Vormittag, blauer Himmel, alles glänzt. Vor einer roten Ampel steht ein Klapptisch mit einem Funkgerät, dahinter sitzt eine Frau mit einem Formular und einem Stempel. Daneben ein Kind mit Weste, Opa und Kurz. Ein junger Mann im nassen Anzug rennt auf Socken herbei.
 @braeutigam rennt
 BRÄUTIGAM (schreck): In zehn Minuten heirate ich über Funk! Hier ist Rot, und sie steht drüben!
+# Näher: die Frau mit dem Stempel, er, das Kind, Opa und Kurz, jeder frei zu sehen.
+@schuss echo15 sofort
 BRÄUTIGAM (traurig): Ich muss nur Ja sagen, und ich weiß kein Wort mehr!
 > Keine Angst, sprechen Sie mir einfach alles nach. | sofort
 # Er strahlt. Er dreht sich zu Opa und sagt es genau so freundlich, wie er es gehört hat. Dahinter schreibt die Frau mit.
@@ -109,7 +115,7 @@ BRÄUTIGAM (froh): Nicht Opa, sondern Sie.
 @frau tock
 OPA (stutzt): Aber ich bin doch Opa.
 # Nah am Tisch: Die Frau schreibt, Zeile für Zeile, ohne aufzusehen. Der Stempel liegt bereit.
-@schuss tisch15
+@schuss stempel15
 KURZ (neutral): Die Dame vom Standesamt schreibt mit. Was er sagt, das gilt.
 > Halt, das gilt noch nicht! | sofort
 BRÄUTIGAM (schreck): Halt, das gilt noch nicht!
@@ -150,6 +156,8 @@ BRÄUTIGAM (froh): Kommt alle raus, gleich wird geheiratet!
 # Alle kommen heraus und wollen sich auf die Stühle setzen. Lehne stellt sich davor. Also bleiben sie im Schatten vom Laster stehen und schlingen die Arme um sich.
 @leute heraus
 LEHNE (streng): Zum Trocknen. Nicht zum Sitzen.
+# Näher heran: links im Schatten die nassen Leute, rechts das Kind in der Sonne.
+@schuss wiese15 sofort
 OPA (schreck): Denen klappern ja die Zähne!
 # Das Kind steht in der Sonne und winkt.
 > Wer friert, kommt zu mir in die Sonne. | sofort
@@ -179,18 +187,25 @@ BRÄUTIGAM (streng): Und jetzt bitte alle kräftig auswringen.
 # Dann stehen alle an ihrem Platz, vor den vorderen und hinter den hinteren Stühlen, dazwischen ist der Gang, und schauen das Kind mit der Weste an. Sechsundzwanzig Augen. Opa macht höflich einen Schritt zurück.
 @leute gasse
 @schuss reihen15
+@warte .8
 OPA (froh): Dann stelle ich mich mal ganz nach hinten.
+@opa hinten
 > Opa, bleib bitte neben mir. | sofort
 # Der Bräutigam nimmt Opa am anderen Arm. Opa steht in der Mitte und schaut nach links und nach rechts.
-@schuss tisch15
-@rueck OPA .6 z=.6
-@rueck BRÄUTIGAM -.1 z=1.2
+@rueck BRÄUTIGAM 1.35 z=1.2
+@rueck OPA 2.55 z=.8
+@rueck HELD 3.8 z=1.1
+@rueck KURZ 5.5 z=1.1
+@schuss echo15
 BRÄUTIGAM (traurig): Opa, bleib bitte neben mir.
 @frau tock
 @formular 3
 OPA (froh): Gern. Ich habe ja zwei Seiten.
+@opa zwischen
 KURZ (neutral): Neun Stempel. Und noch kein Wort für die Braut.
 # Das Kind dreht ihm den Rücken zu, groß steht „Bauleitung“ darauf, und redet nur mit Kurz. Er beugt sich nach links und nach rechts, aber er sieht den Mund nicht.
+@rueck OPA .75 z=.6
+@rueck BRÄUTIGAM 2.15 z=.9
 @umdreh HELD
 ? Dann flüstere ich es ihm eben ins Ohr. | merke=fluestern
   KURZ (glaubt): Flüstern spart Strom.
@@ -207,16 +222,16 @@ KURZ (neutral): Neun Stempel. Und noch kein Wort für die Braut.
 @tafel11 haengt
 @glas voll
 @leute gasse
-@auf OPA -2.1 sofort z=.9
-@auf HELD -.9 sofort z=1
-@auf BRÄUTIGAM .65 sofort z=1
-@auf LEHNE 2.2 sofort z=.8
+@auf OPA -2.75 sofort z=.8
+@auf HELD -1.3 sofort z=1.1
+@auf BRÄUTIGAM .45 sofort z=1
+@auf KURZ 2.15 sofort z=.8
+@auf LEHNE 4.75 sofort z=.6
 @lehne stuhl53
-@auf KURZ 3.6 sofort z=.8
 @funk
 @formular 3
 @lampe 3
-@schuss paar13 sofort
+@schuss ohr15 sofort
 @musik funk
 @vorhang auf
 # Ganz nah: Das Kind steht auf den Zehenspitzen am Ohr des Bräutigams, hinter ihm steht Opa. Der Bräutigam hat das Funkgerät am Mund.
@@ -238,9 +253,9 @@ DRÜBEN (stutzt): Ich? Gut. Auf Ihrem Kleid ist fast keine Torte. Ende.
 # Das Kind zeigt auf den Bräutigam. Der zeigt genauso zurück, über das Kind hinweg, und trifft Opa.
 BRÄUTIGAM (froh): Das sollen Sie sagen, nicht Drüben.
 # Opa fühlt sich gemeint und tritt ans Gerät. Das Kind macht ihm Platz und geht auf die andere Seite vom Bräutigam.
-@rueck OPA -1.1 z=1
-@rueck BRÄUTIGAM .1 z=1
-@rueck HELD 1.15 z=1.1
+@rueck OPA -1.15 z=.9
+@rueck HELD 2.05 z=1.1
+@rueck KURZ -2.65 z=.6
 OPA (froh): Liebe Braut, bei mir bekommen Sie immer eine Kugel mehr.
 > Danke, Opa. Und jetzt er. | sofort
 # Wieder zeigt das Kind auf ihn, wieder zeigt er genauso zurück und über das Kind hinweg. Dort steht jetzt Lehne. Der schaut lange auf seinen Stuhl.
@@ -263,16 +278,15 @@ LEHNE (neutral): Sie dürften sogar sitzen.
 @tafel11 haengt
 @glas voll
 @leute gasse
-@auf BRÄUTIGAM -.4 sofort z=1
-@auf HELD 1.3 sofort z=1
-@auf OPA 2.4 sofort z=.8
-@auf LEHNE -2.1 sofort z=.8
+@auf BRÄUTIGAM -.9 sofort z=1
+@auf HELD 1.75 sofort z=1
+@auf OPA .5 sofort z=.6
+@auf LEHNE -2.4 sofort z=.7
 @lehne stuhl53
-@auf KURZ 5.2 sofort z=.8
 @funk
 @formular 3
 @lampe 3
-@schuss ampel11 sofort
+@schuss vorrat15 sofort
 @musik funk
 @vorhang auf
 # Der Bräutigam hat das Funkgerät am Mund und schaut nach rechts. Dort hängt die Eistafel an der Ampel, Kind und Opa stehen davor. Daneben, viel größer, hängt am Bauzaun ein Schild.
@@ -281,8 +295,11 @@ BRÄUTIGAM (froh): Lesen Sie einfach ab, was da steht.
 # Das tut Drüben gern.
 DRÜBEN (glaubt): Hier steht: „Torte nicht anfassen.“ Ende.
 > Nein, er soll ablesen, was hier bei uns steht. | sofort
-# Er schaut nach rechts, nickt und liest schon. Wer liest, muss nichts nachsprechen. Das Größte liest er zuerst, das Schild am Zaun.
+# Er schaut nach rechts, nickt und liest schon. Wer liest, muss nichts nachsprechen. Das Größte liest er zuerst, das Schild am Zaun. Man sieht beide nebeneinander: die kleine Tafel, an die das Kind klopft, und das große Schild.
+@schuss zaun15 sofort
+@warte .7
 BRÄUTIGAM (froh): „Betreten verboten. Eltern haften für ihre Kinder.“
+@schuss vorrat15 sofort
 DRÜBEN (stutzt): Die Braut fragt: Welche Kinder? Ende.
 # Das Kind klopft mit der Kreide an die Tafel, bis er dorthin schaut. Die Tafel füllt das Bild. Gedruckt steht oben „Heute:“, und unten, ganz klein, noch etwas. Dazwischen schreibt das Kind. Es schaut den Bräutigam an und schreibt, was es sieht.
 @schuss tafel
@@ -296,7 +313,7 @@ DRÜBEN (prueft): Sie fragt: Wie viele sind denn noch da? Ende.
 > Nur noch einer. | ohne sofort
 BRÄUTIGAM (froh): „Nur noch einer.“
 @musik aus
-@schuss ampel11
+@schuss heb15
 DRÜBEN (froh): Den bitte aufheben. Ende.
 # Lehne nickt und nimmt den Bräutigam waagerecht unter den freien Arm.
 @lehne hebt
@@ -341,8 +358,11 @@ DRÜBEN (stutzt): Die Braut fragt: Zieht die mit ein? Ende.
 DRÜBEN (stutzt): Wie klein ist die denn? Ende.
 # Weit weg, aus dem Funkgerät, schlägt eine Glocke. Von vorn: der weiße Gang in der Sonne, links und rechts Stühle, von denen es dampft, dahinter alle Gesichter. Das Formular liegt wie ein Teppich im Gang, und am Ende des Gangs stehen klein das Kind, Opa und der Bräutigam.
 @ton glocke
+@warte .9
+# Mit dem Schlag wird alles weiß und still. Erst nach einer Sekunde kommt die Musik.
 @formular 4
 @schuss reihen15
+@warte 1.2
 @musik nachtfunk
 > Elf Uhr. Was muss er versprechen?
 # Der Bräutigam schaut noch dem Glockenschlag nach. Kurz hebt das obere Ende des Formulars auf. Er nimmt das Funkgerät wieder, hält es ihr höflich hin, und sie liest.
@@ -364,9 +384,9 @@ BRÄUTIGAM (schreck): Bitte nicht weiterlesen!
 @musik aus
 @kurz liest 3
 KURZ (neutral): Doch. „Opa, bleib bitte neben mir.“
-# Stille, und wieder nah am Tisch. Opa steht noch immer genau da. Das Kind schaut auf seine Schuhe.
-@schuss tisch15 sofort
-@warte .8
+# Stille, und ganz nah. Opa steht noch immer genau da. Das Kind schaut auf seine Schuhe.
+@schuss nah15 sofort
+@warte .5
 DRÜBEN (prueft): Sie bleibt. Aber Opa soll er nicht sagen. Ende.
 > Das war eigentlich für meinen Opa. | sofort
 # Er sagt es ganz vorsichtig nach. Opa nimmt die Mütze ab.
@@ -397,19 +417,19 @@ DRÜBEN (froh): Sie sagt: Wunderschön. Nur eine Frage: Wen denn? Ende.
 @tafel11 haengt
 @glas voll
 @leute gasse
-@auf HELD 1.0 sofort z=1.2
-@auf BRÄUTIGAM -.75 sofort z=1.2
-@auf OPA 2.8 sofort z=.9
-@auf KURZ 3.2 sofort z=1
+@auf HELD 1.3 sofort z=1.2
+@auf BRÄUTIGAM -.95 sofort z=1.2
+@auf OPA .25 sofort z=.25
+@auf KURZ 4.75 sofort z=1.1
 @auf LEHNE -2.7 sofort z=.8
 @lehne stuhl53
 @funk mitte
 @formular 4
 @lampe 2
-@schuss paar13 sofort
+@schuss ja15 sofort
 @musik funk
 @vorhang auf los
-# Zwei Köpfe an einem Funkgerät. Das Kind hält es genau zwischen beide Münder, Opa steht dicht dahinter.
+# Zwei Köpfe an einem Funkgerät. Das Kind hält es genau zwischen beide Münder, Opa steht dicht dahinter, zwischen beiden.
 KURZ (neutral): Und jetzt das Ja. Fragen Sie die Braut.
 > Willst du ihn heiraten? Ende. | sofort
 # Er spricht es nach und kommt nicht bis zum Schluss, Drüben ist schneller.
@@ -423,10 +443,10 @@ DRÜBEN (streng): Jetzt sind es schon zwei. Ende.
 @musik aus
 @braeutigam stumm
 @koepfe HELD
-@warte .9
-DRÜBEN (schreck): Ich? Dich? Ich muss doch um acht ins Bett!
-# Entsetzen. Das Kind hält das Gerät weit von sich weg, als würde es beißen, und schüttelt sich.
+@warte .5
+# Es quietscht im Gerät. Entsetzen: Das Kind hält es weit von sich weg, als würde es beißen, geht einen Schritt zurück und schüttelt sich.
 @held entsetzt
+DRÜBEN (schreck): Ich? Dich? Ich muss doch um acht ins Bett!
 > Igitt, nein, doch nicht ich, der Bräutigam!
 DRÜBEN (schreck): Den will ich auch nicht! Ende.
 # Jetzt schaut der Bräutigam entsetzt das Gerät an. Er hebt beide Hände: Er auch nicht.
@@ -447,12 +467,11 @@ KURZ (streng): Bitte schnell. Gleich ist der Strom weg.
 # Er spricht es nicht nach. Er nimmt dem Kind das Funkgerät ab, mit beiden Händen. Man sieht nur Gerät, Hände und das blasse Lämpchen.
 @braeutigam geraet
 @schuss lampe15
-@warte .3
 BRÄUTIGAM (traurig): Ich weiß kein Wort mehr. Nur noch das: Willst du mich heiraten?
-@warte .8
+@warte .45
 DRÜBEN (neutral): Ja. Ende.
 # Der Strauß sinkt.
-@schuss paar13
+@schuss ja15 sofort
 @braeutigam haengt
 BRÄUTIGAM (schreck): Ende? Jetzt schon?
 > Sie hat nicht Schluss gemacht, sie hat nur Ende gesagt.
@@ -461,15 +480,21 @@ BRÄUTIGAM (traurig): Das ist doch dasselbe.
 DRÜBEN (glaubt): Verstanden. Sie sagt: Ja. Ohne Ende.
 # Von vorn, der ganze weiße Gang. Keiner rührt sich. Dann spricht er doch noch einmal nach, und da ist es, das eine Wort.
 @schuss reihen15
-@warte 1.4
+@warte 1.2
+@schuss wort15 sofort
 BRÄUTIGAM (froh): Ja. Ohne Ende.
 @frau tock
 # Opa hält die Mütze in der Hand. Lehne fährt sich mit dem Ärmel über die Augen.
-@warte .4
+@warte .3
+@schuss reihen15 sofort
 LEHNE (streng): Das ist noch vom Regen.
 > Und das gilt jetzt wirklich?
+# Nah: Kurz. Auf dem Wort lächelt sie, so klein sie kann.
+@schuss gilt15 sofort
 @warte .3
 KURZ (froh): Gilt.
+@warte .3
+@schuss reihen15 sofort
 @musik rotphase
 # Alle Hüte fliegen in den Himmel.
 @leute huete
@@ -487,7 +512,7 @@ KURZ (froh): Gilt.
 @auf OPA 2.5 sofort z=.9
 @auf BRÄUTIGAM .1 sofort z=1.2
 @auf KURZ 3.6 sofort z=.8
-@auf LEHNE -3.6 sofort z=.8
+@auf LEHNE -7.5 sofort z=.6
 @lehne stuhl53
 @funk
 @formular rolle
@@ -503,11 +528,13 @@ BRÄUTIGAM (schreck): Die Schleifen sind doch am Auto!
 > Dann binden Sie sich die Schleifen eben selbst um.
 # Er rennt links aus dem Bild, über die Wiese zu seinem Auto. Im nächsten Augenblick steht er am Anfang des Gangs: eine Schleife um den Bauch, eine an jedem Arm, eine an jeder Socke und die größte auf dem Rücken, wie bei einem Geschenk.
 @auf BRÄUTIGAM -5.9 sofort z=1.7
+@schuss schleife15 sofort
 @braeutigam schleifen
+@schuss gasse15 sofort
 KURZ (streng): Halt. Sein Auto steht bei Rot.
 > Er ist jetzt kein Fahrer mehr, sondern Fußgänger.
 # Kurz schaut auf seine Socken. Groß das Schild am Fußweg.
-@schuss schild11
+@schuss schild15 sofort
 KURZ (neutral): „Fußgänger frei.“
 @schuss gasse15
 OPA (froh): Bei einer Hochzeit wirft man doch etwas!
@@ -520,9 +547,10 @@ LEHNE (schreck): Aber nicht meine Stühle!
 @ton guss
 @leute kippen
 @braeutigam laeuft
-@warte 1.2
-# Lehne fühlt an einem Sitz.
+@warte .5
+# Lehne fühlt an einem Sitz und schaut seine Hand an.
 @schuss gasse15
+@lehne fuehlt
 LEHNE (muede): Trocken. Und ich stelle die extra in die Sonne.
 > Grüßen Sie die Braut von uns. | sofort
 # Hinter der leeren Gasse der Hügel. Er ist schon ganz klein, mit einer großen Schleife. Er winkt und ruft zurück.
@@ -542,11 +570,11 @@ OPA (stutzt): Stimmt. Nicht mal ein Spatz.
 @schuss draht15 sofort
 @warte 1.2
 # Ganz hinten in der Reihe. Kurz steht im Gras vor ihrem Wagen, Kind und Opa stehen klein daneben auf der Wiese. Direkt vor ihr steht ein Auto ohne Schleifen, die Tür ist offen, daneben zwei nasse Schuhe. Keiner sitzt darin.
-@rueck KURZ -31 z=.4 sofort
-@rueck HELD -26.1 z=-.7 sofort
-@rueck OPA -25.2 z=-1 sofort
+@rueck KURZ -31.5 z=.1 sofort
+@rueck HELD -24.6 z=.1 sofort
+@rueck OPA -23.4 z=-.2 sofort
 @schuss auto15 sofort
-KURZ (prueft): Und wer fährt jetzt sein Auto?
+KURZ (neutral): Und wer fährt jetzt sein Auto?
 > Niemand.
 @warte .4
 KURZ (neutral): Ich überhole nie.

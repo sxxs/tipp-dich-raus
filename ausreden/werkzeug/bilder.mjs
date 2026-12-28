@@ -22,7 +22,7 @@ const BILDER = {
   'folge-12': { folge: 12, szene: 'kino', ab: /Und\? Geht sie gut aus/, sek: 1.2 },
   'folge-11': { folge: 11, szene: 'gerecht', ab: /Hier ist immer noch Rot/, sek: 1.2 },
   'folge-13': { folge: 13, szene: 'kommen', ab: /Ihnen fällt doch bestimmt/, sek: 1.2 },
-  'folge-15': { folge: 15, szene: 'schleifen', ab: /^@schuss guss15/, sek: 2.6, stell: ({ fig }) => { const b = fig['BRÄUTIGAM']; b.g.visible = true; b.sofort({ x: -2.4, y: .12, lookX: 1 }); b.g.position.set(-2.4, .12, 1.75); } /* in the middle of the arch */ },
+  'folge-15': { folge: 15, szene: 'schleifen', ab: /^@schuss guss15/, sek: 1.35 /* in the middle of the jump */ },
   'folge-14': { folge: 14, szene: 'schirme', ab: /Halt\. Zu hoch/, sek: 1.2 },
   verhoer: { sek: 5, kamera: [.15, 2.6, 11.2, .15, 2.4, 0] }
 };
