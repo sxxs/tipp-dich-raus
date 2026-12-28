@@ -46,7 +46,10 @@ export const ALLE = [
     wege: [['laster', 'Lehne lädt nur Stühle. Aber einladen kann er auch.'], ['schirme', 'Ein Stuhl hält den Regen ab. Es kommt nur darauf an, wie herum.']] },
   { nr: 15, wort: 'Hochzeit', datei: 'folge-15.txt', held: 'eiswagen', titel: 'Ja. Ende.', vorgabe: ['fluestern'], frage: 'Wo sind denn alle Vögel?', beruf: 'Bauleitung (sagt alles vor)', stempel: 'GILT', amt: 'BAUSTELLE AN DER AMPEL · AUSWEIS', lob: 'Er hat Ja gesagt. Du auch, aber das gilt nicht.',
     kurz: { vorsagen: 'Nachsprechen', gasse: 'Reihen', ohr: 'Flüstern', vorrat: 'Tafel', versprechen: 'Elf Uhr', ja: 'Ja', schleifen: 'Schleifen' },
-    wege: [['ohr', 'Ganz leise ins Ohr. Was dann laut wird, hört auch die Braut.'], ['vorrat', 'Groß auf die Tafel. Es hängt aber noch ein größeres Schild da.']] }
+    wege: [['ohr', 'Ganz leise ins Ohr. Was dann laut wird, hört auch die Braut.'], ['vorrat', 'Groß auf die Tafel. Es hängt aber noch ein größeres Schild da.']] },
+  { nr: 16, wort: 'Besuch', datei: 'folge-16.txt', held: 'eiswagen', titel: 'Alle Vögel sind schon da', vorgabe: ['stopfen'], frage: 'Wer hebt hier beide Hände?', beruf: 'Bauleitung (heute ganz leise)', stempel: 'NICHT WECKEN', amt: 'BAUSTELLE AN DER AMPEL · AUSWEIS', lob: 'Du hast alles geflüstert. Nur gefreut haben sie sich laut.', probt: true,
+    kurz: { landen: 'Landen', fremde: 'Dreißig', rede: 'Rede', stopfen: 'Stopfen', schnarchen: 'Chrr', tanz: 'Tanz', weiss: 'Weiß', schein: 'Fünf Uhr' },
+    wege: [['stopfen', 'In ein Glockenspiel passt mehr hinein, als man denkt. Es muss nur weich sein.'], ['schnarchen', 'Vier Schrauben, und jede quietscht. Einer hier schläft im Stehen.']] }
 ];
 /* ten episodes make an act; the programme shows one act at a time */
 export const aktVon = f => Math.ceil(f.nr / 10), aktName = a => a + '. Akt';

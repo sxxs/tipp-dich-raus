@@ -73,6 +73,7 @@
 #   Zeile mit | sofort             wie in 13
 #   Töne, neu: fluegel (viele, weich), pling (ein Tropfen auf einer Platte), tanz (acht Platten, vier Löcher), quietsch, schnarch, kurbel, gaehn
 #   Einstellungen: ampel11 wie bisher. Neu: abend16 (von der Seite, weit: Ampel, Lampions, Wiese, die Reihe der dunklen Autos mit Buckeln), funk16 (Kind und Gerät, nah, dahinter Platz für Kurz), weg16 (Fußweg aus dem Dunkel, vorn Kind und Opa, der Eiswagen mit den Vögeln liegt im Rücken des Bräutigams), auto16 (ganz hinten das Auto des Bräutigams, nur Buckel ohne Köpfe, dann im Licht der Helmlampe dreißig Vögel), ring16 (von vorn: alle Gesichter unter den Lampions), schuhe16 (zwei Schuhe unter einem Stuhl, tief und groß), tisch16 (Klapptisch und Glockenspiel), opa16 (Opa von vorn, nah, acht Platten im Arm, darüber ein tropfender Lampion), hammer16 (nur die Hämmerchen), tanz16 (von vorn, tief, die ganze Wiese, Beine und Lampions, das schönste Bild), hand16 (zwei Hände, die loslassen), himmel16 (nur Flügel), stuhl16 (Stuhl dreiundfünfzig), seite16 (die letzte Seite im Buch), nah16 (das Kind, rot beleuchtet), bank16 (Opa und das Kind auf dem Trittbrett vom Eiswagen), fenster16 (Haus und Fenster, unten klein das Kind und der schlafende Opa)
+#   Beim Bauen anders geworden: Manches Bild zeigt je nach Szene ein anderes, ohne dass es hier steht (anders in regie16.js): ring16 zeigt bei @leute sahne die acht Gesichter (gesichter16), tisch16 im Weg schnarchen auch den Chor dahinter (chor16), funk16 in weiss nur Kind und Opa vor hellerem Grund (weiss16), @leute schlange16 bringt die Schlange als eigenes Bild (schlange16). @toene verteilt enthält @lehne legt53, das Huhn auf dem Stuhl und den Blick von Kurz auf die Uhr. @toene fallen spielt den Tanz selbst, @schwarm auf die Flügel. Dass der Bräutigam den Kopf schüttelt, die Hände in fremde hochgehen und alle in tanz ihre Platte ansehen, hängt an den Sätzen (nachZeile16), nicht an Befehlen. In rede stehen die vier in einer Reihe, damit man die Schuhe vom ersten Bild an sieht
 #   Pausen: Zwischen zwei getippten Sätzen höchstens drei kurze gesprochene, nie viel mehr als zehn Sekunden.
 #   Für VORHER in pruefen.mjs: „Welche Torte?“ braucht „Da haben wir nur noch die Torte.“, „Zum Ablecken mussten die Töne raus.“ braucht „ablecken“, „Steht hier. „Wer schläft, wird nicht geweckt.““ braucht „Das schreibe ich auf.“, „Hier ist alles aufgeflogen!“ braucht „fliege ich auf“, „Das freut mich.“ braucht „Wer sich freut, hebt beide Hände.“
 
@@ -140,9 +141,9 @@ OPA (traurig): Abstellen geht nicht mehr. Und wenn man es wegträgt, klingelt es
 # Nah: das Kind mit dem Funkgerät, das Lämpchen ist nur ein Punkt. Es ist allein am Gerät, Opa steht gleich dahinter, Kurz ist noch weit hinten.
 > Drüben, habt ihr auch so viele Vögel?
 DRÜBEN (prueft): Ganz viele. Und wenn einer merkt, dass wir Kinder sind und keine Bauleitung, fliegen wir auch auf.
-# Während getippt wird, kommt Kurz von hinten heran.
-@rueck KURZ 1.7 z=.8
 > Ruhig bleiben, hier fliegt heute niemand auf.
+# Kaum gesagt, steht Kurz daneben. Erst jetzt, vorher stünde sie hinter der Sprechblase.
+@rueck KURZ 1.7 z=.8
 KURZ (streng): Das will ich hoffen. Bei so vielen Vögeln.
 # Aus dem Dunkel kommt auf dem Fußweg das Brautpaar zurück, zu Fuß, er in Socken, sie in Gummistiefeln und mit dem Rest der Hochzeitstorte. Er reißt beide Arme hoch und ruft es, so laut er kann. Überall kommen Köpfe hoch, die ersten Flügel zucken. Hinter seinem Rücken, er sieht es nicht.
 @auf BRÄUTIGAM 4.4 sofort z=1.2
@@ -171,7 +172,7 @@ BRÄUTIGAM (schreck): Auf meinem Hochzeitsauto schlafen dreißig Fremde ohne Kop
 # Kurz dreht den Kopf. Ihre Helmlampe wandert die Reihe entlang, von Dach zu Dach, bis zu seinem. Im Licht: lauter Vögel, dicht an dicht. Einer steckt den Kopf heraus, schaut und steckt ihn wieder weg. Der Bräutigam zählt mit dem Finger nach und atmet aus.
 @schuss auto16
 @kurz leuchtet16
-@warte .6
+@warte .2
 @braeutigam zaehlt
 BRÄUTIGAM (froh): Dreißig. Stimmt.
 # Alle atmen auf, und alle holen gleichzeitig zum Klatschen aus.
@@ -202,8 +203,8 @@ BRÄUTIGAM (froh): Grüße von der anderen Bauleitung! Die erkennt man auch nur 
 @leute prost
 @auf HELD -1.4 sofort z=1.2
 @auf OPA -2.6 sofort z=.9
-@auf BRÄUTIGAM .7 sofort z=1.1
-@auf BRAUT 2 sofort z=1
+@auf BRÄUTIGAM .85 sofort z=2.5
+@auf BRAUT 2.15 sofort z=2.1
 @auf KURZ 3.4 sofort z=.8
 @auf LEHNE -4 sofort z=.7
 @lehne stuhl53
@@ -372,14 +373,14 @@ LEHNE (streng): Und wer hat hier so geschnarcht?
 @fluester an
 @schwarm sitzt
 @leute ring
-@auf HELD -2 sofort z=1.4
+@auf HELD .5 sofort z=1.3
 @auf OPA -.8 sofort z=1
-@auf KURZ 3.3 sofort z=.8
-@auf LEHNE -3.6 sofort z=.8
+@auf KURZ 3.4 sofort z=.8
+@auf LEHNE 4.6 sofort z=1
 @lehne stuhl53
 @huhn wartet
-@auf BRÄUTIGAM 1 sofort z=1.2
-@auf BRAUT 2 sofort z=1.1
+@auf BRÄUTIGAM 2.1 sofort z=1.2
+@auf BRAUT 1.1 sofort z=1.1
 @opa toene
 @vertipper auge
 @funk held
@@ -404,7 +405,6 @@ OPA (schreck): Hinlegen geht nicht, es tropft. Und acht kann keiner halten!
 @lehne legt53
 @huhn stuhl
 @kurz uhr
-@warte .5
 @musik aus
 @schuss hammer16 sofort
 @glocken zehn
@@ -413,7 +413,7 @@ OPA (froh): Zehn Uhr. Es spielt. Man hört es nur nicht.
 @schuss ring16 sofort
 @braeutigam polka
 @braut walzer
-@warte .8
+@warte .4
 OPA (stutzt): Das sind aber zwei verschiedene Tänze.
 > Ohne Musik müssen Sie beide an dasselbe Lied denken.
 # Beide bleiben stehen und sehen sich an. Er zählt mit dem Kopf, sie nickt im selben Takt. Dann machen sie einen Schritt, und es ist derselbe. Am Rand wippt Lehnes Fuß.
@@ -426,11 +426,11 @@ LEHNE (prueft): Und wir? Was dürfen wir?
 @schuss tanz16
 @leute tanzen
 @haus schatten
-@warte 3
+@warte 2.4
 # Mitten hinein: Der Bräutigam bleibt stehen, der Kopf geht zurück, die Nase zuckt. Alle erstarren im Schritt, auf einem Bein. Die Braut hält ihm die Nase zu. Er wird rot, schluckt und nickt. Alle atmen aus, und der Tanz geht weiter. Die zwei tanzen nah am Kind vorbei, und beide schauen es an.
 @braeutigam niest
 @braut nase
-@warte 2
+@warte 1.5
 @braut strahlt
 BRÄUTIGAM (prueft): Und wann müssen wir aufhören?
 > Von mir aus nie. | ruhig
@@ -554,8 +554,8 @@ LEHNE (muede): Da kann man ja noch ausschlafen.
 KURZ (streng): Steht hier. „Wer schläft, wird nicht geweckt.“
 @fluester aus
 # Opa und das Kind sitzen auf dem Trittbrett vom Eiswagen. Opa legt dem Kind seine Jacke um.
-@rueck HELD -2.2 z=1.2 sofort
-@rueck OPA -3.1 z=1.1 sofort
+@rueck HELD -1.65 z=1.2 sofort
+@rueck OPA -3.6 z=1.2 sofort
 @schuss bank16 sofort
 OPA (froh): Du wolltest doch gar nicht los. Jetzt musst du ein ganzes Jahr nicht.
 > Es sollte doch nur später grün werden, nicht nie. | ruhig

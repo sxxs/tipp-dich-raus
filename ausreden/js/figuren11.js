@@ -13,7 +13,7 @@ const TINTE = '#4c0f1d';
 
 /* ---------- arms that find their place ---------- */
 /* shoulder x, y, length of the upper arm, all in the measures of the body. The hand of a figure arrives at x, y; right is the right of the picture */
-const ARME = { HELD: [.54, 1.2, .37], OPA: [.44, 2.36, .56], LEHNE: [.56, 3.72, .92], KURZ: [.52, 1.42, .4], 'BRÄUTIGAM': [.42, 2.0, .52] };
+const ARME = { HELD: [.54, 1.2, .37], OPA: [.44, 2.36, .56], LEHNE: [.56, 3.72, .92], KURZ: [.52, 1.42, .4], 'BRÄUTIGAM': [.42, 2.0, .52], BRAUT: [.4, 1.94, .5] };
 /* the elbow points outwards when the hand is low, and down when it is high; aussen 1 or -1 decides it by hand */
 export function greift(wer, seite, x, y, aussen) {
   const [sx, sy, len] = ARME[wer], s = seite === 'L' ? -1 : 1, l1 = len - .05, l2 = len + .12, dx = x - s * sx, dy = y - sy, d = klemme(Math.hypot(dx, dy), .2, l1 + l2 - .002);

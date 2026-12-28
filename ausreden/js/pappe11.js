@@ -16,6 +16,9 @@ export const ZEIT = {
   // episode 13: dark blue with small stars and no moon. Red comes from the lamp on the right; what else is lit: licht13 in nacht13.js
   nacht: { himmel: ['#1b2858', '#48609c'], wolke: '#33467c', fern: ['#34487c', '#2b3f6c', '#24385c'], gras: ['#2c5558', '#34625f', '#203f47'], weg: '#444c66', dx: 0, sterne: true, schatten: 'rgba(6,10,30,.34)',
     licht: { himmel: ['#c3ccff', '#6f74a8', 1.5], warm: ['#ffd9a0', 9, -.6, 2.4, 6.4], kalt: ['#ff6a50', 7, 3.6, 5, 2.4], spot: ['#d8dcff', 11], bg: '#060a18' } },
+  // episode 16: the same night, later: black violet, no stars, no moon. The light comes from paper lanterns, see licht16 in fest16.js
+  lampions: { himmel: ['#150c2e', '#3a2360'], wolke: '#2a1a4a', fern: ['#2f2158', '#261b4a', '#1f1740'], gras: ['#2a3d4e', '#35505a', '#1d2c3c'], weg: '#403d5e', dx: 0, schatten: 'rgba(8,4,24,.34)',
+    licht: { himmel: ['#d6c6ff', '#5d3f86', 1.4], warm: ['#ffc98a', 20, .8, 3.6, 4.4], kalt: ['#ff5a48', 3.4, 2.6, 5.6, 3.6], spot: ['#f0dcff', 12], bg: '#0a0518' } },
   // episode 14: rain, clouds like a lid, no shadows, the red lamp is the only strong colour. And after it: everything washed, short sharp shadows
   regen: { himmel: ['#8e9aa8', '#c5ccd0'], wolke: '#a9b2ba', fern: ['#a9b5b6', '#8fa39c', '#76927f'], gras: ['#4f8f52', '#5b9a59', '#3f7a48'], weg: '#8f949c', dx: 0, nass: true, schatten: 'rgba(28,48,56,.13)',
     licht: { himmel: ['#eef4f8', '#b6c4ba', 2.6], warm: ['#dfe8ee', 5, -3.6, 4.6, 4.2], kalt: ['#dce9f5', 7, 3.8, 5, 3.6], spot: ['#e6eef4', 17], bg: '#101a22' } },

@@ -59,7 +59,7 @@ export function sitztDa(k, i, x, y, denkt) {
 }
 
 export function nacht13(ort) {
-  if (ort.nacht13) return ort.nacht13; const g = ort.g, N = {}, Z = { kreis: false, eng: 0, denken: false, kreuze: 0, pfeile: [0, 0], luke: 'auf', bett: 'aus', blinkt: false, lampe: false, zettel: false, putzt: false, grillen: false, schuss: '' }; let nr = 0; const dunkel = ort.zeit === 'nacht', I = innen13(g); I.tag(dunkel);
+  if (ort.nacht13) return ort.nacht13; const g = ort.g, N = {}, Z = { kreis: false, eng: 0, denken: false, kreuze: 0, pfeile: [0, 0], luke: 'auf', bett: 'aus', blinkt: false, lampe: false, zettel: false, putzt: false, grillen: false, schuss: '' }; let nr = 0; const dunkel = ['nacht', 'lampions'].includes(ort.zeit), I = innen13(g); I.tag(dunkel);
 
   /* ---------- the circle ---------- */
   const vorher = new Set(); ort.g.traverse(m => vorher.add(m)); // what the street had before this evening, for `rest`

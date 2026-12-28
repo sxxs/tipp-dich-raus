@@ -18,6 +18,8 @@ const kante = q => { const i = Math.floor(q / .46), p = q / .46 - i, a = [.42, .
 const guss = (k, x, a, b, oben) => { const P = [[x(a), oben], [x(b), oben]]; for (let q = b; q >= a - .001; q -= .046) P.push([x(q), kante(q)]); k.cut(P, VANILLE, { jit: 0, edge: .03, shade: 0 }); };
 const lamelle = (k, x, y, w, h, n) => { for (let i = 0; i < n; i++) { const a = x + w * i / n, c = i % 2 ? '#fffaf0' : MINZ; k.kurve([[a, y + h], [a + w / n, y + h], [a + w / n + .02, y + .05], [a + w / n * .5, y - .06], [a - .02, y + .05]], c, { edge: .02, jit: .006 }); } };
 /* the cone from the roof; in episode 13 it stands in the grass and glows */
+/* the wedding dance as far as the glockenspiel still has it; 0: a hole */
+export const NOTEN = [1047, 0, 1319, 1568, 0, 1397, 0, 1175, 1047, 0, 0, 1319, 1568, 0, 1047, 0];
 export const waffelBild = k => { const p = k.cut([[-.44, .92], [.44, .92], [.06, .02], [-.06, .02]], '#e2a24e', { edge: .045 }); innen(k, p, () => { for (let i = -6; i < 8; i++) { k.line([[i * .16 - .5, 0], [i * .16 + .1, 1]], '#b97530', .03); k.line([[i * .16 + .5, 0], [i * .16 - .1, 1]], '#b97530', .03); } }); k.ell(.02, 1.55, .37, .36, '#9ed8b4', { n: 20 }); k.ell(-.27, 1.14, .38, .35, '#fff0b4', { n: 20 }); k.ell(.3, 1.12, .37, .34, '#f49ab6', { n: 20 }); k.kurve([[-.62, 1.0], [.64, 1.0], [.56, .8], [.36, .9], [.18, .74], [.02, .9], [-.16, .7], [-.34, .9], [-.56, .82]], '#f7c5d2', { edge: .02 }); for (const [a, b, c] of [[-.4, 1.3, '#fff'], [-.1, 1.72, '#fff'], [.42, 1.3, '#fff']]) k.dot(a, b, .05, c); k.cut([[.2, 1.6], [.34, 1.55], [.62, 1.94], [.5, 1.98]], '#d99a52', { edge: .025 }); };
 export function eiswagen(g) {
   const W = gruppe(g, -3.2, 0, -1.4), x = q => q + 3.2; reseed(1101);
@@ -46,8 +48,8 @@ export function eiswagen(g) {
   const b = gruppe(W, x(-5.42), 2.62, .05), P = []; put(b, card(1.05, 1.3, k => { rund(k, -.46, .04, .92, 1.16, .08, '#8a6a9c', { edge: .035 }); k.flat(-.38, .12, .76, .98, '#4b3a5c'); for (let i = 0; i < 8; i++) { const y = .18 + i * .115; k.dot(-.32, y + .03, .016, '#cbb9d8'); k.dot(.32, y + .03, .016, '#cbb9d8'); if (![1, 4, 5, 7].includes(i)) rund(k, -.3 + i * .012, y - .012, .6 - i * .024, .085, .02, '#f2c14e', { edge: .012 }); } }, { px: 220, cast: false })); const k1 = gruppe(b, .43, .1, .03); put(k1, card(.62, .2, k => { k.line([[.24, .1], [-.18, .1]], '#e9e4d6', .03); k.dot(-.2, .1, .062, '#f4efe0'); }, { px: 220, cast: false }), -.25, -.1, 0);
   const wanne = put(W, card(1.5, .95, k => { k.kurve([[-.55, .38], [-.45, .66], [-.15, .78], [.2, .76], [.5, .62], [.56, .38]], '#ffc2d2', { edge: .03 }); k.kurve([[-.3, .48], [-.1, .68], [.2, .62], [.1, .46]], '#ffdbe4', { edge: 0 }); k.kurve([[.56, .4], [.66, .34], [.64, .1], [.57, .16]], '#ffc2d2', { edge: .02 }); k.cut([[-.62, .44], [.62, .44], [.52, .04], [-.52, .04]], '#c9d3d8', { edge: .035 }); k.line([[-.56, .36], [.56, .36]], '#8f9ba2', .03); k.line([[-.4, .1], [-.44, .3]], '#fff', .04); }, { px: 170, cast: false }), x(-3.7), 2.02, .55);
 
-  let glocke = 'aus', takt = 0, wackel = 0, nr = 0; const NOTEN = [1047, 0, 1319, 1568, 0, 1397, 0, 1175, 1047, 0, 0, 1319, 1568, 0, 1047, 0]; // the holes are heard as a clack
-  const r = { g: W, waffel: e, horn: s, schild };
+  let glocke = 'aus', takt = 0, wackel = 0, nr = 0; // the holes in NOTEN are heard as a clack
+  const r = { g: W, waffel: e, horn: s, schild, glockenspiel: b };
   const LANG = [2.6, 3.1, 2.75, 3.25, 2.8, 3.2, 2.7, 3.3, 2.85, 3.2, 2.75, 3.25, 2.8, 3.1];
   /* an: it is switched on, a small green lamp and a crackle */
   r.lautsprecher = (an, zack) => { if (an && !lampe.visible && !zack) fx.lautan(); lampe.visible = !!an; };

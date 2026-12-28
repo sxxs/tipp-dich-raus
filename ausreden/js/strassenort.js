@@ -26,7 +26,7 @@ for (const n in SCHUSS_A) SCHUSS_A[n].name = n;
 
 const KACHEL = 12.5, KX = [-31.75, -19.25, -6.75, 5.75], VORN = 10.4, HINTEN = -3.4, TIEF = VORN - HINTEN; // four tiles from -38 to 12
 const huegel = (k, x, f, c, o) => { const P = [[x(-40), 0]]; for (let q = -40; q <= 16; q += .5) P.push([x(q), f(q)]); P.push([x(16), 0]); k.cut(P, c, { jit: 0, shade: 0, edge: .03, ...o }); };
-const MASTEN = [-34.2, -25.2, -16.2, -7.2, 1.85, 10.9], drahtY = x => { const i = MASTEN.findIndex((m, j) => x >= m && x < (MASTEN[j + 1] ?? 99)), a = MASTEN[i] ?? -43, b = MASTEN[i + 1] ?? 20, p = (x - a) / (b - a); return 6.5 - Math.sin(p * Math.PI) * .42; };
+export const MASTEN = [-34.2, -25.2, -16.2, -7.2, 1.85, 10.9]; export const drahtY = x => { const i = MASTEN.findIndex((m, j) => x >= m && x < (MASTEN[j + 1] ?? 99)), a = MASTEN[i] ?? -43, b = MASTEN[i + 1] ?? 20, p = (x - a) / (b - a); return 6.5 - Math.sin(p * Math.PI) * .42; };
 
 /* sky, hills, trees and wires of one tile. Everything is drawn in street coordinates, so the seams fit */
 function himmel(k, mitte, Z) {
