@@ -1,5 +1,5 @@
 """What both trailers need for cutting: times out of the recorded scenes, the sound track, the picture around them. Needs numpy and ffmpeg."""
-import json, os, subprocess
+import json, os, re, subprocess
 import numpy as np
 HIER = os.path.dirname(os.path.abspath(__file__)); AUS = HIER + '/aus'; MUSIK = HIER + '/../../musik/'; FPS, SR = 25, 48000
 TUER = 'lowpass=f=2100,lowpass=f=2900,aecho=0.8:0.45:35:0.22,'  # heard through a door
@@ -32,10 +32,13 @@ class Ton:
         for a, b in stimmen: g = np.minimum(g, 1 - .6 * np.clip(np.minimum((z - a + .2) / .2, (b + .35 - z) / .35), 0, 1))
         self.rein(x * g[:, None].astype(np.float32), t, laut)
     def rein(self, x, t, laut=1): i = int(t * SR); x = x[:len(self.a) - i]; self.a[i:i + len(x)] += x * laut
-    def stimme(self, name, t, tuer=False, pausen=()):  # pausen: [(second of the recording, seconds of silence put in there), …]
-        x = lade(f'{HIER}/stimmen/{name}.mp3', filter='silenceremove=start_periods=1:start_threshold=-42dB,' + (TUER if tuer else '') + 'loudnorm=I=-17:TP=-2:LRA=11').copy(); n = int(.012 * SR); T, von = [], 0
+    def stimme(self, name, t, tuer=False, pausen=(), dB=None):  # dB: a finished recording, is only turned up by so much; pausen: [(second of the recording, seconds of silence put in there), …]
+        x = lade(f'{HIER}/stimmen/{name}.mp3', filter='anull' if dB is not None else 'silenceremove=start_periods=1:start_threshold=-42dB,' + (TUER if tuer else '') + 'loudnorm=I=-17:TP=-2:LRA=11').copy(); n = int(.012 * SR); T, von = [], 0
         for a, still in pausen: i = int(a * SR); T += [x[von:i].copy(), np.zeros((int(still * SR), 2), np.float32)]; T[-2][-n:] *= np.linspace(1, 0, n, dtype=np.float32)[:, None]; von = i
-        T.append(x[von:]); self.rein(np.concatenate(T), t)
+        T.append(x[von:]); x = np.concatenate(T); self.rein(x, t, 1 if dB is None else 10 ** (dB / 20))
+    def zimmer(self, von, bis, aus=.5, laut=-57):  # the air of a quiet room, laut in dBFS: without it the pauses of a cleaned recording are holes
+        n = int((bis - von) * SR); f = np.fft.rfftfreq(n, 1 / SR)[:, None] + 1; w = np.fft.rfft(np.random.default_rng(8).normal(size=(n, 2)), axis=0) * f ** -.65 / (1 + (70 / f) ** 4) / (1 + (f / 5200) ** 2)
+        y = np.fft.irfft(w, n, axis=0); y *= 10 ** (laut / 20) / y.std(); z = np.arange(n) / SR; self.rein((y * np.clip(np.minimum(z / .3, (bis - von - z) / aus), 0, 1)[:, None]).astype(np.float32), von)
     def szene(self, name, ab, dauer, t, laut=1.5): self.rein(lade(clip(name), ab, dauer), t, laut)
     def taste(self, s, t, i=0):  # one key stroke, taken from a scene, never the same twice running
         T = [a for a, k in s.tasten()]; self.rein(lade(clip(s.name), T[2 + i * 3 % 13] - .01, .09, 'afade=t=out:st=0.06:d=0.03'), t, 1.7 + .25 * (i * 7 % 5 - 2) / 2)
@@ -51,6 +54,8 @@ class Ton:
 def ebene(zeit, name):  # zeit: [[seconds, what rahmen.html shows], …]
     json.dump(zeit, open(f'{AUS}/{name}.json', 'w'), ensure_ascii=False); subprocess.run(['node', HIER + '/ebene.cjs', f'{AUS}/{name}.json', f'{AUS}/{name}'], check=True); return ['-f', 'concat', '-safe', '0', '-i', f'{AUS}/{name}/liste.txt']
 
-def schneide(eingaben, bildfilter, ton, dauer, ziel):  # the filter has to end in [v], the sound is the input number `ton`
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', *eingaben, '-filter_complex', bildfilter + f';[{ton}:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[t]', '-map', '[v]', '-map', '[t]', '-t', str(dauer), '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-maxrate', '6M', '-bufsize', '12M', '-tune', 'grain', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', f'{AUS}/{ziel}'], check=True)
+def schneide(eingaben, bildfilter, ton, dauer, ziel, fest=None):  # the filter has to end in [v], the sound is the input number `ton`; fest: file of this sound, gets one fixed gain and a limiter for single peaks instead of loudnorm, which keeps on turning the volume and changes voices
+    laut = 'loudnorm=I=-16:TP=-1.5:LRA=11'
+    if fest: m = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', fest, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr)[-1]); laut = f'volume={-16.5 - m:.2f}dB,aresample=192000,alimiter=limit=.83:attack=4:release=50:level=0'
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', *eingaben, '-filter_complex', bildfilter + f';[{ton}:a]{laut},aresample=48000[t]', '-map', '[v]', '-map', '[t]', '-t', str(dauer), '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-maxrate', '6M', '-bufsize', '12M', '-tune', 'grain', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', f'{AUS}/{ziel}'], check=True)
     print(ziel, f'{dauer:.1f} s')
