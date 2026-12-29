@@ -1,42 +1,76 @@
 /* The scenes of the trailers as short scripts, written like folgen/*.txt. Their sentences are spoken by the recordings of the game, so they have to stay word for word.
    tempo: ms per key, atem: pause before the first key, lesen: pause before an answer is chosen, wahl: beginning of the answer to take, max: longest duration in seconds,
+   abSatz: filming begins when this sentence is to be typed, stock and falsch: see aufnehmen.cjs,
    leise: without the music of the game (then the cut lays its own under it), merk: what the player did before */
+const fs = require('fs'), GROSS = { dpr: 1.5, leise: true, pegel: { fx: .55 }, css: '.blase { font-size: 2.75vw !important; max-width: 40vw !important; } #hinweis { font-size: 2vw !important; } .streifen.lang { font-size: 3.05vw !important; }' }; // letters that can still be read on a phone
+const UEBEN = { tempo: 66, atem: 320, pegel: { fx: .55, stimme: 0 }, css: GROSS.css + ' .blase { visibility: hidden; } #tippen { bottom: 21vh !important; } #tasten { bottom: 38vh !important; } #hinweis { bottom: 34vh !important; }' }; // the narrator speaks and has his subtitles below
+const aus = (folge, id) => ({ folge, skript: '== ' + id + fs.readFileSync(`${__dirname}/../../folgen/folge-${folge}.txt`, 'utf8').split(`\n== ${id}`)[1].split('\n== ')[0] + '\n' }); // a scene of an episode, word for word
 module.exports = {
-  // parents: the coat and the guard
-  mantel: { folge: 1, max: 28, leise: true, tempo: 90, atem: 280, lesen: 900, wahl: ['Niemandem'], merk: ['mantel'], skript: `== mantel x
+  // parents: the coat and the guard. dpr 1.5: the stage fills a picture of 1920 x 1080
+  mantel: { ...GROSS, folge: 1, max: 40, tempo: 62, atem: 200, merk: ['mantel'], skript: `== mantel x
 @ort garderobe
 @kostuem mantel umgezogen
 @auf HELD 2.15 sofort
 @schuss zwei sofort
 @licht 1.9 2.1 .3 .75
 @vorhang auf
-@warte 4.6
+@warte .5
+@film sprich eltern-grund .25
+@schuss held
+@licht -.6 2.5 .24 .9
+@film sprich eltern-museum -1.4
+@film blick -1 0
+@licht 2.15 2.3 .3 1
+@warte 1.75
+@film sprich eltern-schriftlich .4
+@film blick 0 0
+@schuss zwei
 @auf BRÖMMEL -2.7
 @licht 0 2.1 .42 1
 BRÖMMEL (prueft): Hallo? Ist hier jemand?
-> Nein. Hier hängen nur Mäntel. | luege
+> Nein. Hier hängen nur Mäntel. | luege ohne
+@warte .4
 BRÖMMEL (glaubt): Dann ist ja gut.
-@warte .5
+@warte .2
 BRÖMMEL (prueft): Und wem gehören Sie?
-? Dem Kaiser. Er friert so leicht. | luege
-  BRÖMMEL (glaubt): Kein Wunder. Von dem gibt es ja nur den Kopf.
-? Niemandem. Ich bin ein freier Mantel. | frech luege
-  BRÖMMEL (traurig): Beneidenswert. Ich bin fest angestellt.
+> Niemandem. Ich bin ein freier Mantel. | luege ohne
+@schuss npc
+@warte .6
+BRÖMMEL (traurig): Beneidenswert. Ich bin fest angestellt.
 @stille
 @warte 9
 ` },
-  // parents: alone among the coats
-  wach: { folge: 1, max: 12, tempo: 115, atem: 400, merk: ['mantel'], skript: `== wach x
+  // parents: alone among the coats, the mother is at the door
+  wach: { ...GROSS, folge: 1, max: 16, tempo: 84, atem: 200, nach: 2, merk: ['mantel'], skript: `== wach x
 @ort garderobe
 @kostuem mantel umgezogen
 @auf HELD 2.15 sofort
 @schuss held sofort
-@licht 1.9 2.1 .2 .5
+@licht 1.9 2.1 .3 .8
 @vorhang auf
-@warte 2
-> Nein. Hier hängen nur Mäntel. | ohne
+@warte 1
+@film sprich eltern-immernoch -.3
+@film blick -1.1 .1
 @warte .8
+@film blick .5 -.5
+@warte .5
+@film blick 0 0
+> Nein. Hier hängen nur Mäntel. | ohne
+@film blick -1.1 .1
+@warte .9
+@film sprich eltern-gut .5
+@film blick 0 0
+@warte 2.5
 ` },
+  // parents: what is typed. Real scenes of the episodes, filmed from the moment the sentence appears
+  satz: { ...GROSS, ...UEBEN, ...aus(1, 'keller'), abSatz: 'Dafür bin ich nicht', max: 4 },
+  funk: { ...GROSS, ...UEBEN, ...aus(13, 'freigabe'), abSatz: 'Drüben, bitte kommen!', max: 3.6 },
+  buerste: { ...GROSS, ...UEBEN, ...aus(3, 'depot'), abSatz: 'Dinozahnbürstenhalter', max: 4 },
+  wurst: { ...GROSS, ...UEBEN, ...aus(5, 'diktat'), abSatz: 'Er frisst nichts mehr', max: 6, stock: [['Er frisst', 50, 1500]] },
+  // parents: looks for a big K until the game shows the key
+  gruppe: { ...GROSS, ...UEBEN, ...aus(7, 'foto'), abSatz: 'Die Großen', max: 11, tempo: 80, stock: [['Die Großen', 38, 3100]] },
+  // parents: does not find the r
+  patzer: { ...GROSS, ...UEBEN, ...aus(1, 'keller'), abSatz: 'Das war ich nicht.', max: 5, falsch: [['Das war', 6, 'ete']] },
   // children: the narrator gives the child away and has to talk himself out. One take, ends after the title
   petzt: { folge: 1, max: 75, tempo: 88, atem: 220, leise: true, skript: `== petzt x
 @ort saal
@@ -194,8 +228,6 @@ BRÖMMEL (froh): Na also.
 BRÖMMEL (streng): Halt! Wer ist da?
 @warte 1.5
 ` },
-  // parents: a hard word gives evidence, see js/gericht.js
-  gericht: { verhoer: 'wort', max: 11, tempo: 62, atem: 150, leise: true, abText: 'Waren Sie am', profil: { worte: { vielleicht: '01000' } } },
   // parents: the exhibition about the player
-  endgegner: { ausstellung: 'Jahr', max: 3.5, leise: true, abText: 'Dein Endgegner', profil: { tage: { [new Date(Date.now() - 864e5).toISOString().slice(0, 10)]: { z: 1400, f: 62, n: 1300, ms: 330000, s: 40, e: 1, b: { r: 60, e: 200, n: 120, i: 90, s: 70, t: 70, a: 60 }, bf: { r: 17, t: 3 }, v: {}, w: {} } } } }
+  endgegner: { ...GROSS, zufall: 3, css: '.tafel2 { font-size: 1.42em; } .tafel2 .wissen, .tafel2 small { display: none !important; } .exponat { margin-top: -12vh !important; }', ausstellung: 'Jahr', max: 6, abText: 'Dein Endgegner', profil: { tage: { [new Date(Date.now() - 864e5).toISOString().slice(0, 10)]: { z: 1400, f: 62, n: 1300, ms: 330000, s: 40, e: 1, b: { r: 60, e: 200, n: 120, i: 90, s: 70, t: 70, a: 60 }, bf: { r: 17, t: 3 }, v: {}, w: {} } } } }
 };

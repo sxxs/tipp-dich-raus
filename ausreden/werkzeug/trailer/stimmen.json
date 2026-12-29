@@ -1,39 +1,11 @@
 {
- "eltern-lernen": [
-  "ERKLÄRER",
-  "Kinder sollen tippen lernen. Für die Schule."
- ],
- "eltern-spass": [
-  "ERKLÄRER",
-  "Normale Tipptrainer machen so viel Spaß wie Hausaufgaben."
- ],
- "eltern-pflicht": [
-  "ERKLÄRER",
-  "Nur sind Hausaufgaben Pflicht."
- ],
- "eltern-wunder": [
-  "ERKLÄRER",
-  "Kein Wunder, dass viele Kinder nicht lange dranbleiben."
- ],
- "eltern-museum": [
-  "ERKLÄRER",
-  "Hier muss sich ein Kind nachts aus dem Museum herausreden."
- ],
  "eltern-schriftlich": [
   "ERKLÄRER",
   "Schriftlich."
  ],
- "eltern-haken": [
-  "ERKLÄRER",
-  "Das Spiel merkt sich, welche Tasten noch haken. Im Verhör kommen sie wieder."
- ],
  "eltern-statistik": [
   "ERKLÄRER",
   "Und die Statistik nimmt es persönlich."
- ],
- "eltern-karte": [
-  "ERKLÄRER",
-  "Tipp dich raus. Kostenlos. Und keine Hausaufgabe."
  ],
  "eltern-schon": [
   "MUTTER",
@@ -123,8 +95,52 @@
   "BRÖMMEL",
   "Na also."
  ],
- "eltern-finger": [
+ "eltern-informatik": [
   "ERKLÄRER",
-  "Schnell und sicher tippen geht auch ohne Zehnfingersystem."
+  "Ich unterrichte Informatik. Viele meiner Studierenden tippen erstaunlich langsam."
+ ],
+ "eltern-buchstaben": [
+  "ERKLÄRER",
+  "Das Spiel merkt sich, welche Buchstaben oft danebengehen."
+ ],
+ "eltern-adresse": [
+  "ERKLÄRER",
+  "Tipp dich raus, Punkt D E. Kostet nichts. Und ist keine Hausaufgabe."
+ ],
+ "eltern-kopf": [
+  "ERKLÄRER",
+  "Der Satz ist längst im Kopf. Auf dem Bildschirm noch lange nicht."
+ ],
+ "eltern-uebung": [
+  "ERKLÄRER",
+  "Flüssig tippen lernt man durch Übung."
+ ],
+ "eltern-lust": [
+  "ERKLÄRER",
+  "Meine Kinder hatten darauf so viel Lust wie auf Hausaufgaben."
+ ],
+ "eltern-grund": [
+  "ERKLÄRER",
+  "Also habe ich ihnen einen anderen Grund zum Tippen gegeben."
+ ],
+ "eltern-museum": [
+  "ERKLÄRER",
+  "Sie müssen sich nachts aus einem Museum herausreden."
+ ],
+ "eltern-saetze": [
+  "ERKLÄRER",
+  "Geübt werden ganze Sätze. Mit Großbuchstaben, Umlauten und Satzzeichen."
+ ],
+ "eltern-tempo": [
+  "ERKLÄRER",
+  "Jeder in seinem Tempo. Wer eine Taste sucht, bekommt einen Hinweis."
+ ],
+ "eltern-zehn": [
+  "ERKLÄRER",
+  "Zehn Finger?"
+ ],
+ "eltern-verwaltung": [
+  "ERKLÄRER",
+  "Die Museumsverwaltung schreibt keine Mindestanzahl vor."
  ]
 }

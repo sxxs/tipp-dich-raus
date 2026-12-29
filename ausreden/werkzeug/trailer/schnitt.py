@@ -34,7 +34,11 @@ class Ton:
     def rein(self, x, t, laut=1): i = int(t * SR); x = x[:len(self.a) - i]; self.a[i:i + len(x)] += x * laut
     def stimme(self, name, t, tuer=False): self.rein(lade(f'{HIER}/stimmen/{name}.mp3', filter='silenceremove=start_periods=1:start_threshold=-42dB,' + (TUER if tuer else '') + 'loudnorm=I=-17:TP=-2:LRA=11'), t)
     def szene(self, name, ab, dauer, t, laut=1.5): self.rein(lade(clip(name), ab, dauer), t, laut)
-    def taste(self, s, t): self.rein(lade(clip(s.name), s.tasten()[2][0] - .01, .13), t, 2)  # one key stroke, taken from a scene
+    def taste(self, s, t, i=0):  # one key stroke, taken from a scene, never the same twice running
+        T = [a for a, k in s.tasten()]; self.rein(lade(clip(s.name), T[2 + i * 3 % 13] - .01, .09, 'afade=t=out:st=0.06:d=0.03'), t, 1.7 + .25 * (i * 7 % 5 - 2) / 2)
+    def stempel(self, t):  # a heavy office stamp: the blow, the table below it, the paper
+        z = np.arange(int(.5 * SR)) / SR; r = np.random.default_rng(5).normal(size=len(z)); y = .9 * np.sin(2 * np.pi * (62 * z + 90 * (1 - np.exp(-z * 40)) / 40)) * np.exp(-z * 17) + .5 * np.convolve(r, np.ones(9) / 9, 'same') * np.exp(-z * 60) + .22 * np.sin(2 * np.pi * 410 * z) * np.exp(-z * 45)
+        self.rein(raum(np.stack([y, y], 1).astype(np.float32), .5, .1), t, .75)
     def schreib(self, datei): self.a.tofile(datei); return ['-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', datei]
 
 def ebene(zeit, name):  # zeit: [[seconds, what rahmen.html shows], …]
