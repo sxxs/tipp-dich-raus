@@ -1,0 +1,44 @@
+"""The narrator's film music: a parody that is played dead seriously. Every piece is cut off in the film, never faded.
+  python musik.py      renders musik/*.mp3. Needs mido, numpy, fluidsynth and the free sound library MuseScore General
+100 beats per minute, D minor. Pieces: auftakt (three blows under the first sentence), jubel (four blows 0.4 s apart), braam (one that breaks off), wirbel, titel"""
+import os, subprocess, tempfile, mido
+HIER = os.path.dirname(os.path.abspath(__file__)); SF = '/usr/share/sounds/sf3/MuseScore_General_Full.sf3'
+SF = SF if os.path.exists(SF) else '/usr/share/sounds/sf3/MuseScore_General.sf3'
+PROG = dict(streicher=48, tremolo=44, celli=42, baesse=43, chor=52, chor2=53, posaune=57, tuba=58, horn=60, blech=61, trompete=56, pauke=47, taiko=116, glocken=14); PAN = dict(streicher=44, tremolo=50, celli=76, baesse=84, chor=64, chor2=64, posaune=78, tuba=84, horn=46, blech=64, trompete=58, pauke=64, taiko=64, glocken=40)
+
+class Stueck:
+    def __init__(s): s.n = {}
+    def ton(s, wer, t, d, hoehen, v=100): s.n.setdefault(wer, []).extend((t, d, h, v) for h in ([hoehen] if isinstance(hoehen, int) else hoehen))
+    def schwell(s, wer, t0, t1, a, b): s.n.setdefault(wer + '~', []).append((t0, t1, a, b))
+    def schlag(s, t, akkord=(38, 45, 50, 53, 57), v=120, d=1.1):  # everybody at once
+        s.ton('posaune', t, d, [akkord[0], akkord[1], akkord[2]], v); s.ton('tuba', t, d, akkord[0] - 12, v); s.ton('horn', t, d, akkord[2:], v - 8); s.ton('blech', t, d * .8, akkord[1:], v - 6)
+        s.ton('taiko', t, .6, [38, 45], 127); s.ton('taiko', t + .02, .6, 33, 120); s.ton('pauke', t, .8, akkord[0], 122); s.ton('trommeln', t, .8, [35, 36, 41], 124); s.ton('trommeln', t, 1.5, 49, 88)
+    def schreib(s, name, laenge, laut=-15):
+        m = mido.MidiFile(ticks_per_beat=1000); frei = iter(c for c in range(16) if c != 9); T = lambda t: int(t * 2000)
+        for wer in [w for w in s.n if w[-1] != '~']:
+            ch = 9 if wer == 'trommeln' else next(frei); e = [(0, 0, mido.Message('program_change', channel=ch, program=48 if ch == 9 else PROG[wer])), (0, 1, mido.Message('control_change', channel=ch, control=7, value=112)), (0, 1, mido.Message('control_change', channel=ch, control=10, value=PAN.get(wer, 64))), (0, 1, mido.Message('control_change', channel=ch, control=91, value=70))]
+            for t, d, h, v in s.n[wer]: e += [(T(t), 3, mido.Message('note_on', channel=ch, note=h, velocity=max(1, min(127, v)))), (T(t + d), 2, mido.Message('note_off', channel=ch, note=h))]
+            for t0, t1, a, b in s.n.get(wer + '~', []): e += [(T(t0 + (t1 - t0) * i / 40), 1, mido.Message('control_change', channel=ch, control=11, value=int(a + (b - a) * i / 40))) for i in range(41)]
+            spur = mido.MidiTrack(); m.tracks.append(spur); vor = 0
+            for t, _, x in sorted(e, key=lambda q: q[:2]): spur.append(x.copy(time=t - vor)); vor = t
+        with tempfile.TemporaryDirectory() as d:
+            m.save(d + '/x.mid'); subprocess.run(['fluidsynth', '-ni', '-q', '-g', '.5', '-r', '48000', '-o', 'synth.reverb.room-size=.75', '-o', 'synth.reverb.level=.5', '-F', d + '/x.wav', SF, d + '/x.mid'], check=True, capture_output=True)
+            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-t', str(laenge), '-i', d + '/x.wav', '-af', f'highpass=f=32,equalizer=f=70:t=q:w=1:g=4,acompressor=threshold=-20dB:ratio=3:attack=8:release=160:makeup=4,loudnorm=I={laut}:TP=-1.5:LRA=9', '-ar', '48000', '-b:a', '160k', f'{HIER}/musik/{name}.mp3'], check=True)
+
+def treiben(s, t0, t1, grund=38, v=84):  # eighth notes of the low strings
+    t, i = t0, 0
+    while t < t1: s.ton('celli', t, .13, grund + (12 if i % 8 == 3 else 13 if i % 8 == 6 else 0), v + (22 if i % 4 == 0 else 0)); s.ton('baesse', t, .13, grund - 12, v + (14 if i % 4 == 0 else -6)); t += .15; i += 1
+
+s = Stueck(); s.schlag(0); s.schlag(1.0, (34, 41, 50, 53, 58)); s.schlag(1.55, (31, 38, 50, 55, 58), 127, 2.4)
+treiben(s, .1, 5); s.ton('chor', .05, 1, [62, 65, 69], 92); s.ton('chor', 1, .6, [62, 65, 70], 100); s.ton('chor', 1.55, 3, [62, 67, 70, 74], 112); s.schwell('chor', 0, 3, 70, 127); s.ton('tremolo', .05, 4.5, [62, 69, 74], 84); s.schwell('tremolo', 0, 3, 60, 127); s.schreib('auftakt', 5)
+s = Stueck()
+for i, a in enumerate([(38, 45, 50, 53, 57), (34, 41, 50, 53, 58), (36, 43, 52, 55, 60)]): s.schlag(i * .4, a, 122, .34)
+s.schlag(1.2, (38, 45, 54, 57, 62), 127, 3); s.ton('chor', 1.2, 3, [62, 66, 69, 74, 78], 124); s.ton('trompete', 1.2, 3, [69, 74], 108); s.ton('trommeln', 1.2, 2, 57, 110); s.ton('tremolo', 0, 4.2, [62, 69, 74], 96); treiben(s, 1.2, 4.5, 38, 100); s.schreib('jubel', 4.5)
+s = Stueck(); s.ton('posaune', 0, .62, [26, 38], 118); s.ton('tuba', 0, .62, 26, 124); s.ton('horn', .05, .5, 45, 90); s.schwell('posaune', 0, .55, 60, 127); s.schreib('braam', 1.2, -18)
+s = Stueck(); s.schlag(0, v=112, d=.2); s.schreib('pauke', 1.4, -18)
+s = Stueck()
+for i in range(150): s.ton('pauke', i * .055, .06, 38 if i % 2 else 45, 48 + i // 3); s.ton('trommeln', i * .055 + .02, .05, 38, 26 + i // 3)
+s.ton('tremolo', 0, 8, [57, 61, 64], 74); s.schwell('tremolo', 0, 7, 30, 127); s.ton('chor', 2.5, 6, [57, 61], 74); s.schreib('wirbel', 8, -21)
+s = Stueck(); s.schlag(0, (38, 45, 54, 57, 62), 127, 1.2); s.schlag(1.2, (43, 50, 55, 59, 62), 116, .55); s.schlag(1.8, (45, 52, 57, 61, 64), 120, .55); s.schlag(2.4, (38, 45, 54, 57, 62), 127, 3); treiben(s, .15, 6, 38, 98)
+for t, d, h in (0, .55, 74), (.6, .28, 74), (.9, .28, 76), (1.2, .55, 78), (1.8, .55, 76), (2.4, 3, 81): s.ton('trompete', t, d, [h, h - 5 if h != 81 else 74], 116); s.ton('chor', t, d, [h, h - 12], 118); s.ton('glocken', t, d, h - 12, 84)
+s.ton('trommeln', 0, 2, 57, 118); s.ton('trommeln', 2.4, 2, 57, 118); s.schreib('titel', 6, -14)

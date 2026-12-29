@@ -2,7 +2,7 @@
 import json, os, subprocess
 import numpy as np
 HIER = os.path.dirname(os.path.abspath(__file__)); AUS = HIER + '/aus'; MUSIK = HIER + '/../../musik/'; FPS, SR = 25, 48000
-TUER = 'lowpass=f=1300,lowpass=f=1800,aecho=0.8:0.5:35:0.25,'  # heard through a door
+TUER = 'lowpass=f=2100,lowpass=f=2900,aecho=0.8:0.45:35:0.22,'  # heard through a door
 
 def clip(n): return f'{AUS}/szenen/{n}.mkv'
 def bild(t): return round(t * FPS) / FPS  # to the nearest frame
@@ -10,7 +10,8 @@ def bild(t): return round(t * FPS) / FPS  # to the nearest frame
 class Szene:
     def __init__(self, name): self.name = name; self.log = json.load(open(f'{AUS}/szenen/{name}/log.json'))
     def tasten(self): return [(x[0], x[2]) for x in self.log if x[1] == 'T']
-    def blase(self, text): return next(x[0] for x in self.log if x[1] != 'T' and text in x[1])  # when this bubble began
+    def marken(self, was=''): return [(x[0], x[2]) for x in self.log if x[1] == 'F' and x[2].startswith(was)]  # every @film
+    def blase(self, text): return next(x[0] for x in self.log if x[1] not in ('T', 'F') and text in x[1])  # when this bubble began
     def stumm(self, ab): return next(x[0] for x in self.log if x[1] == '' and x[0] > ab)  # when the bubble was gone again
 
 def lade(datei, ab=0, dauer=None, filter='anull'):
@@ -22,7 +23,7 @@ class Ton:
     def __init__(self, dauer): self.a = np.zeros((int(dauer * SR), 2), np.float32)
     def rein(self, x, t, laut=1): i = int(t * SR); x = x[:len(self.a) - i]; self.a[i:i + len(x)] += x * laut
     def stimme(self, name, t, tuer=False): self.rein(lade(f'{HIER}/stimmen/{name}.mp3', filter='silenceremove=start_periods=1:start_threshold=-42dB,' + (TUER if tuer else '') + 'loudnorm=I=-17:TP=-2:LRA=11'), t)
-    def szene(self, name, ab, dauer, t): self.rein(lade(clip(name), ab, dauer), t, 1.5)
+    def szene(self, name, ab, dauer, t, laut=1.5): self.rein(lade(clip(name), ab, dauer), t, laut)
     def taste(self, s, t): self.rein(lade(clip(s.name), s.tasten()[2][0] - .01, .13), t, 2)  # one key stroke, taken from a scene
     def schreib(self, datei): self.a.tofile(datei); return ['-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', datei]
 

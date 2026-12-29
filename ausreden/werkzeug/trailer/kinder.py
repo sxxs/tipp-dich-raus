@@ -1,17 +1,16 @@
-"""Trailer for children: a question in the first picture, three jokes, an open end. The game fills the picture."""
+"""Trailer for children: a film narrator with a big orchestra gives the child away and has to talk himself out of it. The scene `petzt` is one take, the music is laid under its marks (@film in szenen.cjs)."""
 from schnitt import *
-N, Z, S = Szene('niemand'), Szene('nase'), Szene('statue'); KARTE = 5.2; GROSS = '1280:720'
-teile = [(s.name, bild(a), bild(b)) for s, a, b in [(N, N.blase('Halt!') - .04, N.blase('Ach so') + 3.4), (Z, Z.blase('Und was') - .12, Z.blase('Süß') + 3.95), (S, S.blase('Entschuldigung') - .48, S.blase('Und wer sind') + 2.3)]]
-ab = [0]
-for _, a, b in teile: ab.append(ab[-1] + b - a)
-karte = ab[3]; ENDE = karte + KARTE; tuer = ab[2]
-E = {'ende': 'Kostenlos im Browser. Du brauchst eine Tastatur.'}
-bilder = ebene([[.2, E], [2, {**E, 'u': 'Heute Nacht war niemand da.'}], [3, {**E, 'u': 'Er war sehr nett.'}]], 'kinder')
-ton = Ton(ENDE)
-for (n, a, b), t in zip(teile, ab): ton.szene(n, a, b - a, t)
-ton.szene('statue', 0, 1.6, tuer - .25)  # the sound of the door, a moment before one sees it
-musik = N.tasten()[8][0] - teile[0][1] - .35  # begins after "Niemand? Und wer hat das gesagt?" and breaks off when the statue comes
-ton.rein(lade(MUSIK + 'schleicher-ruhig.mp3', 0, tuer - musik, f'afade=t=in:d=0.1,afade=t=out:st={tuer - musik - .06}:d=0.06'), musik, .42)
-ton.stimme('kinder-niemand', karte + .3); ton.stimme('kinder-nett', karte + 2.35); ton.taste(N, karte + 4)
-schneide([x for n, a, b in teile for x in ('-ss', str(a), '-t', str(b - a), '-i', clip(n))] + bilder + ton.schreib(AUS + '/kinder.f32'),
-  ''.join(f'[{i}:v]fps={FPS},setpts=PTS-STARTPTS,scale={GROSS},format=yuv420p,setsar=1[v{i}];' for i in range(3)) + f'[3:v]scale={GROSS}:flags=lanczos,fps={FPS},tpad=stop_mode=clone:stop_duration=9,trim=duration={KARTE},format=yuv420p,setsar=1[v3];[v0][v1][v2][v3]concat=n=4:v=1[v]', 4, ENDE, 'tipp-dich-raus-kinder.mp4')
+P, H = Szene('petzt'), Szene('halt'); m = lambda was, n=0: P.marken(was)[n][0]
+AB = max(0, m('marke anfang') - .02); H_AB = H.marken('marke anfang')[0][0]; z = lambda t: t - AB  # time of the scene -> time of the film
+SCHNITT = bild(z(m('marke titel')) + 3.4); ENDE = bild(SCHNITT + H.blase('Halt!') - H_AB + 4.2)
+ton = Ton(ENDE); ton.szene('petzt', AB, SCHNITT, 0); ton.szene('halt', H_AB, ENDE - SCHNITT, SCHNITT)
+HALL = 'aecho=0.8:0.35:60|110:0.3|0.18,'; GROSSHALL = 'aecho=0.8:0.7:120|260|430:0.5|0.35|0.22,'
+def sagt(name, t, hall=HALL, laut=1.15): ton.rein(lade(f'{HIER}/stimmen/{name}.mp3', filter='silenceremove=start_periods=1:start_threshold=-42dB,equalizer=f=110:t=q:w=1:g=4,' + hall + 'apad=pad_dur=1.2,loudnorm=I=-16:TP=-1.5:LRA=11'), t, laut)
+def musik(name, t, bis=9, laut=.5): ton.rein(lade(f'{HIER}/musik/{name}.mp3', 0, bis, f'afade=t=out:st={bis - .03}:d=0.03'), t, laut)
+sagt('kinder-niemandweiss', .3); musik('auftakt', 0, z(m('marke schnitt1')))
+for t, x in P.marken('sprich'): n = x.split()[1]; sagt(n, z(t), GROSSHALL if n == 'kinder-niemand' else HALL, .8 if n in ('kinder-oh', 'kinder-schnell', 'kinder-keinkind', 'kinder-raus') else 1.15)
+sagt('kinder-geglaubt', z(m('marke jubel')) + .1); musik('jubel', z(m('marke jubel')), m('marke schnitt2') - m('marke jubel'), .55)
+musik('pauke', z(m('marke pauke')), laut=.4); musik('braam', z(m('marke braam')), laut=.5); musik('wirbel', z(m('marke wirbel')), m('marke titel') - m('marke wirbel'), .5)
+musik('titel', z(m('marke titel')), SCHNITT - z(m('marke titel')), .62)  # everything stops at the last cut
+schneide(['-ss', str(AB), '-t', str(SCHNITT), '-i', clip('petzt'), '-ss', str(H_AB), '-t', str(ENDE - SCHNITT), '-i', clip('halt'), *ton.schreib(AUS + '/kinder.f32')],
+  ''.join(f'[{i}:v]fps={FPS},setpts=PTS-STARTPTS,scale=1280:720,format=yuv420p,setsar=1[v{i}];' for i in (0, 1)) + '[v0][v1]concat=n=2:v=1[v]', 2, ENDE, 'tipp-dich-raus-kinder.mp4')

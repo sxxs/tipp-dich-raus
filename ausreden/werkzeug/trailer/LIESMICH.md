@@ -1,6 +1,6 @@
 # Trailer
 
-Zwei Filme aus dem laufenden Spiel: `eltern` (Problem, was nicht half, Lösung) und `kinder` (Frage im ersten Bild, drei Witze, offenes Ende).
+Zwei Filme aus dem laufenden Spiel: `eltern` (Tipptrainer sind wie Hausaufgaben, dann das Spiel im Fenster) und `kinder` (ein Kinosprecher verrät das Kind und muss sich herausreden).
 
 ```
 NODE_PATH=$(npm root -g) node ausreden/werkzeug/trailer/bauen.mjs            # beide
@@ -11,13 +11,15 @@ Die fertigen Filme liegen danach in `aus/` (nicht im Repository). Gefilmt werden
 
 | Was ändern? | Wo? |
 |---|---|
-| Dialoge, Einstellungen, Tipptempo, gewählte Antwort | `szenen.cjs` (Sprache wie in `folgen/*.txt`; nur Sätze, die im Spiel schon vertont sind) |
+| Dialoge, Einstellungen, Tipptempo, gewählte Antwort | `szenen.cjs` (Sprache wie in `folgen/*.txt`, dazu `@film …`; Sätze, die das Spiel oder `stimmen.json` kennt) |
 | Reihenfolge, Zeiten, Untertitel, Zettel, Musik | `eltern.py`, `kinder.py` |
 | Fenster, Tastatur, Zettel, Schlusskarte | `rahmen.html` |
-| Neuer Sprechersatz | `sprechen.py`, dann die beste Aufnahme als mp3 nach `stimmen/` |
+| Goldene Buchstaben, Tastatur und Titel im Kinderfilm | `kino.js` |
+| Neuer oder anderer gesprochener Satz | `stimmen.json`, dann `sprechen.py` (fünf Aufnahmen je Satz, die beste mit `nimm` übernehmen) |
+| Kinomusik | `musik.py`, schreibt `musik/*.mp3` |
 
 Schnittzeiten, die von den Szenen abhängen, liest `schnitt.py` aus dem Protokoll der Aufnahme. Tippt der Held schneller, wandern Zettel, Musik und Schnitte mit. Fest sind nur die ersten Sekunden des Elternfilms.
 
-`aufnehmen.cjs` filmt Bild für Bild mit einer künstlichen Uhr (`uhr.js`) und festem Zufall. Auf einem langsamen Rechner dauert es länger, das Ergebnis bleibt gleich. Die Aufnahme ist 1280 × 720. `node aufnehmen.cjs nase 1.5` nimmt in 1920 × 1080 auf; für den Kinderfilm in dieser Größe muss auch `GROSS` in `kinder.py` geändert werden.
+`aufnehmen.cjs` filmt Bild für Bild mit einer künstlichen Uhr (`uhr.js`) und festem Zufall. Auf einem langsamen Rechner dauert es länger, das Ergebnis bleibt gleich. Die Aufnahme ist 1280 × 720. Für einen schnellen Entwurf: `FPS=4 node aufnehmen.cjs petzt`.
 
-Vor dem Veröffentlichen einmal mit Ton und einmal stumm ansehen. Die Zettel „Nebenbei geübt“ nennen nur, was in den beiden Sätzen steckt, und versprechen keinen Lernerfolg.
+Vor dem Veröffentlichen einmal mit Ton und einmal stumm ansehen. Die Zettel im Elternfilm nennen nur, was das Spiel wirklich tut (`js/verhoer.js`, `js/fakten.js`, `js/gericht.js`), und versprechen keinen Lernerfolg. BRÖMMELs neue Sätze in der Tonhöhe seiner Sätze im Spiel aussuchen, sonst klingt er wie zwei Leute.
