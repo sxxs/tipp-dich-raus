@@ -23,7 +23,10 @@ Schnittzeiten, die von den Szenen abhängen, liest `schnitt.py` aus dem Protokol
 
 ## Eigene Stimme im Elternfilm
 
-Text, Dauer und Sprechweise: `AUFNAHME.md`. Die fertig bearbeitete Aufnahme liegt am Stück in `stimmen/erzaehler.flac`, `erzaehler.py` schneidet daraus `stimmen/eltern-*.mp3`. Am Klang ändert der Film nichts: kein Filter, kein Kompressor, kein Hall, nur eine feste Verstärkung (`LAUTER` in `eltern.py`). Ein Versuch mit EQ, Kompressor, kurzem Hall und `loudnorm` über der Mischung klang blechern. `schon`, `immernoch` und `gut` sind die Mutter, sie bleiben. Für eine neue Aufnahme:
+Text, Dauer und Sprechweise: `AUFNAHME.md`. Die fertig bearbeitete Aufnahme liegt am Stück in `stimmen/erzaehler.flac`, `erzaehler.py` schneidet daraus `stimmen/eltern-*.mp3`. Am Klang ändert der Film nichts: kein Filter, kein Kompressor, kein Hall, nur eine feste Verstärkung (`LAUTER` in `eltern.py`). Ein Versuch mit EQ, Kompressor, kurzem Hall und `loudnorm` über der Mischung klang blechern. `schon`, `immernoch` und `gut` sind die Mutter, sie bleiben.
+
+Die Aufnahme ist absichtlich nicht im Repository, weil es öffentlich ist. Hier liegen unter `stimmen/eltern-*.mp3` noch die künstlichen Stimmen der früheren Fassung. Der Film lässt sich mit ihnen bauen, aber die Zeiten in `eltern.py` gehören zur echten Aufnahme; passend zu den künstlichen Stimmen sind sie im Stand `84012a2`.
+Für eine neue Aufnahme:
 
 - `ZEITEN` in `erzaehler.py`: Anfang und Ende jeder Passage in Sekunden. Danach `python3 erzaehler.py`, dann `bauen.mjs eltern`.
 - `KUENSTLICH = True` zeigt im ersten Bild den Hinweis auf eine künstliche Stimme.
