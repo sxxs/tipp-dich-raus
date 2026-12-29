@@ -70,7 +70,7 @@ const SHIFT = { '!': '1', '?': 'ß', ':': '.', ';': ',', '"': '2', "'": '#', '('
 const AFFE = MAC ? ['⌥ Option', 'L'] : ['AltGr', 'Q'], KLAMMERAFFE = `<b>${AFFE[0]}</b>${MAC ? '' : ' (rechts neben der Leertaste)'} gedrückt halten und dazu <b>${AFFE[1]}</b> tippen`,
   RATLOS = `Klappt nicht? Such das <b>@</b> auf deiner Tastatur und halte dazu <b>⇧</b> oder <b>${AFFE[0]}</b> gedrückt`; // on keyboards that are not German it sits somewhere else
 let tastenAn = '', seite = () => ''; // where the paper keyboard hangs: links, rechts, mitte or the usual place. An episode may decide it
-export const tastenSeite = f => { seite = f; };
+export const tastenSeite = f => { const vorher = seite; seite = f; return vorher; };
 function tasten(ch, los) { // los: AltGr is still held down and has to be released first
   const t = $('#tasten'); if (!ch) { t.classList.remove('da'); tastenAn = ''; return; } if (tastenAn === ch + (los ? '-' : '')) return; tastenAn = ch + (los ? '-' : '');
   const affe = ch === '@', klein = affe ? AFFE[1].toLowerCase() : SHIFT[ch] ?? ch.toLowerCase(), gross = ch in SHIFT || ch !== ch.toLowerCase(), an = k => (k === klein ? ' class="an"' : '');

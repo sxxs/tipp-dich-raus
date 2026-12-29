@@ -3,12 +3,14 @@ import * as B from './buehne.js';
 import * as R from './regie.js';
 import { fx } from './ton.js';
 import { spiele, fluss, musikAkt } from './musik.js';
-import { tippe, waehle, finde, hinweis, urteil, status } from './tippen.js';
+import { tippe, tastenSeite, waehle, finde, hinweis, urteil, status } from './tippen.js';
 import { schwach, trainiert } from './fakten.js';
 import { profil, schwaeche, sichern } from './speicher.js';
 import { paint, F } from './papier.js';
 import { START, saetzeVon, WO, WEIL, WO3, WEIL3, WO4, WEIL4, WEIL5, FRECH, punkt, THEMEN, JA, NEIN, fuerWen, ORT, koeder } from './texte.js';
 import { TAETER, danach, satz, WER, REPARATUR, AUSSAGE, OFFEN, druck, abzug, rang } from './faelle.js';
+import { RICHTERIN, WOERTER, AUFRUF, WIEDER, FREI, VERTAGT, naechstes, heil, verletzt, vorladung, freispruch, gerichtSaetze } from './gericht.js';
+import { wortfigur } from './wort.js';
 import { warte } from './uhr.js';
 import { ladeSaetze } from './stimme.js';
 import { regieKostuem } from './kostuem.js';
@@ -45,13 +47,14 @@ function widerspruch(titel, wert, gesagt) {
   const b = R.el('div', 'biss'), zettel = (cls, n, t) => { const z = R.el('div', 'zettel ' + cls), p = R.el('div', 'p'), s = R.el('small'), v = R.el('span'); s.textContent = n; v.textContent = t; p.append(s, v); z.append(p); return z; };
   b.append(zettel('', 'In der Akte · ' + titel, wert), zettel('', 'Gerade getippt', gesagt), R.el('div', 'beisst', 'BEISST SICH')); document.querySelector('#tippen').replaceChildren(b);
 }
+const WOERTER_FRAGEN = new Set(WOERTER.flatMap(([, ...S]) => S.map(s => s[0]))); // only those of the word that is being heard are loaded
 const fuell = (t, o) => punkt(t.replace(/\{(.)\}/g, (_, k) => o[k]));
 /* an explanation that is shown once in the life of a player, otherwise `sonst` */
 const einmal = (was, text, sonst = '') => { const G = profil().gelernt; if (G.includes(was)) return sonst; G.push(was); sichern(); return text; };
 
-/* ab: the case to begin with (rehearsal stage) */
+/* ab: the case to begin with (rehearsal stage), 'wort': a word in court first */
 export async function spieleVerhoer({ ab = 1 } = {}) {
-  B.heldIst(); const stand = document.querySelector('#stand'), H = B.fig.HELD, p = profil(); let zeuge = TAETER.find(t => t.id === p.verhoer), wer = zeuge ? danach(zeuge.wer) : 'BRÖMMEL', punkte = 0, bisher = p.best, halbe = 6, runde = 0, nr = ab, erste = true, taeter = null, hilfe = false, bestaetigt = false;
+  B.heldIst(); const stand = document.querySelector('#stand'), H = B.fig.HELD, p = profil(); let zeuge = TAETER.find(t => t.id === p.verhoer), wer = zeuge ? danach(zeuge.wer) : 'BRÖMMEL', punkte = 0, bisher = p.best, halbe = 6, runde = 0, nr = ab === 'wort' ? 1 : ab, worte = [], freie = [], erste = true, taeter = null, hilfe = false, bestaetigt = false;
   const stell = () => { if (wer === 'BRÖMMEL') B.fig[wer].setz({ armR: .25, foreR: .3 }); }; B.fig['BRÖMMEL'].lampe.visible = false;
   B.setzOrt('verhoer'); regieKostuem('wache'); H.nase.visible = false; H.haelt = false; H.setz({ armR: .12, foreR: -.12 }); B.auf(wer, -2.75, { sofort: 1, z: .7 }); B.auf('HELD', 2.15, { sofort: 1 }); B.schuss('zwei', true); B.licht(.2, 2.1, .42, 1); musikAkt(1); spiele('verhoer', true); stell();
   const zahl = R.el('div', 'zahl', '0'), nb = [0, 1, 2].map(nasenBild), A = akte(); stand.replaceChildren(...nb, zahl, A.k); ladeSaetze(saetzeVon(wer)); await R.vorhang(true);
@@ -98,6 +101,20 @@ export async function spieleVerhoer({ ab = 1 } = {}) {
     for (const x of folge) { await TEIL[x](); if (aus()) return; }
     await sag('streng', satz('alles', wer)); a = await antwort([fuell(AUSSAGE, { n: t.n, o: wo, w: weil })], { wert: 2 }); if (aus()) return; if (a.ok) await sag('glaubt', satz('akte', wer), { weiter: true }); zeuge = t;
   };
-  for (; ;) { await fall(); if (aus()) break; nr++; const neu = danach(wer); B.ab(wer); fx.wusch(0); A.neu(); B.auf(neu, -2.75); fx.wusch(1); wer = neu; ladeSaetze(saetzeVon(wer)); await warte(.7); stell(); }
-  const rekord = punkte > bisher; status.pruefung = null; hinweis(''); sichern(); R.stille(); document.querySelector('#tippen').replaceChildren(); stand.replaceChildren(); B.fig['BRÖMMEL'].lampe.visible = true; B.fig['BRÖMMEL'].setz({ armR: 1.15, foreR: .42 }); spiele('schleich'); if (rekord) { fx.tusch(); B.konfetti(110); await warte(1.2); } await R.vorhang(false); return { punkte, rekord, rang: rang(punkte), taeter: taeter?.n };
+  /* After every case a word gives evidence (gericht.js). No suspicion and no noses here: it is the breather between two cases. An acquittal shortens a long nose */
+  const vorGericht = async bisher => {
+    const z = naechstes(p, schwach(), trainiert, worte); if (!z) return false; const [wort, ...S] = z, war = p.gericht[wort] ?? 0; worte.push(wort); A.neu(); ladeSaetze(gerichtSaetze().filter(s => !WOERTER_FRAGEN.has(s.text) || S.some(q => q[0] === s.text)));
+    if (bisher !== RICHTERIN) { B.ab(bisher); fx.wusch(0); B.auf(RICHTERIN, -2.75); } H.setz({ x: 3.8 }); B.licht(.4, 2.1, .62, 1); const seite = tastenSeite(() => 'links'); const W = wortfigur(wort, 1.45); fx.wusch(1); await warte(.7);
+    const b = R.el('div', 'biss ladung'), k = R.el('div', 'zettel'), i = R.el('div', 'p'), t1 = R.el('small'), t2 = R.el('span'); t1.textContent = 'Vorladung'; t2.textContent = vorladung(wort, verletzt(p, wort)); i.append(t1, t2); k.append(i); b.append(k); document.querySelector('#tippen').replaceChildren(b); fx.papier(.6);
+    await R.sag(RICHTERIN, 'streng', war ? WIEDER : eins(AUFRUF), { weiter: true }); let gut = 0;
+    for (const [frage, text] of S) {
+      document.querySelector('#tippen').replaceChildren(); await R.sag(RICHTERIN, 'prueft', frage); B.st.sus = 0; const f = einmal('gericht', 'Wörter haben keine Finger. Leih ihm deine!', `Das Pflaster geht ab, wenn du „${wort}“ ohne Vertipper schreibst.`);
+      const x = await tippe(text, { leise: true, still: true, fuss: f, beiBuchstabe: () => W.redet() }); W.zu(); hinweis(''); if (heil(text, wort, x.getippt)) { gut++; W.pflasterAb(); zaehle(1); fx.klatsch(); urteil('Unverletzt', 62, 36); } else { W.aua(); urteil('Aua', 62, 36); } await warte(.35);
+    }
+    if (gut === S.length) { p.gericht[wort] = freispruch(war); freie.push(wort); sichern(); fx.stempel(); W.freut(); const lang = halbe % 2 && nb.find(n => n.classList.contains('lang')); if (lang) { halbe++; lang.classList.remove('lang'); } urteil(lang ? 'Freispruch! Nase wieder kurz' : 'Freispruch!', 62, 36); await R.sag(RICHTERIN, 'glaubt', eins(FREI), { weiter: true }); } else { W.aua(true); await R.sag(RICHTERIN, 'streng', eins(VERTAGT), { weiter: true }); }
+    tastenSeite(seite); fx.wusch(1); W.geht(); H.setz({ x: 2.15 }); B.licht(.2, 2.1, .42, 1); return true;
+  };
+  if (ab === 'wort') { await vorGericht(wer); B.ab(RICHTERIN); B.auf(wer, -2.75); await warte(.7); stell(); }
+  for (; ;) { await fall(); if (aus()) break; nr++; const neu = danach(wer); if (await vorGericht(wer)) wer = RICHTERIN; if (wer === neu) { A.neu(); ladeSaetze(saetzeVon(wer)); await warte(.5); continue; } B.ab(wer); fx.wusch(0); A.neu(); B.auf(neu, -2.75); fx.wusch(1); wer = neu; ladeSaetze(saetzeVon(wer)); await warte(.7); stell(); }
+  const rekord = punkte > bisher; status.pruefung = null; hinweis(''); sichern(); R.stille(); document.querySelector('#tippen').replaceChildren(); stand.replaceChildren(); B.fig['BRÖMMEL'].lampe.visible = true; B.fig['BRÖMMEL'].setz({ armR: 1.15, foreR: .42 }); spiele('schleich'); if (rekord) { fx.tusch(); B.konfetti(110); await warte(1.2); } await R.vorhang(false); return { punkte, rekord, rang: rang(punkte), taeter: taeter?.n, freie };
 }

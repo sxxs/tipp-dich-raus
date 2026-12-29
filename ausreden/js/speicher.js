@@ -7,7 +7,7 @@ export function schreiben(key, text) { let ok = true; try { localStorage.setItem
 /* whether progress is really being kept (the last write worked) */
 export const kannSpeichern = () => geht;
 
-const neu = () => ({ iv: [], griffe: {}, wahl: [], fertig: 0, best: 0, zeichen: 0, erst: null, gesehen: [], tage: {}, lauf: {}, zuletzt: null, gelernt: [], tuch: {}, worte: {} }); // worte: { word that was mistyped once: its latest five tries, 1 = without a typo }, gelernt: explanations of the interrogation that have been shown, tuch: see sammlung.js
+const neu = () => ({ iv: [], griffe: {}, wahl: [], fertig: 0, best: 0, zeichen: 0, erst: null, gesehen: [], tage: {}, lauf: {}, zuletzt: null, gelernt: [], tuch: {}, worte: {}, gericht: {} }); // gericht: words that have been acquitted, see gericht.js, worte: { word that was mistyped once: its latest five tries, 1 = without a typo }, gelernt: explanations of the interrogation that have been shown, tuch: see sammlung.js
 const objekt = x => !!x && typeof x === 'object' && !Array.isArray(x);
 /* One bookmark per episode: lauf[nr] = { szene, zeile, merk, quer }, zuletzt: the episode played last. Saves up to 0.10 had a single one in the profile itself. Harmless when repeated */
 function umziehen(p) {

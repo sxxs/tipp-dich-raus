@@ -22,7 +22,7 @@ import { menue, HEIM, ort, imSpiel, brett, zettel, foto as still, heim, spielpla
 import { GATTUNG, SPRUCH } from './titel.js';
 import { teilKnopf } from './teilen.js';
 
-const VERSION = '0.27.0', $ = s => document.querySelector(s), T = document.querySelector('#tippen');
+const VERSION = '0.28.0', $ = s => document.querySelector(s), T = document.querySelector('#tippen');
 let szenen; // scenes per episode number
 const folgeNr = n => FOLGEN.find(f => f.nr === n) ?? FOLGEN[0];
 function karte(kopf, titel, stempel, zeilen, text) {
@@ -67,7 +67,7 @@ async function abend(modus, ab, f) {
 }
 async function verhoer(ab = 1) {
   ort('spiel'); neueSitzung(); imVerhoer = true; const e = await spieleVerhoer({ ab }); imVerhoer = false; const b = Rueck.befund(); await portrait();
-  return ausweis(karte('MUSEUM FÜR FAST ALLES · VERHÖRPROTOKOLL', `${e.punkte} ${e.punkte === 1 ? 'Ausrede' : 'Ausreden'}`, e.rekord ? 'REKORD' : '', [['Name', name()], ['Dienstgrad', e.rang], ['Bestleistung', profil().best], ...(e.taeter ? [['Schuld war', e.taeter]] : [])], [b?.[1], Rueck.griffSatz()].filter(Boolean).join(' ')), ['Nochmal', 'Hauptmenü']);
+  return ausweis(karte('MUSEUM FÜR FAST ALLES · VERHÖRPROTOKOLL', `${e.punkte} ${e.punkte === 1 ? 'Ausrede' : 'Ausreden'}`, e.rekord ? 'REKORD' : '', [['Name', name()], ['Dienstgrad', e.rang], ['Bestleistung', profil().best], ...(e.taeter ? [['Schuld war', e.taeter]] : []), ...(e.freie.length ? [['Freigesprochen', e.freie.join(', ')]] : [])], [b?.[1], Rueck.griffSatz()].filter(Boolean).join(' ')), ['Nochmal', 'Hauptmenü']);
 }
 
 async function hauptmenue() {

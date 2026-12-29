@@ -1,4 +1,5 @@
 // Sentence material of the interrogation and all lines outside the script.
+import { gerichtSaetze } from './gericht.js';
 import { fallSaetze } from './faelle.js';
 export const WO = ['im Schrank', 'bei meiner Oma', 'auf dem Dach', 'unter dem Bett', 'in der Badewanne', 'in einem Karton', 'beim Zahnarzt', 'im Aquarium', 'auf einem Kamel', 'in einer sehr langen Schlange', 'nicht da'];
 export const WEIL = ['mein Hamster das so will', 'ich sonst nicht schlafen kann', 'heute Dienstag ist', 'das in meiner Familie so ist', 'der Arzt das gesagt hat', 'ich eine Wette verloren habe', 'es im Internet stand', 'mir keiner gesagt hat, dass das nicht geht', 'der Mond so komisch schaut', 'ich ein Künstler bin'];
@@ -68,7 +69,7 @@ export const WEITER = 'Schon wieder die. Wo waren wir?';
 /* Episode 11 and the others on the street: the hen speaks into the radio instead of a duck flying past, and sweat has other reasons */
 export const HUHN = { frage: 'Sagst du etwas?', tippt: 'Moment, das Huhn ist dran!', antwort: 'Dann warten wir so lange.' }, HUHNSAETZE = [HUHN.frage, HUHN.antwort].map(text => ({ wer: 'OPA', text }));
 export const SCHWITZ11 = ['Du schwitzt. Langsamer kommst du hier genauso weit.', 'Jetzt nur nicht hetzen. Es ist sowieso Rot.', 'Ganz ruhig. Das Huhn schwitzt auch nicht.', 'Das ist kein Schweiß. Das ist Zitroneneis.'];
-export const extraSaetze = () => [...['BRÖMMEL', 'SCHACHT', 'KOWALKE'].flatMap(saetzeVon), ...Object.entries(MOMENT).map(([wer, text]) => ({ wer, text })), ...Object.keys(MOMENT).map(wer => ({ wer, text: WEITER })), { wer: 'BRÖMMEL', text: '{NAME}. Ein guter Name für eine Statue.' }, ...HUHNSAETZE];
+export const extraSaetze = () => [...gerichtSaetze(), ...['BRÖMMEL', 'SCHACHT', 'KOWALKE'].flatMap(saetzeVon), ...Object.entries(MOMENT).map(([wer, text]) => ({ wer, text })), ...Object.keys(MOMENT).map(wer => ({ wer, text: WEITER })), { wer: 'BRÖMMEL', text: '{NAME}. Ein guter Name für eine Statue.' }, ...HUHNSAETZE];
 /* The stamp after a typed line. The first list belongs to lines marked `luege` in the script, where the hero really tells a lie; everything else gets a remark about the typing */
 export const NOTEN = { luege: [['Eiskalt gelogen', 'Oscarreif', 'Glaubwürdig', 'Gelogen wie gedruckt'], ['Fast wahr', 'Geht durch', 'Klingt amtlich']], sonst: [['Ohne Wackler', 'Sitzt', 'Blitzsauber', 'Kein Radiergummi nötig'], ['Kann man lesen', 'Fast ohne Wackler', 'Ordentlich genug']], knapp: ['Schwitzig, aber gut', 'Knapp', 'Naja. Aber charmant'] };
 export function note(r, luege, zufall = Math.random) { const n = r.fehler + r.pausen, L = n > 2 ? NOTEN.knapp : NOTEN[luege ? 'luege' : 'sonst'][n ? 1 : 0]; return L[zufall() * L.length | 0]; }

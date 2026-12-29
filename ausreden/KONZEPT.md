@@ -164,6 +164,14 @@ Bis 0.13 war im Verhör immer die kurze Antwort die sichere. Man konnte es spiel
 
 **Wiederholung mit Wendung.** Etwas aus einer früheren Folge darf wiederkommen, wenn es im neuen Zusammenhang etwas anderes bedeutet. Wer es wiedererkennt, lacht mehr. Wer es nicht kennt, versteht die Stelle trotzdem. Nicht gemeint ist derselbe Witz mit derselben Pointe.
 
+### Wörter vor Gericht (0.28.0)
+
+- Nach jedem Fall sagt ein schwieriges Wort aus, dreimal, und der Spieler leiht ihm die Finger. Ein Pflaster geht ab, wenn das Wort selbst ohne Vertipper dasteht. Fehler im übrigen Satz zählen nicht, sonst übt man alles und nichts.
+- Das Spiel wählt das Wort, mit dem der Spieler zuletzt die meiste Mühe hatte. Wer freigesprochen ist, kommt nach 3, 7 und 21 Tagen wieder: Verteiltes Üben hält länger als drei Wiederholungen am selben Abend.
+- Jedes Wort benimmt sich so, wie es klingt („Eigentlich ist das nicht meiner.“). Der Witz steht im dritten Satz.
+- Keine Uhr und keine Nasen. Das Gericht ist die Pause zwischen zwei Fällen.
+- Beim Zusehen achten auf: Versteht ein Kind, dass nur das Wort zählt? Und hält das Gericht den Schwung des Verhörs auf? Es macht einen Lauf um etwa ein Fünftel länger.
+
 ## Entschieden: Lizenz, Texte nach außen, Geld
 
 - Ab 0.22.0: Drehbücher, Stimmen, Musik und Bilder unter CC BY-NC 4.0, das Programm unter PolyForm Noncommercial 1.0.0. Bis 0.21.0 galt MIT.

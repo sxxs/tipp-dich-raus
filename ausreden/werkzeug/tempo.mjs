@@ -42,7 +42,7 @@ export function spiel(s, bis = 60) { // returns { faelle: finished cases, punkte
       if (was === 'weil') tipp(eins(THEMEN[2].a).replace('{w}', w), 1, D); else if (was === 'taeter') { const p = t.pruef, i = k[p.von]; pruef(p.a, i, 1 - i, D, p.flick); }
       else if (was === 'ort') { const art = eins(['wer', 'mit']), q = eins(koeder(o, art, L)); pruef([ORT[o][art], ORT[q][art]], 0, 1, D, eins(REPARATUR.wo)); } else pruef([WER[0].replace('{n}', t.n), WER[1].replace('{n}', x.n)].sort(() => r() - .5), +(r() < .5), 0, D, REPARATUR.wer[0]);
       if (tot()) break;
-    } if (tot()) break; tipp(AUSSAGE.replace('{n}', t.n).replace('{o}', o).replace('{w}', w), 2, D); if (tot()) break; zeuge = t; wer++; E.faelle++;
+    } if (tot()) break; tipp(AUSSAGE.replace('{n}', t.n).replace('{o}', o).replace('{w}', w), 2, D); if (tot()) break; zeuge = t; wer++; E.faelle++; /* a word in court: three sentences without the clock, a point for each clean word, an acquittal shortens a long nose */ let gut = 0; for (let i = 0; i < 3; i++) { const x = satz(s, 'Vielleicht war ich dort, vielleicht auch nicht.', 1, false); E.ms += x.ms + 3800; if (r() < (1 - s.fehler) ** 12) gut++; } E.punkte += gut; if (gut === 3 && halbe % 2) halbe++;
   } return E;
 }
 if (process.argv[1]?.endsWith('tempo.mjs')) {

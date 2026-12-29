@@ -2,6 +2,7 @@
 import { profil } from './speicher.js';
 import { daten, summe, tempo, zahl, gr, REIHEN, VERSATZ } from './rueckblick.js';
 import { el } from './regie.js';
+import { WOERTER } from './gericht.js';
 
 const WENIG = 15; // a letter pressed less often than this gets no percentage
 /* share hit at the first try. b counts a letter once it stands there, bf its first miss: so bf / b */
@@ -38,5 +39,5 @@ export function blatt(art, D = fakten(art)) {
   const tb = el('div', 'tb'); REIHEN.slice(1).forEach((r, i) => { const R = el('div'); R.style.setProperty('--x', VERSATZ[i + 1] - .5); for (const c of i === 0 ? r + 'ß' : r) { const x = D.B[c], q = el('div', 'tt ' + stufe(x.q)); q.append(t('b', '', gr(c)), t('span', '', x.q === null ? '' : prozent(x.q))); q.title = x.n ? `${gr(c)}: ${zahl(x.n)}-mal getippt, ${zahl(x.f)}-mal zuerst daneben` : `${gr(c)}: noch nie getippt`; if (c === 'ß') q.classList.add('sz'); /* sits above, between P and Ü */ R.append(q); } tb.append(R); });
   const leg = el('p', 'leg'); for (const [, c, n] of STUFEN) leg.append(el('i', c), t('span', '', n)); leg.append(el('i', 'q0'), t('span', '', 'noch zu selten')); const links = el('div'); links.append(block('Buchstaben: auf Anhieb getroffen, in Prozent', tb, leg)); if (D.paare.length) { const u = el('p', 'paare'); for (const x of D.paare) u.append(t('span', '', `${gr(x.ist)} statt ${gr(x.soll)}, ${x.n}-mal`)); links.append(block('Oft verwechselt', u)); }
   const L = el('ul'); for (const x of D.worte) { const li = el('li'), r = el('span', 'punkte'); [...x.zuletzt].forEach(c => r.append(el('i', c === '1' ? 'gut' : 'schlecht'))); if (x.zuletzt) { r.setAttribute('role', 'img'); r.setAttribute('aria-label', `zuletzt ${[...x.zuletzt].filter(c => c === '1').length} von ${x.zuletzt.length} richtig`); } li.append(t('b', '', x.w), t('span', '', `${x.n}-mal vertippt`), r); L.append(li); }
-  const rechts = block('Schwierige Wörter', ...(D.worte.length ? [L, t('p', 'leg', 'Punkte: die letzten Versuche. Gefüllt heißt fehlerfrei.')] : [t('p', '', 'Keins. Du hast dich in keinem Wort vertippt.')])), m = el('div', 'zwei'); m.append(links, rechts); p.append(m); return k;
+  const rechts = block('Schwierige Wörter', ...(D.worte.length ? [L, t('p', 'leg', 'Punkte: die letzten Versuche. Gefüllt heißt fehlerfrei.')] : [t('p', '', 'Keins. Du hast dich in keinem Wort vertippt.')])), m = el('div', 'zwei'), frei = WOERTER.filter(([w]) => profil().gericht?.[w]); if (frei.length) { const u = el('p', 'paare frei'); for (const [w] of frei) u.append(t('span', '', w)); links.append(block(`Vor Gericht freigesprochen: ${frei.length} von ${WOERTER.length}`, u)); } m.append(links, rechts); p.append(m); return k;
 }
