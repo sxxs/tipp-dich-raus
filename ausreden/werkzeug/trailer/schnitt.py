@@ -21,6 +21,10 @@ def lade(datei, ab=0, dauer=None, filter='anull'):
     if r.returncode: raise SystemExit(r.stderr.decode())
     return np.frombuffer(r.stdout, np.float32).reshape(-1, 2)
 
+def raum(x, nach=.9, nass=.12, davor=.02):  # a real room instead of an echo: thousands of reflections that die away, left and right different, the deep and the sharp ones sooner
+    n = int(SR * nach * 1.3); z = np.random.default_rng(3).normal(size=(n, 2)); f = np.fft.rfft(z, axis=0); h = np.fft.rfftfreq(n, 1 / SR)[:, None]; z = np.fft.irfft(f / (1 + (h / 3800) ** 2) * (h > 220), n, axis=0) * np.exp(-6.9 * np.arange(n) / SR / nach)[:, None]; z /= np.sqrt((z ** 2).sum(0))
+    v = int(davor * SR); m = len(x) + n + v; N = 1 << m.bit_length(); y = np.fft.irfft(np.fft.rfft(x, N, axis=0) * np.fft.rfft(z, N, axis=0), N, axis=0)[:m - v]; aus = np.zeros((m, 2), np.float32); aus[:len(x)] += x; aus[v:] += (y * nass * 3).astype(np.float32); return aus
+
 class Ton:
     def __init__(self, dauer): self.a = np.zeros((int(dauer * SR), 2), np.float32)
     def drunter(self, x, t, laut, stimmen):  # music that steps back while somebody speaks; stimmen: [(from, to), …] in the film
