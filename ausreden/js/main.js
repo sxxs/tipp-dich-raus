@@ -1,24 +1,24 @@
 import * as B from './buehne.js';
 import * as R from './regie.js';
 import { fx, ac, bus, starte, stumm, istStumm, pegel, PEGEL } from './ton.js';
-import { spiele, vorbereiten, STUECKE, waehleStueck, welche } from './musik.js';
+import { spiele, vorbereiten, STUECKE, waehleStueck, welche, musikAkt, welcherAkt } from './musik.js';
 import { pause, pausiert, warte } from './uhr.js';
 import { aufUeberspringen, hinweis, status } from './tippen.js';
 import { profil, name, namen, hatName, kannSpeichern, neueSitzung, abgleich } from './speicher.js';
-import { lies, spieleFolge, anzahlAntworten, laufend, aufraeumen } from './folge.js';
+import { lies, spieleFolge, anzahlAntworten, laufend, aufraeumen, weiterBei } from './folge.js';
 import { bildnis11 } from './regie11.js';
 import { spieleVerhoer, rang } from './verhoer.js';
 import { regieKostuem } from './kostuem.js';
 import * as Rueck from './rueckblick.js';
 import { probe } from './probe.js';
-import { FOLGEN } from './folgen.js';
+import { FOLGEN, aktVon } from './folgen.js';
 import { ausstellung, automat, nachspiel } from './ausstellung.js';
 import { sammlung, neue, meldung } from './sammlung.js';
 import { menue, HEIM, ort, imSpiel, brett, zettel, foto as still, heim, spielplan, namensseite, einrichten } from './heim.js';
 import { GATTUNG, SPRUCH } from './titel.js';
 import { teilKnopf } from './teilen.js';
 
-const VERSION = '0.25.0', $ = s => document.querySelector(s), T = document.querySelector('#tippen');
+const VERSION = '0.25.1', $ = s => document.querySelector(s), T = document.querySelector('#tippen');
 let szenen; // scenes per episode number
 const folgeNr = n => FOLGEN.find(f => f.nr === n) ?? FOLGEN[0];
 function karte(kopf, titel, stempel, zeilen, text) {
@@ -66,7 +66,7 @@ async function verhoer() {
 
 async function hauptmenue() {
   for (; ;) {
-    ort('tafel'); R.stille(true); $('#stand').replaceChildren(); await R.vorhang(false); spiele('titel');
+    ort('tafel'); R.stille(true); $('#stand').replaceChildren(); await R.vorhang(false); musikAkt(hatName() ? aktVon(weiterBei()?.f ?? FOLGEN.at(-1)) : 1); spiele('titel');
     abgleich(); if (!hatName()) { const leer = !namen().length; if (leer) await klopfen(true); if (leer || await namensseite() === 'neu') await abend('f', null, FOLGEN[0]); continue; } // the active player has been deleted
     const x = await heim(szenen); fx.wusch(1); abgleich(); if (!hatName()) continue;
     if (x.w === 'Verhör') await abend('v'); else if (x.w === 'Ausstellung') await ausstellungen(); else if (x.w === 'Namen wechseln') { if (await namensseite() === 'neu') await abend('f', null, FOLGEN[0]); }
@@ -74,11 +74,12 @@ async function hauptmenue() {
   }
 }
 /* three knocks open a theatre evening, and unlock the sound. A click counts too. erst: nobody has played on this device yet */
-async function klopfen(erst, musik = 'traum') {
+async function klopfen(erst, f = weiterBei()?.f ?? FOLGEN.at(-1)) { // f: what is played next, its act chooses the music
+  musikAkt(erst ? 1 : aktVon(f));
   const titel = erst && R.schriftzug(undefined, { gag: true }), note = erst && zettel(['Du steckst nachts im Museum fest.', 'Alle fragen dich aus. Deine Antworten tippst du.', SPRUCH]); if (erst) brett('erst', titel, note); else ort('klopfen');
   T.classList.add('menue'); T.innerHTML = '<div class="zettel streifen klopf"><div class="papier"><i></i></div><div class="p">Klopf dreimal auf die <kbd>Leertaste</kbd></div></div>'; hinweis(erst ? 'Nach deinem Namen fragt später jemand' : ''); let klick = null; const maus = e => { if (!pausiert() && !e.target.closest?.('a, button, dialog')) klick?.(); }; addEventListener('click', maus);
   const einmal = () => new Promise(r => { const ja = () => { klick = null; aufUeberspringen(null); status.weiter = false; r(); }, taste = e => { if (titel?.falsch && e.key?.toLowerCase() === titel.falsch.toLowerCase()) { titel.richtig(true); aufUeberspringen(taste); } else ja(); }; klick = ja; status.weiter = true; aufUeberspringen(taste); }); // whoever types the letter that belongs into the title puts it right himself
-  for (let i = 0; i < 3; i++) { await einmal(); fx.rums(); const v = $('#vorhang'); v.classList.remove('klopf'); void v.offsetWidth; v.classList.add('klopf'); T.querySelector('.p').style.setProperty('--n', i + 1); if (i === 0) spiele(musik, true); await warte(.1); }
+  for (let i = 0; i < 3; i++) { await einmal(); fx.rums(); const v = $('#vorhang'); v.classList.remove('klopf'); void v.offsetWidth; v.classList.add('klopf'); T.querySelector('.p').style.setProperty('--n', i + 1); if (i === 0) spiele('traum', true); await warte(.1); }
   removeEventListener('click', maus); T.firstChild.classList.add('fertig'); hinweis(''); if (erst) { titel.classList.add('weg'); note.classList.add('weg'); fx.wusch(1); } await warte(.8); T.replaceChildren(); T.classList.remove('menue'); R.tafel();
 }
 /* On a phone or tablet without a mouse: the poster of the play. A key press shows that there is a keyboard after all */
@@ -97,7 +98,7 @@ function pausenmenue() {
   if (pausiert()) return weiter(); const spiel = imSpiel(); pause(true); if (spiel) { ac?.suspend(); schweig(); } const d = R.el('div'); d.id = 'pause'; const k = R.el('div', 'zettel'), p = R.el('div', 'p'); k.append(p); d.append(k); d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
   const knopf = (t, f, cls = '') => { const b = R.el('button', cls, t); b.type = 'button'; b.onclick = f; return b; }, r = R.el('div', 'knoepfe'), w = knopf(spiel ? 'Weiterspielen <kbd>Esc</kbd>' : 'Fertig', weiter, 'haupt'), h = R.el('h2', '', spiel ? 'Pause' : 'Musik und Ton'); d.setAttribute('aria-label', h.textContent); p.append(h); if (spiel) p.append(R.el('p', '', speicherSatz())); r.append(w); if (spiel) r.append(knopf(hatName() ? 'Zum Hauptmenü' : 'Von vorn', () => location.reload())); p.append(r);
   const reihe = (titel, L, jetzt, nimm) => { const m = R.el('div', 'wahlreihe'); m.append(R.el('span', '', titel)); const zeig = () => m.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.n === jetzt())); for (const [n, t] of L) { const b = knopf(t, () => { nimm(n); zeig(); }); b.dataset.n = n; m.append(b); } zeig(); p.append(m); };
-  reihe('Musik', [['wechsel', 'abwechselnd'], ...Object.entries(STUECKE).map(([n, x]) => [n, x.name]), ['aus', 'keine']], welche, n => { ac?.resume(); waehleStueck(n); });
+  reihe(`Musik, ${welcherAkt()}.\u00a0Akt`, [['wechsel', 'abwechselnd'], ...Object.entries(STUECKE).map(([n, x]) => [n, x.name]), ['aus', 'keine']], welche, n => { ac?.resume(); waehleStueck(n); });
   for (const [n, t] of [['musik', 'Musik'], ['stimme', 'Stimmen'], ['fx', 'Geräusche']]) { const l = R.el('label', 'regler', `<span>${t}</span>`), i = R.el('input'); i.type = 'range'; i.min = 0; i.max = 150; i.value = PEGEL[n] * 100; i.oninput = () => { pegel(n, i.value / 100); if (spiel) schweig(); }; l.append(i); p.append(l); }
   reihe('Bild', Object.entries(B.BILD), B.welchesBild, B.waehleBild); if (spiel) { const a = R.el('a', '', 'Für Erwachsene'); a.href = 'erwachsene.html'; p.append(a); }
   document.body.append(d); w.focus();
@@ -131,9 +132,9 @@ async function los() {
   document.addEventListener('visibilitychange', sichtbar);
   window.spiel = { B, R, status, profil, lauf: laufend, szenen, Rueck, T: { spieleVerhoer } }; // for tests and tinkering
   if (q.has('probe')) { ort('spiel'); return probe(szenen, menue, { klopfen: () => klopfen(true), handzettel }); }
-  if (q.has('folge')) { const n = +q.get('folge'); q.delete('folge'); history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '') + location.hash); if (hatName()) { await klopfen(); await abend('f', null, folgeNr(n)); } } // direct link to an episode, used once
+  if (q.has('folge')) { const n = +q.get('folge'); q.delete('folge'); history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '') + location.hash); if (hatName()) { await klopfen(false, folgeNr(n)); await abend('f', null, folgeNr(n)); } } // direct link to an episode, used once
   const direkt = ({ 1: [10, 'applaus'], 2: [11, null] })[q.get('akt')]; // ?akt=2: the beginning of act 2, ?akt=1: the curtain call before it. Also for somebody who has never played here
-  if (direkt) { q.delete('akt'); history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '') + location.hash); const [n, szene] = direkt; await klopfen(false, szene ? 'traum' : 'funk'); await abend('f', szene && { szene, zeile: 0 }, folgeNr(n)); }
+  if (direkt) { q.delete('akt'); history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '') + location.hash); const [n, szene] = direkt; await klopfen(false, folgeNr(n)); await abend('f', szene && { szene, zeile: 0 }, folgeNr(n)); }
   if (!hatName() && !namen().length) { await klopfen(true); await abend('f', null, FOLGEN[0]); }
   await hauptmenue();
 }

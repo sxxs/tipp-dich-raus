@@ -2,7 +2,7 @@
 import * as B from './buehne.js';
 import * as R from './regie.js';
 import { fx, lautlos } from './ton.js';
-import { spiele, fluss, kratzer } from './musik.js';
+import { spiele, fluss, kratzer, musikAkt } from './musik.js';
 import { tippe, waehle, eingabe, urteil, hinweis, beimBlaettern, schwitztAnders } from './tippen.js';
 import { warte, jetzt } from './uhr.js';
 import { ladeSaetze } from './stimme.js';
@@ -13,7 +13,7 @@ import { profil, name, hatName, waehleProfil, sichern, buche, beruhigt, neueSitz
 import { befund } from './rueckblick.js';
 import { schildText, LAUNE, SITZ, nachricht } from './figuren.js';
 import { regieKostuem } from './kostuem.js';
-import { FOLGEN } from './folgen.js';
+import { FOLGEN, aktVon } from './folgen.js';
 import * as D from './druckfehler.js';
 import * as Fl from './flaechen.js';
 import { befehle6, einstellung6, nachZeile6, schildFrei } from './regie6.js';
@@ -231,7 +231,7 @@ export const aufraeumen = () => { if (folge.nr >= 5) grundhaltung(); B.heldIst()
 export async function spieleFolge(szenen, ab, f = FOLGEN[0]) {
   if (!szenen?.length) return false; const anf = szenen.findIndex(s => s.id === ab?.szene), P = profil();
   lauf = { nr: f.nr, szene: null, zeile: 0, merk: [...ab ? ab.merk ?? (ab.weiter ? P.lauf[f.nr]?.merk ?? [] : f.vorgabe) : []], quer: ab ? !ab.weiter || !!ab.quer : false, einzeln: !!ab && !ab.weiter, gesprochen: 0 };
-  if (folge.nr >= 5) grundhaltung(); GRUNDPOSE ??= new Map([...Object.values(B.fig), ...B.alleHelden()].map(f => [f, { ...f.Z }])); B.heldIst(f.held); schwitztAnders(f.held && SCHWITZ11); if (f.nr === 11 && P.fertig10 && !lauf.merk.includes('zehn')) lauf.merk.push('zehn'); /* act 2 begins: whoever has seen the end of act 1 is told what day it is */ folge = f; R.augenFrei.an = f.nr >= 5; gruppen = wahlWorte(szenen); mitLuecken = new Set(szenen.flatMap(s => s.zeilen).filter(z => z.o?.luecken).map(z => z.text)); H().sofort({ sq: 0 }); H().traeger.visible = f.nr === 1; // in episode 2 the statue has the backpack
+  musikAkt(aktVon(f)); if (folge.nr >= 5) grundhaltung(); GRUNDPOSE ??= new Map([...Object.values(B.fig), ...B.alleHelden()].map(f => [f, { ...f.Z }])); B.heldIst(f.held); schwitztAnders(f.held && SCHWITZ11); if (f.nr === 11 && P.fertig10 && !lauf.merk.includes('zehn')) lauf.merk.push('zehn'); /* act 2 begins: whoever has seen the end of act 1 is told what day it is */ folge = f; R.augenFrei.an = f.nr >= 5; gruppen = wahlWorte(szenen); mitLuecken = new Set(szenen.flatMap(s => s.zeilen).filter(z => z.o?.luecken).map(z => z.text)); H().sofort({ sq: 0 }); H().traeger.visible = f.nr === 1; // in episode 2 the statue has the backpack
   B.st.spotAus = false; B.st.sus = 0; neueSitzung(); beruhigt(); const von = Math.max(0, anf); ladeSaetze(extraSaetze().filter(x => x.text === WEITER || x.text === MOMENT[x.wer] || x.text.startsWith('{') || f.held && HUHNSAETZE.some(h => h.text === x.text)));
   for (let i = von; i < szenen.length; i++) {
     const s = szenen[i], start = i === anf && ab?.zeile && ab.zeile < s.zeilen.length ? ab.zeile : 0; lauf.szeneNr = i; lesezeichen(s.id, start); hinweis(''); ladeSaetze(alleSaetze([s])); const G = profil().gesehen ??= []; if ((i || folge.nr > 1) && !G.includes(s.id)) G.push(s.id); let geh = null;

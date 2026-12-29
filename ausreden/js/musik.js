@@ -3,17 +3,23 @@ import { ac, bus, MEDIEN } from './ton.js';
 import { lesen, schreiben } from './speicher.js';
 const RAND = .1; // seconds of the loop repeated before and after it in the file, so that mp3 padding is never heard
 export const STUECKE = { gassenhauer: { name: 'Ich war’s nicht!' }, schleicher: { name: 'Der Schleicher' }, bergkoenig: { name: 'Bergkönig auf Socken' }, habanera: { name: 'Habanera' },
-  funk: { name: 'Bitte kommen' }, rotphase: { name: 'Rotphase' }, nachtfunk: { name: 'Nachtfunk' }, stillepost: { name: 'Stille Post' } }; // second line: act 2
+  funk: { name: 'Bitte kommen', akt: 2 }, rotphase: { name: 'Rotphase', akt: 2 }, nachtfunk: { name: 'Nachtfunk', akt: 2 }, stillepost: { name: 'Stille Post', akt: 2 } };
 const SZENE = { titel: 'gassenhauer', traum: 'schleicher', schleich: 'schleicher', tango: 'habanera', polka: 'gassenhauer', verhoer: 'bergkoenig', funk: 'funk', rotphase: 'rotphase', nachtfunk: 'nachtfunk', stillepost: 'stillepost' }; // mood in the script -> piece
+const SZENE2 = { titel: 'funk', traum: 'funk' }; // act 2 has music of its own, also while knocking, in the menu and on the staff card
 export const fluss = { v: 0, ziel: 0, min: .25 };
 const gueltig = n => n in STUECKE || n === 'aus' ? n : 'wechsel';
-let wahl = gueltig(lesen('ausreden:musik')), stimmung = 'titel', spielt = null, soll = false, uhr = 0, nr = 0, fehl = 0; const puffer = {};
-export const welche = () => wahl;
-const stueck = () => wahl === 'wechsel' ? SZENE[stimmung] ?? 'schleicher' : wahl;
+/* Every act keeps the piece the player has fixed for it; no music means no music anywhere. Until 0.25.0 there was one choice for everything: it stays with the act it comes from */
+const ORT = { 1: 'ausreden:musik', 2: 'ausreden:musik2' }, alt = gueltig(lesen(ORT[1])), alt2 = lesen(ORT[2]), aktDavon = n => STUECKE[n]?.akt ?? 1;
+const wahl = { 1: alt2 || alt === 'aus' || aktDavon(alt) === 1 ? alt : 'wechsel', 2: alt2 ? gueltig(alt2) : alt === 'aus' || aktDavon(alt) === 2 ? alt : 'wechsel' }; let akt = 1;
+/* called before anything of that act sounds; what is playing changes with the next `spiele` */
+export const musikAkt = a => { akt = a > 1 ? 2 : 1; }, welcherAkt = () => akt;
+let stimmung = 'titel', spielt = null, soll = false, uhr = 0, nr = 0, fehl = 0; const puffer = {};
+export const welche = () => wahl[akt];
+const stueck = () => wahl[akt] !== 'wechsel' ? wahl[akt] : (akt > 1 && SZENE2[stimmung]) || (SZENE[stimmung] ?? 'schleicher');
 const lade = n => puffer[n] ??= Promise.all([fetch(`musik/dauer.json?v=${MEDIEN}-${Object.keys(STUECKE).length}`).then(r => r.json()), ...['ruhig', 'voll'].map(s => fetch(`musik/${n}-${s}.mp3?v=${MEDIEN}`).then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)))]).catch(() => { delete puffer[n]; return null; });
 function weg(zeit) { if (!spielt) return; const s = spielt; spielt = null; s.aus.gain.setTargetAtTime(0, ac.currentTime, zeit / 3); s.q.forEach(q => q.stop(ac.currentTime + zeit * 1.5)); }
 async function an() {
-  const n = stueck(); if (!ac || !soll || !(n in STUECKE)) return; if (spielt?.n === n) { nr++; return; } const ich = ++nr, p = await lade(n); if (!p && ich === nr && soll) setTimeout(() => { if (ich === nr) an(); }, Math.min(60, 3 * 2 ** fehl++) * 1000); else if (p) fehl = 0; /* the network was away for a moment: again after 3, 6, 12 … seconds */ if (!p || ich !== nr || !soll || stueck() !== n) return; weg(.8);
+  const n = stueck(); if (!ac || !soll || !(n in STUECKE)) return; if (spielt?.n === n) { nr++; return; } const ich = ++nr, geht = setTimeout(() => { if (ich === nr) weg(1); }, 1500) /* a slow network: rather silence than the piece of the scene before */, p = await lade(n); clearTimeout(geht); if (!p && ich === nr) weg(1); if (!p && ich === nr && soll) setTimeout(() => { if (ich === nr) an(); }, Math.min(60, 3 * 2 ** fehl++) * 1000); else if (p) fehl = 0; /* the network was away for a moment: again after 3, 6, 12 … seconds */ if (!p || ich !== nr || !soll || stueck() !== n) return; weg(.8);
   const [dauer, ...b] = p, L = dauer[n], aus = ac.createGain(), t = ac.currentTime + .05; aus.gain.setValueAtTime(0, t); aus.gain.linearRampToValueAtTime(1, t + 1.2); aus.connect(bus.musik);
   const q = [], g = b.map((buf, i) => { const s = ac.createBufferSource(), v = ac.createGain(); s.buffer = buf; s.loop = true; s.loopStart = RAND / 2; s.loopEnd = RAND / 2 + L; v.gain.value = i ? 0 : 1; s.connect(v).connect(aus); s.start(t, RAND); q.push(s); return v; });
   spielt = { n, q, aus, voll: g[1], b, L, t }; uhr ||= setInterval(() => { fluss.v += (Math.max(fluss.min, fluss.ziel) - fluss.v) * .05; if (spielt) spielt.voll.gain.setTargetAtTime(Math.min(1, Math.max(0, (fluss.v - .3) / .45)), ac.currentTime, .6); }, 100);
@@ -34,4 +40,6 @@ export function kratzer() {
   if (s) { spielt = null; s.aus.gain.cancelScheduledValues(t); s.aus.gain.setValueAtTime(1, t); s.aus.gain.linearRampToValueAtTime(0, t + .004); s.q.forEach(x => x.stop(t + .03)); }
 }
 export function vorbereiten() { an(); }
-export function waehleStueck(n) { wahl = gueltig(n); schreiben('ausreden:musik', wahl); if (wahl === 'aus') { nr++; if (ac) weg(.5); } else an(); }
+export function waehleStueck(n) {
+  n = gueltig(n); const war = wahl[akt], anderer = 3 - akt; wahl[akt] = n; if (n === 'aus' || war === 'aus') wahl[anderer] = n === 'aus' ? 'aus' : 'wechsel'; for (const a in ORT) schreiben(ORT[a], wahl[a]);
+  if (n === 'aus') { nr++; if (ac) weg(.5); } else an(); }
