@@ -5,7 +5,7 @@ Zwei Filme aus dem laufenden Spiel: `eltern` (ein Gedanke ist schneller als die 
 ```
 NODE_PATH=$(npm root -g) node ausreden/werkzeug/trailer/bauen.mjs            # beide
 NODE_PATH=$(npm root -g) node ausreden/werkzeug/trailer/bauen.mjs eltern     # nur einer
-NODE_PATH=$(npm root -g) node ausreden/werkzeug/trailer/bauen.mjs kinder     # der Kinderfilm in den Fassungen A und B
+NODE_PATH=$(npm root -g) node ausreden/werkzeug/trailer/bauen.mjs kinder     # der Kinderfilm
 ```
 
 Die fertigen Filme liegen danach in `aus/` (nicht im Repository), der Elternfilm dazu mit Untertiteln als `.srt`. Eingebrannt sind sie trotzdem. Gefilmt werden nur Szenen, deren Skript sich geändert hat; hat sich das Spiel geändert, hilft `--neu`. Alles neu dauert ohne Grafikkarte etwa eine halbe Stunde, nur der Schnitt ein bis zwei Minuten. Nötig sind Node mit Playwright und Chromium, Python 3 mit numpy und ffmpeg.
@@ -32,22 +32,21 @@ Das Drehbuch mit allen Bildern steht in `DREHBUCH-KINDER.md`. In `szenen.cjs` ge
 | `statue` | 7 bis 11 | Der erste getippte Satz macht aus dem Kind eine Statue |
 | `wunder` | 12 bis 14c | Drei Bilder aus den Folgen, danach kurz Schwarz |
 | `sturmkind` | 15, Fassung A | Unser Kind im Licht von drei Scheinwerfern |
-| `sturmbild` | 15, Fassung B | Schnelle Bilder aus den Folgen |
+| `sturmbild` | 15, Fassung B | Schnelle Bilder aus den Folgen, nicht im Film |
 | `kaiser` | 16 bis 20 | „Wer schreit hier so?“ bis „Verzeihung.“ |
 | `naalso` | 21 | „Na also.“, kann entfallen |
 | `raus` | 22 bis 24 | Das Licht geht aus, Titel |
 | `halt` | 25 | „Halt! Wer ist da?“ |
 
-Die Fassungen A und B unterscheiden sich nur in Bild 15. `bauen.mjs kinder` nimmt fehlende oder geänderte Szenen auf und schneidet beide. Sind alle Szenen aufgenommen, genügt der Schnitt:
+Der Film ist Fassung A mit „Na also.“, er heißt `aus/tipp-dich-raus-kinder.mp4`. Sind alle Szenen aufgenommen, genügt für den Schnitt `python3 kinder.py`.
+
+Zum Vergleich gab es zwei weitere Fassungen, sie lassen sich noch bauen und bekommen eigene Dateinamen:
 
 ```
-python3 kinder.py             # A und B
-python3 kinder.py A           # nur A
-python3 kinder.py A ohne      # A ohne „Na also.“
-python3 kinder.py ohne        # A und B ohne „Na also.“
+node aufnehmen.cjs sturmbild  # nur für B
+python3 kinder.py B           # Bild 15 mit schnellen Bildern aus den Folgen
+python3 kinder.py ohne        # A ohne „Na also.“
 ```
-
-Die Ergebnisse heißen `aus/tipp-dich-raus-kinder-A.mp4`, `-B.mp4`, `-A-ohne.mp4` und `-B-ohne.mp4`. In den Fassungen `ohne` steht „Verzeihung.“ etwas länger, und der helle Saal ist noch einmal kurz zu sehen, bevor das Licht ausgeht.
 
 Jede Szene beginnt mit `@film marke anfang` und endet mit `@film marke ende`. Alle Zeiten im Schnitt kommen aus solchen Marken. Beim Umbenennen einer Marke auch `kinder.py` anpassen. Wird in `verrat` die Stelle verschoben, an der BRÖMMEL dem Erzähler ins Wort fällt (`marke schnitt1`), muss sie im Wort „weiß“ bleiben: nach dem „ei“, vor dem „ß“.
 

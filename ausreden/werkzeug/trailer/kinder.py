@@ -1,5 +1,5 @@
 """Trailer for children: a film narrator with a big orchestra gives the child away and has to talk himself out of it. Script: DREHBUCH-KINDER.md.
-python3 kinder.py [A|B] [ohne]: shot 15 with our child (A) or with the pictures of the episodes (B), both if neither is named; ohne: without "Na also." All times come from the marks of the scenes (@film marke in szenen.cjs)"""
+python3 kinder.py [A|B] [ohne]: the film is version A, shot 15 with our child. B, with the pictures of the episodes, and ohne, without "Na also.", were only made to compare. All times come from the marks of the scenes (@film marke in szenen.cjs)"""
 import re, subprocess, sys
 from schnitt import *
 from effekte import funken, kino, knarz, pappe
@@ -49,7 +49,7 @@ def film(art, ohne):
     schlaege = [(nacht, .4), (museum, .55), *[(kind + t, s) for t, s in ((1.95, .3), (3, .4), (3.6, .5), (3.9, .6), (4.05, .75))], (jubel, .5), (jubel + 1.2, 1), (b1, .8), (b2, .9), (b3, 1), *[(t, .7 + k * .06) for k, t in enumerate(hiebe)], (titel, 1), (titel + 1.2, .4), (titel + 1.8, .5), (titel + 2.4, .8), (schluss, .5)]
     naeher = [(0, eins, .07), (schluss, ENDE, .05)] + ([(sturm, zwei, .12)] if art == 'B' else [])  # in A the camera of the scene moves itself
     if art == 'A': schlaege.append((kindist, .8))  # the third spotlight
-    name = f'kinder-{art}' + '-ohne' * ohne; funke = funken(f'{AUS}/funken-{name}.mp4', ENDE, [(0, eins, .8), (jubel, b1, 1), (sturm, zwei, 1), (titel, schluss, .9)])
+    name = 'kinder' + '-B' * (art == 'B') + '-ohne' * ohne; funke = funken(f'{AUS}/funken-{name}.mp4', ENDE, [(0, eins, .8), (jubel, b1, 1), (sturm, zwei, 1), (titel, schluss, .9)])
     mische([y for s in S for y in ('-ss', f'{AB[s.name] - .01:.3f}', '-i', clip(s.name))] + ['-i', funke, *ton.schreib(f'{AUS}/{name}.f32')],
       ''.join(f'[{i}:v]fps={FPS},trim=end_frame={round(LANG[s.name] * FPS)},setpts=PTS-STARTPTS,scale=1280:720,format=yuv420p,setsar=1[v{i}];' for i, s in enumerate(S)) + ''.join(f'[v{i}]' for i in range(len(S))) + f'concat=n={len(S)}:v=1[vv];'
       + kino('vv', 'v', len(S), sorted(schlaege), eins - .01, naeher), len(S) + 1, ENDE, f'tipp-dich-raus-{name}.mp4')
@@ -59,4 +59,4 @@ def mische(eingaben, bildfilter, ton, dauer, ziel):  # like schneide(), but with
     lufs = float(re.findall(r'I:\s+(-[\d.]+) LUFS', subprocess.run(['ffmpeg', '-hide_banner', '-nostats', *eingaben[-8:], '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr)[-1])
     subprocess.run(['ffmpeg', '-y', '-v', 'error', *eingaben, '-filter_complex', bildfilter + f';[{ton}:a]volume={-15.8 - lufs:.2f}dB,alimiter=limit=.8:attack=4:release=90:level=disabled[t]', '-map', '[v]', '-map', '[t]', '-t', str(dauer), '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-maxrate', '6M', '-bufsize', '12M', '-tune', 'grain', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', f'{AUS}/{ziel}'], check=True); print(ziel, f'{dauer:.1f} s')
 
-for art in [a for a in sys.argv[1:] if a in 'AB'] or 'AB': film(art, 'ohne' in sys.argv)
+for art in [a for a in sys.argv[1:] if a in 'AB'] or 'A': film(art, 'ohne' in sys.argv)

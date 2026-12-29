@@ -1,6 +1,6 @@
 # Kinderfilm: Drehbuch der überarbeiteten Fassung
 
-Stand: gedreht in zwei Fassungen, die sich nur in Bild 15 unterscheiden (A und B), jeweils auch ohne „Na also.“ (`ohne`). Welche bleibt, ist noch offen. Länge 77,6 Sekunden, mögliche Kürzungen stehen am Ende.
+Stand: gedreht. Gewählt ist in Bild 15 die Fassung A (unser Kind), mit „Na also.“. Länge 77,6 Sekunden, mögliche Kürzungen stehen am Ende.
 
 **Die Regel des Films:** Brömmel kann den Erzähler hören. Der Film zeigt sie einmal kurz (Bild 4), nutzt sie einmal groß (Bild 15 bis 21) und erklärt sie nie.
 
