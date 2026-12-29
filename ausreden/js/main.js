@@ -14,13 +14,15 @@ import { probe, tippeAllein } from './probe.js';
 import { testmenue, beispiel } from './testmenue.js';
 import { blatt } from './fakten.js';
 import { FOLGEN, aktVon } from './folgen.js';
+import { dienstakte, schonHier, angebot, kontrolle, zeile } from './dienstakte.js';
+import { beginne, beiWechsel, uebernahmen, nurWenn, pauseImSpiel, lage } from './tresor.js';
 import { ausstellung, automat, nachspiel } from './ausstellung.js';
 import { sammlung, neue, meldung } from './sammlung.js';
 import { menue, HEIM, ort, imSpiel, brett, zettel, foto as still, heim, spielplan, namensseite, einrichten } from './heim.js';
 import { GATTUNG, SPRUCH } from './titel.js';
 import { teilKnopf } from './teilen.js';
 
-const VERSION = '0.26.0', $ = s => document.querySelector(s), T = document.querySelector('#tippen');
+const VERSION = '0.27.0', $ = s => document.querySelector(s), T = document.querySelector('#tippen');
 let szenen; // scenes per episode number
 const folgeNr = n => FOLGEN.find(f => f.nr === n) ?? FOLGEN[0];
 function karte(kopf, titel, stempel, zeilen, text) {
@@ -61,7 +63,7 @@ async function folge(ab, f = FOLGEN[0]) {
 }
 /* plays an episode, then whatever is chosen on the staff card, until somebody wants the main menu */
 async function abend(modus, ab, f) {
-  for (; ;) { const e = modus === 'v' ? await verhoer(ab?.fall) : await folge(ab, f); R.tafel(); ab = null; if (e === 'Hauptmenü') return; if (e === 'Verhör') modus = 'v'; const n = FOLGEN.find(x => weiterMit(x) === e); if (n) { f = n; modus = 'f'; } }
+  for (; ;) { const e = modus === 'v' ? await verhoer(ab?.fall) : await folge(ab, f); R.tafel(); ab = null; if (!test && profil().fertig) { pauseImSpiel(); await angebot(); } if (e === 'Hauptmenü') return; if (e === 'Verhör') modus = 'v'; const n = FOLGEN.find(x => weiterMit(x) === e); if (n) { f = n; modus = 'f'; } }
 }
 async function verhoer(ab = 1) {
   ort('spiel'); neueSitzung(); imVerhoer = true; const e = await spieleVerhoer({ ab }); imVerhoer = false; const b = Rueck.befund(); await portrait();
@@ -71,9 +73,9 @@ async function verhoer(ab = 1) {
 async function hauptmenue() {
   for (; ;) {
     ort('tafel'); R.stille(true); $('#stand').replaceChildren(); await R.vorhang(false); musikAkt(hatName() ? aktVon(weiterBei()?.f ?? FOLGEN.at(-1)) : 1); spiele('titel');
-    abgleich(); if (!hatName()) { const leer = !namen().length; if (leer) await klopfen(true); if (leer || await namensseite() === 'neu') await abend('f', null, FOLGEN[0]); continue; } // the active player has been deleted
-    const x = await heim(szenen); fx.wusch(1); abgleich(); if (!hatName()) continue;
-    if (x.w === 'Verhör') await abend('v'); else if (x.w === 'Ausstellung') await ausstellungen(); else if (x.w === 'Namen wechseln') { if (await namensseite() === 'neu') await abend('f', null, FOLGEN[0]); }
+    abgleich(); if (!hatName()) { const leer = !namen().length; let x = leer ? await klopfen(true) : await namensseite(); if (x === 'schon') { ort('tafel'); await schonHier(); } else if (leer || x === 'neu') await abend('f', null, FOLGEN[0]); continue; } // the active player has been deleted
+    pauseImSpiel(); await kontrolle(); if (!hatName()) continue; const x = await heim(szenen, { zeile, beiWechsel, uebernahmen }); if (x.w === 'frisch') continue; fx.wusch(1); abgleich(); if (!hatName()) continue;
+    if (x.w === 'Verhör') await abend('v'); else if (x.w === 'Ausstellung') await ausstellungen(); else if (x.w === 'Dienstakte') await dienstakte(); else if (x.w === 'Namen wechseln') { const y = await namensseite(); if (y === 'neu') await abend('f', null, FOLGEN[0]); else if (y === 'schon') await schonHier(); }
     else { const y = x.w ? await spielplan(szenen) : x; if (y) await abend('f', y.ab, y.f); }
   }
 }
@@ -90,10 +92,11 @@ async function testen() {
 /* three knocks open a theatre evening, and unlock the sound. A click counts too. erst: nobody has played on this device yet */
 async function klopfen(erst, f = weiterBei()?.f ?? FOLGEN.at(-1)) { // f: what is played next, its act chooses the music
   musikAkt(erst ? 1 : aktVon(f));
-  const titel = erst && R.schriftzug(undefined, { gag: true }), note = erst && zettel(['Du steckst nachts im Museum fest.', 'Alle fragen dich aus. Deine Antworten tippst du.', SPRUCH]); if (erst) brett('erst', titel, note); else ort('klopfen');
+  const titel = erst && R.schriftzug(undefined, { gag: true }), note = erst && zettel(['Du steckst nachts im Museum fest.', 'Alle fragen dich aus. Deine Antworten tippst du.', SPRUCH]); let schon = null; if (erst) { const b = R.el('button', 'karteichen schon', 'Ich war schon hier'); b.type = 'button'; b.onclick = () => { b.blur(); schon?.(); }; brett('erst', titel, note, ...(test ? [] : [b])); } else ort('klopfen');
   T.classList.add('menue'); T.innerHTML = '<div class="zettel streifen klopf"><div class="papier"><i></i></div><div class="p">Klopf dreimal auf die <kbd>Leertaste</kbd></div></div>'; hinweis(erst ? 'Nach deinem Namen fragt später jemand' : ''); let klick = null; const maus = e => { if (!pausiert() && !e.target.closest?.('a, button, dialog')) klick?.(); }; addEventListener('click', maus);
   const einmal = () => new Promise(r => { const ja = () => { klick = null; aufUeberspringen(null); status.weiter = false; r(); }, taste = e => { if (titel?.falsch && e.key?.toLowerCase() === titel.falsch.toLowerCase()) { titel.richtig(true); aufUeberspringen(taste); } else ja(); }; klick = ja; status.weiter = true; aufUeberspringen(taste); }); // whoever types the letter that belongs into the title puts it right himself
-  for (let i = 0; i < 3; i++) { await einmal(); fx.rums(); const v = $('#vorhang'); v.classList.remove('klopf'); void v.offsetWidth; v.classList.add('klopf'); T.querySelector('.p').style.setProperty('--n', i + 1); if (i === 0) spiele('traum', true); await warte(.1); }
+  const frueher = new Promise(r => { schon = () => r('schon'); });
+  for (let i = 0; i < 3; i++) { if (await Promise.race([einmal(), frueher]) === 'schon') { removeEventListener('click', maus); klick = null; aufUeberspringen(null); status.weiter = false; hinweis(''); T.replaceChildren(); T.classList.remove('menue'); R.tafel(); return 'schon'; } fx.rums(); const v = $('#vorhang'); v.classList.remove('klopf'); void v.offsetWidth; v.classList.add('klopf'); T.querySelector('.p').style.setProperty('--n', i + 1); if (i === 0) spiele('traum', true); await warte(.1); }
   removeEventListener('click', maus); T.firstChild.classList.add('fertig'); hinweis(''); if (erst) { titel.classList.add('weg'); note.classList.add('weg'); fx.wusch(1); } await warte(.8); T.replaceChildren(); T.classList.remove('menue'); R.tafel();
 }
 /* On a phone or tablet without a mouse: the poster of the play. A key press shows that there is a keyboard after all */
@@ -106,7 +109,7 @@ let imVerhoer = false, test = false; const LEISER = ['stimme', 'fx']; // whoever
 const schweig = () => { if (ac) for (const n of LEISER) { const g = bus[n].gain; g.cancelScheduledValues(0); g.setValueAtTime(0, ac.currentTime); } };
 function speicherSatz() { // the first that fits
   const l = laufend(); if (test) return 'Testmenü: Es wird nichts gespeichert.'; if (!kannSpeichern()) return 'Dieser Browser merkt sich leider nichts. Weiterspielen geht trotzdem.'; if (!hatName()) return 'Gespeichert wird, sobald du einen Namen hast.';
-  if (imVerhoer) return profil().best ? 'Dein Rekord ist gespeichert.' : 'Hier wird nur der Rekord gespeichert.'; if (l?.einzeln) return 'Eine einzelne Szene merkt sich das Museum nicht. Dein Platz in den Folgen bleibt.'; return 'Dein Fortschritt ist gespeichert.';
+  if (imVerhoer) return profil().best ? 'Dein Rekord ist gespeichert.' : 'Hier wird nur der Rekord gespeichert.'; if (l?.einzeln) return 'Eine einzelne Szene merkt sich das Museum nicht. Dein Platz in den Folgen bleibt.'; return lage().satz ? 'Dein Fortschritt ist gespeichert, hier und im Museum.' : 'Dein Fortschritt ist gespeichert.';
 }
 function pausenmenue() {
   if (pausiert()) return weiter(); const spiel = imSpiel(); pause(true); if (spiel) { ac?.suspend(); schweig(); } const d = R.el('div'); d.id = 'pause'; const k = R.el('div', 'zettel'), p = R.el('div', 'p'); k.append(p); d.append(k); d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
@@ -152,7 +155,7 @@ async function los() {
   if (q.has('folge')) { const n = +q.get('folge'); q.delete('folge'); history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '') + location.hash); if (hatName()) { await klopfen(false, folgeNr(n)); await abend('f', null, folgeNr(n)); } } // direct link to an episode, used once
   const direkt = ({ 1: [10, 'applaus'], 2: [11, null] })[q.get('akt')]; // ?akt=2: the beginning of act 2, ?akt=1: the curtain call before it. Also for somebody who has never played here
   if (direkt) { q.delete('akt'); history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '') + location.hash); const [n, szene] = direkt; await klopfen(false, folgeNr(n)); await abend('f', szene && { szene, zeile: 0 }, folgeNr(n)); }
-  if (!hatName() && !namen().length) { await klopfen(true); await abend('f', null, FOLGEN[0]); }
+  nurWenn(() => !imSpiel()); beginne();
   await hauptmenue();
 }
 los().catch(e => { console.error(e); window.klemmt?.(); });

@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Tests tresor.py on a free port with an empty folder: python3 ausreden/werkzeug/server/tresortest.py"""
+import base64, json, os, secrets, socket, sqlite3, subprocess, sys, tempfile, time, urllib.error, urllib.request
+from datetime import date, timedelta
+
+hier, fehler, zahl = os.path.dirname(os.path.abspath(__file__)), [], 0
+def ok(was, gut, *mehr):
+    global zahl
+    zahl += 1
+    if not gut: fehler.append(f'{was}: {mehr}')
+def start(ordner):
+    with socket.socket() as s: s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]
+    p = subprocess.Popen([sys.executable, os.path.join(hier, 'tresor.py')], env={**os.environ, 'TRESOR_ORDNER': ordner, 'TRESOR_PORT': str(port)}, stderr=subprocess.PIPE)
+    for _ in range(100):
+        try: urllib.request.urlopen(f'http://127.0.0.1:{port}/tresor'); return p, port
+        except OSError: time.sleep(.05)
+    raise SystemExit('does not start')
+def frag(x, von='1.1.1.1', roh=None, **kopf):
+    r = urllib.request.Request(f'http://127.0.0.1:{port}/tresor', roh or json.dumps(x).encode(), {'Content-Type': 'application/json', 'X-Forwarded-For': von, **kopf})
+    try:
+        with urllib.request.urlopen(r) as a: return a.status, json.loads(a.read())
+    except urllib.error.HTTPError as e: return e.code, json.loads(e.read() or b'{}')
+nr = lambda: secrets.token_hex(32)
+paket = lambda n=200: base64.b64encode(secrets.token_bytes(n)).decode()
+with tempfile.TemporaryDirectory() as t:
+    p, port = start(t); A, a1, a2 = nr(), paket(), paket(200_000)
+    ok('unknown', frag({'was': 'hol', 'nr': A})[0] == 404); ok('first', frag({'was': 'leg', 'nr': A, 'v': 0, 'stand': a1}) == (200, {'v': 1})); ok('get', frag({'was': 'hol', 'nr': A}) == (200, {'v': 1, 'stand': a1}))
+    ok('second, large', frag({'was': 'leg', 'nr': A, 'v': 1, 'stand': a2}) == (200, {'v': 2})); ok('stale is refused and told', frag({'was': 'leg', 'nr': A, 'v': 1, 'stand': a1}) == (409, {'v': 2, 'stand': a2})); ok('v 0 does not overwrite', frag({'was': 'leg', 'nr': A, 'v': 0, 'stand': a1})[0] == 409)
+    for was, x in {'number': {'was': 'hol', 'nr': 'x'}, 'kind': {'was': 'alles', 'nr': A}, 'no base64': {'was': 'leg', 'nr': A, 'v': 2, 'stand': '<b>'}, 'version': {'was': 'leg', 'nr': A, 'v': True, 'stand': a1}, 'list': []}.items(): ok('bad ' + was, frag(x)[0] == 400)
+    ok('no json', frag(None, roh=b'{')[0] == 400); ok('other origin', frag({'was': 'hol', 'nr': A}, Origin='https://example.org')[0] == 400); ok('form', frag({'was': 'hol', 'nr': A}, **{'Content-Type': 'text/plain'})[0] == 400); ok('too large', frag({'was': 'leg', 'nr': nr(), 'v': 0, 'stand': paket(600_000)})[0] == 413)
+    p.terminate(); p.wait(); db = sqlite3.connect(t + '/tresor.db')
+    ok('number is hashed, older version kept', db.execute('SELECT count(*) FROM stand WHERE nr=?', (bytes.fromhex(A),)).fetchone()[0] == 0 and db.execute('SELECT inhalt FROM frueher').fetchall() == [(base64.b64decode(a1),)]); ok('copy of the night', os.listdir(t + '/kopien') == [f'tresor-{date.today()}.db'])
+    ok('files only for the owner', os.stat(t + '/tresor.db').st_mode & 0o77 == 0)
+    B = nr(); db.execute('INSERT INTO stand VALUES (?,1,?,?)', (__import__('hashlib').sha256(bytes.fromhex(B)).digest(), b'x' * 50, (date.today() - timedelta(days=800)).isoformat())); db.commit(); db.close()
+    p, port = start(t); time.sleep(.3); ok('still there after a restart', frag({'was': 'hol', 'nr': A}) == (200, {'v': 2, 'stand': a2})); ok('two years unused: gone', frag({'was': 'hol', 'nr': B})[0] == 404)
+    ok('delete', frag({'was': 'weg', 'nr': A}) == (200, {})); ok('stays deleted', frag({'was': 'hol', 'nr': A})[0] == 410 and frag({'was': 'leg', 'nr': A, 'v': 0, 'stand': a1})[0] == 410)
+    L = [frag({'was': 'hol', 'nr': nr()}, '2.2.2.2')[0] for _ in range(70)]; ok('guessing is slowed down', L.count(404) == 60 and L[-1] == 429, L.count(404)); C = nr(); ok('others are not', frag({'was': 'leg', 'nr': C, 'v': 0, 'stand': a1}, '3.3.3.3')[0] == 200)
+    L = [frag({'was': 'leg', 'nr': nr(), 'v': 0, 'stand': a1}, f'2001:db8:1:2::{i}')[0] for i in range(105)]; ok('flooding is slowed down', L.count(200) == 100, L.count(200)); ok('saves go on', frag({'was': 'leg', 'nr': C, 'v': 1, 'stand': a1}, '2001:db8:1:2::9')[0] == 200)
+    p.terminate(); ok('nothing on stderr', not p.stderr.read())
+print('FEHLER  Tresor: ' + '; '.join(fehler) if fehler else f'ok  Tresor: {zahl} Beobachtungen'); sys.exit(bool(fehler))

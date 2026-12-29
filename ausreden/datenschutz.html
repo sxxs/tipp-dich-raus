@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only light">
-  <script src="js/umzug.js?v=0.26.0"></script>
+  <script src="js/umzug.js?v=0.27.0"></script>
   <meta name="robots" content="noindex">
   <title>Datenschutzerklärung · Tipp dich raus!</title>
-  <link rel="stylesheet" href="seite.css?v=0.26.0">
+  <link rel="stylesheet" href="seite.css?v=0.27.0">
 </head>
 <body>
 <main>
 <p class="nav"><a href="./">Zurück ins Theater</a> <a href="erwachsene.html">Für Erwachsene</a></p>
 <h1>Datenschutzerklärung</h1>
 <h2>Kurz gesagt</h2>
-<p>„Tipp dich raus!“ hat keine Konten, keine Werbung, kein Tracking, keine Cookies und keine Analyse-Werkzeuge. Namen, Spielstand und Einstellungen bleiben in deinem Browser auf deinem Gerät. Die Seite liegt auf einem eigenen Server in Deutschland, der keine IP-Adressen speichert.</p>
+<p>„Tipp dich raus!“ hat keine Konten mit E-Mail-Adresse, keine Werbung, kein Tracking, keine Cookies und keine Analyse-Werkzeuge. Namen, Spielstand und Einstellungen bleiben in deinem Browser auf deinem Gerät. Nur wenn du einen <a href="#losungssatz">Losungssatz</a> nimmst, liegt dein Spielstand zusätzlich auf unserem Server, so verschlüsselt, dass wir ihn nicht lesen können. Die Seite liegt auf einem eigenen Server in Deutschland, der keine IP-Adressen speichert.</p>
 <h2>Verantwortlich</h2>
 <p>Dominik Herrmann<br>
 St.-Peter-Str. 19<br>
@@ -30,7 +30,13 @@ E-Mail: <a href="mailto:herdom-games@mailbox.org">herdom-games@mailbox.org</a></
 <li>was du in Folge 6 selbst auf Schild, Tafel und Namenszettel schreibst,</li>
 <li>die Einstellungen, zum Beispiel Musik und Lautstärke.</li>
 </ul>
-<p>Diese Daten werden nicht an uns oder an Dritte übertragen; wir haben keinen Zugriff darauf. Einzelne Namen löschst du auf der Seite <a href="erwachsene.html">Für Erwachsene</a>, alles zusammen, indem du in deinem Browser die Websitedaten löschst. Das Speichern ist für das Spiel, das du aufrufst, unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG); deshalb fragen wir nicht nach einer Einwilligung.</p>
+<p>Solange du keinen Losungssatz nimmst, bleiben diese Daten in deinem Browser. Sie werden weder an uns noch an Dritte übertragen. Hast du einen, merkt sich der Browser auch ihn und den Stand, der zuletzt gesichert wurde. Einzelne Namen löschst du auf der Seite <a href="erwachsene.html">Für Erwachsene</a>, alles zusammen, indem du in deinem Browser die Websitedaten löschst. Das Speichern ist für das Spiel, das du aufrufst, unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG); deshalb fragen wir nicht nach einer Einwilligung.</p>
+<h2 id="losungssatz">Spielstand sichern mit einem Losungssatz</h2>
+<p>Das ist freiwillig. Wenn du unter „Dienstakte“ einen Losungssatz nimmst, sichert das Spiel deinen Spielstand auf unserem Server und hält ihn dort aktuell. Gesichert wird alles, was oben aufgezählt ist, außer den Einstellungen.</p>
+<p>Dein Browser verschlüsselt den Spielstand, bevor er ihn sendet (AES-GCM mit 256 Bit). Den Schlüssel leitet er aus dem Losungssatz ab. Weder der Satz noch der Schlüssel wird übertragen; wir können den Inhalt deshalb nicht lesen und einen vergessenen Satz nicht wiederherstellen. Wer deinen Losungssatz kennt, kann deinen Spielstand lesen, verändern und löschen. Behandle ihn wie ein Passwort.</p>
+<p>Auf dem Server liegen das verschlüsselte Paket, eine Kennnummer, die dein Browser ebenfalls aus dem Satz berechnet, eine laufende Versionsnummer und der Tag der letzten Benutzung. Wir bewahren außerdem bis zu fünf ältere Fassungen auf, falls etwas schiefgeht. Damit niemand massenhaft Sätze durchprobiert, zählt der Server die Anfragen je Anschluss. Dazu hält er höchstens einen Tag lang einen verschlüsselten Kurzwert deiner IP-Adresse im Arbeitsspeicher; die IP-Adresse selbst speichert er nicht.</p>
+<p>Du löschst den gesicherten Spielstand jederzeit selbst: im Spiel unter „Dienstakte“, „Losungssatz“, „Löschen“ oder auf der Seite <a href="erwachsene.html#namen">Für Erwachsene</a>. In den nächtlichen Sicherungskopien verschwindet er spätestens nach 14 Tagen. Ein Jahr lang merkt sich der Server zur Kennnummer noch, dass gelöscht wurde, damit deine anderen Geräte es dir sagen können. Wird er 24 Monate lang nicht benutzt, löscht ihn der Server von selbst. Ohne Losungssatz können wir einen Spielstand niemandem zuordnen (Art. 11 DSGVO) und auf Anfrage weder heraussuchen noch löschen.</p>
+<p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist, den Spielstand so aufzubewahren, wie du es ausgewählt hast. Was dabei in deinem Browser gespeichert und gelesen wird, ist dafür unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Als Datei mitnehmen kannst du den Spielstand auch ohne den Server.</p>
 <h2>Hosting</h2>
 <p>Die Website liegt auf einem eigenen virtuellen Server, den wir bei der Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, mieten; er steht in einem Rechenzentrum in Deutschland (Falkenstein). Wenn du die Seite aufrufst oder das Spiel Bilder, Musik und Stimmen nachlädt, sendet dein Browser Anfragen an den Server. Dafür braucht der Server deine IP-Adresse, um die Antwort zurückzuschicken; er speichert sie nicht.</p>
 <p>Der Server schreibt zu jeder Anfrage ein kurzes Protokoll: Datum und Uhrzeit, die aufgerufene Adresse, den Statuscode und die übertragene Datenmenge. Er protokolliert keine IP-Adressen, keine Angaben zu Browser oder Betriebssystem und keine zuvor besuchte Seite. Die Protokolle helfen uns, Fehler zu finden und die Seite gegen Angriffe abzusichern; sie werden nach 14 Tagen gelöscht.</p>
@@ -40,7 +46,7 @@ E-Mail: <a href="mailto:herdom-games@mailbox.org">herdom-games@mailbox.org</a></
 <h2>Keine weiteren Verbindungen</h2>
 <p>Alle Dateien des Spiels (Programm, Bilder, Schriften, Musik, Stimmen) kommen von dieser Website. Es werden keine Schriften von Google und keine Skripte von Dritten geladen. „Weitersagen“ öffnet das Teilen-Menü deines Geräts oder kopiert die Adresse der Seite; an wen du sie schickst, erfahren wir nicht. Links zu anderen Seiten öffnest du selbst; dort gilt der Datenschutz des jeweiligen Anbieters.</p>
 <h2>Kinder</h2>
-<p>Das Spiel richtet sich vor allem an Kinder. Ihre Namen und Eingaben bleiben im Browser; ein erfundener Name tut es auch. Beim Laden der Website fallen wie bei allen anderen die unter „Hosting“ beschriebenen Daten an.</p>
+<p>Das Spiel richtet sich vor allem an Kinder. Ihre Namen und Eingaben bleiben im Browser oder liegen, mit Losungssatz, verschlüsselt auf dem Server. Ein erfundener Name tut es auch, und wir empfehlen ihn. Beim Laden der Website fallen wie bei allen anderen die unter „Hosting“ beschriebenen Daten an.</p>
 <h2>Deine Rechte</h2>
 <p>Soweit wir personenbezogene Daten von dir verarbeiten (etwa wenn du uns schreibst), hast du das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Schreib dazu an <a href="mailto:herdom-games@mailbox.org">herdom-games@mailbox.org</a>. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Bayerischen Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach.</p>
 <h2>Kontakt</h2>

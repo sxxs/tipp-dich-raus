@@ -42,13 +42,20 @@ function dazu(mein, fremd, alt, oben = true, ganz = false) { // ganz: entries ar
   }
 }
 const merkeStand = D => { basis = J(D.profile[d.wer]); bekannt = new Map(Object.entries(D.profile).map(([n, p]) => [n, p.id])); };
+let gesichert = null; export const beimSichern = f => { gesichert = f; }; // called after every change that has been written
+/* a player as a copy, without the number he has in this browser; null if there is none. The active one is written first, so that nothing another tab has added is left out */
+export function profilVon(n) { if (fest) return null; if (n === d.wer) sichern(); if (!Object.hasOwn(d.profile, n)) return null; const p = JSON.parse(J(d.profile[n])); delete p.id; return p; }
+/* puts a player in the place of what is kept under this name (tresor.js has brought both together), or a new one beside the others. aktiv: he is the one on stage now */
+export function uebernimm(n, p, aktiv = false) {
+  if (fest) return false; const D = datei() ?? d, alt = D.profile[n] ?? d.profile[n], neu = heil(p); neu.id = alt?.id ?? Date.now().toString(36) + Math.random().toString(36).slice(2, 6); D.profile[n] = neu; if (aktiv) D.wer = n; const wer = aktiv ? n : d.wer; const ok = schreiben(KEY, J(D)); d = { ...D, wer }; merkeStand(d); return ok || !geht;
+}
 /* Writes the active player and nobody else: the others are taken from the store as they are now. Returns whether it worked */
 export function sichern() {
-  if (fest || !d.wer) return false; const ich = d.profile[d.wer], D = datei(); if (!D) { if (!schreiben(KEY, J(d))) return false; merkeStand(d); return true; }
+  if (fest || !d.wer) return false; const ich = d.profile[d.wer], D = datei(), anders = J(ich) !== basis; if (anders) ich.wann = Date.now(); if (!D) { if (!schreiben(KEY, J(d))) { if (anders) gesichert?.(); return false; } merkeStand(d); if (anders) gesichert?.(); return true; }
   const weg = n => bekannt.has(n) && (!D.profile[n] || D.profile[n].id !== bekannt.get(n)); if (weg(d.wer)) return geht = false; // deleted elsewhere, and it stays deleted
   const da = D.profile[d.wer]; if (da && J(da) !== basis) dazu(ich, da, basis ? JSON.parse(basis) : {});
   for (const n in d.profile) if (!D.profile[n] && !weg(n)) D.profile[n] = d.profile[n]; // could not be written before
-  D.profile[d.wer] = ich; D.wer = d.wer; if (!schreiben(KEY, J(D))) return false; d = D; merkeStand(D); return true;
+  D.profile[d.wer] = ich; D.wer = d.wer; if (!schreiben(KEY, J(D))) return false; d = D; merkeStand(D); if (anders) gesichert?.(); return true;
 }
 /* Before names are shown: takes over which players there are by now. Whoever has been deleted in another tab is gone here too, the active one as well */
 export function abgleich() {

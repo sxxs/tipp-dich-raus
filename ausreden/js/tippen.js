@@ -181,12 +181,12 @@ export function waehle(liste, o = {}) {
 /* free text for the name plate. o: fuss, zurueck (result for Esc), anders(f) (f(x) ends the input from outside with the result x) */
 export function eingabe(max, beiAenderung, o = {}) {
   return new Promise(r => {
-    let v = '', vorbei = false; const s = el('div', 'zettel streifen'), p = el('div', 'p'); s.append(papier(), p); $('#tippen').replaceChildren(s); const zeig = () => { p.textContent = ''; [...v].forEach(c => { const b = el('span', 'b ok'); b.textContent = c; p.append(b); }); p.append(el('span', 'b leer jetzt', ' ')); beiAenderung?.(v); status.erwartet = 'NAME'; }; zeig(); hinweis(o.fuss ?? 'Tipp deinen Namen und drück dann <b>Enter ⏎</b>');
-    const ende = x => { if (vorbei) return; vorbei = true; ziel = flucht = null; hinweis(''); s.classList.add('fertig'); setTimeout(() => s.remove(), 260); status.erwartet = null; r(x); };
+    let v = o.vorher ?? '', vorbei = false; const s = el('div', 'zettel streifen ' + (o.cls ?? '')), p = el('div', 'p'); s.append(papier(), p); $('#tippen').replaceChildren(s); const zeig = () => { p.textContent = ''; [...v].forEach(c => { const b = el('span', 'b ok'); b.textContent = c; p.append(b); }); p.append(el('span', 'b leer jetzt', ' ')); beiAenderung?.(v); status.erwartet = o.was ?? 'NAME'; }, einfuegen = e => { const t = e.clipboardData?.getData('text').replace(/\s+/g, ' ').replace(/[^\p{L}0-9 .\-]/gu, '').slice(0, max); if (t) { e.preventDefault(); v = t; zeig(); } }; zeig(); if (o.einfuegen) addEventListener('paste', einfuegen); hinweis(o.fuss ?? 'Tipp deinen Namen und drück dann <b>Enter ⏎</b>');
+    const ende = x => { if (vorbei) return; vorbei = true; removeEventListener('paste', einfuegen); ziel = flucht = null; hinweis(''); s.classList.add('fertig'); setTimeout(() => s.remove(), 260); status.erwartet = null; r(x); };
     o.anders?.(ende); if (o.zurueck !== undefined) flucht = () => { fx.papier(.6); ende(o.zurueck); };
     ziel = e => {
       if (e.key === 'Backspace') { v = v.slice(0, -1); fx.papier(.6); zeig(); } else if (e.key === 'Enter') { if (!v.trim()) { fx.falsch(); return; } ende(v.trim()); }
-      else if (e.key.length === 1 && /[\p{L}0-9 \-]/u.test(e.key) && v.length < max) { v += v ? e.key : e.key.toUpperCase(); fx.taste(); B.fig.HELD.sagMund(B.mundFuer(e.key)); zeig(); }
+      else if (e.key.length === 1 && (o.zeichen ?? /[\p{L}0-9 \-]/u).test(e.key) && v.length < max) { v += v ? e.key : e.key.toUpperCase(); fx.taste(); B.fig.HELD.sagMund(B.mundFuer(e.key)); zeig(); }
     };
   });
 }

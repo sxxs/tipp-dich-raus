@@ -1,0 +1,31 @@
+// The save without a browser: password sentence, parcel, bringing two states together. node ausreden/werkzeug/sichertest.mjs
+import { createHash } from 'crypto';
+import * as L from '../js/losung.js';
+import { verschmelze, sauber, alsStand } from '../js/verschmelzen.js';
+const LISTENPROBE = '1725a354c0f5ffef'; // of the published lists. If this fails, sentences that children have written down would no longer be understood: change the lists back
+let zahl = 0; const fehler = [], J = JSON.stringify, ok = (was, gut, x) => { zahl++; if (!gut) fehler.push(was + (x === undefined ? '' : ': ' + J(x))); }, gleich = (a, b) => J(a) === J(b);
+/* lists */
+ok('Listen unverändert', createHash('sha256').update(J(L.LISTEN)).digest('hex').slice(0, 16) === LISTENPROBE); ok('39 Bit', L.BITS === 39, L.BITS);
+L.LISTEN.forEach((A, l) => { const g = A.map(L.glatt); ok(`Liste ${l}`, new Set(g).size === g.length && g.every(x => x.length > 2) && A.every(x => !x.includes(' '))); g.forEach((a, i) => g.forEach((b, j) => { if (i < j && L.abstand(a, b, 3) < 2) ok(`Liste ${l}: ${A[i]} und ${A[j]} sind sich zu ähnlich`, false); })); });
+/* reading */
+let s = 1; const z = n => (s = s * 48271 % 2147483647) % n, WIRR = { falsch: 0, verstanden: 0 };
+for (let n = 0; n < 120; n++) {
+  const satz = L.wuerfle(z), x = L.lies(satz.toUpperCase().replace(/[ .]/g, n % 2 ? '' : '  ,').replace('Ä', 'AE')); if (x.satz !== satz || x.korrigiert.length) ok('gelesen', false, [satz, x]);
+  const w = [...satz.replace('.', '')], i = z(w.length); w.splice(i, z(2), 'enrs'[z(4)]); const y = L.lies(w.join('')); if (y.satz === satz) WIRR.verstanden++; else if (y.satz) WIRR.falsch++;
+} ok('ein Tippfehler wird verstanden', WIRR.verstanden >= 114 && WIRR.falsch <= 3, WIRR);
+ok('leer', L.lies(' .').leer); const g = L.lies('Sieben müde Enten quatschen heimlich Nudeln'); ok('unbekanntes Wort', !g.satz && g.stelle === 3 && g.wort.startsWith('quatschen'), g); ok('zu viel', !L.lies('Sieben müde Enten bügeln heimlich Nudeln und Reis').satz);
+ok('Hälften', L.haelfte('Sieben müde Enten bügeln heimlich Nudeln.', 1) === 'bügeln heimlich Nudeln' && L.kennt('Sieben müde Enten bügeln heimlich Nudeln.', 0, 'sieben muede entne') && L.kennt('Sieben müde Enten bügeln heimlich Nudeln.', 1, 'Sieben müde Enten bügeln heimlich Nudeln') && !L.kennt('Sieben müde Enten bügeln heimlich Nudeln.', 1, 'Sieben müde Enten') && !L.kennt('Sieben müde Enten bügeln heimlich Nudeln.', 0, ''));
+/* key and parcel */
+const a = await L.schluessel('Sieben müde Enten bügeln heimlich Nudeln.'), b = await L.schluessel('sieben MUEDE enten, buegeln heimlich nudeln'), c = await L.schluessel('Sieben müde Enten bügeln heimlich Suppe.');
+ok('Nummer bleibt für immer dieselbe', a.nr === b.nr && a.nr !== c.nr && createHash('sha256').update(a.nr).digest('hex').slice(0, 12) === '35c932d27ab1', createHash('sha256').update(a.nr).digest('hex').slice(0, 12));
+const stand = alsStand('MILA', { eigen: 'äöü 🦆', tage: Array(500).fill('x') }), paket = await L.packe(stand, a.key), art = async (p, k) => { try { return await L.oeffne(p, k); } catch (e) { return e.message; } };
+ok('hin und zurück', gleich(await art(paket, b.key), stand)); ok('falscher Satz', await art(paket, c.key) === 'kaputt'); ok('beschädigt', await art(paket.slice(0, 40) + (paket[40] === 'A' ? 'B' : 'A') + paket.slice(41), a.key) === 'kaputt' && await art('%%', a.key) === 'kaputt' && await art('', a.key) === 'kaputt'); ok('neuere Fassung', await art('/' + paket.slice(1), a.key) === 'neuer'); ok('Größe verrät wenig', (await L.packe(alsStand('A', {}), a.key)).length === paket.length); ok('jedes Mal anders', await L.packe(stand, a.key) !== paket);
+/* two states */
+const tag = (z, n = 0) => ({ z, f: n, b: { e: z }, w: n ? { vielleicht: n } : {} }), alt = { zeichen: 100, best: 3, fertig: 1, gesehen: ['a'], wahl: [], lauf: { 1: { szene: 'x', zeile: 1 } }, tage: { '2026-01-01': tag(100, 1) }, iv: [1], wann: 1 }, von = f => { const x = JSON.parse(J(alt)); f(x); return x; };
+const m = von(x => { x.zeichen = 150; x.best = 5; x.gesehen.push('b'); delete x.lauf[1]; x.lauf[2] = { szene: 'y', zeile: 2 }; x.tage['2026-01-01'] = tag(150, 2); x.fertig = 2; x.wann = 5; }), f = von(x => { x.zeichen = 120; x.best = 4; x.gesehen.push('c'); x.lauf[3] = { szene: 'z', zeile: 3 }; x.tage['2026-01-01'] = tag(120, 2); x.tage['2026-01-02'] = tag(9); x.fertig = 2; x.wann = 4; }), r = verschmelze(m, f, alt);
+ok('Zahlen addiert', r.zeichen === 170 && r.fertig === 3 && r.best === 5, r); ok('Listen vereint', gleich([...r.gesehen].sort(), ['a', 'b', 'c'])); ok('Lesezeichen', gleich(Object.keys(r.lauf), ['2', '3'])); ok('Tage', r.tage['2026-01-01'].z === 170 && r.tage['2026-01-01'].w.vielleicht === 3 && r.tage['2026-01-02'].z === 9, r.tage);
+const R = verschmelze(f, m, alt, false), K = x => J(x, (_, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a < b ? -1 : 1)) : v); r.gesehen.sort(); R.gesehen.sort(); ok('Reihenfolge egal', K(r) === K(R), [r, R]);
+ok('nur eine Seite geändert', K(verschmelze(m, alt, alt)) === K(m) && K(verschmelze(alt, f, alt)) === K(f)); const o = verschmelze(m, f); ok('ohne gemeinsame Vergangenheit nichts doppelt, nichts weg', o.zeichen === 150 && o.tage['2026-01-01'].z === 150 && o.tage['2026-01-02'] && ['a', 'b', 'c'].every(x => o.gesehen.includes(x)) && [1, 2, 3].every(x => o.lauf[x]), o); ok('leerer Stand löscht nichts', ['zeichen', 'best', 'gesehen', 'tage', 'lauf'].every(k => K(verschmelze({ zeichen: 0, best: 0, gesehen: [], tage: {}, lauf: {} }, f)[k]) === K(f[k])));
+/* from outside */
+ok('fremde Datei', [null, 1, 'x', [], {}, { art: 'tippdichraus' }, { ...stand, name: '<b>' }, { ...stand, name: 'x'.repeat(20) }, { ...stand, profil: [] }].every(x => sauber(x) === null)); const boese = sauber(JSON.parse('{"art":"tippdichraus","name":"EVA","profil":{"eigen":{"was":{"t":"<img src=x>"}},"__proto__":{"x":1},"<b>":1}}')); ok('entschärft', boese.profil.eigen.was.t === '‹img src=x>' && boese.profil.x === undefined && !('<b>' in boese.profil), boese);
+console.log(fehler.length ? 'FEHLER  Sichern: ' + fehler.join('; ') : `ok  Sichern: ${zahl} Beobachtungen`); process.exitCode = fehler.length ? 1 : 0;

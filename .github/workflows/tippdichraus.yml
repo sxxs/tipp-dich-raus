@@ -20,6 +20,8 @@ jobs:
         run: node ausreden/werkzeug/pruefen.mjs
       - name: Own text
         run: node ausreden/werkzeug/eigentest.mjs
+      - name: Password sentence, merging, program of the server
+        run: node ausreden/werkzeug/sichertest.mjs && python3 ausreden/werkzeug/server/tresortest.py
       - name: Is it online?
         run: |
           soll=$(git rev-parse HEAD:ausreden)

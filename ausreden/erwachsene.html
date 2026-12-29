@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only light">
-  <script src="js/umzug.js?v=0.26.0"></script>
+  <script src="js/umzug.js?v=0.27.0"></script>
   <meta http-equiv="Cache-Control" content="no-cache">
   <meta name="theme-color" content="#1d5a5c">
   <title>Für Erwachsene · Tipp dich raus!</title>
@@ -26,12 +26,15 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Ein Nachtwächter leuchtet einer verdächtig lebendigen Statue ins Gesicht.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="seite.css?v=0.26.0">
+  <link rel="stylesheet" href="seite.css?v=0.27.0">
   <script type="importmap">
   {"imports": {
-    "./js/titel.js": "./js/titel.js?v=0.26.0",
-    "./js/teilen.js": "./js/teilen.js?v=0.26.0",
-    "./js/speicher.js": "./js/speicher.js?v=0.26.0"
+    "./js/titel.js": "./js/titel.js?v=0.27.0",
+    "./js/teilen.js": "./js/teilen.js?v=0.27.0",
+    "./js/losung.js": "./js/losung.js?v=0.27.0",
+    "./js/verschmelzen.js": "./js/verschmelzen.js?v=0.27.0",
+    "./js/tresor.js": "./js/tresor.js?v=0.27.0",
+    "./js/speicher.js": "./js/speicher.js?v=0.27.0"
   }}
   </script>
 </head>
@@ -41,7 +44,7 @@
 <h1>Für Erwachsene</h1>
 <p class="druck">Zum Spielen: https://tippdichraus.de/</p>
 <p class="spruch">Tippen üben, ganz ohne Zehnfingersystem.</p>
-<p class="bild"><img src="bilder/folge-1.jpg?v=0.26.0" width="800" height="500" alt="Ein Nachtwächter leuchtet einer verdächtig lebendigen Statue ins Gesicht."></p>
+<p class="bild"><img src="bilder/folge-1.jpg?v=0.27.0" width="800" height="500" alt="Ein Nachtwächter leuchtet einer verdächtig lebendigen Statue ins Gesicht."></p>
 
 <h2>Was ist das?</h2>
 <p>„Tipp dich raus!“ ist ein Papptheater für die Tastatur. Ein Kind steckt nachts im Museum fest und muss sich herausreden. Was es sagt, tippt der Spieler. Wer zu lange zögert, macht sich verdächtig.</p>
@@ -69,7 +72,7 @@
 
 <h2>Bevor es losgeht</h2>
 <h3 id="kosten">Was kostet das Spiel?</h3>
-<p>Nichts. Es gibt keine Werbung, keine Käufe und kein Konto. Ob spätere Folgen einmal Geld kosten werden, ist nicht entschieden. Was heute hier kostenlos ist, bleibt hier kostenlos.</p>
+<p>Nichts. Es gibt keine Werbung, keine Käufe und kein Konto mit E-Mail-Adresse. Ob spätere Folgen einmal Geld kosten werden, ist nicht entschieden. Was heute hier kostenlos ist, bleibt hier kostenlos.</p>
 <h3 id="geraete">Läuft es auf dem iPad oder dem Handy?</h3>
 <p>Nur mit angeschlossener Tastatur. Dann erscheint zuerst ein Plakat, und ein Druck auf eine Taste startet das Spiel. Am besten geht es am Computer mit deutscher Tastatur und einem aktuellen Browser: Chrome, Edge, Firefox oder Safari ab 16.4. Installiert wird nichts.</p>
 <h3 id="alter">Für welches Alter ist es gedacht?</h3>
@@ -82,8 +85,12 @@
 <p>Kurz warten: Wenn das Kind zögert, zeigt das Spiel die gesuchte Taste. Reagiert gar nichts, einmal ins Bild klicken oder die Seite neu laden. Einzelne Sätze überspringen kann man nicht, aber nach dem Ende von Folge 1 lassen sich im Spielplan auch andere Folgen öffnen. Hilft das alles nicht, schreiben Sie an die Adresse im <a href="impressum.html">Impressum</a> und nennen Sie Folge, Satz und Browser.</p>
 <h3 id="verdacht">Warum macht sich mein Kind verdächtig?</h3>
 <p>Weil es mitten im Satz lange gestockt oder sich oft vertippt hat. Wie lange „lange“ ist, richtet sich nach dem eigenen Tempo, und Lesen vor der ersten Taste zählt nicht. In der Geschichte kann man trotzdem nicht verlieren: Bei vollem Verdacht tippt das Kind einen kurzen Satz zur Ablenkung, dann geht es weiter. Verlieren kann man nur im Verhör, und das ist freiwillig.</p>
-<h3 id="spielstand">Was passiert mit dem Spielstand?</h3>
-<p>Er liegt nur in dem Browser, in dem gespielt wurde. Auf ein anderes Gerät mitnehmen kann man ihn bisher nicht. Wer die Browserdaten löscht, löscht auch den Spielstand, und manche Browser räumen von selbst auf, wenn man lange nicht da war. Wiederherstellen kann ihn dann niemand, auch das Museum nicht.</p>
+<h3 id="spielstand">Was passiert mit dem Spielstand, und wie sichert man ihn?</h3>
+<p>Er liegt zunächst nur in dem Browser, in dem gespielt wurde. Wer die Browserdaten löscht, löscht auch den Spielstand, und manche Browser räumen von selbst auf, wenn man lange nicht da war. Dagegen gibt es unter „Dienstakte“ zwei Mittel:</p>
+<ul>
+<li>Mit einem <b>Losungssatz</b> sichert das Spiel den Spielstand verschlüsselt auf unserem Server und gleicht ihn von selbst ab, auch zwischen mehreren Geräten. Das Spiel würfelt den Satz aus, zum Beispiel „Sieben müde Enten bügeln heimlich Nudeln“. Er ist Benutzername und Passwort in einem. Einmal in der Woche fragt das Spiel nach drei Wörtern daraus. Schreiben Sie ihn mit auf: Geht er verloren und der Browser auch, kann niemand den Spielstand wiederherstellen, auch wir nicht.</li>
+<li>Als <b>Datei</b> lässt sich der Spielstand herunterladen und woanders einlesen. Sie ist nicht verschlüsselt.</li>
+</ul>
 
 <h2>Was es bringt und was nicht</h2>
 <h3 id="zehnfinger">Lernt mein Kind hier das Zehnfingersystem?</h3>
@@ -95,9 +102,9 @@
 
 <h2>Daten, Schule, Weitergeben</h2>
 <h3 id="daten">Welche Daten verlassen den Computer?</h3>
-<p>Weder der Name noch der Spielstand noch das, was Ihr Kind tippt. Auch die eigenen Texte aus Folge 6 bleiben im Browser, und im Spiel läuft keine KI. Der Server steht in Deutschland, protokolliert die Aufrufe ohne IP-Adresse und löscht die Protokolle nach 14 Tagen. Genaueres steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+<p>Ohne Losungssatz weder der Name noch der Spielstand noch das, was Ihr Kind tippt. Mit Losungssatz wird der ganze Spielstand auf unserem Server gesichert: Name, Fortschritt, Tippstatistik und eigene Texte. Ihr Browser verschlüsselt ihn vorher, den Schlüssel bekommen wir nicht. Im Spiel läuft keine KI. Der Server steht in Deutschland, protokolliert die Aufrufe ohne IP-Adresse und löscht die Protokolle nach 14 Tagen. Genaueres steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
 <h3 id="schule">Darf ich es im Unterricht einsetzen?</h3>
-<p>Ja, Schulen dürfen das Spiel benutzen. Eine Klassenverwaltung, Auswertungen oder Noten gibt es nicht. Auf gemeinsam genutzten Rechnern sieht das nächste Kind die Namen und Spielstände: Lassen Sie erfundene Namen nehmen und löschen Sie diese nach der Stunde <a href="#namen">weiter unten</a>. Spielen Sie Folge 6 vorher selbst, denn dort schreiben die Kinder eigene Texte, und der Filter für Beleidigendes übersieht manches.</p>
+<p>Ja, Schulen dürfen das Spiel benutzen. Eine Klassenverwaltung, Auswertungen oder Noten gibt es nicht. Auf gemeinsam genutzten Rechnern sieht das nächste Kind die Namen und Spielstände: Lassen Sie erfundene Namen nehmen und löschen Sie diese nach der Stunde <a href="#namen">weiter unten</a>. Wer mit Losungssatz spielt, macht am nächsten Rechner weiter. Spielen Sie Folge 6 vorher selbst, denn dort schreiben die Kinder eigene Texte, und der Filter für Beleidigendes übersieht manches.</p>
 <h3 id="kopieren">Darf ich das Spiel kopieren, ausdrucken oder umbauen?</h3>
 <p>Ja, solange kein Geld damit verdient wird. Nennen Sie dabei die Quelle, legen Sie die Lizenz bei und schreiben Sie bei Inhalten dazu, was Sie geändert haben. Wer damit Geld verdienen will, fragt bitte vorher. Verbindlich ist der Wortlaut der <a href="#lizenz">Lizenzen</a>.</p>
 
@@ -130,7 +137,7 @@
 <h3>Wo ist das @?</h3>
 <p>Auf Windows: AltGr festhalten und Q drücken. Auf dem Mac: Option festhalten und L drücken. In Folge 4 zeigt das Spiel es dir auch.</p>
 <h3>Kann jemand lesen, was ich schreibe?</h3>
-<p>Im Internet niemand. Wer nach dir an diesem Computer sitzt, vielleicht schon. Ein erfundener Name reicht dem Museum völlig.</p>
+<p>Im Internet niemand, solange du deinen Losungssatz für dich behältst. Wer nach dir an diesem Computer sitzt, vielleicht schon. Ein erfundener Name reicht dem Museum völlig.</p>
 <h3>Muss ich wirklich jeden Satz bis zum Ende tippen?</h3>
 <p>Ja. Eine halbe Ausrede glaubt dir niemand.</p>
 <h3>Ich habe alle Folgen durch. Und jetzt?</h3>
@@ -138,12 +145,13 @@
 <h3>Muss ich im echten Leben jetzt auch behaupten, eine Statue zu sein?</h3>
 <p>Davon rät die Verwaltung ab. Du müsstest sehr lange still stehen.</p>
 
-<p>Version 0.26.0</p>
+<p>Version 0.27.0</p>
 <p class="nav"><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutzerklärung</a></p>
 </main>
 
 <script type="module">
 import { namen, loesche, kannSpeichern } from './js/speicher.js';
+import { eintrag, vergiss, loesche as loescheDort } from './js/tresor.js';
 import { teilKnopf } from './js/teilen.js';
 document.querySelector('#weitersagen').append(teilKnopf());
 
@@ -153,9 +161,9 @@ function zeig(frage, meldung) { // frage: the name that is about to be deleted
   const N = namen(); if (!N.length) return liste.replaceChildren(el('p', kannSpeichern() ? 'Hier hat noch niemand gespielt.' : 'Dieser Browser merkt sich leider nichts.'));
   const u = el('ul'); u.className = 'namen'; for (const n of N) {
     const z = el('li'); if (n === frage) {
-      z.className = 'frage'; const nein = knopf('Behalten', () => { zeig(); [...liste.querySelectorAll('li')][N.indexOf(n)]?.querySelector('button').focus(); }), p = el('p', `${n} löschen? Der Spielstand ist dann weg. Auch das Museum kann ihn nicht wiederfinden.`); p.id = 'frage';
-      const ja = knopf('Löschen', () => { const ok = loesche(n); zeig(null, ok ? '' : 'Das hat nicht geklappt. Dieser Browser lässt gerade nichts speichern.'); (liste.querySelector('button') ?? liste).focus(); }); ja.className = 'rot'; z.setAttribute('role', 'group'); z.setAttribute('aria-labelledby', 'frage');
-      z.append(p, ja, ' ', nein); queueMicrotask(() => nein.focus());
+      z.className = 'frage'; const nein = knopf('Behalten', () => { zeig(); [...liste.querySelectorAll('li')][N.indexOf(n)]?.querySelector('button').focus(); }), satz = eintrag(n), p = el('p', satz ? `${n} löschen? Nur hier: Der gesicherte Spielstand bleibt, und mit dem Losungssatz kommt man wieder heran. Überall: Dann ist er auch auf dem Server weg.` : `${n} löschen? Der Spielstand ist dann weg. Auch das Museum kann ihn nicht wiederfinden.`); p.id = 'frage';
+      const hier = () => { const ok = loesche(n); if (ok) vergiss(n); zeig(null, ok ? '' : 'Das hat nicht geklappt. Dieser Browser lässt gerade nichts speichern.'); (liste.querySelector('button') ?? liste).focus(); }, ja = knopf(satz ? 'Nur hier' : 'Löschen', hier); ja.className = 'rot'; const alles = satz && knopf('Überall', async () => { alles.disabled = true; try { await loescheDort(n); hier(); } catch { zeig(null, 'Der Server ist gerade nicht zu erreichen. Es ist noch nichts gelöscht.'); } }); if (alles) alles.className = 'rot'; z.setAttribute('role', 'group'); z.setAttribute('aria-labelledby', 'frage');
+      z.append(p, ja, ' ', ...(alles ? [alles, ' '] : []), nein); queueMicrotask(() => nein.focus());
     } else z.append(el('b', n), knopf('Löschen', () => zeig(n), n)); u.append(z);
   }
   liste.replaceChildren(...(meldung ? [Object.assign(el('p', meldung), { role: 'alert' })] : []), u);

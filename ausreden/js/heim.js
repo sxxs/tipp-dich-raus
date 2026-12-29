@@ -47,16 +47,17 @@ const frage = f => FOLGEN.find(x => x.nr === f.nr - 1)?.frage ?? SPRUCH;
 /* ---------- home ---------- */
 let gehangen = false; // the letters swing in once per page load
 /* returns { f, ab } to play an episode, or { w: 'Verhör' | 'Ausstellung' | 'Spielplan' | 'Namen wechseln' }, w: null if the player has been deleted in another tab */
-export async function heim(szenen) {
+export async function heim(szenen, akte) { // akte: { zeile, beiWechsel, uebernahmen }, the state of the save (dienstakte.js, tresor.js)
   const p = profil(), W = weiterBei(p), hier = W?.lauf, n = text('div', 'name-in', `${name()} in:`), titel = R.schriftzug(TITEL.toUpperCase(), { gag: true }), best = p.best ?? 0; titel.classList.toggle('haengt', gehangen); gehangen = true;
-  const L = [], P = [], tueren = el('div', 'tueren'), wechseln = platz('blass wechseln'), tuer = (w, zeile, cls) => { const d = el('div', 'tuer'), q = platz(); d.append(q, text('p', cls, zeile)); tueren.append(d); L.push(w); P.push(q); }; let A;
+  const L = [], P = [], tueren = el('div', 'tueren'), wechseln = platz('blass wechseln'), sicher = el('div', 'sicher blass'), sagt = el('p'), tuer = (w, zeile, cls) => { const d = el('div', 'tuer'), q = platz(); d.append(q, text('p', cls, zeile)); tueren.append(d); L.push(w); P.push(q); }; let A;
   if (W) { A = plakat('folge-' + W.f.nr, `FOLGE ${W.f.nr}${hier || !p.fertig ? '' : ' · NEU'}`, W.f.titel, [hier ? zuletzt(szenen[W.f.nr], hier) : frage(W.f)], 'Weiter'); L.push('Weiter'); }
   else { A = plakat('verhoer', `FOLGE ${FOLGEN.at(-1).nr + 1} WIRD NOCH GEPROBT`, 'Bis dahin wirst du verhört.', [best ? `Rekord: ${best} ${best === 1 ? 'Ausrede' : 'Ausreden'}` : 'Noch kein Rekord.'], 'Verhör'); L.push('Verhör'); }
   P.push(A.gross);
   if (W && !p.fertig) { if (hier) tuer('Von vorn', 'Noch einmal ganz still stehen'); }
   else { tuer('Spielplan', 'Alle Folgen, alle Szenen'); if (W) tuer('Verhör', 'Lügen, bis es auffliegt.' + (best ? ` Rekord: ${best}` : '')); if (neue().length) tuer('Ausstellung', 'Neu: etwas unter einem Tuch', 'neu'); else tuer('Ausstellung', 'Alles über dich. Leider.'); }
-  L.push('Namen wechseln'); P.push(wechseln); brett('heim', titel, n, wechseln, A.z, tueren);
-  let raus; const halt = beiAenderung(() => { abgleich(); if (!hatName()) raus?.(null); }), w = await menue(L, undefined, { platz: k => P[k], anders: f => { raus = f; } }); halt(); R.tafel(); return w === 'Weiter' ? { f: W.f, ab: hier ? { ...hier, weiter: true } : null } : w === 'Von vorn' ? { f: W.f, ab: null } : { w };
+  L.push('Namen wechseln'); P.push(wechseln); if (p.fertig || akte.zeile()[1]) { const q = platz(); sicher.append(q, sagt); L.push('Dienstakte'); P.push(q); } brett('heim', titel, n, wechseln, sicher, A.z, tueren);
+  const zeig = () => { const [t, tun] = akte.zeile(); sagt.textContent = t; sagt.className = tun ? 'neu' : ''; }, stand0 = akte.uebernahmen(); zeig();
+  let raus; const halt = beiAenderung(() => { abgleich(); if (!hatName()) raus?.(null); }), halt2 = akte.beiWechsel(() => { zeig(); if (akte.uebernahmen() !== stand0 && !T.querySelector('.streifen:not(.wahl)')) raus?.('frisch'); }), w = await menue(L, undefined, { platz: k => P[k], anders: f => { raus = f; } }); halt(); halt2(); R.tafel(); return w === 'Weiter' ? { f: W.f, ab: hier ? { ...hier, weiter: true } : null } : w === 'Von vorn' ? { f: W.f, ab: null } : { w };
 }
 
 /* ---------- programme and page of an episode: { f, ab }, or null for the way back ---------- */
@@ -87,14 +88,14 @@ async function seite(szenen, f) {
 }
 
 /* ---------- names ---------- */
-/* returns 'neu' for a new player, who starts with episode 1, otherwise nothing */
+/* returns 'neu' for a new player, who starts with episode 1, 'schon' for somebody who has played elsewhere, otherwise nothing */
 export async function namensseite() {
   for (; ;) {
     abgleich(); if (!namen().length) return; let ende; const N = namen(), da = hatName(), r = el('div', 'reihe1' + (N.length > 12 ? ' klein' : '')), knopf = (t, x, cls) => { const b = el('button', 'zettel karteichen ' + cls), q = text('div', 'p', t); b.type = 'button'; b.append(q); b.onclick = () => { b.blur(); ende(x); }; return b; };
-    N.slice(0, 24).forEach(n => r.append(knopf(n, { n }, ''))); const h = brett('namen', zettel('Wer steht heute auf der Bühne?'), r); if (da) h.append(knopf('Zurück', { zurueck: 1 }, 'zurueck'));
+    N.slice(0, 24).forEach(n => r.append(knopf(n, { n }, ''))); const h = brett('namen', zettel('Wer steht heute auf der Bühne?'), r); const unten = el('div', 'unten'); h.append(unten); unten.append(knopf('Ich war schon hier', { schon: 1 }, 'zurueck')); if (da) unten.append(knopf('Zurück', { zurueck: 1 }, 'zurueck'));
     const halt = beiAenderung(() => { abgleich(); if (namen().join('\n') !== N.join('\n') || hatName() !== da) ende({ neu: 1 }); }); // somebody has come or gone in another tab
     const e = await eingabe(11, null, { fuss: 'Tipp deinen Namen und drück <b>Enter ⏎</b>. Neu hier? Auch gut.', anders: f => { ende = f; }, zurueck: da ? { zurueck: 1 } : undefined }); halt(); T.replaceChildren(); R.tafel(); if (e.neu) continue;
-    if (e.zurueck) return; const n = (e.n ?? e).toUpperCase(), alt = N.find(x => x.toUpperCase() === n); if (alt) { if (alt !== name()) waehleProfil(alt); return; }
+    if (e.zurueck) return; if (e.schon) return 'schon'; const n = (e.n ?? e).toUpperCase(), alt = N.find(x => x.toUpperCase() === n); if (alt) { if (alt !== name()) waehleProfil(alt); return; }
     ort('tafel'); R.tafel(R.unterzeile('Personalabteilung', `${n} steht auf keiner Liste.`, true)); const w = await menue(['Neu hier', 'Vertippt'], undefined, { zurueck: 'Vertippt' }); R.tafel(); if (w === 'Neu hier') { gastModus(); waehleProfil(n); return 'neu'; }
   }
 }
