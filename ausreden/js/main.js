@@ -1,7 +1,7 @@
 import * as B from './buehne.js';
 import * as R from './regie.js';
 import { fx, ac, bus, starte, stumm, istStumm, pegel, PEGEL } from './ton.js';
-import { spiele, vorbereiten, STUECKE, waehleStueck, welche, musikAkt, welcherAkt } from './musik.js';
+import { spiele, vorbereiten, waehleStueck, welche, musikAkt, imAngebot } from './musik.js';
 import { pause, pausiert, warte } from './uhr.js';
 import { aufUeberspringen, hinweis, status } from './tippen.js';
 import { profil, name, namen, hatName, kannSpeichern, neueSitzung, abgleich } from './speicher.js';
@@ -18,7 +18,7 @@ import { menue, HEIM, ort, imSpiel, brett, zettel, foto as still, heim, spielpla
 import { GATTUNG, SPRUCH } from './titel.js';
 import { teilKnopf } from './teilen.js';
 
-const VERSION = '0.25.1', $ = s => document.querySelector(s), T = document.querySelector('#tippen');
+const VERSION = '0.25.2', $ = s => document.querySelector(s), T = document.querySelector('#tippen');
 let szenen; // scenes per episode number
 const folgeNr = n => FOLGEN.find(f => f.nr === n) ?? FOLGEN[0];
 function karte(kopf, titel, stempel, zeilen, text) {
@@ -98,7 +98,7 @@ function pausenmenue() {
   if (pausiert()) return weiter(); const spiel = imSpiel(); pause(true); if (spiel) { ac?.suspend(); schweig(); } const d = R.el('div'); d.id = 'pause'; const k = R.el('div', 'zettel'), p = R.el('div', 'p'); k.append(p); d.append(k); d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
   const knopf = (t, f, cls = '') => { const b = R.el('button', cls, t); b.type = 'button'; b.onclick = f; return b; }, r = R.el('div', 'knoepfe'), w = knopf(spiel ? 'Weiterspielen <kbd>Esc</kbd>' : 'Fertig', weiter, 'haupt'), h = R.el('h2', '', spiel ? 'Pause' : 'Musik und Ton'); d.setAttribute('aria-label', h.textContent); p.append(h); if (spiel) p.append(R.el('p', '', speicherSatz())); r.append(w); if (spiel) r.append(knopf(hatName() ? 'Zum Hauptmenü' : 'Von vorn', () => location.reload())); p.append(r);
   const reihe = (titel, L, jetzt, nimm) => { const m = R.el('div', 'wahlreihe'); m.append(R.el('span', '', titel)); const zeig = () => m.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.n === jetzt())); for (const [n, t] of L) { const b = knopf(t, () => { nimm(n); zeig(); }); b.dataset.n = n; m.append(b); } zeig(); p.append(m); };
-  reihe(`Musik, ${welcherAkt()}.\u00a0Akt`, [['wechsel', 'abwechselnd'], ...Object.entries(STUECKE).map(([n, x]) => [n, x.name]), ['aus', 'keine']], welche, n => { ac?.resume(); waehleStueck(n); });
+  reihe('Musik', [['wechsel', 'abwechselnd'], ...imAngebot().map(([n, x]) => [n, x.name]), ['aus', 'keine']], welche, n => { ac?.resume(); waehleStueck(n); });
   for (const [n, t] of [['musik', 'Musik'], ['stimme', 'Stimmen'], ['fx', 'Geräusche']]) { const l = R.el('label', 'regler', `<span>${t}</span>`), i = R.el('input'); i.type = 'range'; i.min = 0; i.max = 150; i.value = PEGEL[n] * 100; i.oninput = () => { pegel(n, i.value / 100); if (spiel) schweig(); }; l.append(i); p.append(l); }
   reihe('Bild', Object.entries(B.BILD), B.welchesBild, B.waehleBild); if (spiel) { const a = R.el('a', '', 'Für Erwachsene'); a.href = 'erwachsene.html'; p.append(a); }
   document.body.append(d); w.focus();

@@ -7,12 +7,11 @@ export const STUECKE = { gassenhauer: { name: 'Ich war’s nicht!' }, schleicher
 const SZENE = { titel: 'gassenhauer', traum: 'schleicher', schleich: 'schleicher', tango: 'habanera', polka: 'gassenhauer', verhoer: 'bergkoenig', funk: 'funk', rotphase: 'rotphase', nachtfunk: 'nachtfunk', stillepost: 'stillepost' }; // mood in the script -> piece
 const SZENE2 = { titel: 'funk', traum: 'funk' }; // act 2 has music of its own, also while knocking, in the menu and on the staff card
 export const fluss = { v: 0, ziel: 0, min: .25 };
-const gueltig = n => n in STUECKE || n === 'aus' ? n : 'wechsel';
-/* Every act keeps the piece the player has fixed for it; no music means no music anywhere. Until 0.25.0 there was one choice for everything: it stays with the act it comes from */
-const ORT = { 1: 'ausreden:musik', 2: 'ausreden:musik2' }, alt = gueltig(lesen(ORT[1])), alt2 = lesen(ORT[2]), aktDavon = n => STUECKE[n]?.akt ?? 1;
-const wahl = { 1: alt2 || alt === 'aus' || aktDavon(alt) === 1 ? alt : 'wechsel', 2: alt2 ? gueltig(alt2) : alt === 'aus' || aktDavon(alt) === 2 ? alt : 'wechsel' }; let akt = 1;
+/* Every act has its own pieces and keeps the one the player has fixed for it; no music means no music anywhere. Until 0.25.0 there was one choice for everything: it stays with the act it comes from */
+const ORT = { 1: 'ausreden:musik', 2: 'ausreden:musik2' }, aktDavon = n => STUECKE[n].akt ?? 1, gueltig = (n, a) => n === 'aus' || n in STUECKE && aktDavon(n) === a ? n : 'wechsel', alt = lesen(ORT[1]) ?? '';
+const wahl = { 1: gueltig(alt, 1), 2: gueltig(lesen(ORT[2]) ?? alt, 2) }; let akt = 1;
 /* called before anything of that act sounds; what is playing changes with the next `spiele` */
-export const musikAkt = a => { akt = a > 1 ? 2 : 1; }, welcherAkt = () => akt;
+export const musikAkt = a => { akt = a > 1 ? 2 : 1; }, imAngebot = () => Object.entries(STUECKE).filter(([n]) => aktDavon(n) === akt); // the pause menu gives nothing away about a later act
 let stimmung = 'titel', spielt = null, soll = false, uhr = 0, nr = 0, fehl = 0; const puffer = {};
 export const welche = () => wahl[akt];
 const stueck = () => wahl[akt] !== 'wechsel' ? wahl[akt] : (akt > 1 && SZENE2[stimmung]) || (SZENE[stimmung] ?? 'schleicher');
@@ -41,5 +40,5 @@ export function kratzer() {
 }
 export function vorbereiten() { an(); }
 export function waehleStueck(n) {
-  n = gueltig(n); const war = wahl[akt], anderer = 3 - akt; wahl[akt] = n; if (n === 'aus' || war === 'aus') wahl[anderer] = n === 'aus' ? 'aus' : 'wechsel'; for (const a in ORT) schreiben(ORT[a], wahl[a]);
+  n = gueltig(n, akt); const war = wahl[akt], anderer = 3 - akt; wahl[akt] = n; if (n === 'aus' || war === 'aus') wahl[anderer] = n === 'aus' ? 'aus' : 'wechsel'; for (const a in ORT) schreiben(ORT[a], wahl[a]);
   if (n === 'aus') { nr++; if (ac) weg(.5); } else an(); }
