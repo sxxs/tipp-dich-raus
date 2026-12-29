@@ -38,39 +38,48 @@ BRÖMMEL (prueft): Und wem gehören Sie?
 @warte .8
 ` },
   // children: the narrator gives the child away and has to talk himself out. One take, ends after the title
-  petzt: { folge: 1, max: 60, tempo: 88, atem: 260, leise: true, skript: `== petzt x
+  petzt: { folge: 1, max: 75, tempo: 88, atem: 220, leise: true, skript: `== petzt x
 @ort saal
 @kostuem aus
-@auf HELD 2.15 sofort
-@schuss zwei sofort
-@licht 2.15 2.3 .2 .5
+@schuss dino sofort
+@licht .2 3.4 .16 .35
 @vorhang auf
 @film marke anfang
-@film links Niemand weiß,
-@warte 1
-@film links dass hier
-@warte .55
-@film links ein *Kind* ist.
-@warte 1.3
+@film schrift Eine Nacht.
+@film sprich kinder-nacht .35
+@film marke museum
+@film schrift Ein Museum.
+@schuss fern sofort
+@licht -.5 3 .5 .55
+@film sprich kinder-museum .35
+@film marke kind
+@film leer
+@auf HELD 2.15 sofort
+@schuss held sofort
+@licht 2.15 2.3 .2 .5
+@film schrift Und ein Kind,
+@warte 1.1
+@film dazu |von dem niemand
+@warte 1.4
+@film dazu |etwas weiss!
+@film warte kinder-kind 2.5
 @auf BRÖMMEL -2.75 sofort
+@film leer
+@schuss zwei sofort
 @film marke schnitt1
-@film tief
-@film gold ein Kind ist.
-@licht .6 4.7 .2 .6
-@warte .45
+@licht .6 4.4 .2 .6
+@warte .3
 BRÖMMEL (neutral): Jetzt weiß ich es.
-@film faellt
-@warte .5
-@film klein oh.
+@film marke troet
+@warte .75
+@film klein Oh.
 @film sprich kinder-oh .15
 @licht -.6 3.2 .13 .5
 BRÖMMEL (streng): Wo ist das Kind?
-@licht 4.6 2.4 .13 .5
-@warte .45
 @licht 2.15 2.3 .2 .6
 @held schreck
 @film marke pauke
-@film klein schnell. tipp was.
+@film klein Schnell! Tipp was!
 @film tasten
 @film zettel Du tippst!
 @film sprich kinder-schnell
@@ -81,44 +90,49 @@ BRÖMMEL (prueft): Statuen reden nicht.
 > Ich schon. Aber nur nachts. | milde ohne
 @film tasten aus
 BRÖMMEL (glaubt): Dann ist ja gut.
-@warte .15
 @film schwarz
 @film marke jubel
-@film karte Er
-@warte .4
-@film karte hat
-@warte .4
-@film karte es
-@warte .4
-@film karte geglaubt!
-@warte 1.1
+@film karte Er hat es|geglaubt!
+@film sprich kinder-geglaubt .3
+@film leer
 @film schwarz aus
-@film gold geglaubt!
+@film marke bild1
+@film bild 5|Ein Dino!|Er ist undicht.
+@film sprich kinder-dino .15
+@film unterzeile
+@film sprich kinder-undicht .3
+@film marke bild2
+@film bild 10|Eine Statue!|Sie hat Fieber.
+@film sprich kinder-statue .15
+@film unterzeile
+@film sprich kinder-fieber .3
+@film marke bild3
+@film bild 8|Eine Decke!|Sie hat ein Loch.
+@film sprich kinder-decke .15
+@film unterzeile
+@film sprich kinder-loch .25
+@film bild aus
 @film marke schnitt2
 @held neutral
 @licht -.2 2.6 .5 .8
-@warte .3
-BRÖMMEL (stutzt): Was habe ich geglaubt?
-@licht .4 4.7 .16 .6
-@film leer
-BRÖMMEL (streng): Wer spricht da?
-@warte .35
-@film gold Niemand.
-@film sprich kinder-niemand .35
-BRÖMMEL (stutzt): Niemand? Und wer hat das gesagt?
-@film leer
+@warte .25
+BRÖMMEL (stutzt): Wer schreit hier so?
+@film marke troet
+@warte .7
 @licht 2 2.7 .26 .8
 @film tasten
-> Das war das Kind. | milde ohne
+> Das war mein Bauch. | milde ohne
 @film tasten aus
-BRÖMMEL (froh): Du hast aber eine tiefe Stimme.
-@film schief ich bin kein kind.
+BRÖMMEL (froh): Der hat aber eine tiefe Stimme.
+@film klein Ich bin kein Bauch!
 @film marke braam
-@film sprich kinder-keinkind .1
-BRÖMMEL (prueft): Das sagen alle Kinder.
+@film sprich kinder-bauch .1
+BRÖMMEL (prueft): Das sagen alle Bäuche.
+@film marke troet
+@warte .7
 @stille
 @licht aus .05
-@film klein und wie komme ich hier raus?
+@film klein Und wie komme ich hier raus?
 @film tasten
 @film marke wirbel
 @film sprich kinder-raus .1
@@ -129,7 +143,7 @@ BRÖMMEL (prueft): Das sagen alle Kinder.
 @film titel Tipp dich raus!|tippdichraus.de|16 Folgen. Kostenlos im Browser. Du brauchst eine Tastatur.
 @licht 0 2.6 .7 1
 @konfetti
-@warte 2.7
+@warte 3.2
 ` },
   // children: the first question of the game, straight into the camera
   halt: { folge: 1, max: 8, leise: true, css: '#k-blende { background: radial-gradient(circle at 78% 57%, #fffbe6 0, #fff3c4cc 7%, #ffe9a055 20%, #0000 42%) !important; } #k-leer { background: #17161c; padding: 26px 30px 20px; }', skript: `== halt x

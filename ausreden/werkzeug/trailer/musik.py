@@ -1,6 +1,6 @@
 """The narrator's film music: a parody that is played dead seriously. Every piece is cut off in the film, never faded.
   python musik.py      renders musik/*.mp3. Needs mido, numpy, fluidsynth and the free sound library MuseScore General
-100 beats per minute, D minor. Pieces for children: auftakt (three blows under the first sentence), jubel (four blows 0.4 s apart), braam (one that breaks off), wirbel, titel.
+100 beats per minute, D minor. Pieces for children: nacht, museum, kind (under the first three pictures), wunder1 to 3 (the pictures of the episodes), troet (a late trumpet), jubel (four blows 0.4 s apart), braam (one that breaks off), wirbel, titel.
 For parents, D major and warm: ouvertuere (the curtain rises), aufbruch (what the game does, builds up for 9.6 s and is cut off), finale (the card)"""
 import os, subprocess, tempfile, mido
 HIER = os.path.dirname(os.path.abspath(__file__)); SF = '/usr/share/sounds/sf3/MuseScore_General_Full.sf3'
@@ -16,10 +16,11 @@ class Stueck:
         s.ton('taiko', t, .6, [38, 45], 127); s.ton('taiko', t + .02, .6, 33, 120); s.ton('pauke', t, .8, akkord[0], 122); s.ton('trommeln', t, .8, [35, 36, 41], 124); s.ton('trommeln', t, 1.5, 49, 88)
     def schreib(s, name, laenge, laut=-15):
         m = mido.MidiFile(ticks_per_beat=1000); frei = iter(c for c in range(16) if c != 9); T = lambda t: int(t * 2000)
-        for wer in [w for w in s.n if w[-1] != '~']:
+        for wer in [w for w in s.n if w[-1] not in '~@']:
             ch = 9 if wer == 'trommeln' else next(frei); e = [(0, 0, mido.Message('program_change', channel=ch, program=48 if ch == 9 else PROG[wer])), (0, 1, mido.Message('control_change', channel=ch, control=7, value=112)), (0, 1, mido.Message('control_change', channel=ch, control=10, value=PAN.get(wer, 64))), (0, 1, mido.Message('control_change', channel=ch, control=91, value=70))]
             for t, d, h, v in s.n[wer]: e += [(T(t), 3, mido.Message('note_on', channel=ch, note=h, velocity=max(1, min(127, v)))), (T(t + d), 2, mido.Message('note_off', channel=ch, note=h))]
             for t0, t1, a, b in s.n.get(wer + '~', []): e += [(T(t0 + (t1 - t0) * i / 40), 1, mido.Message('control_change', channel=ch, control=11, value=int(a + (b - a) * i / 40))) for i in range(41)]
+            for t0, t1, a, b in s.n.get(wer + '@', []): e += [(T(t0 + (t1 - t0) * i / 20), 1, mido.Message('pitchwheel', channel=ch, pitch=int(a + (b - a) * i / 20))) for i in range(21)]
             spur = mido.MidiTrack(); m.tracks.append(spur); vor = 0
             for t, _, x in sorted(e, key=lambda q: q[:2]): spur.append(x.copy(time=t - vor)); vor = t
         with tempfile.TemporaryDirectory() as d:
@@ -30,8 +31,16 @@ def treiben(s, t0, t1, grund=38, v=84):  # eighth notes of the low strings
     t, i = t0, 0
     while t < t1: s.ton('celli', t, .13, grund + (12 if i % 8 == 3 else 13 if i % 8 == 6 else 0), v + (22 if i % 4 == 0 else 0)); s.ton('baesse', t, .13, grund - 12, v + (14 if i % 4 == 0 else -6)); t += .15; i += 1
 
-s = Stueck(); s.schlag(0); s.schlag(1.0, (34, 41, 50, 53, 58)); s.schlag(1.55, (31, 38, 50, 55, 58), 127, 2.4)
-treiben(s, .1, 5); s.ton('chor', .05, 1, [62, 65, 69], 92); s.ton('chor', 1, .6, [62, 65, 70], 100); s.ton('chor', 1.55, 3, [62, 67, 70, 74], 112); s.schwell('chor', 0, 3, 70, 127); s.ton('tremolo', .05, 4.5, [62, 69, 74], 84); s.schwell('tremolo', 0, 3, 60, 127); s.schreib('auftakt', 5)
+s = Stueck(); s.schlag(0, v=108, d=.9); s.ton('baesse', 0, 4, 26, 74); s.ton('tremolo', .2, 4, [50, 57], 40); s.schreib('nacht', 4, -20)
+s = Stueck(); s.schlag(0, (34, 41, 50, 53, 58), 116, 1); s.ton('baesse', 0, 4, 34, 84); s.ton('tremolo', .1, 4, [58, 62, 65], 56); s.ton('chor', .3, 3.7, [53, 58], 62); s.schreib('museum', 4, -18)
+s = Stueck(); treiben(s, 0, 4.4, 38, 74); s.ton('tremolo', 0, 4.4, [57, 62, 65], 80); s.schwell('tremolo', 0, 2.6, 35, 127); s.schwell('celli', 0, 2.4, 60, 127)  # grows with him and is cut off at the top
+for i in range(12): s.ton('taiko', .9 + i * .15, .14, 38, 50 + i * 6)
+s.schlag(2.7, (38, 45, 50, 57, 62), 127, 1.7); s.ton('chor', 1, 1.7, [62, 65, 69], 90); s.ton('chor', 2.7, 1.7, [69, 74, 77, 81], 124); s.schwell('chor', 1, 2.7, 50, 127); s.schreib('kind', 4.4, -15)
+for k in range(3):  # three wonders of the world, each a semitone higher and with more people
+    s = Stueck(); g = 38 + k; s.schlag(0, (g, g + 7, g + 16, g + 19, g + 24), 118 + k * 4, 1.1); s.ton('chor', 0, 1.2, [g + 24, g + 28, g + 31, g + 36], 100 + k * 12); s.ton('trommeln', 0, 1.6, 57, 90 + k * 14); s.ton('trompete', 0, 1.1, [g + 31, g + 36 + 3 * (k == 2)], 90 + k * 14)
+    if k: s.ton('glocken', 0, 1, g + 24, 90)
+    s.schreib(f'wunder{k + 1}', 2.6, -16 + k * .5)
+s = Stueck(); s.ton('trompete', 0, .13, 65, 96); s.ton('trompete', .17, .42, 58, 88); s.n['trompete@'] = [(.3, .6, 0, -5000)]; s.schreib('troet', 1.1, -20)  # the one who has not noticed that it is over
 s = Stueck()
 for i, a in enumerate([(38, 45, 50, 53, 57), (34, 41, 50, 53, 58), (36, 43, 52, 55, 60)]): s.schlag(i * .4, a, 122, .34)
 s.schlag(1.2, (38, 45, 54, 57, 62), 127, 3); s.ton('chor', 1.2, 3, [62, 66, 69, 74, 78], 124); s.ton('trompete', 1.2, 3, [69, 74], 108); s.ton('trommeln', 1.2, 2, 57, 110); s.ton('tremolo', 0, 4.2, [62, 69, 74], 96); treiben(s, 1.2, 4.5, 38, 100); s.schreib('jubel', 4.5)

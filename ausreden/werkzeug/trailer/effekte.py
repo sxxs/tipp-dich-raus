@@ -16,11 +16,11 @@ def funken(datei, dauer, fenster, B=1280, H=720, zahl=90):  # fenster: [(from, t
     p.stdin.close(); p.wait(); return datei
 
 def kino(ein, aus, funke, schlaege, balken_bis, naeher):
-    """schlaege: [(time, strength 0 to 1), …]; balken_bis: until when there are bars; naeher: [(from, to, how much), …] slow push of the camera"""
+    """schlaege: [(time, strength 0 to 1), …]; balken_bis: until when there are bars; naeher: [(from, to, how much), …] slow push of the camera. max(0, …): exp of a large number is infinite, and infinite times 0 makes the picture black"""
     summe = lambda L: '+'.join(L) or '0'; T = 'in_time'; ab = lambda t, h: f'between({h}\\,{t:.3f}\\,{t + .7:.3f})'
-    zoom = '1+' + summe([f'{ab(t, T)}*{.055 * s:.4f}*exp(-9*({T}-{t:.3f}))' for t, s in schlaege] + [f'between({T}\\,{a:.3f}\\,{b:.3f})*{m}*({T}-{a:.3f})/{b - a:.3f}' for a, b, m in naeher])
-    ruck = lambda f, p: summe([f'{ab(t, T)}*{26 * s:.1f}*exp(-8*({T}-{t:.3f}))*sin({f}*({T}-{t:.3f})+{p})' for t, s in schlaege])
-    blitz = summe([f'{ab(t, "t")}*{.42 * s:.3f}*exp(-13*(t-{t:.3f}))' for t, s in schlaege if s >= .8])
+    zoom = '1+' + summe([f'{ab(t, T)}*{.055 * s:.4f}*exp(-9*max(0\\,{T}-{t:.3f}))' for t, s in schlaege] + [f'between({T}\\,{a:.3f}\\,{b:.3f})*{m}*({T}-{a:.3f})/{b - a:.3f}' for a, b, m in naeher])
+    ruck = lambda f, p: summe([f'{ab(t, T)}*{26 * s:.1f}*exp(-8*max(0\\,{T}-{t:.3f}))*sin({f}*({T}-{t:.3f})+{p})' for t, s in schlaege])
+    blitz = summe([f'{ab(t, "t")}*{.42 * s:.3f}*exp(-13*max(0\\,t-{t:.3f}))' for t, s in schlaege if s >= .8])
     return (f"[{ein}]format=gbrp[e0];[{funke}:v]fps={FPS},format=gbrp[e1];[e0][e1]blend=all_mode=screen:shortest=1,format=yuv444p,scale=2560:1440:flags=bicubic,zoompan=z='{zoom}':x='iw/2-iw/zoom/2+({ruck(61, 0)})':y='ih/2-ih/zoom/2+({ruck(47, 1.6)})':d=1:s=1280x720:fps={FPS},"
             f"eq=brightness='{blitz}':eval=frame,{KORN},drawbox=y=0:h=70:w=iw:color=black:t=fill:enable='lt(t,{balken_bis})',drawbox=y=ih-70:h=70:w=iw:color=black:t=fill:enable='lt(t,{balken_bis})',format=yuv420p[{aus}]")
 

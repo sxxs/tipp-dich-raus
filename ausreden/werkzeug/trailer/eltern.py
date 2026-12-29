@@ -2,14 +2,14 @@
 from schnitt import *
 from effekte import vorhang
 A, B, G, X = Szene('mantel'), Szene('wach'), Szene('gericht'), Szene('endgegner')
-L3, L4, STOPP, ZURUECK, GLEICH = 0, 3.3, 6.5, 9.5, 11.3           # the exercise program: lesson 3, the next ones, nobody types, "welcome back", the mother
-SPIEL = 14.9                                                       # the curtain opens
+L3, L4, STOPP, ZURUECK, GLEICH = 0, 3.1, 7.0, 9.1, 12.9           # the exercise program: lesson 3, the next ones, nobody types, "welcome back", the mother
+SPIEL = 16.3                                                       # the curtain opens
 G_AB = bild(G.blase('Waren Sie am Tatort')); GERICHT = bild(SPIEL + A.stumm(A.blase('Beneidenswert')) + .35); FREI = next(z for z in (G.blase('Ja oder nein'),))
 G_BIS = bild(FREI + .1); FEIND = bild(GERICHT + G_BIS - G_AB); TUER_AB = bild(FEIND + 3.4); WACH_AB = .9
 SCHLUSS = bild(TUER_AB + B.tasten()[-1][0] - WACH_AB + .7); STILL = 1.0; ENDE = bild(SCHLUSS + 2.3 + STILL * 0 + 5.2); KARTE = bild(SCHLUSS + 2.3)
 # recording, start, end of the subtitle, subtitle, heard through a door
-SAETZE = [('eltern-lernen', .25, 3.2, 'Kinder sollen tippen lernen. Für die Schule.', 0), ('eltern-hausaufgaben', L4 + .1, STOPP - .05, 'Normale Tipptrainer sind für sie<br>wie Hausaufgaben.', 0),
-  ('eltern-freiwillig', STOPP + .15, ZURUECK - .1, 'Sie machen keinen Spaß, sind aber freiwillig.', 0), ('eltern-schon', GLEICH + .1, GLEICH + 1.4, '(durch die Tür) Übst du schon?', 1),
+SAETZE = [('eltern-lernen', .25, 3.2, 'Kinder sollen tippen lernen. Für die Schule.', 0), ('eltern-spass', L4 + .1, STOPP - .05, 'Normale Tipptrainer machen<br>so viel Spaß wie Hausaufgaben.', 0),
+  ('eltern-pflicht', STOPP + .1, ZURUECK - .1, 'Nur sind Hausaufgaben Pflicht.', 0), ('eltern-wunder', ZURUECK + .15, GLEICH - .15, 'Kein Wunder, dass viele Kinder<br>nicht lange dranbleiben.', 0), ('eltern-schon', GLEICH + .1, GLEICH + 1.4, '(durch die Tür) Übst du schon?', 1),
   ('eltern-museum', SPIEL + .3, SPIEL + 3.7, 'Hier muss sich ein Kind nachts<br>aus dem Museum herausreden.', 0), ('eltern-schriftlich', SPIEL + 3.95, SPIEL + 5, 'Schriftlich.', 0),
   ('eltern-haken', GERICHT + .3, GERICHT + 5.6, 'Das Spiel merkt sich, welche Tasten noch haken.<br>Im Verhör kommen sie wieder.', 0), ('eltern-statistik', FEIND + .3, TUER_AB - .15, 'Und die Statistik nimmt es persönlich.', 0),
   ('eltern-immernoch', TUER_AB + .1, TUER_AB + 1.6, '(durch die Tür) Übst du immer noch?', 1), ('eltern-gut', SCHLUSS + .15, SCHLUSS + 1.5, '(durch die Tür) Dann ist ja gut.', 1), ('eltern-karte', KARTE + .35, 0, '', 0)]
@@ -25,8 +25,8 @@ def trainer(t):
     fertig = lambda ab, d: max(0, int((t - ab) / d) + 1) if t >= ab else 0
     if t < L4: return lektion(3, 'asdf jklö asdf jklö', min(9, fertig(L3 + .5, .33)), 6)
     if t < STOPP:
-        k = min(2, int((t - L4) / 1.07)); return lektion(4 + k, ['fff jjj fff jjj', 'jjj fff jjj fff', 'fjf jfj fjf jfj'][k], min(9, fertig(L4 + k * 1.07 + .1, .3)), 8 + 2 * k)
-    if t < ZURUECK: return lektion(6, 'fjf jfj fjf jfj', 4, 12, '' if t < STOPP + 1.6 else '<em>Bist du noch da?</em>')
+        k = min(2, int((t - L4) / 1.3)); return lektion(4 + k, ['fff jjj fff jjj', 'jjj fff jjj fff', 'fjf jfj fjf jfj'][k], min(9, fertig(L4 + k * 1.3 + .1, .3)), 8 + 2 * k)
+    if t < ZURUECK: return lektion(6, 'fjf jfj fjf jfj', 4, 12, '' if t < STOPP + 1 else '<em>Bist du noch da?</em>')
     if t < GLEICH: return lektion(6, 'fjf jfj fjf jfj', 0, 12, '<em>Willkommen zurück!<br>Letzte Übung: vor 3 Wochen.</em>')
     n = min(7, fertig(GLEICH + 1.5, .11)); return lektion(6, 'fjf jfj fjf jfj', 0, 12) if not n else f'<header><span>Lektion 6 von 48</span><span>Bitte abtippen</span></header><p class=rot>{"Gleich."[:n]}</p>' + ('<em>7 Fehler. Bitte wiederholen.</em>' if n == 7 and t > GLEICH + 2.45 else '')
 

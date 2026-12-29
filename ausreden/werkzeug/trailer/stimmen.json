@@ -1,26 +1,140 @@
 {
-  "eltern-lernen": ["MUTTER", "Kinder sollen tippen lernen. Für die Schule."],
-  "eltern-hausaufgaben": ["MUTTER", "Normale Tipptrainer sind für sie wie Hausaufgaben."],
-  "eltern-freiwillig": ["MUTTER", "Sie machen keinen Spaß, sind aber freiwillig."],
-  "eltern-museum": ["MUTTER", "Hier muss sich ein Kind nachts aus dem Museum herausreden."],
-  "eltern-schriftlich": ["MUTTER", "Schriftlich."],
-  "eltern-haken": ["MUTTER", "Das Spiel merkt sich, welche Tasten noch haken. Im Verhör kommen sie wieder."],
-  "eltern-statistik": ["MUTTER", "Und die Statistik nimmt es persönlich."],
-  "eltern-karte": ["MUTTER", "Tipp dich raus. Kostenlos. Und keine Hausaufgabe."],
-  "eltern-schon": ["MUTTER", "Übst du schon?"],
-  "eltern-immernoch": ["MUTTER", "Übst du immer noch?"],
-  "eltern-gut": ["MUTTER", "Dann ist ja gut."],
-  "kinder-niemandweiss": ["SPRECHER", "Niemand weiß, dass hier ein Kind ist."],
-  "kinder-oh": ["SPRECHER", "Oh."],
-  "kinder-schnell": ["SPRECHER", "Schnell. Tipp was."],
-  "kinder-geglaubt": ["SPRECHER", "Er hat es geglaubt!"],
-  "kinder-niemand": ["SPRECHER", "Niemand."],
-  "kinder-keinkind": ["SPRECHER", "Ich bin kein Kind."],
-  "kinder-raus": ["SPRECHER", "Und wie komme ich hier raus?"],
-  "broemmel-weiss": ["BRÖMMEL", "Jetzt weiß ich es."],
-  "broemmel-wo": ["BRÖMMEL", "Wo ist das Kind?"],
-  "broemmel-was": ["BRÖMMEL", "Was habe ich geglaubt?"],
-  "broemmel-wer": ["BRÖMMEL", "Wer spricht da?"],
-  "broemmel-stimme": ["BRÖMMEL", "Du hast aber eine tiefe Stimme."],
-  "broemmel-alle": ["BRÖMMEL", "Das sagen alle Kinder."]
+ "eltern-lernen": [
+  "ERKLÄRER",
+  "Kinder sollen tippen lernen. Für die Schule."
+ ],
+ "eltern-spass": [
+  "ERKLÄRER",
+  "Normale Tipptrainer machen so viel Spaß wie Hausaufgaben."
+ ],
+ "eltern-pflicht": [
+  "ERKLÄRER",
+  "Nur sind Hausaufgaben Pflicht."
+ ],
+ "eltern-wunder": [
+  "ERKLÄRER",
+  "Kein Wunder, dass viele Kinder nicht lange dranbleiben."
+ ],
+ "eltern-museum": [
+  "ERKLÄRER",
+  "Hier muss sich ein Kind nachts aus dem Museum herausreden."
+ ],
+ "eltern-schriftlich": [
+  "ERKLÄRER",
+  "Schriftlich."
+ ],
+ "eltern-haken": [
+  "ERKLÄRER",
+  "Das Spiel merkt sich, welche Tasten noch haken. Im Verhör kommen sie wieder."
+ ],
+ "eltern-statistik": [
+  "ERKLÄRER",
+  "Und die Statistik nimmt es persönlich."
+ ],
+ "eltern-karte": [
+  "ERKLÄRER",
+  "Tipp dich raus. Kostenlos. Und keine Hausaufgabe."
+ ],
+ "eltern-schon": [
+  "MUTTER",
+  "Übst du schon?"
+ ],
+ "eltern-immernoch": [
+  "MUTTER",
+  "Übst du immer noch?"
+ ],
+ "eltern-gut": [
+  "MUTTER",
+  "Dann ist ja gut."
+ ],
+ "broemmel-weiss": [
+  "BRÖMMEL",
+  "Jetzt weiß ich es."
+ ],
+ "broemmel-wo": [
+  "BRÖMMEL",
+  "Wo ist das Kind?"
+ ],
+ "kinder-nacht": [
+  "SPRECHER",
+  "Eine Nacht.",
+  "Very low chest voice, almost a whisper, extremely slow, dark and mysterious, falling at the end."
+ ],
+ "kinder-museum": [
+  "SPRECHER",
+  "Ein Museum.",
+  "Low, slow, ominous, a little louder, stretching the word Museum with a deep rolling voice."
+ ],
+ "kinder-kind": [
+  "SPRECHER",
+  "Und ein Kind, von dem niemand etwas weiß!",
+  "Begins very quietly and low like telling a secret, pauses, then grows enormously; the word niemand is stretched and thundered, huge crescendo and big rise in pitch, triumphant ending."
+ ],
+ "kinder-oh": [
+  "SPRECHER",
+  "Oh.",
+  "Tiny, embarrassed, quiet, caught red-handed, falling pitch."
+ ],
+ "kinder-schnell": [
+  "SPRECHER",
+  "Schnell! Tipp was!",
+  "Hasty, panicking stage whisper, very fast, breathy, urgent."
+ ],
+ "kinder-geglaubt": [
+  "SPRECHER",
+  "Er hat es geglaubt!",
+  "Overwhelming triumph, each word larger than the one before, the last word stretched and thundering, enormous."
+ ],
+ "kinder-dino": [
+  "SPRECHER",
+  "Ein Dino!",
+  "Huge announcement, thundering, rising, like presenting a wonder of the world."
+ ],
+ "kinder-undicht": [
+  "SPRECHER",
+  "Er ist undicht.",
+  "Very deep, quiet, slow, deadly serious, falling pitch, as if it were a terrible secret."
+ ],
+ "kinder-statue": [
+  "SPRECHER",
+  "Eine Statue!",
+  "Even bigger announcement, thundering, rolling, dramatic."
+ ],
+ "kinder-fieber": [
+  "SPRECHER",
+  "Sie hat Fieber.",
+  "Very deep, quiet, slow, deadly serious, shaken, falling pitch."
+ ],
+ "kinder-decke": [
+  "SPRECHER",
+  "Eine Decke!",
+  "Screaming excitement at the absolute climax, highest pitch, enormous."
+ ],
+ "kinder-loch": [
+  "SPRECHER",
+  "Sie hat ein Loch.",
+  "Suddenly quiet, deep, slow, tragic, deadly serious, falling pitch."
+ ],
+ "kinder-bauch": [
+  "SPRECHER",
+  "Ich bin kein Bauch!",
+  "Deeply offended diva, high pitched indignation, quick, losing all dignity."
+ ],
+ "kinder-raus": [
+  "SPRECHER",
+  "Und wie komme ich hier raus?",
+  "Small, worried, quiet, helpless, all the grandeur is gone, rising at the end."
+ ],
+ "broemmel-schreit": [
+  "BRÖMMEL",
+  "Wer schreit hier so?"
+ ],
+ "broemmel-bauch": [
+  "BRÖMMEL",
+  "Der hat aber eine tiefe Stimme."
+ ],
+ "broemmel-baeuche": [
+  "BRÖMMEL",
+  "Das sagen alle Bäuche."
+ ]
 }
