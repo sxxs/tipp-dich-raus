@@ -58,11 +58,11 @@ BRÖMMEL (prueft): Und wem gehören Sie?
 @schuss held sofort
 @licht 2.15 2.3 .2 .5
 @film schrift Und ein Kind,
-@warte 1.1
+@warte 1.45
 @film dazu |von dem niemand
-@warte 1.4
+@warte 2.05
 @film dazu |etwas weiss!
-@film warte kinder-kind 2.5
+@film warte kinder-kind 3.5
 @auf BRÖMMEL -2.75 sofort
 @film leer
 @schuss zwei sofort
@@ -110,34 +110,35 @@ BRÖMMEL (glaubt): Dann ist ja gut.
 @film marke sturm
 @film bild 2
 @film schrift Und niemand,
-@warte 0.36
+@warte 0.41
 @film bild 3
-@warte 0.36
+@warte 0.41
 @film bild 4
 @warte 0.33
 @film schrift niemand
-@warte 0.03
+@warte 0.08
 @film bild 6
-@warte 0.34
-@film schrift darf erfahren,
+@warte 0.41
 @film bild 7
-@warte 0.38
+@warte 0.16
+@film schrift darf erfahren,
+@warte 0.25
 @film bild 9
-@warte 0.36
+@warte 0.41
 @film bild 11
-@warte 0.36
+@warte 0.41
 @film bild 12
 @warte 0.13
 @film schrift dass das|ein Kind ist!
-@warte 0.23
+@warte 0.28
 @film bild 13
-@warte 0.36
+@warte 0.41
 @film bild 14
-@warte 0.36
+@warte 0.41
 @film bild 16
-@warte 0.36
+@warte 0.41
 @film bild 15
-@warte 0.66
+@warte 0.69
 @film leer
 @film bild aus
 @film marke schnitt2
@@ -174,7 +175,7 @@ BRÖMMEL (froh): Na also.
 @film leer
 @film tasten aus
 @film marke titel
-@film titel Tipp dich raus!|tippdichraus.de|16 Folgen. Kostenlos im Browser. Du brauchst eine Tastatur.
+@film titel Tipp dich raus!|tippdichraus.de|Mehr als ein Dutzend Folgen. Kostenlos im Browser. Du brauchst eine Tastatur.
 @licht 0 2.6 .7 1
 @konfetti
 @warte 3.2

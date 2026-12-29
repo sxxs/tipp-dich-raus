@@ -19,7 +19,7 @@ TASTEN = sorted(UEBUNG + [(SPIEL + t, k) for t, k in A.tasten() if SPIEL + t < G
 wahl = SPIEL + A.blase('Und wem'); satz1 = max(t for t, k in TASTEN if t < wahl); satz2 = max(t for t, k in TASTEN if t < GERICHT)
 ZETTEL = [('Nebenbei geübt', satz1 + .3, HAKEN, [(satz1 + .3, 'Ganze Sätze'), (satz1 + 1.4, 'Großbuchstaben<br>und Umlaute')]),
   ('Das merkt es sich', HAKEN, FEIND, [(HAKEN + .2, 'Buchstaben, die oft danebengehen'), (HAKEN + 1.5, 'Übergänge,<br>die noch stocken'), (HAKEN + 3, 'Geschaffte Wörter: nach 3, 7 und 21 Tagen noch einmal')]),
-  ('Für Eltern', TUER_AB, KARTE, [(TUER_AB, 'Kostenlos,<br>ohne Werbung'), (TUER_AB + .9, '16 Folgen. Man will wissen, wie es weitergeht.')])]
+  ('Für Eltern', TUER_AB, KARTE, [(TUER_AB, 'Kostenlos,<br>ohne Werbung'), (TUER_AB + .9, 'Mehr als ein Dutzend Folgen. Man will wissen, wie es weitergeht.')])]
 
 def lektion(nr, text, n, balken, dazu=''): return f'<header><span>Lektion {nr} von 48</span><span>Bitte abtippen</span></header><p>{text[:n]}<s>{text[n:]}</s></p>{dazu}<div class=balken><i style="width:{balken}%"></i></div>'
 def trainer(t):

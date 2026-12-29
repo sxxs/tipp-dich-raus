@@ -38,9 +38,9 @@ def fanfare(s, t, mal, h=0):  # 2.4 s, over and over: the tune of the trumpet
 
 s = Stueck(); s.schlag(0, v=108, d=.9); s.ton('baesse', 0, 4, 26, 74); s.ton('tremolo', .2, 4, [50, 57], 40); s.schreib('nacht', 4, -20)
 s = Stueck(); s.schlag(0, (34, 41, 50, 53, 58), 116, 1); s.ton('baesse', 0, 4, 34, 84); s.ton('tremolo', .1, 4, [58, 62, 65], 56); s.ton('chor', .3, 3.7, [53, 58], 62); s.schreib('museum', 4, -18)
-s = Stueck(); treiben(s, 0, 4.4, 38, 74); s.ton('tremolo', 0, 4.4, [57, 62, 65], 80); s.schwell('tremolo', 0, 2.6, 35, 127); s.schwell('celli', 0, 2.4, 60, 127)  # grows with him and is cut off at the top
-for i in range(12): s.ton('taiko', .9 + i * .15, .14, 38, 50 + i * 6)
-s.schlag(2.55, (38, 45, 50, 57, 62), 127, 1.9); s.ton('chor', 1, 1.55, [62, 65, 69], 90); s.ton('chor', 2.55, 1.9, [69, 74, 77, 81], 124); s.schwell('chor', 1, 2.55, 50, 127); fanfare(s, 2.55, 2); s.schreib('kind', 4.8, -15, -19)
+s = Stueck(); treiben(s, 0, 5.4, 38, 74); s.ton('tremolo', 0, 5.4, [57, 62, 65], 80); s.schwell('tremolo', 0, 3.5, 35, 127); s.schwell('celli', 0, 3.3, 60, 127)  # grows with him and is cut off at the top
+for i in range(11): s.ton('taiko', 1.85 + i * .15, .14, 38, 56 + i * 6)
+s.schlag(1.95, (38, 45, 50), 96, .3); s.schlag(3.5, (38, 45, 50, 57, 62), 127, 1.9); s.ton('chor', 1.9, 1.6, [62, 65, 69], 90); s.ton('chor', 3.5, 1.9, [69, 74, 77, 81], 124); s.schwell('chor', 1.9, 3.5, 50, 127); fanfare(s, 3.5, 2); s.schreib('kind', 5.8, -15, -19)
 for k in range(3):  # three wonders of the world, each a tone higher and with more people. After the blow a held breath under the quiet sentence, which swells into the next blow
     s = Stueck(); g = 38 + 2 * k; s.schlag(0, (g, g + 7, g + 12, g + 15, g + 19), 120 + k * 3, 1.3); s.schlag(.15, (g, g + 7, g + 12, g + 15, g + 19), 100, .1); s.ton('chor', 0, 1.5, [g + 24, g + 27, g + 31, g + 36], 108 + k * 9); s.ton('chor2', 0, 1.5, [g + 12, g + 19], 110); s.ton('trommeln', 0, 1.8, 57, 100 + k * 13); s.ton('trompete', 0, 1.3, [g + 31, g + 36], 96 + k * 12); s.ton('geigen', 0, 1.4, [g + 36, g + 43], 110); s.ton('glocken', 0, 1.4, g + 24, 84 + k * 10)
     treiben(s, 1.5, 6, g, 62 + k * 10); s.ton('tremolo', 1.3, 5, [g + 24, g + 27, g + 31], 84); s.schwell('tremolo', 1.3, 4.5, 30, 127); s.schwell('celli', 1.4, 4.5, 45, 120)

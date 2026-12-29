@@ -18,10 +18,11 @@ def fanfare(name, t, schnitt):  # her part of the piece, from its beginning. The
 eins, jubel, zwei, titel = (z(m('marke ' + x)) for x in ('schnitt1', 'jubel', 'schnitt2', 'titel')); nacht, museum, kind, b1, b2, b3, sturm = (z(m('marke ' + x)) for x in ('anfang', 'museum', 'kind', 'bild1', 'bild2', 'bild3', 'sturm'))
 musik('nacht', nacht, museum - nacht, .8); musik('museum', museum, kind - museum, .8); musik('kind', kind, eins - kind, .75); musik('jubel', jubel, b1 - jubel, .75)
 for k, (a, b) in enumerate([(b1, b2), (b2, b3), (b3, sturm)], 1): musik(f'wunder{k}', a, b - a, .85)
-musik('sturm', sturm, zwei - sturm, .9); fanfare('kind', kind, eins); fanfare('sturm', sturm, zwei)
+x = lade(f'{HIER}/musik/sturm.mp3', 0, zwei - sturm, f'afade=t=out:st={zwei - sturm - .03}:d=0.03'); ton.drunter(x * np.interp(np.arange(len(x)) / SR, [0, 1.05, 1.2], [.3, .42, 1]).astype(np.float32)[:, None], sturm, .9, spricht)  # quiet under his whisper, breaks loose with the second "niemand"
+fanfare('kind', kind, eins); fanfare('sturm', sturm, zwei)
 musik('pauke', z(m('marke pauke')), laut=.4); musik('wirbel', z(m('marke wirbel')), m('marke titel') - m('marke wirbel'), .5)
 ton.rein(lade(f'{HIER}/musik/titel.mp3', 0, SCHNITT - titel, f'afade=t=out:st={SCHNITT - titel - .03}:d=0.03'), titel, .62)  # everything stops at the last cut
-schlaege = [(nacht, .4), (museum, .55), (kind + 2.55, .9), (jubel, .5), (jubel + 1.2, 1), (b1, .8), (b2, .9), (b3, 1), *[(sturm + k * 1.2, .7 + k * .06) for k in range(int((zwei - sturm) / 1.2) + 1)], (titel, 1), (titel + 1.2, .4), (titel + 1.8, .5), (titel + 2.4, .8), (SCHNITT, .5)]
+schlaege = [(nacht, .4), (museum, .55), (kind + 1.95, .4), (kind + 3.5, .9), (jubel, .5), (jubel + 1.2, 1), (b1, .8), (b2, .9), (b3, 1), *[(sturm + k * 1.2, .7 + k * .06) for k in range(int((zwei - sturm) / 1.2) + 1)], (titel, 1), (titel + 1.2, .4), (titel + 1.8, .5), (titel + 2.4, .8), (SCHNITT, .5)]
 funke = funken(AUS + '/funken.mp4', ENDE, [(0, eins, .8), (jubel, b1, 1), (sturm, zwei, 1), (titel, SCHNITT, .9)])
 schneide(['-ss', str(AB), '-t', str(SCHNITT), '-i', clip('petzt'), '-ss', str(H_AB), '-t', str(ENDE - SCHNITT), '-i', clip('halt'), '-i', funke, *ton.schreib(AUS + '/kinder.f32')],
   ''.join(f'[{i}:v]fps={FPS},setpts=PTS-STARTPTS,scale=1280:720,format=yuv420p,setsar=1[v{i}];' for i in (0, 1)) + '[v0][v1]concat=n=2:v=1[vv];'

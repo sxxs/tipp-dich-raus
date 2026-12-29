@@ -57,65 +57,51 @@
  ],
  "kinder-nacht": [
   "SPRECHER",
-  "Eine Nacht.",
-  "Very low chest voice, almost a whisper, extremely slow, dark and mysterious, falling at the end."
+  "Eine Nacht."
  ],
  "kinder-museum": [
   "SPRECHER",
-  "Ein Museum.",
-  "Low, slow, ominous, dark, a little louder, stretching the word with a deep rolling voice.",
-  "Ein Muhseum."
+  "Ein Museum."
  ],
  "kinder-kind": [
   "SPRECHER",
-  "Und ein Kind, von dem niemand etwas weiß!",
-  "Begins very quietly and low like telling a secret, pauses, then grows enormously; the word niemand is stretched and thundered, huge crescendo and big rise in pitch, triumphant ending."
+  "Und ein Kind, von dem niemand etwas weiß!"
  ],
  "kinder-schnell": [
   "SPRECHER",
-  "Erwischt! Schnell, tipp das:",
-  "Very low chest voice, almost a whisper, dark and mysterious, close to the microphone. The first word slow and ominous, then a pause, then a little faster and urgent, but always deep and quiet. Never shouting.",
-  "Erwischt. Schnell. Tipp das."
+  "Erwischt! Schnell, tipp das:"
  ],
  "kinder-geglaubt": [
   "SPRECHER",
-  "Er hat es geglaubt!",
-  "Overwhelming triumph, each word larger than the one before, the last word stretched and rolling. Deep thundering chest voice, low register, never high, never shrill."
+  "Er hat es geglaubt!"
  ],
  "kinder-dino": [
   "SPRECHER",
-  "Ein Dino!",
-  "Huge announcement, rolling, like presenting a wonder of the world. Deep thundering chest voice, low register, never high, never shrill."
+  "Ein Dino!"
  ],
  "kinder-undicht": [
   "SPRECHER",
-  "Er ist undicht.",
-  "Very deep, quiet, slow, deadly serious, falling pitch, as if it were a terrible secret."
+  "Er ist undicht."
  ],
  "kinder-statue": [
   "SPRECHER",
-  "Eine Statue!",
-  "Even bigger announcement, rolling, dramatic. Deep thundering chest voice, low register, never high, never shrill."
+  "Eine Statue!"
  ],
  "kinder-fieber": [
   "SPRECHER",
-  "Sie hat Fieber.",
-  "Very deep, quiet, slow, deadly serious, shaken, falling pitch."
+  "Sie hat Fieber."
  ],
  "kinder-decke": [
   "SPRECHER",
-  "Eine Decke!",
-  "Gigantic announcement at the climax, every syllable stretched, crystal clear diction. Deep thundering chest voice, low register, never high, never shrill."
+  "Eine Decke!"
  ],
  "kinder-loch": [
   "SPRECHER",
-  "Sie hat ein Loch.",
-  "Suddenly quiet, deep, slow, tragic, deadly serious, falling pitch."
+  "Sie hat ein Loch."
  ],
  "kinder-raus": [
   "SPRECHER",
-  "Und wie kommen wir da jetzt wieder raus?",
-  "Deep dark conspiratorial whisper, very low, slow, close to the microphone, mysterious."
+  "Und wie kommen wir da jetzt wieder raus?"
  ],
  "broemmel-schreit": [
   "BRÖMMEL",
@@ -123,13 +109,11 @@
  ],
  "kinder-niemand": [
   "SPRECHER",
-  "Und niemand, niemand darf erfahren, dass das ein Kind ist!",
-  "Begins as a deep dark whisper, the second niemand is much bigger, grows into an apocalyptic roar, the last words are thundered with all his might and stretched. Deep thundering chest voice, low register, never high, never shrill."
+  "Und niemand, niemand darf erfahren, dass das ein Kind ist!"
  ],
  "kinder-verzeihung": [
   "SPRECHER",
-  "Verzeihung.",
-  "Very quiet, deep, small, deeply embarrassed, almost whispered, falling pitch."
+  "Verzeihung."
  ],
  "broemmel-kaiser": [
   "BRÖMMEL",
