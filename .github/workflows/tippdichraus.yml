@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Scripts, menus, versions, recordings
         run: node ausreden/werkzeug/pruefen.mjs
       - name: Own text
