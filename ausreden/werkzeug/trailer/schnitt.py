@@ -4,6 +4,8 @@ import numpy as np
 HIER = os.path.dirname(os.path.abspath(__file__)); AUS = HIER + '/aus'; MUSIK = HIER + '/../../musik/'; FPS, SR = 25, 48000
 TUER = 'lowpass=f=2100,lowpass=f=2900,aecho=0.8:0.45:35:0.22,'  # heard through a door
 
+KORN = 'noise=alls=6:allf=t,vignette=PI/8'  # light film grain, only on what is played on the stage
+
 def clip(n): return f'{AUS}/szenen/{n}.mkv'
 def bild(t): return round(t * FPS) / FPS  # to the nearest frame
 
@@ -21,6 +23,10 @@ def lade(datei, ab=0, dauer=None, filter='anull'):
 
 class Ton:
     def __init__(self, dauer): self.a = np.zeros((int(dauer * SR), 2), np.float32)
+    def drunter(self, x, t, laut, stimmen):  # music that steps back while somebody speaks; stimmen: [(from, to), …] in the film
+        z = t + np.arange(len(x)) / SR; g = np.ones(len(x), np.float32)
+        for a, b in stimmen: g = np.minimum(g, 1 - .6 * np.clip(np.minimum((z - a + .2) / .2, (b + .35 - z) / .35), 0, 1))
+        self.rein(x * g[:, None].astype(np.float32), t, laut)
     def rein(self, x, t, laut=1): i = int(t * SR); x = x[:len(self.a) - i]; self.a[i:i + len(x)] += x * laut
     def stimme(self, name, t, tuer=False): self.rein(lade(f'{HIER}/stimmen/{name}.mp3', filter='silenceremove=start_periods=1:start_threshold=-42dB,' + (TUER if tuer else '') + 'loudnorm=I=-17:TP=-2:LRA=11'), t)
     def szene(self, name, ab, dauer, t, laut=1.5): self.rein(lade(clip(name), ab, dauer), t, laut)
@@ -31,5 +37,5 @@ def ebene(zeit, name):  # zeit: [[seconds, what rahmen.html shows], …]
     json.dump(zeit, open(f'{AUS}/{name}.json', 'w'), ensure_ascii=False); subprocess.run(['node', HIER + '/ebene.cjs', f'{AUS}/{name}.json', f'{AUS}/{name}'], check=True); return ['-f', 'concat', '-safe', '0', '-i', f'{AUS}/{name}/liste.txt']
 
 def schneide(eingaben, bildfilter, ton, dauer, ziel):  # the filter has to end in [v], the sound is the input number `ton`
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', *eingaben, '-filter_complex', bildfilter + f';[{ton}:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[t]', '-map', '[v]', '-map', '[t]', '-t', str(dauer), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', f'{AUS}/{ziel}'], check=True)
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', *eingaben, '-filter_complex', bildfilter + f';[{ton}:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[t]', '-map', '[v]', '-map', '[t]', '-t', str(dauer), '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-maxrate', '6M', '-bufsize', '12M', '-tune', 'grain', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', f'{AUS}/{ziel}'], check=True)
     print(ziel, f'{dauer:.1f} s')

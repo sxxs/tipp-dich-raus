@@ -17,6 +17,7 @@ Die fertigen Filme liegen danach in `aus/` (nicht im Repository). Gefilmt werden
 | Goldene Buchstaben, Tastatur und Titel im Kinderfilm | `kino.js` |
 | Neuer oder anderer gesprochener Satz | `stimmen.json`, dann `sprechen.py` (fünf Aufnahmen je Satz, die beste mit `nimm` übernehmen) |
 | Kinomusik | `musik.py`, schreibt `musik/*.mp3` |
+| Filmkorn, Funken, Beben, Blitze, Kinobalken, Vorhang | `effekte.py`, Korn in `schnitt.py` |
 
 Schnittzeiten, die von den Szenen abhängen, liest `schnitt.py` aus dem Protokoll der Aufnahme. Tippt der Held schneller, wandern Zettel, Musik und Schnitte mit. Fest sind nur die ersten Sekunden des Elternfilms.
 

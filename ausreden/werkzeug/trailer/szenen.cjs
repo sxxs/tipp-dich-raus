@@ -3,13 +3,12 @@
    leise: without the music of the game (then the cut lays its own under it), merk: what the player did before */
 module.exports = {
   // parents: the coat and the guard
-  mantel: { folge: 1, max: 28, tempo: 90, atem: 280, lesen: 900, wahl: ['Niemandem'], merk: ['mantel'], skript: `== mantel x
+  mantel: { folge: 1, max: 28, leise: true, tempo: 90, atem: 280, lesen: 900, wahl: ['Niemandem'], merk: ['mantel'], skript: `== mantel x
 @ort garderobe
 @kostuem mantel umgezogen
 @auf HELD 2.15 sofort
 @schuss zwei sofort
 @licht 1.9 2.1 .3 .75
-@musik schleich
 @vorhang auf
 @warte 4.6
 @auf BRÖMMEL -2.7

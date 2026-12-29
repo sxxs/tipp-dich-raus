@@ -1,10 +1,11 @@
 """The narrator's film music: a parody that is played dead seriously. Every piece is cut off in the film, never faded.
   python musik.py      renders musik/*.mp3. Needs mido, numpy, fluidsynth and the free sound library MuseScore General
-100 beats per minute, D minor. Pieces: auftakt (three blows under the first sentence), jubel (four blows 0.4 s apart), braam (one that breaks off), wirbel, titel"""
+100 beats per minute, D minor. Pieces for children: auftakt (three blows under the first sentence), jubel (four blows 0.4 s apart), braam (one that breaks off), wirbel, titel.
+For parents, D major and warm: ouvertuere (the curtain rises), aufbruch (what the game does, builds up for 9.6 s and is cut off), finale (the card)"""
 import os, subprocess, tempfile, mido
 HIER = os.path.dirname(os.path.abspath(__file__)); SF = '/usr/share/sounds/sf3/MuseScore_General_Full.sf3'
 SF = SF if os.path.exists(SF) else '/usr/share/sounds/sf3/MuseScore_General.sf3'
-PROG = dict(streicher=48, tremolo=44, celli=42, baesse=43, chor=52, chor2=53, posaune=57, tuba=58, horn=60, blech=61, trompete=56, pauke=47, taiko=116, glocken=14); PAN = dict(streicher=44, tremolo=50, celli=76, baesse=84, chor=64, chor2=64, posaune=78, tuba=84, horn=46, blech=64, trompete=58, pauke=64, taiko=64, glocken=40)
+PROG = dict(klavier=0, harfe=46, pizz=45, geigen=48, solo=60, streicher=48, tremolo=44, celli=42, baesse=43, chor=52, chor2=53, posaune=57, tuba=58, horn=60, blech=61, trompete=56, pauke=47, taiko=116, glocken=14); PAN = dict(klavier=58, harfe=88, pizz=52, geigen=40, solo=50, streicher=44, tremolo=50, celli=76, baesse=84, chor=64, chor2=64, posaune=78, tuba=84, horn=46, blech=64, trompete=58, pauke=64, taiko=64, glocken=40)
 
 class Stueck:
     def __init__(s): s.n = {}
@@ -42,3 +43,25 @@ s.ton('tremolo', 0, 8, [57, 61, 64], 74); s.schwell('tremolo', 0, 7, 30, 127); s
 s = Stueck(); s.schlag(0, (38, 45, 54, 57, 62), 127, 1.2); s.schlag(1.2, (43, 50, 55, 59, 62), 116, .55); s.schlag(1.8, (45, 52, 57, 61, 64), 120, .55); s.schlag(2.4, (38, 45, 54, 57, 62), 127, 3); treiben(s, .15, 6, 38, 98)
 for t, d, h in (0, .55, 74), (.6, .28, 74), (.9, .28, 76), (1.2, .55, 78), (1.8, .55, 76), (2.4, 3, 81): s.ton('trompete', t, d, [h, h - 5 if h != 81 else 74], 116); s.ton('chor', t, d, [h, h - 12], 118); s.ton('glocken', t, d, h - 12, 84)
 s.ton('trommeln', 0, 2, 57, 118); s.ton('trommeln', 2.4, 2, 57, 118); s.schreib('titel', 6, -14)
+
+# ---------- parents ----------
+s = Stueck()  # a roll, a harp upwards, the curtain is open: one big warm chord that settles
+for i in range(16): s.ton('pauke', i * .055, .06, 45, 40 + i * 4)
+for i, h in enumerate([50, 54, 57, 62, 66, 69, 74, 78, 81, 86]): s.ton('harfe', .15 + i * .075, 1.5, h, 78 + i * 3)
+s.ton('trommeln', .9, 2.5, 49, 74); s.ton('pauke', .9, .8, 38, 108); s.ton('geigen', .9, 2.5, [62, 69, 74, 78], 96); s.ton('celli', .9, 2.5, [38, 45, 50], 98); s.ton('solo', .9, 1.2, [57, 62], 84); s.ton('solo', 2.1, 1.3, [59, 64], 80)
+s.ton('geigen', 3.4, 2, [62, 67, 71, 76], 78); s.ton('celli', 3.4, 2, [43, 50], 82); s.schwell('geigen', 3.4, 5.3, 110, 40); s.schwell('celli', 3.4, 5.3, 110, 40); s.ton('harfe', 3.4, 1.5, [55, 62, 67, 71], 60); s.schreib('ouvertuere', 5.6, -17)
+s = Stueck()  # four chords of 2.4 s, one group more in each
+for k, (bass, a) in enumerate([(38, (62, 66, 69)), (37, (61, 64, 69)), (35, (59, 62, 66)), (43, (59, 62, 67))]):
+    t = k * 2.4
+    for i in range(16): s.ton('klavier', t + i * .15, .3, (a[0], a[1], a[2], a[1] + 12 if i % 8 == 3 else a[0] + 12)[i % 4], 66 + k * 7 + (10 if i % 4 == 0 else 0)); s.ton('pizz', t + i * .15, .14, (bass + 12, a[0] - 12, a[1] - 12, a[2] - 12)[i % 4], 60 + k * 10)
+    s.ton('baesse', t, 2.3, bass, 80 + k * 10); s.ton('celli', t, 2.3, [bass + 12, a[0] - 0], 72 + k * 10)
+    if k: s.ton('geigen', t, 2.35, [x + 12 for x in a], 66 + k * 12)
+    if k > 1:
+        s.ton('blech', t, 2.3, a, 56 + k * 8)
+        for i in range(8): s.ton('taiko', t + i * .3, .25, 40 if i % 4 else 35, 58 + k * 12 + (16 if i % 4 == 0 else 0))
+    if k == 3: s.ton('chor', t, 2.4, [67, 71, 74], 96); s.schwell('chor', t, t + 2.3, 60, 127); s.ton('trommeln', t, 1.5, 49, 80)
+for t, d, h in (0, 1.2, 69), (1.2, 1.2, 74), (2.4, 1.8, 76), (4.2, .6, 73), (4.8, 1.2, 74), (6, .6, 78), (6.6, .6, 76), (7.2, 1.2, 79), (8.4, .6, 81), (9, .6, 83): s.ton('solo', t, d, h - 12, 92); s.ton('geigen', t, d, h, 84 + int(t * 3))
+s.schreib('aufbruch', 9.6, -16)
+s = Stueck()  # comes home
+for t, d, b, a, m in (0, .6, 43, (59, 62, 67), 79), (.6, .6, 45, (61, 64, 69), 81), (1.2, 3.8, 38, (62, 66, 69), 86): s.ton('baesse', t, d, b, 104); s.ton('celli', t, d, [b + 12, a[0]], 100); s.ton('blech', t, d, a, 88); s.ton('solo', t, d, [x - 12 for x in a], 92); s.ton('geigen', t, d, [m, m - 12, a[1]], 104); s.ton('chor', t, d, a, 92); s.ton('pauke', t, .5, b, 108)
+s.ton('trommeln', 1.2, 3, 49, 96); s.ton('glocken', 1.2, 2, 74, 80); [s.ton('harfe', 1.25 + i * .07, 2, h, 88) for i, h in enumerate([62, 66, 69, 74, 78, 81, 86])]; s.schwell('geigen', 2.2, 5, 127, 35); s.schwell('blech', 2, 4.6, 120, 20); s.schwell('chor', 2, 5, 120, 30); s.schreib('finale', 5.6, -16)

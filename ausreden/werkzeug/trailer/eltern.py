@@ -1,5 +1,6 @@
 """Trailer for parents: problem, what makes it worse, solution (PAS). The game runs in a browser window, beside it the keyboard and notes, below it the subtitles."""
 from schnitt import *
+from effekte import vorhang
 A, B, G, X = Szene('mantel'), Szene('wach'), Szene('gericht'), Szene('endgegner')
 L3, L4, STOPP, ZURUECK, GLEICH = 0, 3.3, 6.5, 9.5, 11.3           # the exercise program: lesson 3, the next ones, nobody types, "welcome back", the mother
 SPIEL = 14.9                                                       # the curtain opens
@@ -51,9 +52,14 @@ ton = Ton(ENDE); teile = [('mantel', 0, SPIEL, GERICHT), ('gericht', G_AB, GERIC
 for n, a, _, _, tuer in SAETZE: ton.stimme(n, a, tuer)
 for n, ab, von, bis in teile: ton.szene(n, ab, bis - von, von, *([.45] if n == 'gericht' else []))  # she steps back behind the narrator
 for t, _ in UEBUNG: ton.taste(B, t)
-ruhig = lambda ab, bis, laut: ton.rein(lade(MUSIK + 'schleicher-ruhig.mp3', 0, bis - ab, f'afade=t=in:d=0.1,afade=t=out:st={bis - ab - .06}:d=0.06'), ab, laut)
-ruhig(GERICHT + .1, TUER_AB - .05, .3)  # breaks off when the mother is at the door
-ton.rein(lade(MUSIK + 'schleicher-voll.mp3', 0, ENDE - KARTE, f'afade=t=in:d=0.05,afade=t=out:st={ENDE - KARTE - .7}:d=0.7'), KARTE, .4)
+STIMMEN = [(a, b or a + 5) for _, a, b, _, _ in SAETZE] + [(SPIEL + t, SPIEL + A.stumm(t)) for t in [x[0] for x in A.log if x[1] not in ('T', 'F', '')]]
+def musik(datei, von, bis, laut, aus=.06): ton.drunter(lade(datei, 0, bis - von, f'afade=t=in:d=0.03,afade=t=out:st={bis - von - aus}:d={aus}'), von, laut, STIMMEN)
+musik('musik/ouvertuere.mp3', SPIEL, SPIEL + 5.4, .75, .4)
+musik(MUSIK + 'schleicher-ruhig.mp3', SPIEL + A.blase('Hallo') + 1.2, SPIEL + A.blase('Beneidenswert') - .1, .42)  # the thieves' music breaks off before the best line
+musik('musik/aufbruch.mp3', GERICHT, TUER_AB, .8)  # and this one when the mother is at the door
+musik('musik/finale.mp3', KARTE, ENDE, .65, .5)
+# the curtain opens on the big chord of the overture; t is the time of the film, because the scene is shifted
+P = f'(1-pow(1-clip((t-{SPIEL + .3})/1.1,0,1),3))'; AUF = f"[m0];[6:v]split[vl][vr];[vr]hflip[vr];[m0][vl]overlay=x='-650*{P}':y=20:eval=frame[m1];[m1][vr]overlay=x='640+650*{P}':y=20:eval=frame"
 kette, vor = f'[0:v]fps={FPS},tpad=stop_mode=clone:stop_duration=9[h0]', 'h0'
-for i, (n, ab, von, bis) in enumerate(teile, 1): kette += f";[{i}:v]scale=1280:720[s{i}];[{vor}][s{i}]overlay=56:94:enable='between(t,{von},{bis}-0.02)':eof_action=repeat[h{i}]"; vor = f'h{i}'
-schneide([*ebene(zeit, 'eltern'), *(x for n, ab, von, bis in teile for x in ('-ss', str(ab), '-t', str(bis - von), '-itsoffset', str(von), '-i', clip(n))), *ton.schreib(AUS + '/eltern.f32')], kette + f';[{vor}]format=yuv420p[v]', 5, ENDE, 'tipp-dich-raus-eltern.mp4')
+for i, (n, ab, von, bis) in enumerate(teile, 1): kette += f";[{i}:v]scale=1280:720{AUF if i == 1 else ''},{KORN}[s{i}];[{vor}][s{i}]overlay=56:94:enable='between(t,{von},{bis}-0.02)':eof_action=repeat[h{i}]"; vor = f'h{i}'
+schneide([*ebene(zeit, 'eltern'), *(x for n, ab, von, bis in teile for x in ('-ss', str(ab), '-t', str(bis - von), '-itsoffset', str(von), '-i', clip(n))), *ton.schreib(AUS + '/eltern.f32'), '-i', vorhang(AUS + '/vorhang.png')], kette + f';[{vor}]format=yuv420p[v]', 5, ENDE, 'tipp-dich-raus-eltern.mp4')
