@@ -30,7 +30,7 @@ const VERHOER = ['Verhör: Was passt zur Akte?', 'Alles Behauptete kommt in die 
 const SCHALTER = ['Ausstellung: Ausrede mit Tippfehlern', 'Trockene Kommentare, am besten selbst vertippen', null, null, null, { fehler: 9 }]; // one typo in nine keys
 
 const EIGENE = { was: 'ein Hund, der Mathe kann', warum: 'Er hat den Wecker gefressen', wer: 'Quaki' }; // what the rehearsal stage writes when it types by itself
-function tippeAllein({ nimm, fehler, mal } = {}) { // presses the keys at the pace of a practised child
+export function tippeAllein({ nimm, fehler, mal } = {}) { // presses the keys at the pace of a practised child
   let ab = false, i = 0, gewaehlt = false, ente = false; const druck = k => dispatchEvent(new KeyboardEvent('keydown', { key: k, cancelable: true }));
   const los = () => {
     if (ab) return; let ms = 95 + Math.random() * 70; const e = status.erwartet;

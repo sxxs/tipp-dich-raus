@@ -53,4 +53,4 @@ export const ALLE = [
 ];
 /* ten episodes make an act; the programme shows one act at a time */
 export const aktVon = f => Math.ceil(f.nr / 10), aktName = a => a + '. Akt';
-export const FOLGEN = ALLE.filter(f => !f.probt || /[?&](vorschau|probe)\b/.test(globalThis.location?.search ?? ''));
+export const FOLGEN = ALLE.filter(f => !f.probt || /[?&](vorschau|probe|test)\b/.test(globalThis.location?.search ?? ''));

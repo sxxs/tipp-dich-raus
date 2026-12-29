@@ -6,7 +6,7 @@ export function schreiben(key, text) { let ok = true; try { localStorage.setItem
 /* whether progress is really being kept (the last write worked) */
 export const kannSpeichern = () => geht;
 
-const neu = () => ({ iv: [], griffe: {}, wahl: [], fertig: 0, best: 0, zeichen: 0, erst: null, gesehen: [], tage: {}, lauf: {}, zuletzt: null, gelernt: [], tuch: {} }); // gelernt: explanations of the interrogation that have been shown, tuch: see sammlung.js
+const neu = () => ({ iv: [], griffe: {}, wahl: [], fertig: 0, best: 0, zeichen: 0, erst: null, gesehen: [], tage: {}, lauf: {}, zuletzt: null, gelernt: [], tuch: {}, worte: {} }); // worte: { word that was mistyped once: its latest five tries, 1 = without a typo }, gelernt: explanations of the interrogation that have been shown, tuch: see sammlung.js
 const objekt = x => !!x && typeof x === 'object' && !Array.isArray(x);
 /* One bookmark per episode: lauf[nr] = { szene, zeile, merk, quer }, zuletzt: the episode played last. Saves up to 0.10 had a single one in the profile itself. Harmless when repeated */
 function umziehen(p) {
@@ -104,6 +104,11 @@ function schlank(T, heute) { // keep a year and a bit, and of older days only wh
 }
 export const buchRichtig = (c, ms) => beide(t => { t.z++; if (/[a-zäöüß]/i.test(c)) plus(t.b, c.toLowerCase()); if (ms > 0 && ms < 3000) { t.n++; t.ms += Math.round(ms); } });
 export const buchFalsch = (soll, ist, wort) => beide(t => { t.f++; const s = soll.toLowerCase(), i = ist.toLowerCase(); if (/[a-zäöüß]/.test(s)) { plus(t.bf, s); if (/[a-zäöüß]/.test(i)) plus(t.v, s + i); } if (wort) plus(t.w, wort); });
+/* a word has been typed to its end. Only words that have gone wrong at least once are kept, at most 300: those that go well now make room first */
+export function merkWort(w, rein) {
+  if (w.length < 2) return; const W = profil().worte; if (rein && !Object.hasOwn(W, w)) return; const alt = Object.hasOwn(W, w) ? W[w] : ''; W[w] = (alt + (rein ? 1 : 0)).slice(-5);
+  const k = Object.keys(W); if (k.length > 300) delete W[k.find(x => x !== w && !W[x].includes('0')) ?? k.find(x => x !== w)];
+}
 export const buche = k => beide(t => { t[k]++; }); // s, e, g
 export function merkGriff(g, ms) { const G = profil().griffe, x = G[g] ??= { n: 0, erst: [], best: 1e9, mittel: ms }; x.n++; if (x.erst.length < 3) x.erst.push(Math.round(ms)); x.best = Math.min(x.best, Math.round(ms)); x.mittel += (ms - x.mittel) * .25; }
 export function schwaeche(g) { const x = profil().griffe[g]; if (!x) return 1.3; return x.mittel / (g.length - 1) / takt(); }
