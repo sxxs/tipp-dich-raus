@@ -11,15 +11,15 @@
 #st{position:absolute;left:700px;top:470px;width:780px;padding:26px 30px 24px;border:11px solid #d0342080;border-color:#cf3421;color:#cf3421;border-radius:18px;text-align:center;font:400 78px/1.12 Bowlby;transform:rotate(-7deg);mix-blend-mode:multiply}#st small{display:block;font:400 34px/1.5 Bowlby;letter-spacing:.09em}
 #e{background:#8f1f24 linear-gradient(90deg,#6d141a,#a5272c 12%,#741820 24%,#a5272c 37%,#7a1a21 50%,#a5272c 63%,#741820 76%,#a5272c 88%,#6d141a)}#e section{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-.8deg);background:#fff4dc;padding:70px 120px 72px;text-align:center;white-space:nowrap;clip-path:polygon(.6% 2%,40% 0,99.4% 2.5%,100% 97%,55% 99%,0 98%)}#e h1{font:400 92px/1.1 Bowlby;color:#e0402b}#e p{font-size:142px;line-height:1.36}#e small{display:block;font-size:46px;line-height:1.5;color:#4b4350}
 </style>
-<div id=d><small>Dominik Herrmann, Informatikprofessor und Vater<br><i>gelesen von einer künstlichen Stimme</i></small><div id=blatt></div>
+<div id=d><small>Dominik Herrmann, Informatikprofessor und Vater<i id=k><br>gelesen von einer künstlichen Stimme</i></small><div id=blatt></div>
 <div id=wolke><svg viewBox="0 0 1500 330"><g fill="#fff" stroke="none"><path d="M96 262C20 262-14 208 14 160-8 104 44 56 104 74 128 16 214 2 268 40 320-8 420-10 474 34 540-14 640-10 690 32 752-14 850-8 902 36 962-8 1058-6 1106 40 1168 2 1256 8 1290 62 1362 44 1440 74 1446 138 1502 178 1476 256 1404 262 1376 316 1290 322 1244 286 1190 330 1090 326 1044 288 988 332 886 330 836 290 776 332 676 330 628 290 568 330 470 326 424 288 366 326 268 322 224 284 180 308 118 300 96 262Z"/><circle cx="150" cy="338" r="26"/><circle cx="118" cy="376" r="13"/></g></svg><p>Mir ist gerade etwas <b>eingefallen!</b></p></div><div id=tipp></div></div>
 <div id=g></div>
 <div id=s><section><h2>MUSEUMSVERWALTUNG</h2><p><i>Antrag auf</i>Tippen mit vier Fingern</p><p><i>Gestellt von</i>einem freien Mantel</p></section><div id=st><small>MUSEUMSVERWALTUNG</small>FINGERZAHL FREIGESTELLT</div></div>
 <div id=e><section><h1>Tipp dich raus!</h1><p>tippdichraus.de</p><small>Kostenlos, ohne Werbung, ohne Anmeldung<br>Für Kinder von etwa 9 bis 13, am Computer mit Tastatur</small></section></div><div id=u></div>
 <script>
 const $=i=>document.getElementById(i),setz=(i,h)=>{if($(i).dataset.h!==h){$(i).dataset.h=h;$(i).innerHTML=h}},da=(i,an)=>{$(i).style.display=an?'block':'none'};
-/* o: u subtitle, d {t typed text, c cursor, w 0..1 how far the thought has flown}, g the grey program, s 0..1 the stamp has come down (0: only the paper), e the card */
+/* o: u subtitle, d {k says that the voice is artificial, t typed text, c cursor, w 0..1 how far the thought has flown}, g the grey program, s 0..1 the stamp has come down (0: only the paper), e the card */
 window.zeig=async o=>{setz('u',o.u?'<span>'+o.u+'</span>':'');da('d',o.d);da('g',o.g);da('s',o.s!==undefined);da('e',o.e);if(o.g)setz('g',o.g);
-if(o.d){$('tipp').innerHTML=o.d.t+(o.d.c?'<span class=cur></span>':'');const w=o.d.w??0,f=w*w;$('wolke').style.transform=`translate(${f*620+Math.sin(w*7)*34}px,${-f*900-Math.sin(w*Math.PI)*24}px) rotate(${Math.sin(w*8)*7+f*16}deg) scale(${1-w*.22})`}
+if(o.d){$('k').style.display=o.d.k?'inline':'none';$('tipp').innerHTML=o.d.t+(o.d.c?'<span class=cur></span>':'');const w=o.d.w??0,f=w*w;$('wolke').style.transform=`translate(${f*620+Math.sin(w*7)*34}px,${-f*900-Math.sin(w*Math.PI)*24}px) rotate(${Math.sin(w*8)*7+f*16}deg) scale(${1-w*.22})`}
 if(o.s!==undefined){const x=$('st');x.style.display=o.s>0?'block':'none';x.style.transform=`rotate(-7deg) scale(${1+(1-o.s)*1.5})`;x.style.opacity=.25+.67*o.s}};
 </script>

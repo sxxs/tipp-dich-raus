@@ -32,13 +32,20 @@ class Ton:
         for a, b in stimmen: g = np.minimum(g, 1 - .6 * np.clip(np.minimum((z - a + .2) / .2, (b + .35 - z) / .35), 0, 1))
         self.rein(x * g[:, None].astype(np.float32), t, laut)
     def rein(self, x, t, laut=1): i = int(t * SR); x = x[:len(self.a) - i]; self.a[i:i + len(x)] += x * laut
-    def stimme(self, name, t, tuer=False): self.rein(lade(f'{HIER}/stimmen/{name}.mp3', filter='silenceremove=start_periods=1:start_threshold=-42dB,' + (TUER if tuer else '') + 'loudnorm=I=-17:TP=-2:LRA=11'), t)
+    def stimme(self, name, t, tuer=False, pausen=()):  # pausen: [(second of the recording, seconds of silence put in there), …]
+        x = lade(f'{HIER}/stimmen/{name}.mp3', filter='silenceremove=start_periods=1:start_threshold=-42dB,' + (TUER if tuer else '') + 'loudnorm=I=-17:TP=-2:LRA=11').copy(); n = int(.012 * SR); T, von = [], 0
+        for a, still in pausen: i = int(a * SR); T += [x[von:i].copy(), np.zeros((int(still * SR), 2), np.float32)]; T[-2][-n:] *= np.linspace(1, 0, n, dtype=np.float32)[:, None]; von = i
+        T.append(x[von:]); self.rein(np.concatenate(T), t)
     def szene(self, name, ab, dauer, t, laut=1.5): self.rein(lade(clip(name), ab, dauer), t, laut)
     def taste(self, s, t, i=0):  # one key stroke, taken from a scene, never the same twice running
         T = [a for a, k in s.tasten()]; self.rein(lade(clip(s.name), T[2 + i * 3 % 13] - .01, .09, 'afade=t=out:st=0.06:d=0.03'), t, 1.7 + .25 * (i * 7 % 5 - 2) / 2)
-    def stempel(self, t):  # a heavy office stamp: the blow, the table below it, the paper
-        z = np.arange(int(.5 * SR)) / SR; r = np.random.default_rng(5).normal(size=len(z)); y = .9 * np.sin(2 * np.pi * (62 * z + 90 * (1 - np.exp(-z * 40)) / 40)) * np.exp(-z * 17) + .5 * np.convolve(r, np.ones(9) / 9, 'same') * np.exp(-z * 60) + .22 * np.sin(2 * np.pi * 410 * z) * np.exp(-z * 45)
-        self.rein(raum(np.stack([y, y], 1).astype(np.float32), .5, .1), t, .75)
+    def stempel(self, t):  # an office stamp of cast iron: the lever goes down, the blow, metal and table answer, the spring lifts it again
+        z = np.arange(int(.9 * SR)) / SR; w = np.random.default_rng(5); r = w.normal(size=len(z)); tief = lambda n: np.convolve(r, np.ones(n) / n, 'same') * n ** .5
+        ab = lambda s: np.clip(z - s, 0, None); an = lambda s: (z >= s).astype(float); klick = lambda s, f, l: l * an(s) * (r * .35 + np.sin(2 * np.pi * f * ab(s)) + .6 * np.sin(2 * np.pi * f * 1.51 * ab(s))) * np.exp(-ab(s) * 190)
+        s = .07; q = ab(s); schlag = an(s) * (1.15 * np.sin(2 * np.pi * (52 * q + 95 * (1 - np.exp(-q * 45)) / 45)) * np.exp(-q * 13) + .5 * np.sin(2 * np.pi * 118 * q) * np.exp(-q * 22) + .55 * tief(24) * np.exp(-q * 42) + .4 * r * np.exp(-q * 260))
+        eisen = an(s) * sum(l * np.sin(2 * np.pi * f * q + p) * np.exp(-q * k) for f, l, k, p in ((287, .26, 17, 0), (463, .2, 21, 1), (791, .15, 25, 2), (1243, .1, 32, 3), (2110, .06, 44, 4)))
+        y = np.tanh(1.25 * (klick(0, 1500, .2) + klick(.03, 1150, .16) + schlag + eisen + klick(.29, 1720, .2) + klick(.345, 1240, .26) + .1 * an(.29) * tief(6) * np.exp(-ab(.29) * 28)))
+        self.rein(raum(np.stack([y, y], 1).astype(np.float32), .5, .09), t - .07, .85)
     def schreib(self, datei): self.a.tofile(datei); return ['-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', datei]
 
 def ebene(zeit, name):  # zeit: [[seconds, what rahmen.html shows], …]

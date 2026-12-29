@@ -1,13 +1,13 @@
 /* The scenes of the trailers as short scripts, written like folgen/*.txt. Their sentences are spoken by the recordings of the game, so they have to stay word for word.
    tempo: ms per key, atem: pause before the first key, lesen: pause before an answer is chosen, wahl: beginning of the answer to take, max: longest duration in seconds,
-   abSatz: filming begins when this sentence is to be typed, stock and falsch: see aufnehmen.cjs,
+   abSatz: filming begins when this sentence is to be typed, stock, falsch and steht: see aufnehmen.cjs,
    leise: without the music of the game (then the cut lays its own under it), merk: what the player did before */
 const fs = require('fs'), GROSS = { dpr: 1.5, leise: true, pegel: { fx: .55 }, css: '.blase { font-size: 2.75vw !important; max-width: 40vw !important; } #hinweis { font-size: 2vw !important; } .streifen.lang { font-size: 3.05vw !important; }' }; // letters that can still be read on a phone
 const UEBEN = { tempo: 66, atem: 320, pegel: { fx: .55, stimme: 0 }, css: GROSS.css + ' .blase { visibility: hidden; } #tippen { bottom: 21vh !important; } #tasten { bottom: 38vh !important; } #hinweis { bottom: 34vh !important; }' }; // the narrator speaks and has his subtitles below
 const aus = (folge, id) => ({ folge, skript: '== ' + id + fs.readFileSync(`${__dirname}/../../folgen/folge-${folge}.txt`, 'utf8').split(`\n== ${id}`)[1].split('\n== ')[0] + '\n' }); // a scene of an episode, word for word
 module.exports = {
   // parents: the coat and the guard. dpr 1.5: the stage fills a picture of 1920 x 1080
-  mantel: { ...GROSS, folge: 1, max: 40, tempo: 62, atem: 200, merk: ['mantel'], skript: `== mantel x
+  mantel: { ...GROSS, folge: 1, max: 44, tempo: 95, atem: 260, steht: 650, merk: ['mantel'], skript: `== mantel x
 @ort garderobe
 @kostuem mantel umgezogen
 @auf HELD 2.15 sofort
@@ -22,20 +22,21 @@ module.exports = {
 @film blick -1 0
 @licht 2.15 2.3 .3 1
 @warte 1.75
-@film sprich eltern-schriftlich .4
+@film sprich eltern-schriftlich .8
 @film blick 0 0
 @schuss zwei
 @auf BRÖMMEL -2.7
 @licht 0 2.1 .42 1
 BRÖMMEL (prueft): Hallo? Ist hier jemand?
 > Nein. Hier hängen nur Mäntel. | luege ohne
-@warte .4
+@warte 1.15
 BRÖMMEL (glaubt): Dann ist ja gut.
 @warte .2
 BRÖMMEL (prueft): Und wem gehören Sie?
 > Niemandem. Ich bin ein freier Mantel. | luege ohne
+@warte .8
 @schuss npc
-@warte .6
+@warte .55
 BRÖMMEL (traurig): Beneidenswert. Ich bin fest angestellt.
 @stille
 @warte 9
@@ -63,14 +64,13 @@ BRÖMMEL (traurig): Beneidenswert. Ich bin fest angestellt.
 @warte 2.5
 ` },
   // parents: what is typed. Real scenes of the episodes, filmed from the moment the sentence appears
-  satz: { ...GROSS, ...UEBEN, ...aus(1, 'keller'), abSatz: 'Dafür bin ich nicht', max: 4 },
-  funk: { ...GROSS, ...UEBEN, ...aus(13, 'freigabe'), abSatz: 'Drüben, bitte kommen!', max: 3.6 },
-  buerste: { ...GROSS, ...UEBEN, ...aus(3, 'depot'), abSatz: 'Dinozahnbürstenhalter', max: 4 },
+  funk: { ...GROSS, ...UEBEN, ...aus(13, 'freigabe'), abSatz: 'Drüben, bitte kommen!', max: 5, tempo: 76, steht: 700 },
+  buerste: { ...GROSS, ...UEBEN, ...aus(3, 'depot'), abSatz: 'Dinozahnbürstenhalter', max: 4, steht: 700 },
   wurst: { ...GROSS, ...UEBEN, ...aus(5, 'diktat'), abSatz: 'Er frisst nichts mehr', max: 6, stock: [['Er frisst', 50, 1500]] },
   // parents: looks for a big K until the game shows the key
-  gruppe: { ...GROSS, ...UEBEN, ...aus(7, 'foto'), abSatz: 'Die Großen', max: 11, tempo: 80, stock: [['Die Großen', 38, 3100]] },
+  gruppe: { ...GROSS, ...UEBEN, ...aus(7, 'foto'), abSatz: 'Die Großen', max: 11, tempo: 80, stock: [['Die Großen', 38, 3100]], steht: 700 },
   // parents: does not find the r
-  patzer: { ...GROSS, ...UEBEN, ...aus(1, 'keller'), abSatz: 'Das war ich nicht.', max: 5, falsch: [['Das war', 6, 'ete']] },
+  patzer: { ...GROSS, ...UEBEN, ...aus(1, 'keller'), abSatz: 'Das war ich nicht.', max: 6, steht: 700, falsch: [['Das war', 6, 'ete']] },
   // children: the narrator gives the child away and has to talk himself out. One take, ends after the title
   petzt: { folge: 1, max: 75, tempo: 88, atem: 220, leise: true, skript: `== petzt x
 @ort saal

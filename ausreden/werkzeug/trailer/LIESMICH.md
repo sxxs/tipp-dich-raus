@@ -23,10 +23,11 @@ Schnittzeiten, die von den Szenen abhängen, liest `schnitt.py` aus dem Protokol
 
 ## Eigene Stimme im Elternfilm
 
-Der Erzähler liegt in einzelnen Dateien `stimmen/eltern-*.mp3`, der Wortlaut steht in `stimmen.json`. Zum Austauschen die Dateien durch eigene Aufnahmen unter demselben Namen ersetzen (alle außer `schon`, `immernoch` und `gut`, das ist die Mutter) und `bauen.mjs eltern` starten. Danach in `eltern.py` nachsehen:
+Text, Dauer und Sprechweise: `AUFNAHME.md`. Der Erzähler liegt in einzelnen Dateien `stimmen/eltern-*.mp3`, der Wortlaut steht in `stimmen.json`. Zum Austauschen die Dateien unter demselben Namen ersetzen (alle außer `schon`, `immernoch` und `gut`, das ist die Mutter), in `eltern.py` nachsehen und `bauen.mjs eltern` starten:
 
-- `WORT` und `WORT_VIELE`: Sekunde, in der ein Wort in seiner Aufnahme beginnt. Danach richten sich Schnitte und Untertitel.
-- `rahmen.html`: die Zeile „gelesen von einer künstlichen Stimme“ stimmt dann nicht mehr.
+- `KUENSTLICH = False` nimmt den Hinweis auf die künstliche Stimme vom ersten Bild.
+- `WORT`: Sekunde, in der ein Wort in seiner Aufnahme beginnt. Danach richten sich Schnitte und Untertitel.
+- `LUFT`: Stille, die vor „Umlauten“ und „und Satzzeichen“ eingefügt wird, damit die Bilder lesbar sind. 0, wenn die Aufnahme dort schon Pausen hat.
 
 ## Aufnahme
 
