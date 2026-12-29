@@ -5,6 +5,7 @@ Zwei Filme aus dem laufenden Spiel: `eltern` (ein Gedanke ist schneller als die 
 ```
 NODE_PATH=$(npm root -g) node ausreden/werkzeug/trailer/bauen.mjs            # beide
 NODE_PATH=$(npm root -g) node ausreden/werkzeug/trailer/bauen.mjs eltern     # nur einer
+NODE_PATH=$(npm root -g) node ausreden/werkzeug/trailer/bauen.mjs kinder     # der Kinderfilm in den Fassungen A und B
 ```
 
 Die fertigen Filme liegen danach in `aus/` (nicht im Repository), der Elternfilm dazu mit Untertiteln als `.srt`. Eingebrannt sind sie trotzdem. Gefilmt werden nur Szenen, deren Skript sich geändert hat; hat sich das Spiel geändert, hilft `--neu`. Alles neu dauert ohne Grafikkarte etwa eine halbe Stunde, nur der Schnitt ein bis zwei Minuten. Nötig sind Node mit Playwright und Chromium, Python 3 mit numpy und ffmpeg.
@@ -21,6 +22,39 @@ Die fertigen Filme liegen danach in `aus/` (nicht im Repository), der Elternfilm
 
 Schnittzeiten, die von den Szenen abhängen, liest `schnitt.py` aus dem Protokoll der Aufnahme. Tippt der Held schneller, wandern Untertitel, Musik und Schnitte mit. Im Elternfilm folgen alle Zeiten aus der Länge der Aufnahmen.
 
+## Kinderfilm
+
+Das Drehbuch mit allen Bildern steht in `DREHBUCH-KINDER.md`. In `szenen.cjs` gehört zu jeder Bildgruppe eine Szene:
+
+| Szene | Bilder | Inhalt |
+|---|---|---|
+| `verrat` | 1 bis 6 | Der Erzähler verrät das Kind, BRÖMMEL kommt |
+| `statue` | 7 bis 11 | Der erste getippte Satz macht aus dem Kind eine Statue |
+| `wunder` | 12 bis 14c | Drei Bilder aus den Folgen, danach kurz Schwarz |
+| `sturmkind` | 15, Fassung A | Unser Kind im Licht von drei Scheinwerfern |
+| `sturmbild` | 15, Fassung B | Schnelle Bilder aus den Folgen |
+| `kaiser` | 16 bis 20 | „Wer schreit hier so?“ bis „Verzeihung.“ |
+| `naalso` | 21 | „Na also.“, kann entfallen |
+| `raus` | 22 bis 24 | Das Licht geht aus, Titel |
+| `halt` | 25 | „Halt! Wer ist da?“ |
+
+Die Fassungen A und B unterscheiden sich nur in Bild 15. `bauen.mjs kinder` nimmt fehlende oder geänderte Szenen auf und schneidet beide. Sind alle Szenen aufgenommen, genügt der Schnitt:
+
+```
+python3 kinder.py             # A und B
+python3 kinder.py A           # nur A
+python3 kinder.py A ohne      # A ohne „Na also.“
+python3 kinder.py ohne        # A und B ohne „Na also.“
+```
+
+Die Ergebnisse heißen `aus/tipp-dich-raus-kinder-A.mp4`, `-B.mp4`, `-A-ohne.mp4` und `-B-ohne.mp4`. In den Fassungen `ohne` steht „Verzeihung.“ etwas länger, und der helle Saal ist noch einmal kurz zu sehen, bevor das Licht ausgeht.
+
+Jede Szene beginnt mit `@film marke anfang` und endet mit `@film marke ende`. Alle Zeiten im Schnitt kommen aus solchen Marken. Beim Umbenennen einer Marke auch `kinder.py` anpassen. Wird in `verrat` die Stelle verschoben, an der BRÖMMEL dem Erzähler ins Wort fällt (`marke schnitt1`), muss sie im Wort „weiß“ bleiben: nach dem „ei“, vor dem „ß“.
+
+Nach Bild 15 hört das Orchester auf, nur die Trompete spielt weiter und rutscht ab. `musik.py` nimmt sie dafür einzeln auf (`sturm-trompete`), `fanfare()` in `kinder.py` legt sie darunter. Solange der Erzähler flüstert, ist sie stumm.
+
+Die Lautstärke wird am Ende mit einem festen Wert angehoben (`mische()`), damit leise Stellen leise bleiben. Uhr, Stein und Pling stehen in `musik.py`, Pappe und Schuhe in `effekte.py`.
+
 ## Eigene Stimme im Elternfilm
 
 Text, Dauer und Sprechweise: `AUFNAHME.md`. Der Erzähler liegt in einzelnen Dateien `stimmen/eltern-*.mp3`, der Wortlaut steht in `stimmen.json`. Zum Austauschen die Dateien unter demselben Namen ersetzen (alle außer `schon`, `immernoch` und `gut`, das ist die Mutter), in `eltern.py` nachsehen und `bauen.mjs eltern` starten:
@@ -31,13 +65,12 @@ Text, Dauer und Sprechweise: `AUFNAHME.md`. Der Erzähler liegt in einzelnen Dat
 
 ## Aufnahme
 
-`aufnehmen.cjs` filmt Bild für Bild mit einer künstlichen Uhr (`uhr.js`) und festem Zufall, schon beim Laden der Seite. Zweimal gefilmt sind Tasten, Zeiten, Figuren und Ton gleich, nur das Papierkorn über dem Bild kann anders liegen. `zufall: 3` an einer Szene würfelt andere Sprüche. Für einen schnellen Entwurf: `FPS=4 node aufnehmen.cjs petzt`.
+`aufnehmen.cjs` filmt Bild für Bild mit einer künstlichen Uhr (`uhr.js`) und festem Zufall, schon beim Laden der Seite. Zweimal gefilmt sind Tasten, Zeiten, Figuren und Ton gleich, nur das Papierkorn über dem Bild kann anders liegen. `zufall: 3` an einer Szene würfelt andere Sprüche. Für einen schnellen Entwurf: `FPS=4 node aufnehmen.cjs kaiser`.
 
 Der frühere Elternfilm mit dem Theater im Fenster steht im Stand `80aaf92`.
 
-Der Kinosprecher ist eine Aufnahme aus ElevenLabs (`stimmen/sprecher.mp3`, alle Zeilen hintereinander). `sprecher.py` zerschneidet sie. Voice Design: „A German stage actor, male, around 55, with a deep, resonant bass-baritone. He narrates a movie trailer as if it were the most important film ever made: dark and mysterious when quiet, thundering when loud, always completely serious.“ Die Emotion steht vor jedem Satz in eckigen Klammern, etwa `[whispers, dark, very slow]` oder `[shouting, apocalyptic]`: erst riesig („Ein Dino!“), dann todernst („Er ist undicht.“). Bei neuen Längen die Wartezeiten bei `marke kind` und `marke sturm` in `szenen.cjs` anpassen, der Orchesterschlag von `kind` steht in `musik.py`.
+Der Kinosprecher ist eine Aufnahme aus ElevenLabs (`stimmen/sprecher.mp3`, alle Zeilen hintereinander). `sprecher.py` zerschneidet sie. Voice Design: „A German stage actor, male, around 55, with a deep, resonant bass-baritone. He narrates a movie trailer as if it were the most important film ever made: dark and mysterious when quiet, thundering when loud, always completely serious.“ Die Emotion steht vor jedem Satz in eckigen Klammern, etwa `[whispers, dark, very slow]` oder `[shouting, apocalyptic]`: erst riesig („Ein Dino!“), dann todernst („Er ist undicht.“). Bei neuen Längen die Wartezeiten nach `marke kind` und `marke sturm` in `szenen.cjs` anpassen. Die Orchesterschläge von `kind` stehen in `musik.py`.
 
-Bricht das Orchester ab, spielt seine eigene Trompete weiter: `musik.py` nimmt sie zusätzlich einzeln auf (`kind-trompete`, `sturm-trompete`), `fanfare()` in `kinder.py` legt sie durchgehend darunter.
 
 Die Schrift Cinzel steht unter der SIL Open Font License (`schrift/`).
 
