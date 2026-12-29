@@ -57,11 +57,16 @@ Die Lautstärke wird am Ende mit einem festen Wert angehoben (`mische()`), damit
 
 ## Eigene Stimme im Elternfilm
 
-Text, Dauer und Sprechweise: `AUFNAHME.md`. Der Erzähler liegt in einzelnen Dateien `stimmen/eltern-*.mp3`, der Wortlaut steht in `stimmen.json`. Zum Austauschen die Dateien unter demselben Namen ersetzen (alle außer `schon`, `immernoch` und `gut`, das ist die Mutter), in `eltern.py` nachsehen und `bauen.mjs eltern` starten:
+Text, Dauer und Sprechweise: `AUFNAHME.md`. Die fertig bearbeitete Aufnahme liegt am Stück in `stimmen/erzaehler.flac`, `erzaehler.py` schneidet daraus `stimmen/eltern-*.mp3`. Am Klang ändert der Film nichts: kein Filter, kein Kompressor, kein Hall, nur eine feste Verstärkung (`LAUTER` in `eltern.py`). Ein Versuch mit EQ, Kompressor, kurzem Hall und `loudnorm` über der Mischung klang blechern. `schon`, `immernoch` und `gut` sind die Mutter, sie bleiben.
 
-- `KUENSTLICH = False` nimmt den Hinweis auf die künstliche Stimme vom ersten Bild.
+Die Aufnahme ist absichtlich nicht im Repository, weil es öffentlich ist. Hier liegen unter `stimmen/eltern-*.mp3` noch die künstlichen Stimmen der früheren Fassung. Der Film lässt sich mit ihnen bauen, aber die Zeiten in `eltern.py` gehören zur echten Aufnahme; passend zu den künstlichen Stimmen sind sie im Stand `84012a2`.
+Für eine neue Aufnahme:
+
+- `ZEITEN` in `erzaehler.py`: Anfang und Ende jeder Passage in Sekunden. Danach `python3 erzaehler.py`, dann `bauen.mjs eltern`.
+- `KUENSTLICH = True` zeigt im ersten Bild den Hinweis auf eine künstliche Stimme.
 - `WORT`: Sekunde, in der ein Wort in seiner Aufnahme beginnt. Danach richten sich Schnitte und Untertitel.
 - `LUFT`: Stille, die vor „Umlauten“ und „und Satzzeichen“ eingefügt wird, damit die Bilder lesbar sind. 0, wenn die Aufnahme dort schon Pausen hat.
+- `ton.zimmer` in `eltern.py` legt leises Raumgeräusch unter den ganzen Film, damit die Pausen der entrauschten Aufnahme nicht auffallen.
 
 ## Aufnahme
 

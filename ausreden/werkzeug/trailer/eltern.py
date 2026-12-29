@@ -4,9 +4,10 @@ import random, re
 from schnitt import *
 from effekte import vorhang
 A, B, F, D, W, G, R, X = (Szene(n) for n in ('mantel', 'wach', 'funk', 'buerste', 'wurst', 'gruppe', 'patzer', 'endgegner'))
-KUENSTLICH = True  # says at the beginning that the narrator is an artificial voice
-WORT = {'Und': 1.55, 'Großbuchstaben': 1.94, 'Umlauten': 3.04, 'und': 3.52, 'Satzzeichen': 3.72, 'Wer': 1.56}  # when these words begin in eltern-informatik, eltern-saetze and eltern-tempo, seconds
-LUFT = {'Umlauten': .6, 'und': 1.6}  # silence put in before these words of eltern-saetze, so that every picture can be read; 0 if the recording has it already
+KUENSTLICH = False  # says at the beginning that the narrator is an artificial voice
+WORT = {'Und': 2.03, 'Großbuchstaben': 2.49, 'Umlauten': 4.3, 'und': 5.85, 'Satzzeichen': 6.06, 'Wer': 2.1}  # when these words begin in eltern-informatik, eltern-saetze and eltern-tempo, seconds
+LAUTER = 3.4  # dB, brings the narrator from -20.4 to -17 LUFS, the level of the other voices
+LUFT = {'Umlauten': 0, 'und': .5}  # silence put in before these words of eltern-saetze, so that every picture can be read; 0 if the recording has it already
 PAUSEN = [(WORT[w] - .02, s) for w, s in LUFT.items() if s]; UML = WORT['Umlauten'] + LUFT['Umlauten']; SATZ = WORT['Satzzeichen'] + sum(LUFT.values())
 d = lambda n: float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'{HIER}/stimmen/{n}.mp3'], capture_output=True, text=True).stdout)
 taste = lambda s, z, n=0: [t for t, k in s.tasten() if k == z][n]; marke = lambda s, n: next(t for t, m in s.marken(f'sprich {n}'))
@@ -28,7 +29,7 @@ SAGT = [('eltern-informatik', INFO, [('Ich bin Informatikprofessor.', 0), ('Und 
   ('eltern-uebung', UEB + .1, [('Flüssig tippen lernt man durch Übung.', 0)], 0), ('eltern-lust', LUST, [('Meine Kinder hatten auf Tipptrainer allerdings<br>so viel Lust wie auf Hausaufgaben.', 0)], 0), ('eltern-schon', SCHON, [(M + 'Übst du schon?', 0)], 1),
   ('eltern-grund', SPIEL + marke(A, 'eltern-grund'), [('Also habe ich ihnen einen anderen<br>Grund zum Tippen gegeben.', 0)], 0), ('eltern-museum', SPIEL + marke(A, 'eltern-museum'), [('Sie müssen sich nachts<br>aus einem Museum herausreden.', 0)], 0), ('eltern-schriftlich', SPIEL + marke(A, 'eltern-schriftlich'), [('Schriftlich.', 0)], 0),
   ('eltern-saetze', SAETZE, [('Geübt werden ganze Sätze.', 0), ('Mit Großbuchstaben, Umlauten<br>und Satzzeichen.', WORT['Großbuchstaben'] - .2)], 0), ('eltern-tempo', TEMPO, [('Jeder in seinem Tempo.', 0), ('Wer eine Taste sucht,<br>bekommt einen Hinweis.', WORT['Wer'])], 0),
-  ('eltern-zehn', ZEHN + .25, [('Zehn Finger?', 0)], 0), ('eltern-verwaltung', VERW, [('Die Museumsverwaltung schreibt<br>keine Mindestanzahl vor.', 0)], 0), ('eltern-buchstaben', PATZER + .1, [('Das Spiel merkt sich, welche<br>Buchstaben oft danebengehen.', 0)], 0),
+  ('eltern-zehn', ZEHN + .25, [('Zehn Finger?', 0)], 0), ('eltern-verwaltung', VERW, [('Die Museumsverwaltung schreibt<br>keine Mindestzahl vor.', 0)], 0), ('eltern-buchstaben', PATZER + .1, [('Das Spiel merkt sich, welche<br>Buchstaben oft danebengehen.', 0)], 0),
   ('eltern-statistik', FEIND + .3, [('Und die Statistik nimmt es persönlich.', 0)], 0), ('eltern-immernoch', TUER_AB + .5, [(M + 'Übst du immer noch?', 0)], 1), ('eltern-gut', TUER_AB + marke(B, 'eltern-gut') - W_AB, [(M + 'Dann ist ja gut.', 0)], 1), ('eltern-adresse', KARTE + .3, [('', 0)], 0)]
 TITEL = []  # (from, to, text)
 for n, t, L, _ in SAGT:
@@ -58,8 +59,8 @@ for i in range(round(ENDE * FPS)):
     if zeit and zeit[-1][1] == o: zeit[-1][0] += 1 / FPS
     else: zeit.append([1 / FPS, o])
 
-ton = Ton(ENDE)
-for n, t, _, tuer in SAGT: ton.stimme(n, t, tuer, PAUSEN if n == 'eltern-saetze' else ())
+ton = Ton(ENDE); ton.zimmer(0, ENDE, .8)
+for n, t, _, tuer in SAGT: ton.stimme(n, t, tuer, PAUSEN if n == 'eltern-saetze' else (), dB=None if tuer else LAUTER)
 for n, ab, von, bis in teile: ton.szene(n, ab, bis - von, von)
 for i, (t, _) in enumerate([x for x in LANGSAM if x[0]] + ENTFALLEN + UEBUNG + SCHNELL): ton.taste(B, t, i)
 ton.stempel(KLACK)
@@ -80,5 +81,5 @@ haelften = lambda i, P, ein: f"[m{ein}];[{len(teile) + 1}:v]scale=960:1080,split
 kette, vor = f'color=c=black:s=1920x1080:r={FPS}:d={ENDE}[h0]', 'h0'
 for i, (n, ab, von, bis) in enumerate(teile): kette += f";[{i}:v]trim={ab:.3f}:{ab + bis - von:.3f},setpts=PTS-STARTPTS+{von}/TB,scale=1920:1080{haelften(i, AUF if i == 0 else FALL, i) if n in ('mantel', 'wach') else ''},{KORN}[s{i}];[{vor}][s{i}]overlay=0:0:enable='between(t,{von},{bis}-0.02)':eof_action=repeat[h{i + 1}]"; vor = f'h{i + 1}'
 schneide([*(x for n, ab, von, bis in teile for x in ('-i', clip(n))), *ebene(zeit, 'eltern'), '-i', vorhang(AUS + '/vorhang.png'), *ton.schreib(AUS + '/eltern.f32')],
-  kette + f';[{vor}][{len(teile)}:v]overlay=0:0:eof_action=repeat,format=yuv420p[v]', len(teile) + 2, ENDE, 'tipp-dich-raus-eltern.mp4')
+  kette + f';[{vor}][{len(teile)}:v]overlay=0:0:eof_action=repeat,format=yuv420p[v]', len(teile) + 2, ENDE, 'tipp-dich-raus-eltern.mp4', fest=AUS + '/eltern.f32')
 print({k: round(v, 2) for k, v in dict(WEG=WEG, UEB=UEB, SCHON=SCHON, SPIEL=SPIEL, UEBT=UEBT, BUERSTE=BUERSTE, WURST=WURST, GRUPPE=GRUPPE, ZEHN=ZEHN, KLACK=KLACK, PATZER=PATZER, FEIND=FEIND, TUER=TUER_AB, ZU=ZU, KARTE=KARTE, ENDE=ENDE).items()})

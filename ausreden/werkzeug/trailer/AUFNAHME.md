@@ -13,7 +13,7 @@
 | 7 | `saetze` | Geübt werden ganze Sätze. Mit Großbuchstaben, … Umlauten … und Satzzeichen. | 5 bis 7 s | Ruhig aufzählen. Bei „…“ jeweils etwa eine Sekunde Pause, die Stimme bleibt dabei oben. Jeder Teil bekommt sein eigenes Bild. |
 | 8 | `tempo` | Jeder in seinem Tempo. Wer eine Taste sucht, bekommt einen Hinweis. | 4 bis 4,5 s | Freundlich, ohne Eile. Im Bild wird das große K gesucht. |
 | 9 | `zehn` | Zehn Finger? | 0,7 bis 1 s | Eine Rückfrage, die man erwartet hat. |
-| 10 | `verwaltung` | Die Museumsverwaltung schreibt keine Mindestanzahl vor. | 3 bis 3,5 s | Ernst und amtlich. Direkt danach fällt der Stempel. |
+| 10 | `verwaltung` | Die Museumsverwaltung schreibt keine Mindestzahl vor. | 3 bis 3,5 s | Ernst und amtlich. Direkt danach fällt der Stempel. |
 | 11 | `buchstaben` | Das Spiel merkt sich, welche Buchstaben oft danebengehen. | 3 bis 3,5 s | Sachlich. |
 | 12 | `statistik` | Und die Statistik nimmt es persönlich. | 2 s | Beiläufig, die Pointe nicht ankündigen. |
 | 13 | `adresse` | Tipp dich raus Punkt de. Kostet nichts. Und ist keine Hausaufgabe. | 4,5 bis 5 s | Nach jedem Punkt kurz absetzen. Der letzte Satz fast vertraulich. |
