@@ -11,7 +11,7 @@ Der Zielzustand steht in `tresor.yml`, einem Ansible-Playbook: Benutzer, Program
 ## 1. Vorher ansehen
 
 - Nur beim ersten Mal: `ss -ltn | grep 8417` (muss leer sein) und `df -h /var/lib` (die Datenbank wird höchstens etwa 1 GB groß, dazu kommen 14 Kopien; bei wenig Platz `PLATZ` in `tresor.py` kleiner stellen). Die Python-Version und den Virtual Host prüft das Playbook selbst, bevor es etwas ändert.
-- Den Stand von `main` holen, denn installiert wird, was im eigenen Ordner liegt. `SERVER` ist ein Name aus der eigenen `~/.ssh/config` mit Zugang als `root`; das Komma dahinter gehört dazu.
+- Den Stand holen, der veröffentlicht ist oder gleich veröffentlicht wird, denn installiert wird, was im eigenen Ordner liegt. `SERVER` ist ein Name aus der eigenen `~/.ssh/config` mit Zugang als `root`; das Komma dahinter gehört dazu.
   ```sh
   ansible-playbook -i 'SERVER,' ausreden/werkzeug/server/tresor.yml --check --diff
   ```

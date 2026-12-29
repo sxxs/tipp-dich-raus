@@ -19,6 +19,8 @@ The folder keeps its old name on purpose: the server and `stand.txt` compare `gi
 
 The own server fetches `ausreden/` from `main` every two minutes. No GitHub Pages. A push to `main` publishes.
 
+The server part (`ausreden/werkzeug/server/`: Tresor, `htaccess`, `abholen.sh` and its units) does not come with a push. **Before every push to `main` check whether the server needs an update:** run the comparison in `AUTOMATIK.md` ("Bei jedem Update"), it only reads. Report the result to the owner, also when nothing has to be done. If something differs, show it and ask before installing, and install before the push. Without access to the server say that the check is still open.
+
 ## The game (folder `ausreden`)
 
 Called "Ausreden" until 0.10; folder, address and storage keys keep that name. Paper theatre typing game in episodes (v0.28.0). Physical keyboard required. Lives at https://tippdichraus.de/ on an own Apache server, which fetches `ausreden/` from `main` every two minutes (`werkzeug/server/AUTOMATIK.md`; first set up with `ANLEITUNG.md`). The action `tippdichraus.de` turns red when a push does not arrive there: look at it after every push to `main`. Changes to `server/htaccess` have to be installed by hand. Vanilla ES modules, no build step, no service worker.

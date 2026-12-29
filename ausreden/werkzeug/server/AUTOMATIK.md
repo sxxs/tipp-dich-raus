@@ -39,6 +39,26 @@ curl -sI https://flipschach.de/ | head -1               # weiterhin 200
 
 Danach bei GitHub den Ablauf `tippdichraus.de` einmal neu starten: Er muss grün werden.
 
+## Bei jedem Update: Braucht der Server etwas?
+
+Die Automatik holt nur das Spiel. Der Serverteil wird von Hand installiert und bleibt sonst unbemerkt alt. Deshalb vor jedem Push auf `main` vergleichen, mit dem Stand, der veröffentlicht werden soll. Das ändert nichts auf dem Server. `SERVER` ist der Name aus der eigenen `~/.ssh/config`:
+
+```sh
+S=SERVER
+gleich() { ssh -n "$S" cat "$2" | cmp -s - "ausreden/werkzeug/server/$1" && echo "gleich  $1" || echo "ANDERS  $1"; }
+gleich htaccess /var/www/tippdichraus/.htaccess
+gleich abholen.sh /usr/local/bin/tippdichraus-abholen
+gleich tippdichraus.service /etc/systemd/system/tippdichraus.service
+gleich tippdichraus.timer /etc/systemd/system/tippdichraus.timer
+ansible-playbook -i "$S," ausreden/werkzeug/server/tresor.yml --check --diff     # der Tresor, siehe TRESOR.md
+```
+
+- **Viermal „gleich“ und `changed=0`:** Am Server ist nichts zu tun.
+- **Sonst:** Unterschiede zeigen und fragen, bevor etwas installiert wird. Den Tresor bringt das Playbook ohne `--check` auf den neuen Stand, die anderen Dateien die passende Zeile `install` von oben, nach den Dateien der Automatik auch `systemctl daemon-reload`.
+- **Reihenfolge:** Erst der Serverteil, dann der Push. Der neue Serverteil muss auch mit der bisherigen Spielversion zurechtkommen, denn sie ist in manchen Browsern noch offen.
+- **Ohne Zugang zum Server:** `git diff --stat origin/main -- ausreden/werkzeug/server` zeigt nur, ob dieses Update den Serverteil ändert. Dann dazusagen, dass der Vergleich mit dem Server noch aussteht.
+- `tippdichraus.de.conf` fehlt hier, weil certbot die Datei auf dem Server ergänzt hat. Ändert sie sich im Repository, von Hand vergleichen.
+
 ## Später
 
 - **Zurück zur vorigen Version:** die Änderung auf `main` rückgängig machen (`git revert`), der Server zieht nach.
