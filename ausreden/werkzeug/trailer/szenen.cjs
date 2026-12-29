@@ -68,21 +68,17 @@ BRÖMMEL (prueft): Und wem gehören Sie?
 @schuss zwei sofort
 @film marke schnitt1
 @licht .6 4.4 .2 .6
-@warte .3
+@warte 1.35
 BRÖMMEL (neutral): Jetzt weiß ich es.
-@film marke troet
-@warte .75
-@film klein Oh.
-@film sprich kinder-oh .15
 @licht -.6 3.2 .13 .5
 BRÖMMEL (streng): Wo ist das Kind?
 @licht 2.15 2.3 .2 .6
 @held schreck
 @film marke pauke
-@film klein Schnell! Tipp was!
+@film klein Erwischt!|Schnell, tipp das:
+@film sprich kinder-schnell
 @film tasten
 @film zettel Du tippst!
-@film sprich kinder-schnell
 > Ich bin nur eine Statue. | verkleidung milde ohne
 @film zettel aus
 @film leer
@@ -111,28 +107,66 @@ BRÖMMEL (glaubt): Dann ist ja gut.
 @film sprich kinder-decke .15
 @film unterzeile
 @film sprich kinder-loch .25
+@film marke sturm
+@film bild 2
+@film schrift Und niemand,
+@warte 0.36
+@film bild 3
+@warte 0.36
+@film bild 4
+@warte 0.33
+@film schrift niemand
+@warte 0.03
+@film bild 6
+@warte 0.34
+@film schrift darf erfahren,
+@film bild 7
+@warte 0.38
+@film bild 9
+@warte 0.36
+@film bild 11
+@warte 0.36
+@film bild 12
+@warte 0.13
+@film schrift dass das|ein Kind ist!
+@warte 0.23
+@film bild 13
+@warte 0.36
+@film bild 14
+@warte 0.36
+@film bild 16
+@warte 0.36
+@film bild 15
+@warte 0.66
+@film leer
 @film bild aus
 @film marke schnitt2
 @held neutral
 @licht -.2 2.6 .5 .8
-@warte .25
+@warte 1.35
 BRÖMMEL (stutzt): Wer schreit hier so?
-@film marke troet
-@warte .7
 @licht 2 2.7 .26 .8
 @film tasten
-> Das war mein Bauch. | milde ohne
+> Das war der Kaiser. Der redet auch nur nachts. | milde ohne
 @film tasten aus
-BRÖMMEL (froh): Der hat aber eine tiefe Stimme.
-@film klein Ich bin kein Bauch!
-@film marke braam
-@film sprich kinder-bauch .1
-BRÖMMEL (prueft): Das sagen alle Bäuche.
-@film marke troet
+@licht 4.1 2.6 .26 .8
+@warte .5
+BRÖMMEL (froh): Herr Kaiser, geht das auch leiser?
+@film stumm
+@schuss kaiser sofort
+@licht 4.1 2.6 .3 .55
 @warte .7
+@film schrift Verzeihung.
+@film sprich kinder-verzeihung .7
+@film leer
+@schuss zwei sofort
+@licht 4.1 2.6 .26 .8
+@warte .15
+BRÖMMEL (froh): Na also.
+@warte .3
 @stille
 @licht aus .05
-@film klein Und wie komme ich hier raus?
+@film klein Und wie kommen wir|da jetzt wieder raus?
 @film tasten
 @film marke wirbel
 @film sprich kinder-raus .1

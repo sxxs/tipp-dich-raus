@@ -3,7 +3,7 @@
   python sprechen.py <folder with models> [name …]        # five takes each of what is missing in stimmen/, or of the names given
   python sprechen.py <folder with models> nimm eltern-schon=2 …   # keeps take 2: goes to stimmen/ as mp3
 
-Sentences: stimmen.json, [figure, sentence, how it is acted]. ERKLÄRER explains to parents, the figures of the game speak with their own voices: both are cloned.
+Sentences: stimmen.json, [figure, sentence, how it is acted, how it has to be spelled to be pronounced properly]. ERKLÄRER explains to parents, the figures of the game speak with their own voices: both are cloned.
 SPRECHER is the narrator of the film for children. A clone always speaks in the same way, so each of his sentences is designed anew with its own direction, and the takes closest
 to stimmen/vorlage-sprecher.flac are kept (column "gleich", 1 is the same voice). The takes are in aus/stimmen/, the last column is what a speech recogniser understands. Listen before you keep one.
 """
@@ -37,4 +37,4 @@ for wer in dict.fromkeys(L[n][0] for n in namen):
         for n in meine: t = L[n][1]; torch.manual_seed(5); zeig(n, *m.generate_voice_clone(text=[s.laut(t)] * 5, language=['German'] * 5, voice_clone_prompt=p * 5, max_new_tokens=40 + 2 * len(t)))
         continue
     stimme = lambda a: m.create_voice_clone_prompt(ref_audio=(a, 24000), x_vector_only_mode=True)[0].ref_spk_embedding.flatten().float(); ziel = p[0].ref_spk_embedding.flatten().float(); vd = s.modell('vd')
-    for n in meine: t = L[n][1]; torch.manual_seed(5); zeig(n, *vd.generate_voice_design(text=[t] * 6, language=['German'] * 6, instruct=[WER + L[n][2]] * 6, max_new_tokens=50 + 3 * len(t)), lambda a: 'gleich %.2f' % torch.cosine_similarity(ziel, stimme(a), dim=0).item())
+    for n in meine: t = L[n][3] if len(L[n]) > 3 else L[n][1]; torch.manual_seed(5); zeig(n, *vd.generate_voice_design(text=[t] * 6, language=['German'] * 6, instruct=[WER + L[n][2]] * 6, max_new_tokens=50 + 3 * len(t)), lambda a: 'gleich %.2f' % torch.cosine_similarity(ziel, stimme(a), dim=0).item())

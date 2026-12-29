@@ -25,6 +25,10 @@ Schnittzeiten, die von den Szenen abhängen, liest `schnitt.py` aus dem Protokol
 
 Der Kinosprecher bekommt in `stimmen.json` zu jedem Satz eine Regieanweisung (dritter Eintrag, englisch): Er soll flüstern, donnern und beleidigt sein, nicht durchgehend rufen. `sprechen.py` nennt dazu je Aufnahme die Tonhöhe und wie ähnlich die Stimme der Vorlage ist.
 
+Spricht er ein Wort falsch aus, steht im vierten Eintrag, wie man es schreiben muss, damit es stimmt („Muhseum“, sonst englisch).
+
+Bricht das Orchester ab, spielt seine eigene Trompete weiter: `musik.py` nimmt sie zusätzlich einzeln auf (`kind-trompete`, `sturm-trompete`), `fanfare()` in `kinder.py` legt sie durchgehend darunter.
+
 Die Schrift Cinzel steht unter der SIL Open Font License (`schrift/`).
 
 Vor dem Veröffentlichen einmal mit Ton und einmal stumm ansehen. Die Zettel im Elternfilm nennen nur, was das Spiel wirklich tut (`js/verhoer.js`, `js/fakten.js`, `js/gericht.js`), und versprechen keinen Lernerfolg. BRÖMMELs neue Sätze in der Tonhöhe seiner Sätze im Spiel aussuchen, sonst klingt er wie zwei Leute.

@@ -4,20 +4,21 @@ from effekte import vorhang
 A, B, G, X = Szene('mantel'), Szene('wach'), Szene('gericht'), Szene('endgegner')
 L3, L4, STOPP, ZURUECK, GLEICH = 0, 3.1, 7.0, 9.1, 12.9           # the exercise program: lesson 3, the next ones, nobody types, "welcome back", the mother
 SPIEL = 16.3                                                       # the curtain opens
-G_AB = bild(G.blase('Waren Sie am Tatort')); GERICHT = bild(SPIEL + A.stumm(A.blase('Beneidenswert')) + .35); FREI = next(z for z in (G.blase('Ja oder nein'),))
-G_BIS = bild(FREI + .1); FEIND = bild(GERICHT + G_BIS - G_AB); TUER_AB = bild(FEIND + 3.4); WACH_AB = .9
-SCHLUSS = bild(TUER_AB + B.tasten()[-1][0] - WACH_AB + .7); STILL = 1.0; ENDE = bild(SCHLUSS + 2.3 + STILL * 0 + 5.2); KARTE = bild(SCHLUSS + 2.3)
+G_AB = bild(G.blase('Waren Sie am Tatort')); GERICHT = bild(SPIEL + A.stumm(A.blase('Beneidenswert')) + .35)
+G_BIS = bild(G.tasten()[-1][0] + .25); FEIND = bild(GERICHT + G_BIS - G_AB); TUER_AB = bild(FEIND + 3.4); WACH_AB = .9
+SCHLUSS = bild(TUER_AB + B.tasten()[-1][0] - WACH_AB + .7); ENDE = bild(SCHLUSS + 2.3 + 6.2); KARTE = bild(SCHLUSS + 2.3)
+FINGER = GERICHT + .5; HAKEN = FINGER + 4.3  # while the child types its two answers. Statistics comes right after HAKEN, its "es" means the keys
 # recording, start, end of the subtitle, subtitle, heard through a door
 SAETZE = [('eltern-lernen', .25, 3.2, 'Kinder sollen tippen lernen. Für die Schule.', 0), ('eltern-spass', L4 + .1, STOPP - .05, 'Normale Tipptrainer machen<br>so viel Spaß wie Hausaufgaben.', 0),
   ('eltern-pflicht', STOPP + .1, ZURUECK - .1, 'Nur sind Hausaufgaben Pflicht.', 0), ('eltern-wunder', ZURUECK + .15, GLEICH - .15, 'Kein Wunder, dass viele Kinder<br>nicht lange dranbleiben.', 0), ('eltern-schon', GLEICH + .1, GLEICH + 1.4, '(durch die Tür) Übst du schon?', 1),
   ('eltern-museum', SPIEL + .3, SPIEL + 3.7, 'Hier muss sich ein Kind nachts<br>aus dem Museum herausreden.', 0), ('eltern-schriftlich', SPIEL + 3.95, SPIEL + 5, 'Schriftlich.', 0),
-  ('eltern-haken', GERICHT + .3, GERICHT + 5.6, 'Das Spiel merkt sich, welche Tasten noch haken.<br>Im Verhör kommen sie wieder.', 0), ('eltern-statistik', FEIND + .3, TUER_AB - .15, 'Und die Statistik nimmt es persönlich.', 0),
+  ('eltern-haken', HAKEN, FEIND - .15, 'Das Spiel merkt sich, welche Tasten noch haken.<br>Im Verhör kommen sie wieder.', 0), ('eltern-finger', FINGER, FINGER + 3.7, 'Schnell und sicher tippen<br>geht auch ohne Zehnfingersystem.', 0), ('eltern-statistik', FEIND + .3, TUER_AB - .15, 'Und die Statistik nimmt es persönlich.', 0),
   ('eltern-immernoch', TUER_AB + .1, TUER_AB + 1.6, '(durch die Tür) Übst du immer noch?', 1), ('eltern-gut', SCHLUSS + .15, SCHLUSS + 1.5, '(durch die Tür) Dann ist ja gut.', 1), ('eltern-karte', KARTE + .35, 0, '', 0)]
 UEBUNG = [(L3 + .5 + i * .33, c) for i, c in enumerate('asdf jklö')] + [(L4 + .1 + i * .3, c) for i, c in enumerate('fff jjj f')] + [(GLEICH + 1.5 + i * .11, c) for i, c in enumerate('Gleich.')]
 TASTEN = sorted(UEBUNG + [(SPIEL + t, k) for t, k in A.tasten() if SPIEL + t < GERICHT] + [(GERICHT + t - G_AB, k) for t, k in G.tasten() if t < G_BIS] + [(TUER_AB - WACH_AB + t, k) for t, k in B.tasten()])
 wahl = SPIEL + A.blase('Und wem'); satz1 = max(t for t, k in TASTEN if t < wahl); satz2 = max(t for t, k in TASTEN if t < GERICHT)
-ZETTEL = [('Nebenbei geübt', satz1 + .3, GERICHT, [(satz1 + .3, 'Ganze Sätze'), (satz1 + 1.4, 'Großbuchstaben<br>und Umlaute')]),
-  ('Das merkt es sich', GERICHT, FEIND, [(GERICHT + .5, 'Buchstaben, die oft danebengehen'), (GERICHT + 1.8, 'Übergänge,<br>die noch stocken'), (GERICHT + 3.4, 'Geschaffte Wörter: nach 3, 7 und 21 Tagen noch einmal')]),
+ZETTEL = [('Nebenbei geübt', satz1 + .3, HAKEN, [(satz1 + .3, 'Ganze Sätze'), (satz1 + 1.4, 'Großbuchstaben<br>und Umlaute')]),
+  ('Das merkt es sich', HAKEN, FEIND, [(HAKEN + .2, 'Buchstaben, die oft danebengehen'), (HAKEN + 1.5, 'Übergänge,<br>die noch stocken'), (HAKEN + 3, 'Geschaffte Wörter: nach 3, 7 und 21 Tagen noch einmal')]),
   ('Für Eltern', TUER_AB, KARTE, [(TUER_AB, 'Kostenlos,<br>ohne Werbung'), (TUER_AB + .9, '16 Folgen. Man will wissen, wie es weitergeht.')])]
 
 def lektion(nr, text, n, balken, dazu=''): return f'<header><span>Lektion {nr} von 48</span><span>Bitte abtippen</span></header><p>{text[:n]}<s>{text[n:]}</s></p>{dazu}<div class=balken><i style="width:{balken}%"></i></div>'
@@ -32,7 +33,7 @@ def trainer(t):
 
 def rahmen(t):
     o = {'u': u for _, a, b, u, _ in SAETZE if a <= t < b}
-    if t >= KARTE: return {'ende': 'Kostenlos im Browser. Für Kinder von etwa 9 bis 13,<br>mit richtiger Tastatur.', 'zeile': 'Keine Hausaufgabe.'}
+    if t >= KARTE: return {'zeile': 'Ein Tipptrainer nach einer Idee von Prof. Dr. Dominik Herrmann<br><i>Unwissenschaftlich entwickelt, aber garantiert unterhaltsam</i>', 'ende': 'Kostenlos, am Laptop oder PC. Für Kinder von etwa 9 bis 13.'}
     k = [c for z, c in TASTEN if z <= t < z + .11]
     if k: o['t'] = k[-1]
     if t < SPIEL: return {**o, 'grau': 1, 'ad': 'Tipptrainer', 'uhr': '17:14' if t < ZURUECK else '18:02', 'tt': trainer(t)}
