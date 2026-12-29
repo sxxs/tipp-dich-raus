@@ -193,3 +193,10 @@ Bis 0.13 war im Verhör immer die kurze Antwort die sichere. Man konnte es spiel
 - Die frechste Ausrede eines Kindes als Bild zum Weiterschicken. Vorher klären, ob ein selbst getippter Satz das Gerät verlassen soll.
 - Folge 1: weniger warten. Man könnte schon tippen, während die Frage noch gesprochen wird. Erst Kindern zusehen, dann umbauen.
 - Verhör mit einem Anlass des Tages („Brömmel hat noch Fragen. Drei Minuten.“). Braucht neue Aufnahmen.
+
+## Spielstand sichern (0.27.0)
+
+- Kein Konto. Ein ausgewürfelter Losungssatz aus sechs Wörtern (39 Bit) verschlüsselt den Spielstand im Browser, der Server verwahrt nur ein Paket, das er nicht lesen kann. Wer keinen Satz will, nimmt eine Datei mit.
+- 39 Bit genügen, weil der Server falsche Sätze zählt, je Anschluss und insgesamt. Länger wäre sicherer, aber niemand merkt sich zehn Wörter.
+- Einmal pro Woche fragt das Spiel nach den ersten oder letzten drei Wörtern. Das prüft, ob es den Zettel noch gibt, und wer ihn verloren hat, bekommt einen neuen Satz, solange der Browser den Stand noch hat.
+- Jede Meldung sagt zuerst, was sicher ist, dann, was zu tun ist.

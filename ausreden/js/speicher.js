@@ -1,4 +1,5 @@
 // Progress stays on this device. One profile per player name. Nobody else touches localStorage: other modules use lesen() and schreiben().
+import { K } from './verschmelzen.js';
 const KEY = 'ausreden:v1';
 let geht = true; // false: blocked or full. The game goes on without saving
 export function lesen(key) { try { return localStorage.getItem(key); } catch { geht = false; return null; } }
@@ -43,11 +44,18 @@ function dazu(mein, fremd, alt, oben = true, ganz = false) { // ganz: entries ar
 }
 const merkeStand = D => { basis = J(D.profile[d.wer]); bekannt = new Map(Object.entries(D.profile).map(([n, p]) => [n, p.id])); };
 let gesichert = null; export const beimSichern = f => { gesichert = f; }; // called after every change that has been written
-/* a player as a copy, without the number he has in this browser; null if there is none. The active one is written first, so that nothing another tab has added is left out */
-export function profilVon(n) { if (fest) return null; if (n === d.wer) sichern(); if (!Object.hasOwn(d.profile, n)) return null; const p = JSON.parse(J(d.profile[n])); delete p.id; return p; }
-/* puts a player in the place of what is kept under this name (tresor.js has brought both together), or a new one beside the others. aktiv: he is the one on stage now */
-export function uebernimm(n, p, aktiv = false) {
-  if (fest) return false; const D = datei() ?? d, alt = D.profile[n] ?? d.profile[n], neu = heil(p); neu.id = alt?.id ?? Date.now().toString(36) + Math.random().toString(36).slice(2, 6); D.profile[n] = neu; if (aktiv) D.wer = n; const wer = aktiv ? n : d.wer; const ok = schreiben(KEY, J(D)); d = { ...D, wer }; merkeStand(d); return ok || !geht;
+/* a player as a copy, without the number he has in this browser and without the mark; null if there is none. The active one is written first, so that nothing another tab has added is left out */
+export function profilVon(n) { if (fest) return null; if (n === d.wer) sichern(); if (!Object.hasOwn(d.profile, n)) return null; const p = JSON.parse(J(d.profile[n])); delete p.id; delete p.marke; return p; }
+/* The mark says which saves of the server this profile contains (tresor.js). It lies in the same text as the progress, so both are written or neither */
+export const markeVon = n => d.profile[n]?.marke ?? null;
+const ohneMarke = ({ marke, ...p }) => K(p);
+export function setzMarke(n, m) {
+  if (fest || !d.profile[n]) return; const da = n !== d.wer || sichern(); d.profile[n].marke = m; const D = da && datei(), q = D?.profile?.[n];
+  if (!q || ohneMarke(q) !== ohneMarke(d.profile[n])) return; q.marke = m; if (schreiben(KEY, J(D)) && n === d.wer) basis = J(d.profile[n]); // never beside progress that it does not belong to
+}
+/* puts a player in the place of what is kept under this name (tresor.js has brought both together), or a new one beside the others. aktiv: he is the one on stage now. Where the browser keeps nothing he is there until the page is closed */
+export function uebernimm(n, p, aktiv = false, marke) {
+  if (fest) return false; const D = datei() ?? d, wer = aktiv ? n : d.wer, vorher = J(D.profile[wer]), alt = D.profile[n] ?? d.profile[n], neu = heil(p); neu.id = alt?.id ?? Date.now().toString(36) + Math.random().toString(36).slice(2, 6); if (marke) neu.marke = marke; else delete neu.marke; D.profile[n] = neu; if (aktiv) D.wer = n; const ok = schreiben(KEY, J(D)); d = { ...D, wer }; if (ok) merkeStand(d); else basis = vorher; return true; // basis: what is really in the store
 }
 /* Writes the active player and nobody else: the others are taken from the store as they are now. Returns whether it worked */
 export function sichern() {

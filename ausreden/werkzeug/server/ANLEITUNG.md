@@ -46,3 +46,7 @@ Ergebnis melden: jede Prüfung mit ihrer Ausgabe, ohne Servername und IP-Adresse
 ## Später
 
 Neue Versionen holt sich der Server selbst: `AUTOMATIK.md`. Ohne die Automatik: Stand von `main` holen, `hochladen.sh --dry-run`, `hochladen.sh`, dann die Zeile mit `VERSION` prüfen.
+
+## Verschlüsselte Spielstände
+
+Das Programm, das die Spielstände für den Losungssatz aufbewahrt, wird von Hand installiert: `TRESOR.md`. Das Spiel läuft auch ohne.

@@ -5,7 +5,7 @@ import { name, hatName, profil, profilVon, sichern, kannSpeichern } from './spei
 import { brett, menue, ort } from './heim.js';
 import { wuerfle, glatt, lies, kennt } from './losung.js';
 import { alsStand, sauber, STAND } from './verschmelzen.js';
-import { lage, faellig, geprueft, gibtEs, richteEin, schauNach, nimm, loesche, gleicheAb, beiWechsel, Stoerung } from './tresor.js';
+import { lage, faellig, geprueft, vergissDort, gibtEs, richteEin, schauNach, nimm, loesche, gleicheAb, beiWechsel, Stoerung } from './tresor.js';
 
 const T = document.querySelector('#tippen'), { el } = R, text = (tag, cls, t) => { const e = el(tag, cls); e.textContent = t; return e; };
 const zeit = t => { const d = new Date(t), h = new Date(); return (d.toDateString() === h.toDateString() ? 'heute' : 'am ' + d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })) + ' um ' + d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); };
@@ -22,7 +22,7 @@ const LAGE = {
   ohne: () => ['Nur in diesem Browser', ['Dein Spielstand liegt bisher nur hier. Räumt jemand den Browser auf, ist er weg. Manche Browser tun das nach einer Weile sogar von selbst.']],
   gut: l => ['Alles gesichert', [`Dein Spielstand liegt hier und im Museum, zuletzt ${zeit(l.wann)}. Dort ist er verschlossen: Ohne deinen Losungssatz kann ihn niemand lesen, das Museum auch nicht.`]],
   offen: l => ['Wird gerade gesichert', ['Hier ist alles gespeichert.', l.wann && `Im Museum liegt der Stand, den du ${zeit(l.wann)} hattest. Der neue folgt gleich.`]],
-  gestoert: l => ['Das Museum geht nicht ans Telefon', [l.grund === 'speicher' ? 'Dieser Browser lässt gerade nichts speichern. Lass die Seite offen, bis das wieder geht.' : 'Hier ist alles gespeichert, du kannst normal weiterspielen. Das Spiel versucht es jede Minute noch einmal.', l.wann && `Im Museum liegt der Stand, den du ${zeit(l.wann)} hattest.`]],
+  gestoert: l => ['Das Museum geht nicht ans Telefon', ['Hier ist alles gespeichert, du kannst normal weiterspielen. Das Spiel versucht es jede Minute noch einmal.', l.wann && `Im Museum liegt der Stand, den du ${zeit(l.wann)} hattest.`]],
   fehlt: l => ['Der Losungssatz fehlt', ['Hier ist alles da. Du hast aber einen Losungssatz, und dieser Browser kennt ihn nicht (mehr). Deshalb wird gerade nichts gesichert.', 'Tipp ihn ein, dann geht es weiter. Ist der Zettel weg, nimm einen neuen Satz: Was hier ist, bleibt.']],
   geloescht: () => ['Im Museum liegt nichts mehr', ['Hier ist alles da. Aber unter deinem Losungssatz wurde alles gelöscht. Vielleicht hast du auf einem anderen Gerät einen neuen Satz genommen?', 'Dann tipp den neuen ein. Sonst nimm hier einen neuen.']],
   kaputt: () => ['Diese Akte kann niemand lesen', ['Hier ist alles da. Was im Museum liegt, ist aber beschädigt, und das Spiel hat es nicht überschrieben.', 'Nimm einen neuen Satz, dann wird der Stand von hier gesichert.']],
@@ -50,7 +50,7 @@ async function einrichten() {
     const v = await frage('Und jetzt vom Zettel.', ['Tipp deinen Losungssatz.'], {}); if (v === null) continue; const g = lies(v).satz; if (g && glatt(g) === glatt(satz)) break; falsch = 'Das war er noch nicht ganz.';
   }
   for (; ;) {
-    warte(blatt(KOPF, 'Wird verschlossen …', [])); try { if (!await richteEin(satz)) return false; break; } catch (e) { if (!(e instanceof Stoerung)) console.warn(e); if (await tafel(blatt(KOPF, 'Das Museum geht nicht ans Telefon', ['Der Satz gilt deshalb noch nicht. Hier ist alles wie vorher, nichts ist verloren.']), ['Noch einmal', 'Später']) === 'Später') return false; }
+    warte(blatt(KOPF, 'Wird verschlossen …', [])); try { if (!await richteEin(satz)) return false; break; } catch (e) { if (e.message === 'vergeben') { await tafel(blatt(KOPF, 'Dieser Satz klemmt', ['Ausgerechnet der lässt sich nicht verschließen. Nimm bitte einen anderen. Hier ist alles wie vorher.']), ['Weiter']); return einrichten(); } if (!(e instanceof Stoerung)) console.warn(e); if (await tafel(blatt(KOPF, 'Das Museum geht nicht ans Telefon', ['Ob der Satz schon gilt, weiß das Spiel deshalb nicht. Hier ist alles wie vorher, nichts ist verloren.']), ['Noch einmal', 'Später']) === 'Später') { vergissDort(satz); return false; } }
   }
   await tafel(blatt(KOPF, 'Verschlossen.', ['Ab jetzt sichert das Museum deinen Spielstand von selbst, solange dieser Browser den Satz kennt.', 'An einem anderen Computer drückst du auf „Ich war schon hier“ und tippst den Satz ein. Den Zettel hebst du gut auf.']), ['Zurück']); return true;
 }
@@ -86,7 +86,7 @@ export async function schonHier(n) {
     let f; try { f = await schauNach(v); } catch (e) { if (!(e instanceof Stoerung)) console.warn(e); titel = 'Das Museum geht nicht ans Telefon'; zeilen = [e.message === 'voll' ? 'Hier wurde zu oft hintereinander gesucht. Warte zehn Minuten, dann geht es wieder.' : 'Dein Satz ist richtig geschrieben. Es liegt an der Verbindung, nichts ist verloren. Versuch es gleich noch einmal.']; continue; }
     if (f.stand) { if (await platziere(f, n)) return true; titel = 'Willkommen zurück!'; continue; }
     if (f.satz) vorher = f.satz; titel = f.neuer ? 'Diese Akte ist neuer als das Spiel' : f.kaputt ? 'Diese Akte kann niemand lesen' : 'Unter diesem Satz liegt nichts';
-    zeilen = f.neuer ? ['Lade die Seite neu und versuch es noch einmal. Es ist nichts verloren.'] : f.kaputt ? ['Der Satz stimmt, aber was im Museum liegt, ist beschädigt. Schreib an die Adresse im Impressum, es gibt ältere Fassungen.'] : f.geloescht ? ['Hier lag einmal etwas, dann wurde es gelöscht. Vielleicht hast du inzwischen einen neuen Satz?']
+    zeilen = f.neuer ? ['Lade die Seite neu und versuch es noch einmal. Es ist nichts verloren.'] : f.kaputt ? ['Der Satz stimmt, aber was im Museum liegt, ist beschädigt. Hat noch ein anderer Computer deinen Spielstand? Dann nimm ihn dort als Datei mit.'] : f.geloescht ? ['Hier lag einmal etwas, dann wurde es gelöscht. Vielleicht hast du inzwischen einen neuen Satz?']
       : f.nichts ? ['Alle Wörter gibt es. Vielleicht ist eins vertauscht, zum Beispiel Gänse statt Enten. Schau noch einmal auf den Zettel.', f.korrigiert.length && `Verbessert wurde: ${f.korrigiert.map(([a, b]) => `„${a}“ zu „${b}“`).join(', ')}. War das richtig?`] : ['Verloren ist nichts, hier stimmt nur ein Wort noch nicht.', f.stelle < 6 ? `Gesucht wird, ${WAS[f.stelle]}. „${f.wort || '…'}“ kennt das Museum dort nicht.` : `Nach dem letzten Wort steht noch „${f.wort}“.`]; if (!f.satz) titel = 'Fast.';
   }
 }

@@ -3,14 +3,16 @@
 Installed by hand, never replaced by the automatic update. Python 3.9 or newer, nothing else needed.
 
 It knows a number (derived from the password sentence in the browser), a parcel it cannot read, a version and the day of the last use. It never sees the sentence.
-No IP address is written anywhere: for the limits a keyed hash is held in memory, for a day at most.
+No IP address is written anywhere: for the limits a keyed hash of it is held in memory, for a day at most.
 
-POST /tresor, JSON: {"was": "hol", "nr": "<64 hex>"}                       -> {"v": 3, "stand": "<base64>"} | 404 never been here | 410 deleted on purpose
-                    {"was": "leg", "nr": ..., "v": 3, "stand": "<base64>"} -> {"v": 4} | 409 {"v", "stand"}: somebody else was faster | 410
+POST /tresor, JSON: {"was": "hol", "nr": "<64 hex>"}                       -> {"v": 17…, "stand": "<base64>"} | 404 never been here | 410 deleted on purpose
+                    {"was": "leg", "nr": ..., "v": 0, "stand": "<base64>"} -> {"v": 17…} | 409 {"v"} there is something already | 410
+                    {"was": "leg", "nr": ..., "v": 17…, "stand": ...}      -> {"v": 18…} | 409 {"v", "stand"} somebody else was faster | 404 lost | 410
                     {"was": "weg", "nr": ...}                              -> {}
+A version is the time of the save in milliseconds: after an old copy has been put back, no version is given out twice.
 GET  /tresor                                                               -> {"tresor": 1}
 """
-import base64, hashlib, hmac, json, os, re, secrets, sqlite3, sys, threading, time
+import base64, hashlib, hmac, ipaddress, json, os, re, secrets, sqlite3, sys, threading, time
 from datetime import date, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -19,34 +21,54 @@ PORT = int(os.environ.get('TRESOR_PORT', '8417'))
 HERKUNFT = os.environ.get('TRESOR_HERKUNFT', 'https://tippdichraus.de')
 GROSS = 512 * 1024                     # characters of base64 in one parcel; a year of play has about 100,000
 VIELE = 50_000                         # parcels in all
-PLATZ = 4 * 1024 ** 3                  # bytes of the database, afterwards nothing new
+PLATZ = 1024 ** 3                      # bytes in use, afterwards nothing new and nothing larger. The nightly copies take 14 times as much
 FRUEHER = 5                            # older versions kept, one per day
 MONATE = 24                            # unused for so long: deleted
-KOPIEN = 14                            # nightly copies
-# per address: (how many, seconds)
+KOPIEN = 14                            # days for which a nightly copy is kept
+FRIST = 15                             # seconds for one parcel to arrive
+ZUGLEICH, JE = 100, 16                 # requests at the same time: from everybody, from one address
+# per address (IPv6: per /48): (how many, seconds)
 GRENZE = {'fehl': (60, 600), 'neu': (100, 86400), 'alle': (1200, 600)}
-GESAMT_FEHL = (600, 600)               # wrong numbers from everybody together. A sentence has 39 bits: with 1000 players it takes about 17 years to hit any one of them
+GESAMT = {'gesamtfehl': (600, 600), 'gesamtneu': (2000, 86400)}
+# gesamtfehl: wrong numbers from everybody together. A sentence has 39 bits: with 1000 players it takes about 17 years to hit any one of them
 
 
 class Bremse:
     """counts in memory, by a hash of the address with a key that changes every day"""
     def __init__(self):
         self.schloss = threading.Lock()
-        self.tag, self.salz, self.zahl = None, b'', {}
+        self.tag, self.salz, self.zahl, self.auf, self.offen = None, b'', {}, 0, {}
+
+    def falsch(self, adresse):
+        self.frei('fehl', adresse), self.frei('gesamtfehl')
+
+    def herein(self, adresse):
+        with self.schloss:
+            if self.offen.get(adresse, 0) >= JE:
+                return False
+            self.offen[adresse] = self.offen.get(adresse, 0) + 1
+            return True
+
+    def hinaus(self, adresse):
+        with self.schloss:
+            self.offen[adresse] -= 1
+            if not self.offen[adresse]:
+                del self.offen[adresse]
 
     def wer(self, adresse):
         return hmac.new(self.salz, adresse.encode(), hashlib.sha256).digest()[:12]
 
-    def frei(self, art, adresse, mehr=1, grenze=None):
+    def frei(self, art, adresse='', mehr=1):
         """True if there is room; mehr=0 only asks"""
-        viele, dauer = grenze or GRENZE[art]
+        viele, dauer = {**GRENZE, **GESAMT}[art]
         jetzt = time.time()
         with self.schloss:
             if self.tag != date.today():
                 self.tag, self.salz, self.zahl = date.today(), secrets.token_bytes(32), {}
             k = (art, self.wer(adresse), int(jetzt // dauer))
-            if len(self.zahl) > 200_000:
-                self.zahl = {q: n for q, n in self.zahl.items() if q[2] == int(jetzt // (grenze or GRENZE.get(q[0], GESAMT_FEHL))[1])}
+            if len(self.zahl) > 200_000 and jetzt > self.auf:
+                self.auf, G = jetzt + 60, {**GRENZE, **GESAMT}
+                self.zahl = {q: n for q, n in self.zahl.items() if q[2] == int(jetzt // G[q[0]][1])}
             n = self.zahl.get(k, 0)
             if n + max(mehr, 1) > viele:
                 return False
@@ -87,15 +109,17 @@ class Tresor:
                 if z and z[1] is None:
                     code = (410, 0, None)
                 elif z and z[0] != v:
-                    code = (409, z[0], z[1])
+                    code = (409, z[0], z[1] if v else None)  # whoever does not know the version has to ask with hol
+                elif not z and v:
+                    code = (404, 0, None)
                 elif z:
                     self.db.execute('INSERT OR IGNORE INTO frueher VALUES (?,?,?,?)', (n, heute, z[0], z[1]))  # the state this day began with
                     self.db.execute('DELETE FROM frueher WHERE nr=? AND tag NOT IN (SELECT tag FROM frueher WHERE nr=? ORDER BY tag DESC LIMIT ?)', (n, n, FRUEHER))
-                    self.db.execute('UPDATE stand SET v=?, inhalt=?, tag=? WHERE nr=?', (v + 1, inhalt, heute, n))
-                    code = (200, v + 1, None)
+                    self.db.execute('UPDATE stand SET v=?, inhalt=?, tag=? WHERE nr=?', (jetzt := max(v + 1, int(time.time() * 1000)), inhalt, heute, n))
+                    code = (200, jetzt, None)
                 else:
-                    self.db.execute('INSERT INTO stand VALUES (?,?,?,?)', (n, v + 1, inhalt, heute))
-                    code = (200, v + 1, None)
+                    self.db.execute('INSERT INTO stand VALUES (?,?,?,?)', (n, jetzt := int(time.time() * 1000), inhalt, heute))
+                    code = (200, jetzt, None)
                 self.db.execute('COMMIT')
                 return code
             except BaseException:
@@ -108,21 +132,24 @@ class Tresor:
             self.db.execute('DELETE FROM frueher WHERE nr=?', (n,))
             return self.db.execute('UPDATE stand SET inhalt=NULL, tag=? WHERE nr=? AND inhalt IS NOT NULL', (date.today().isoformat(), n)).rowcount
 
-    def voll(self):
+    def voll(self, neu=True):
         with self.schloss:
-            return self.db.execute('SELECT count(*) FROM stand').fetchone()[0] >= VIELE or os.path.getsize(self.datei) >= PLATZ
+            eins = lambda q: self.db.execute(q).fetchone()[0]
+            return neu and eins('SELECT count(*) FROM stand') >= VIELE or (eins('PRAGMA page_count') - eins('PRAGMA freelist_count')) * eins('PRAGMA page_size') >= PLATZ
 
     def nacht(self):
         """one copy a day, then what is too old goes"""
-        ziel = os.path.join(self.ordner, 'kopien', f'tresor-{date.today().isoformat()}.db')
+        kopien, name = os.path.join(self.ordner, 'kopien'), lambda t: f'tresor-{t.isoformat()}.db'
+        for f in os.listdir(kopien):  # also what an interrupted copy has left behind
+            if '.halb' in f or f.startswith('tresor-') and f < name(date.today() - timedelta(days=KOPIEN - 1)):
+                os.remove(os.path.join(kopien, f))
+        ziel = os.path.join(kopien, name(date.today()))
         if not os.path.exists(ziel):
             quelle, kopie = sqlite3.connect(self.datei), sqlite3.connect(ziel + '.halb')
             with kopie:
                 quelle.backup(kopie)
             kopie.close(), quelle.close()
             os.replace(ziel + '.halb', ziel)
-        for f in sorted(q for q in os.listdir(os.path.dirname(ziel)) if q.endswith('.db'))[:-KOPIEN]:
-            os.remove(os.path.join(os.path.dirname(ziel), f))
         alt, geloescht = (date.today() - timedelta(days=MONATE * 30.44)).isoformat(), (date.today() - timedelta(days=365)).isoformat()
         with self.schloss:
             self.db.execute('DELETE FROM frueher WHERE nr IN (SELECT nr FROM stand WHERE tag<?)', (alt,))
@@ -130,6 +157,40 @@ class Tresor:
 
 
 tresor = bremse = None
+
+
+def anschluss(adresse):
+    """IPv6: whoever has one address has very many, up to a whole /48"""
+    try:
+        a = ipaddress.ip_address(adresse)
+    except ValueError:
+        return adresse
+    a = getattr(a, 'ipv4_mapped', None) or a
+    return str(a if a.version == 4 else ipaddress.ip_network((a, 48), strict=False))
+
+
+class Haus(ThreadingHTTPServer):
+    daemon_threads, request_queue_size, platz = True, 64, threading.Semaphore(ZUGLEICH)
+
+    def process_request(self, anfrage, adresse):
+        if not self.platz.acquire(blocking=False):
+            return self.shutdown_request(anfrage)
+        try:
+            super().process_request(anfrage, adresse)
+        except BaseException:  # no thread could be started
+            self.platz.release()
+            raise
+
+    def process_request_thread(self, anfrage, adresse):
+        try:
+            super().process_request_thread(anfrage, adresse)
+        finally:
+            self.platz.release()
+
+    def handle_error(self, *_):  # a closed connection is no news, and the default text names addresses
+        e = sys.exc_info()[1]
+        if not isinstance(e, OSError):
+            print('request failed:', repr(e), file=sys.stderr, flush=True)
 
 
 class Schalter(BaseHTTPRequestHandler):
@@ -153,9 +214,31 @@ class Schalter(BaseHTTPRequestHandler):
         self.gib(200 if self.path == '/tresor' else 404, {'tresor': 1} if self.path == '/tresor' else {})
 
     def do_POST(self):
-        adresse = (self.headers.get('X-Forwarded-For') or self.client_address[0]).split(',')[-1].strip()  # the last one is written by our own Apache
-        if ':' in adresse:
-            adresse = ':'.join(adresse.split(':')[:4])  # IPv6: a household has a whole /64
+        adresse = anschluss((self.headers.get('X-Forwarded-For') or self.client_address[0]).split(',')[-1].strip())  # the last one is written by our own Apache
+        if not bremse.herein(adresse):
+            return self.gib(429, {})
+        try:
+            self.antworte(adresse)
+        finally:
+            bremse.hinaus(adresse)
+
+    def lies(self, lang):
+        """the body, within FRIST: whoever sends a byte now and then must not keep the place"""
+        ende, teile = time.monotonic() + FRIST, []
+        while lang:
+            rest = ende - time.monotonic()
+            if rest <= 0:
+                raise TimeoutError
+            self.connection.settimeout(rest)
+            b = self.rfile.read1(min(lang, 65536))
+            if not b:
+                raise ValueError
+            teile.append(b)
+            lang -= len(b)
+        self.connection.settimeout(self.timeout)
+        return b''.join(teile)
+
+    def antworte(self, adresse):
         lang = self.headers.get('Content-Length', '')
         if self.path != '/tresor' or self.headers.get('Origin', HERKUNFT) != HERKUNFT or not self.headers.get('Content-Type', '').startswith('application/json'):
             return self.gib(400, {})
@@ -164,33 +247,38 @@ class Schalter(BaseHTTPRequestHandler):
         if not bremse.frei('alle', adresse):
             return self.gib(429, {})
         try:
-            x = json.loads(self.rfile.read(int(lang)))
+            x = json.loads(self.lies(int(lang)))
             was, nr = x['was'], x['nr']
             if was not in ('hol', 'leg', 'weg') or not isinstance(nr, str) or not re.fullmatch('[0-9a-f]{64}', nr):
                 raise ValueError
             if was == 'leg':
                 v, inhalt = x['v'], base64.b64decode(x['stand'], validate=True)
-                if type(v) is not int or not 0 <= v < 2 ** 40 or len(inhalt) < 30:
+                if type(v) is not int or not 0 <= v < 2 ** 53 or len(inhalt) < 30:
                     raise ValueError
-        except (ValueError, KeyError, TypeError):
+        except TimeoutError:
+            return self.gib(408, {})
+        except (ValueError, KeyError, TypeError, RecursionError):
             return self.gib(400, {})
         # whoever has asked for too many wrong numbers gets no answer at all for a while, not even for a right one
-        if not bremse.frei('fehl', adresse, 0) or not bremse.frei('gesamt', '', 0, GESAMT_FEHL):
+        if not bremse.frei('fehl', adresse, 0) or not bremse.frei('gesamtfehl', mehr=0):
             return self.gib(429, {})
         z = tresor.hol(nr) if was != 'weg' else None
         if was != 'weg' and not z:
-            if was == 'hol':
-                bremse.frei('fehl', adresse), bremse.frei('gesamt', '', 1, GESAMT_FEHL)
+            if was == 'hol' or v:
+                bremse.falsch(adresse)
                 return self.gib(404, {})
             if tresor.voll():
+                bremse.falsch(adresse)  # otherwise this would be a way to guess without being counted
                 return self.gib(507, {})
-            if not bremse.frei('neu', adresse):
+            if not bremse.frei('neu', adresse) or not bremse.frei('gesamtneu'):
                 return self.gib(429, {})
+        elif was == 'leg' and z[1] is not None and len(inhalt) > len(z[1]) and tresor.voll(False):
+            return self.gib(507, {})
         if was == 'hol':
             return self.gib(410, {}) if z[1] is None else self.gib(200, {'v': z[0], 'stand': base64.b64encode(z[1]).decode()})
         if was == 'weg':
             if not tresor.weg(nr):
-                bremse.frei('fehl', adresse), bremse.frei('gesamt', '', 1, GESAMT_FEHL)
+                bremse.falsch(adresse)
             return self.gib(200, {})
         code, v, alt = tresor.leg(nr, v, inhalt)
         self.gib(code, {'v': v, 'stand': base64.b64encode(alt).decode()} if alt else {'v': v})
@@ -209,5 +297,4 @@ if __name__ == '__main__':
     os.umask(0o077)
     tresor, bremse = Tresor(ORDNER), Bremse()
     threading.Thread(target=nachts, daemon=True).start()
-    ThreadingHTTPServer.daemon_threads = True
-    ThreadingHTTPServer(('127.0.0.1', PORT), Schalter).serve_forever()
+    Haus(('127.0.0.1', PORT), Schalter).serve_forever()
