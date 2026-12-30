@@ -35,7 +35,19 @@ def nah(boden):  # the close-up: pores, stains, runs, cracks
     return f
 def fern(hell): return lambda n, l, p: (l.new(mal(n, l, stufe(n, l, rau(n, l, .11, 6, .6), (.3, hell * .62), (.7, hell * 1.15)), stufe(n, l, rau(n, l, .3, 5, .6, (1, 1, .15)), (.3, .72), (.65, 1))), p.inputs['Base Color']), setattr(p.inputs['Roughness'], 'default_value', .85))
 def glatt(farbe, r=.6, metall=0): return lambda n, l, p: (setattr(p.inputs['Base Color'], 'default_value', (*farbe, 1)), setattr(p.inputs['Roughness'], 'default_value', r), setattr(p.inputs['Metallic'], 'default_value', metall))
-M = {k: stoff(k, f) for k, f in dict(nahwand=nah(False), nahboden=nah(True), fernwand=fern(.4), fernboden=fern(.3), decke=glatt((.05, .05, .055)), alu=glatt((.62, .64, .67), .42, .55), stahl=glatt((.3, .31, .32), .5, .4), lack=glatt((.05, .05, .056), .5), holz=glatt((.2, .13, .075), .8), tuch=glatt((.03, .03, .036), .95), gummi=glatt((.03, .03, .03), .9), band=glatt((.7, .7, .66), .7), gelb=glatt((.75, .45, .03), .6), rot=glatt((.5, .04, .03), .6), tor=glatt((.16, .2, .22), .55, .3), buehne=glatt((.03, .03, .035), .7)).items()}
+M = {k: stoff(k, f) for k, f in dict(nahwand=nah(False), nahboden=nah(True), fernwand=fern(.4), fernboden=fern(.3), decke=glatt((.05, .05, .055)), alu=glatt((.62, .64, .67), .42, .55), stahl=glatt((.3, .31, .32), .5, .4), lack=glatt((.05, .05, .056), .5), holz=glatt((.2, .13, .075), .8), tuch=glatt((.06, .058, .064), .95), gummi=glatt((.03, .03, .03), .9), band=glatt((.7, .7, .66), .7), gelb=glatt((.75, .45, .03), .6), rot=glatt((.5, .04, .03), .6), tor=glatt((.16, .2, .22), .55, .3), buehne=glatt((.03, .03, .035), .7), innen=glatt((.75, .72, .66), .6), glut=lambda n, l, p: (setattr(p.inputs['Emission Color'], 'default_value', (1, .74, .42, 1)), setattr(p.inputs['Emission Strength'], 'default_value', 5))).items()}
+
+def matt(a):  # screed that has been driven over for forty years: soft clouds read as a polished shine, so they go, and grain, pits, scratches and stains come instead. a: linear picture
+    from PIL import ImageDraw
+    r = np.random.default_rng(3); n = a.shape[0]; q2 = np.fft.fftfreq(n)[:, None] ** 2 + np.fft.rfftfreq(n)[None] ** 2; weich = lambda x, s: np.fft.irfft2(np.fft.rfft2(x) * np.exp(-2 * (math.pi * s) ** 2 * q2), (n, n)); g = a.mean(2); g = g / weich(g, 14) ** .85; g /= g.mean(); rausch = lambda s: (lambda q: q / q.std())(weich(r.standard_normal((n, n)), s))
+    g = 1 + (g - 1) * .9 + .085 * rausch(.7) + .06 * rausch(2) + .045 * rausch(9) + .05 * rausch(70); g *= 1 - .4 * np.clip(rausch(1.1) - 2.1, 0, 1); g *= 1 + .3 * np.clip(rausch(1.0) - 2.3, 0, 1)  # stones and pits
+    b = Image.new('F', (n, n), 0); d = ImageDraw.Draw(b)
+    for _ in range(260): x, y = r.uniform(0, n, 2); w = r.normal(.6, .5); l = r.uniform(20, 240); d.line((x, y, x + math.cos(w) * l, y + math.sin(w) * l), fill=float(r.uniform(-.5, .9)), width=1)
+    g *= 1 + .16 * weich(np.asarray(b), .7)
+    b = Image.new('F', (n, n), 0); d = ImageDraw.Draw(b)
+    for _ in range(9): x, y = r.uniform(0, n, 2); k = r.uniform(14, 70); [d.ellipse((x + u - k * v, y + w - k * v, x + u + k * v, y + w + k * v), fill=1.) for u, w, v in zip(r.normal(0, k * .5, 6), r.normal(0, k * .5, 6), r.uniform(.3, .9, 6))]
+    g *= 1 - .3 * weich(np.asarray(b), 5) * np.clip(.8 + .25 * rausch(5), 0, 1.2)
+    return np.clip(g, .25, 1.6)[..., None] * np.array([1.03, 1, .955]) * .3
 
 # ---------- flat faces with a picture of their light: corner, two edges, metres of concrete per repeat, place in the picture of 2048 ----------
 wx, wh = 6.1, 8.2; wz = STATION['wand'][2]; F = []
@@ -88,6 +100,13 @@ def kiste(x, y, z, a, b, c, dreh=0):  # a flight case: black boards, metal edges
 LAMPEN = []
 def lampe(p, ziel, farbe, watt, winkel=36, weich=.6, gross=.34, kegel=1):  # a stage lamp that hangs, its light, and for the page: lens and beam in the haze
     a, z = Vector(p), Vector(ziel); d = (z - a).normalized(); rohr(a - d * .75, a, gross, 'lack', 10, .8); rohr(a - d * .4, a - d * .4 + Vector((0, .9, 0)), .05, 'stahl', 4); l = bpy.data.lights.new('l', 'SPOT'); l.energy = watt; l.color = farbe; l.spot_size = math.radians(winkel); l.spot_blend = weich; l.shadow_soft_size = .18; o = neu('l', l); o.location = B(a + d * .12); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = (B(z) - B(a)).to_track_quat('-Z', 'Y'); LAMPEN.append(dict(p=[round(c, 2) for c in a + d * .04], d=[round(c, 3) for c in d], f=farbe, w=winkel, g=gross, k=kegel, l=round((z - a).length, 1)))
+def scheibe(p, r, m, ecken=16): x, y, z = p; dazu([(x, y, z)] + [(x + math.cos(i * math.tau / ecken) * r, y, z + math.sin(i * math.tau / ecken) * r) for i in range(ecken)], [(0, (i + 1) % ecken + 1, i + 1) for i in range(ecken)], m)
+def kegel(p, r0, r1, h, m, ecken=16, drehsinn=1): x, y, z = p; dazu([(x + math.cos(i * math.tau / ecken) * r, y + j * h, z + math.sin(i * math.tau / ecken) * r) for j, r in ((0, r0), (1, r1)) for i in range(ecken)], [(i, (i + 1) % ecken, ecken + (i + 1) % ecken, ecken + i)[::drehsinn] for i in range(ecken)], m, True)
+def kuebel(x, y, z, watt=1500, oben=14.2):  # an industrial lamp with a bucket of a shade on a long cable
+    rohr((x, y + 1.5, z), (x, oben, z), .035, 'gummi', 4, 9); kegel((x, y, z), .92, .3, .85, 'lack', drehsinn=-1); kegel((x, y + .01, z), .87, .27, .83, 'innen'); kegel((x, y + .85, z), .3, .2, .65, 'lack', drehsinn=-1); kegel((x, y + .02, z), .16, .3, .24, 'glut', 10, -1); kegel((x, y + .26, z), .3, .12, .3, 'glut', 10, -1); scheibe((x, y + .02, z), .16, 'glut', 10)
+    l = bpy.data.lights.new('l', 'SPOT'); l.energy = watt; l.color = (1, .7, .4); l.spot_size = math.radians(104); l.spot_blend = .7; l.shadow_soft_size = .3; o = neu('l', l); o.location = B((x, y - .02, z)); LAMPEN.append(dict(p=[x, round(y + .1, 2), z], d=[.001, -1, 0], f=(1, .74, .42), w=62, g=.5, k=.55, l=round(y - U, 1)))
+def trommel(x, z, r=1.3, b=1.5): scheibe((x, U + .16, z), r, 'holz'); kegel((x, U, z), r, r, .16, 'holz', drehsinn=-1); kegel((x, U + .16, z), r * .74, r * .74, b, 'gummi', drehsinn=-1); kegel((x, U + .16 + b, z), r, r, .16, 'holz', drehsinn=-1); scheibe((x, U + .32 + b, z), r, 'holz')  # a drum of cable, lying
+def fass(x, y, z, m): kegel((x, y, z), .62, .62, 1.9, m, drehsinn=-1); [kegel((x, y + h, z), .66, .66, .07, m, drehsinn=-1) for h in (0, .62, 1.24, 1.83)]; scheibe((x, y + 1.84, z), .62, m)
 def flut(p, ziel, farbe, watt, gross): l = bpy.data.lights.new('a', 'AREA'); l.energy = watt; l.color = farbe; l.size = gross; o = neu('a', l); o.location = B(p); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = (B(ziel) - B(p)).to_track_quat('-Z', 'Y')
 def wurf(x, y, z, a, b, c=.1): me = bpy.data.meshes.new('w'); q = Vector((x, y, z)); me.from_pydata([B(q + Vector((i * a / 2, j * b, k * c / 2))) for i in (-1, 1) for j in (0, 1) for k in (-1, 1)], [], [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]); me.materials.append(M['holz']); return neu('wurf', me)  # only throws a shadow where an exhibit will stand
 
@@ -101,7 +120,9 @@ def teile():
         traverse((x, oben, 5), (x, oben, -14.6))
     for z in (5.4, -4.8, -15): traverse((-10.2, oben, z), (10.2, oben, z))
     vorhang((-15, 0, -21), (15, 0, -21), U, 10.4); traverse((-16, 10.9, -21), (16, 10.9, -21))
-    for s in (-1, 1): vorhang((s * 33, 0, -31), (s * 33, 0, -17), U, 12.5); vorhang((s * 33, 0, 24), (s * 33, 0, 36), U, 12.5)
+    # molton along the walls and round the corners, on pipes below the roof, and one that divides the right half
+    for a, b in (((-33, 0, -33), (-33, 0, -14)), ((33, 0, -33), (33, 0, -12)), ((-33, 0, 17), (-33, 0, 53)), ((33, 0, 11), (33, 0, 30)), ((33, 0, 37), (33, 0, 53)), ((-33, 0, -33), (-28.6, 0, -33)), ((-15.2, 0, -33), (-2, 0, -33)), ((6, 0, -33), (26, 0, -33)), ((30, 0, -33), (33, 0, -33)), ((-33, 0, 53), (-12, 0, 53)), ((12, 0, 53), (33, 0, 53))): vorhang(a, b, U, 13.2, .4); rohr((a[0], 13.3, a[2]), (b[0], 13.3, b[2]), .07, 'stahl')
+    vorhang((17.2, 0, 10), (32.8, 0, 10), U, 11, .42); traverse((16.2, 11.5, 10), (33.6, 11.5, 10)); [rohr((x, 11.9, 10), (x, 14, 10), .04, 'stahl', 4) for x in (17.5, 25, 32.5)]
     # the roof: trusses across, ducts, pipes
     for z in (-26, -8, 10, 28, 46): traverse((-X, 14.4, z), (X, 14.4, z), 1.3, 'stahl')
     for x, r in ((-19, .9), (19.5, .9), (-22, .22), (22.4, .22), (23, .16)): rohr((x, 13, HINTEN), (x, 13, VORN), r, 'stahl', 14 if r > .5 else 6, 3)
@@ -113,6 +134,12 @@ def teile():
     for k in range(18): rohr((-33.6, U + .6 + k * .72, 6), (-33.6, U + .6 + k * .72, 7.2), .035, 'stahl', 4)
     # stacks of cases
     for k in ((16, U, -24.5, 3, 2.2, 1.8, .1), (16.2, 1.4, -24.4, 2.6, 1.6, 1.7, -.1), (19.8, U, -25, 2.4, 2.8, 1.8, -.2), (31, U, 3, 2, 2.4, 3.4, .05), (31, 1.6, 3, 1.8, 1.4, 2.6, -.08), (31.2, U, 7, 1.8, 1.8, 2.6, .12), (-31.3, U, 1, 2, 2, 3, -.06), (-14.5, U, 9.5, 2.2, 1.5, 1.6, .5), (13.6, U, 21, 2.6, 1.7, 1.6, -.35), (-11.5, U, 31, 2.8, 1.8, 1.8, .3), (-11.4, 1, 31, 2.2, 1.2, 1.6, .1), (11.8, U, 29.5, 2, 2.6, 1.8, -.25)): kiste(*k)
+    # the corners: what is left over from other evenings
+    for k in ((29.6, U, -29.5, 3.4, 2.6, 2.2, .3), (29.4, 1.8, -29.4, 2.6, 1.6, 2, .15), (24.6, U, -30.6, 2.4, 3.6, 2, -.1), (21.4, U, -30.4, 2.6, 1.8, 2.2, .2), (30.6, U, -23.5, 2, 3.2, 2.6, 0), (30.6, U, 14.4, 2.2, 2.6, 2.6, .1), (30.7, 1.8, 14.4, 1.8, 1.5, 2.2, -.12), (30.8, U, 19, 1.9, 1.9, 3, .06), (-30.6, U, 21, 2.2, 3.2, 2.8, .1), (-30.8, U, 25.4, 2, 2, 3, -.1), (-30.9, 1.2, 25.3, 1.8, 1.6, 2.2, .1), (-30, U, 45, 3, 2.6, 2.4, .4), (30, U, 45, 3, 2.8, 2.4, -.3)): kiste(*k)
+    trommel(-30, -30); trommel(-26.9, -31.2, 1, 1.1); trommel(-30.4, -24.6, 1.5, 1.7); trommel(29.2, -19, 1.2, 1.4)
+    for x, y, z, m in ((-31.6, U, -20.4, 'rot'), (-30.1, U, -20.9, 'stahl'), (-31.2, U, -18.9, 'stahl'), (18.4, U, -31.2, 'rot'), (31.7, U, 23.4, 'stahl'), (30.3, U, 23, 'rot')): fass(x, y, z, m)
+    for i, j in ((0, 0), (1, 0), (.5, 1)): traverse((-12.6 + i * .95, U + .5 + j * .9, -31.4), (-3.4 + i * .3, U + .5 + j * .9, -30.2 + i * .3))  # spare truss, lying
+    for i in range(3): traverse((8 + i * 1.1, U + .1, -30.8 + i * .2), (8.5 + i * 1.1, 8.2 - i * .9, -32.2), .7)  # and standing
     # exhibits: a deck for the characters, a workbench, a case for the basket with barriers
     x, y, z = STATION['figur']; quader(x, -.14, z, 5.6, .2, 9.6, 'buehne', .8); [rohr((x + a, U, z + b), (x + a, -.2, z + b), .09, 'alu') for a in (-2.6, 2.6) for b in (-4.6, 0, 4.6)]; [rohr((x + a, -.1, z - 4.82), (x + a, -.1, z + 4.82), .06, 'alu') for a in (-2.82, 2.82)]; rohr((x - 2.8, -.1, z + 4.82), (x + 2.8, -.1, z + 4.82), .06, 'alu')
     x, y, z = STATION['werkstatt']; quader(x, U + 2.1, z, 8.4, .16, 3.4, 'holz', .7); [rohr((x + a, U, z + b), (x + a, U + 2.05, z + b), .08, 'stahl') for a in (-3.9, 3.9) for b in (-1.4, 1.4)]; [rohr((x - 3.9, U + .5, z + b), (x + 3.9, U + .5, z + b), .06, 'stahl') for b in (-1.4, 1.4)]; kiste(x + 5.8, U, z + .4, 1.9, 1.9, 1.9, .2); kiste(x - 6, U, z, 2, 2.4, 1.8, -.15); quader(x + 1.5, U + .28, z, 2, .5, 1.6, 'lack', .8)
@@ -130,16 +157,17 @@ def teile():
     for x, f in ((-7.5, PETROL), (0, KALT), (7.5, PETROL)): lampe((x, oben - .75, -14.6), (x * .55, 0, -4), f, 1300, 36)
     for k, f in dict(figur=WEISS, werkstatt=WARM, archiv=KALT, papierkorb=WEISS).items(): x, y, z = STATION[k]; s = 1 if x > 0 else -1; lampe((x - s * 3.4, 13.2, z + 9), (x, y + 2, z), f, 5200 if k != 'papierkorb' else 6500, 27 if k != 'papierkorb' else 17, .4, .42); lampe((x + s * 3.5, 13.2, z - 4), (x, y + 1, z), PETROL if f != KALT else BERN, 2200, 34)
     for x, zx, f, w in ((-5.2, -3, WEISS, 3000), (5.2, 3, WARM, 2700)): lampe((x, 13.2, wz + 8.6), (zx, U + 3.8, wz), f, w, 44, .8, .4)
-    for i in range(9): x = -28 + i * 7; lampe((x, U + .35, HINTEN + 1.6), (x, 12, HINTEN + .2), PETROL if i % 2 else BERN, 700, 70, 1, .24, .5)
+    for i in range(9): x = -28 + i * 7; lampe((x, U + .35, HINTEN + 1.6), (x, 12, HINTEN + .2), PETROL if i % 2 else BERN, 380, 70, 1, .24, .5)
     for s in (-1, 1):
-        for i in range(5): z = -8 + i * 8; lampe((s * (X - 1.6), U + .35, z), (s * (X - .2), 12, z), BERN if (i + (s > 0)) % 2 else PETROL, 560, 70, 1, .24, .5)
+        for i in range(5): z = -8 + i * 8; lampe((s * (X - 1.6), U + .35, z), (s * (X - .2), 12, z), BERN if (i + (s > 0)) % 2 else PETROL, 300, 70, 1, .24, .5)
+    for x, y, z in ((-27, 10.2, -27), (27, 10.2, -27), (-13.5, 10.6, -28), (13.5, 10.6, -28), (0, 10.6, -28), (-29.5, 9.8, -12), (29.5, 9.8, -14), (-17, 10, 3), (17.2, 10, -3), (-29.5, 9.6, 6), (29.4, 9.8, 5), (-14.5, 10, 20), (14.5, 10, 20), (0, 10.4, 24), (-29, 9.8, 25), (29.2, 9.8, 25), (-19, 10, 38), (19, 10, 38), (0, 10.6, 43)): kuebel(x, y, z)
     # what throws a shadow or shines, but is made of paper on the page
     wurf(0, 0, -7, 10, 5.4); wurf(-2.6, 0, 0, 1.5, 4); wurf(2.6, 0, 0, 1.4, 3); wurf(25, 0, -9, 1.6, 4, .4); wurf(-26.6, U + 2.2, -9, .8, 3); wurf(-23.6, U + 2.2, -9, 2.6, 2.2); [wurf(25 + a, U + .1, 15, 2.6, 4.4, .3) for a in (-2.9, 0, 2.9)]; wurf(-25, U + 1.9, 15, 2, 2.6, 1.4)
     for r in range(4): [wurf((i - 5) * 1.75 + r % 2 * .8, U + r * .2, 11.5 + r * 2.1, 1.4, 1.5) for i in range(11)]
-    flut((0, 2.5, 5), (0, 0, 14), (1, .72, .5), 900, 7); flut((0, 15.6, 40), (0, 0, 34), KALT, 2200, 22); flut((0, 15.6, -6), (0, 0, -7), (.45, .6, .85), 3000, 34); [flut((s * 26, 15.6, 6), (s * 26, 0, 6), (.5, .62, .8), 1800, 20) for s in (-1, 1)]
+    flut((0, 2.5, 5), (0, 0, 14), (1, .72, .5), 900, 7); flut((0, 15.6, 40), (0, 0, 34), KALT, 260, 22); flut((0, 15.6, -6), (0, 0, -7), (.6, .66, .8), 420, 34); [flut((s * 26, 15.6, 6), (s * 26, 0, 6), (.6, .66, .8), 220, 20) for s in (-1, 1)]
 
-sc.render.engine = 'CYCLES'; c = sc.cycles; c.samples = PROBEN; c.use_denoising = False; c.max_bounces = 5; c.caustics_reflective = c.caustics_refractive = False; sc.view_settings.view_transform = 'Standard'
-w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.05, .065, .085, 1)
+sc.render.engine = 'CYCLES'; c = sc.cycles; c.samples = PROBEN; c.use_denoising = False; c.max_bounces = 5; c.sample_clamp_indirect = 3; M['glut'].cycles.emission_sampling = 'NONE'; c.caustics_reflective = c.caustics_refractive = False; sc.view_settings.view_transform = 'Standard'
+w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.012, .014, .018, 1)
 def film(x): x = np.maximum(x, 0); return 1 - np.exp(-2.1 * x)
 srgb = lambda x: np.where(x < .0031308, 12.92 * x, 1.055 * np.maximum(x, 1e-6) ** (1 / 2.4) - .055)
 def allein(o): bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
@@ -154,6 +182,7 @@ if TEIL in ('kachel', 'alles'):  # close-up from the front under raking light, e
             for u in (.5, 2.5):
                 for v in (.6, 2.4): e = np.hypot(x % 3 - u, y % 3 - v); f *= 1 - .78 * np.clip((.085 - e) / .02, 0, 1); f *= 1 + .16 * np.clip(1 - np.abs(e - .11) / .03, 0, 1)
             a *= f[..., None]
+        else: a = matt(a)
         Image.fromarray((srgb(np.clip(a, 0, 1)) * 255 + .5).astype('uint8')).save(os.path.join(ZIEL, n + '.jpg'), quality=88, subsampling=0); os.remove(r.filepath)
     for q in (k, co, so): bpy.data.objects.remove(q)
     w.node_tree.nodes['Background'].inputs[1].default_value = 1; c.samples = PROBEN; c.use_denoising = False
@@ -165,9 +194,8 @@ if TEIL != 'kachel':
         bk.use_pass_glossy = False; bk.margin = 4; bpy.ops.object.bake(type='COMBINED'); a = np.empty(2048 * 2048 * 4, 'f'); bild.pixels.foreach_get(a); a = a.reshape(2048, 2048, 4)[::-1, :, :3].copy()
 
         try:  # denoise with Blender's own OpenImageDenoise through the compositor would need a scene, a small edge-keeping blur is enough
-            from PIL import ImageFilter
             for q in F:
-                x, y, b_, h_ = q['r']; y = 2048 - y - h_; t = np.log1p(a[y:y + h_, x:x + b_] * 8)
+                x, y, b_, h_ = q['r']; y = 2048 - y - h_; t = np.log1p(a[y:y + h_, x:x + b_] * 8); p = np.pad(t, ((1, 1), (1, 1), (0, 0)), 'edge'); t = np.median(np.stack([p[1 + i:1 + i + h_, 1 + j:1 + j + b_] for i in (-1, 0, 1) for j in (-1, 0, 1)]), 0)  # single bright grains
                 for _ in range(2):
                     p = np.pad(t, ((2, 2), (2, 2), (0, 0)), 'edge'); s = 0; g = 0
                     for i in range(-2, 3):

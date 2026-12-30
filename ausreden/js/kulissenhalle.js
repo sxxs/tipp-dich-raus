@@ -55,15 +55,15 @@ export async function halle(R, S, rueckseiten) {
   const ordne = () => { if (hoch) return; const l = ['buehne', 'werkstatt', 'papierkorb'], r = ['licht', 'figur', 'archiv']; [[l, -1], [r, 1]].forEach(([a, s]) => a.forEach((id, i) => { const z = zeichen.find(q => q.id === id); z.m.position.set(s * 2.95, wy + 6.2 - i * 1.75, wz + .09); z.sch.position.set(z.m.position.x + .1, z.m.position.y - .16, wz + .03); })); };
 
   /* the picture: first the hall into a buffer, then through the lens. If the device is too slow, without blur */
-  const quer = new T.BufferGeometry(); quer.setAttribute('position', new T.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); const ziel = new T.WebGLRenderTarget(4, 4, { type: 1016, samples: 4, depthTexture: new T.DepthTexture(4, 4) }), SL = new T.Scene(), KL = new T.PerspectiveCamera();
+  const quer = new T.BufferGeometry(); quer.setAttribute('position', new T.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); const ziel = new T.WebGLRenderTarget(4, 4, { type: 1016, samples: 4, generateMipmaps: true, minFilter: 1008, depthTexture: new T.DepthTexture(4, 4) }), SL = new T.Scene(), KL = new T.PerspectiveCamera();
   const linse = new T.ShaderMaterial({ depthTest: false, depthWrite: false, defines: { N: 48 }, uniforms: { bild: { value: ziel.texture }, tiefe: { value: ziel.depthTexture }, px: { value: new T.Vector2() }, nah: { value: .1 }, fern: { value: 200 }, scharf: { value: 10 }, blende: { value: 1 }, spiel: { value: 1.5 }, gr: { value: 20 }, zeit: { value: 0 } }, vertexShader: 'varying vec2 u; void main(){u=position.xy*.5+.5; gl_Position=vec4(position.xy,0.,1.);}',
     fragmentShader: `varying vec2 u; uniform sampler2D bild, tiefe; uniform vec2 px; uniform float nah, fern, scharf, blende, spiel, gr, zeit;
       float z(vec2 p){ float d=texture2D(tiefe,p).x*2.-1.; return 2.*nah*fern/(fern+nah-d*(fern-nah)); }
       float kreis(float d){ float a=max(0.,abs(d-scharf)-spiel)*sign(d-scharf); return clamp(a/d*blende,-1.,1.)*gr; }
-      vec3 hol(vec2 p){ vec3 c=texture2D(bild,p).rgb; return c.r>=0.&&c.g>=0.&&c.b>=0.?min(c,vec3(2.6)):vec3(0.); }
+      vec3 hol(vec2 p, float g){ vec3 c=textureLod(bild,p,g).rgb; return c.r>=0.&&c.g>=0.&&c.b>=0.?min(c,vec3(2.6)):vec3(0.); }
       float wuerfel(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233))+zeit)*43758.5453); }
-      void main(){ float d0=z(u), c0=abs(kreis(d0)), w0=wuerfel(gl_FragCoord.xy*.37); vec3 s=hol(u); float g=1.;
-        for(int i=1;i<N;i++){ float f=(float(i)+w0*.5)/float(N), r=sqrt(f)*gr, w=float(i)*2.39996+w0*.6; vec2 q=u+vec2(cos(w),sin(w))*r*px; float d=z(q), c=abs(kreis(d)); if(d>d0) c=min(c,c0*1.6); float m=smoothstep(r-1.2,r+1.2,c); s+=mix(s/g,hol(q),m); g+=1.; }
+      void main(){ float d0=z(u), c0=abs(kreis(d0)), w0=wuerfel(gl_FragCoord.xy*.37); vec3 s=hol(u,0.); float g=1.;
+        for(int i=1;i<N;i++){ float f=(float(i)+w0*.5)/float(N), r=sqrt(f)*gr, w=float(i)*2.39996+w0*.6; vec2 q=u+vec2(cos(w),sin(w))*r*px; float d=z(q), c=abs(kreis(d)); if(d>d0) c=min(c,c0*1.6); float m=smoothstep(r-1.2,r+1.2,c); s+=mix(s/g,hol(q,clamp(log2(c*.3),0.,2.6)),m); g+=1.; }
         vec3 c=s/g; vec3 h=max(c-.8,0.); c=min(c,.8)+.2*(1.-exp(-h*3.)); vec2 e=u-.5; c*=1.-dot(e,e)*.62; gl_FragColor=vec4(c,1.);
         #include <colorspace_fragment>
         gl_FragColor.rgb+=(wuerfel(gl_FragCoord.xy)-.5)*.026; }` }); const flaeche = new T.Mesh(quer, linse); flaeche.frustumCulled = false; SL.add(flaeche);
