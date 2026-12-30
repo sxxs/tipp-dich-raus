@@ -147,8 +147,9 @@ export async function vorhang(auf, sofort) { const v = $('#vorhang'); if (v.clas
 /* ---------- boards ---------- */
 export function tafel(...kinder) { $('#tafel').replaceChildren(...kinder); }
 const FARB = [F.rot, F.gelb, '#2f7f86', F.creme, '#e98fae', F.gelb, F.rot, '#7fb0a0'];
+const HELL = new Set([F.creme, F.gelb, '#e98fae', '#7fb0a0']); // light cards carry dark letters
 function buchstabe(b, i) { // one paper letter; i: decides the colour
-  const cg = document.createElement('canvas').getContext('2d'), f = FARB[i % 8]; cg.font = '92px Bowlby'; const bw = cg.measureText(b).width / 100 + .22, c = paint(bw, 1.2, k => { k.g.font = '.92px Bowlby'; const w = k.g.measureText(b).width / 2; k.cut([[-w - .055, .1], [w + .06, .06], [w + .035, 1.06], [-w - .035, 1.1]], f, { edge: .035 }); k.text(b, .02, .235, .92, 'rgba(0,0,0,.28)'); k.text(b, 0, .26, .92, f === F.creme || f === F.gelb ? F.tusche : F.creme); }, 260);
+  const cg = document.createElement('canvas').getContext('2d'), f = FARB[i % 8]; cg.font = '92px Bowlby'; const bw = cg.measureText(b).width / 100 + .22, c = paint(bw, 1.2, k => { k.g.font = '.92px Bowlby'; const w = k.g.measureText(b).width / 2; k.cut([[-w - .055, .1], [w + .06, .06], [w + .035, 1.06], [-w - .035, 1.1]], f, { edge: .035 }); k.text(b, .02, .235, .92, 'rgba(0,0,0,.28)'); k.text(b, 0, .26, .92, HELL.has(f) ? F.tusche : F.creme); }, 260);
   c.style.rotate = (rnd() * 7 - 3.5) + 'deg'; const h = el('span', 'faden'); h.append(c); h.breit = bw; return h;
 }
 let vertippt = false; export const nochmalVertippen = () => { vertippt = false; }; /* for rehearsals */ const RUHIG = matchMedia('(prefers-reduced-motion: reduce)');
