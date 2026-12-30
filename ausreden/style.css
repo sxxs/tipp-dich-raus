@@ -47,7 +47,9 @@ html, body { height: 100%; overflow: hidden; background: #071317; color: var(--t
 .streifen .b.leer.jetzt { min-width: .3em; }
 .streifen .b.luecke { color: transparent; } .streifen .b.luecke::after { content: ''; position: absolute; left: 6%; right: 6%; bottom: .18em; height: .07em; background: rgba(23, 22, 28, .55); }
 .streifen .b.luecke.ok, .streifen .b.luecke.tipp { color: var(--tusche); } .streifen .b.luecke.tipp { color: rgba(224, 64, 43, .85); } .streifen .b.luecke.ok::after { display: none; }
-.streifen .b.griff { box-shadow: inset 0 -.035em 0 rgba(23, 22, 28, .34); }
+/* a combo: the line fills letter by letter, flashes in the colour of its stamp when it worked and goes pale again when it did not (`lau`). Only the paint changes, see above */
+.streifen .b.griff { box-shadow: inset 0 -.035em 0 rgba(23, 22, 28, .34); } .streifen .b.griff.ok { box-shadow: inset 0 -.075em 0 var(--tusche); } .streifen .b.griff.lau { box-shadow: inset 0 -.035em 0 rgba(23, 22, 28, .34); }
+.streifen .b.griff.sitzt { box-shadow: inset 0 -.1em 0 var(--g); animation: druck .11s ease-out, sitzt .5s ease-out; } @keyframes sitzt { from { box-shadow: inset 0 -.5em 0 var(--g); } }
 .streifen.falsch { animation: ruck .14s; }
 .streifen.fertig { animation: ab .26s ease-in forwards; }
 .streifen .frech { position: absolute; right: -1.1em; top: -.75em; font: 400 .42em/1 Bowlby, sans-serif; background: var(--rot); color: var(--creme); padding: .5em .7em .45em; transform: rotate(7deg); z-index: 3; clip-path: polygon(0 8%, 100% 0, 96% 92%, 3% 100%); }

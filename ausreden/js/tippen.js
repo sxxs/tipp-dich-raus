@@ -9,6 +9,14 @@ import { merkZeit } from './rueckblick.js';
 const $ = s => document.querySelector(s), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.innerHTML = h; return e; };
 export const GRIFFE = { nicht: 'stempel', nichts: 'stempel', immer: 'stempel', sch: 'besen', ver: 'besen', ung: 'besen', ich: 'blech', habe: 'blech', bin: 'blech', war: 'blech', hier: 'glocke', nur: 'glocke', das: 'glocke', die: 'glocke', der: 'glocke', ist: 'glocke', ein: 'glocke', und: 'glocke', schon: 'besen' };
 const TEIL = new Set(['sch', 'ver', 'ung', 'ein']); // these also count inside words
+/* The line under some letters is explained in passing: after the first combo that worked, again when somebody has had time to forget it, then about every second episode. Whoever never gets one is told what the line wants. Never during the interrogation, in menus or where the line below is needed for something else */
+const ERKLAERT = ['Das war ein Griff: Was unterstrichen ist, tippst du in einem Rutsch.', 'Unterstrichenes in einem Rutsch getippt: Dafür gibt es den Stempel.', 'Schon wieder ein Griff. Was unterstrichen ist, gehört in einen Rutsch.'],
+  WIEDER = [0, 800, 3000], UEBEN = 'Was unterstrichen ist, gehört zusammen. Tipp es in einem Rutsch, dann gibt es einen Stempel.'; let erklaert = { t: '', bis: 0 };
+function erklaere(sitzt) {
+  const p = profil(), g = p.griffTipp ?? { n: 0, z: 0 }, mal = Object.values(p.griffe).reduce((n, x) => n + x.n, 0);
+  if (sitzt ? p.zeichen - g.z < WIEDER[Math.min(g.n, 2)] : g.n || g.u || mal < 8) return;
+  p.griffTipp = sitzt ? { ...g, n: g.n + 1, z: p.zeichen } : { ...g, u: 1 }; erklaert = { t: sitzt ? ERKLAERT[g.n % 3] : UEBEN, bis: Infinity };
+}
 const FARBE = { stempel: '#e0402b', besen: '#2f7f86', blech: '#d9831c', glocke: '#7b2a5c' };
 export function finde(text) { // non-overlapping segments, longest first
   const t = text.toLowerCase(), belegt = new Array(t.length).fill(0), out = [], bst = c => c && /[a-zäöüß]/.test(c);
@@ -107,8 +115,8 @@ export function tippe(text, o = {}) { let geschwitzt = false;
     let i = o.ab ?? 0, t0 = i ? o.t0 : 0, letzte = t0, start = t0, fehler = 0, falschAn = 0, kette = 0, gezuendet = 0, pausen = 0, inPause = false, ende = false, tippfehler = false, wortRein = true; let heiss = false; let patzer = 0, affen = 0; /* slips at one sign, for which the advice may be wrong */ const iv = [], zeit = [], sauber = [], getippt = [...text.slice(0, i)].map(c => [c, 1]); if (i) { zeit[0] = t0; sauber[0] = true; }
     const zaehlt = !o.ungezaehlt, griffe = finde(text), H = B.fig.HELD, m = takt(), da = jetzt(), umfang = [...text].reduce((n, c) => n + gewicht(c), 0); let geholfen = false;
     const zeig = () => { s.b.forEach((b, k) => { b.classList.toggle('ok', k < i); b.classList.toggle('jetzt', k === i); if (k !== i) b.classList.remove('tipp'); }); status.erwartet = text[i] ?? null; status.text = text; };
-    zeig(); const fuss = () => o.zurueckBis >= i && o.zurueckFuss || (o.fuss ?? '');
-    const schluss = (grund, maus = false) => { if (ende) return; ende = true; ziel = flucht = null; s.onclick = null; status.erwartet = null; weg(); tasten(null); hinweis(''); sichern(); if (grund === 'zurueck') s.remove(); else if (grund !== 'verdacht') { s.classList.add('fertig'); setTimeout(() => s.remove(), 270); } fertig({ grund, klick: grund === 'klick', maus, iv, fehler, pausen, gezuendet, ms: letzte - start, i, streifen: s, getippt, patzer }); };
+    zeig(); const fuss = () => o.zurueckBis >= i && o.zurueckFuss || (o.fuss || (jetzt() < erklaert.bis ? erklaert.t : ''));
+    const schluss = (grund, maus = false) => { if (ende) return; ende = true; ziel = flucht = null; s.onclick = null; status.erwartet = null; weg(); tasten(null); hinweis(''); if (erklaert.bis === Infinity) { /* there is time to read it after the line */ const e = erklaert; e.bis = jetzt() + 4500; if (grund === 'fertig') { hinweis(e.t); setTimeout(() => { if ($('#hinweis').textContent === e.t) hinweis(''); }, 4500); } } sichern(); if (grund === 'zurueck') s.remove(); else if (grund !== 'verdacht') { s.classList.add('fertig'); setTimeout(() => s.remove(), 270); } fertig({ grund, klick: grund === 'klick', maus, iv, fehler, pausen, gezuendet, ms: letzte - start, i, streifen: s, getippt, patzer }); };
     /* slips with AltGr and with signs that need ⇧, ( instead of ): nearly right, so they get a hint in words and on the paper keyboard and are not counted as typos */
     const ausrutscher = (e, ch, soll) => { // from the third slip at one sign on the advice was obviously wrong
       const gr = altGr(e), k = ch.toLowerCase(); if (soll === '@' ? !gr && k !== 'q' && !(MAC && k === 'l') : !gr && SHIFT[soll] !== ch && SHIFT[ch] !== soll && !FAST[soll]?.includes(ch)) return false; geholfen = true; s.b[i].classList.add('tipp');
@@ -130,7 +138,7 @@ export function tippe(text, o = {}) { let geschwitzt = false;
         if (ausrutscher(e, ch, soll)) { if (start) letzte = now; fx.papier(.6); return; }
         if (ch.toLowerCase() === soll.toLowerCase()) { hinweis(e.getModifierState?.('CapsLock') ? FEST : soll !== soll.toLowerCase() ? `Großes ${soll}: <b>⇧</b> festhalten und <b>${soll}</b> drücken` : 'Hier klein: <b>⇧</b> loslassen'); fx.falsch(); if (!falschAn && zaehlt) buche('g'); }
         else {
-          fehler++; falschAn++; sauber[i] = false; if (falschAn < 4) getippt.push([ch, 0]); if (falschAn === 1) o.beiPatzer?.(++patzer); schnipsel(ch === ' ' ? '␣' : ch, s.b[i], s); s.b[i].classList.add('tipp'); fx.falsch(); 
+          fehler++; falschAn++; sauber[i] = false; for (const g of griffe) if (g.a <= i && i < g.e) for (let k = g.a; k < g.e; k++) s.b[k].classList.add('lau'); if (falschAn < 4) getippt.push([ch, 0]); if (falschAn === 1) o.beiPatzer?.(++patzer); schnipsel(ch === ' ' ? '␣' : ch, s.b[i], s); s.b[i].classList.add('tipp'); fx.falsch(); 
           // only the first miss at a letter counts: fast typists hit two or three more keys before they notice
           if (falschAn === 1 && zaehlt) {
             buchFalsch(soll, ch, wortUm(text, i)); if (BST(soll)) wortRein = false; if (merkTaste(true)) { heiss = true; B.st.sus = o.verdacht === 2 ? B.st.sus + .2 : Math.max(B.st.sus + .15, .62); if (!o.leise && !geschwitzt) { const L = (eigene ?? SCHWITZ).filter(t => t !== letzterSpruch); geschwitzt = true; /* once per line, and never the same twice running */ hinweis(letzterSpruch = L[Math.random() * L.length | 0]); }; } else B.st.sus += .05;
@@ -144,7 +152,7 @@ export function tippe(text, o = {}) { let geschwitzt = false;
       fluss.ziel = Math.min(1, fluss.ziel + .045); B.st.sus = Math.max(0, B.st.sus - (o.verdacht === 2 ? .012 : heiss ? .013 : .035)); if (B.st.sus < .1) heiss = false; i++; zeig(); hinweis(fuss()); o.beiBuchstabe?.(i / text.length, i, text);
       if (zaehlt && BST(soll) && !BST(text[i])) { merkWort(wortUm(text, i - 1), wortRein); wortRein = true; }
       const g = griffe.find(q => q.e === i);
-      if (g) { const rein = sauber.slice(g.a, g.e).every(Boolean), dauer = now - zeit[g.a]; if (rein) { if (zaehlt) { merkGriff(g.g, dauer); merkZeit(g.g, dauer); } if (dauer <= Math.max(m * 1.02, 95) * (g.g.length - 1)) { kette++; gezuendet++; const art = GRIFFE[g.g]; fx.griff(art, kette); if (!o.still) stempelBild(g.g, kette, art, s.b[g.a], s, o.unten); B.st.sus = Math.max(0, B.st.sus - .12); H.impuls({ sq: .05, armR: .35, tilt: .05 }); B.beben(.35); } else kette = 0; } else kette = 0; }
+      if (g) { const rein = sauber.slice(g.a, g.e).every(Boolean), dauer = now - zeit[g.a], B1 = s.b.slice(g.a, g.e), sagen = zaehlt && !o.still && !o.menue && !o.fuss && o.verdacht !== 2; let sitzt = false; if (rein) { if (zaehlt) { merkGriff(g.g, dauer); merkZeit(g.g, dauer); } if (dauer <= Math.max(m * 1.02, 95) * (g.g.length - 1)) { sitzt = true; kette++; gezuendet++; const art = GRIFFE[g.g]; for (const b of B1) { b.style.setProperty('--g', FARBE[art]); b.classList.add('sitzt'); } fx.griff(art, kette); if (!o.still) stempelBild(g.g, kette, art, s.b[g.a], s, o.unten); B.st.sus = Math.max(0, B.st.sus - .12); H.impuls({ sq: .05, armR: .35, tilt: .05 }); B.beben(.35); } else kette = 0; } else kette = 0; if (!sitzt) for (const b of B1) b.classList.add('lau'); if (sagen) { erklaere(sitzt); if (erklaert.bis === Infinity) hinweis(fuss()); } }
       if (i >= text.length) { if (zaehlt) buche('s'); schluss('fertig'); }
     };
     const hilf = () => { if (ende) return; geholfen = true; if (affen > 2) { if (text[i] === '@') hinweis(RATLOS, true); else hinweis(fremd(text[i])); } else if (!tastenAn) { if (text[i] === '@') hinweis(KLAMMERAFFE, true); else if (text[i] in SHIFT) hinweis(rat(text[i])); tasten(text[i]); } s.b[i].classList.add('tipp'); };
