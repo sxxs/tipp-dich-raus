@@ -3,7 +3,7 @@ import { lesen, schreiben } from './speicher.js';
 /* What voices, music and fanfare are fetched with. Not the version of the game: raise it only when sound has been rendered again */
 export const MEDIEN = '0.10.0';
 export let ac = null, bus = {};
-let weiss, halle, tuschBuf, tuschBis = 0;
+let weiss, halle, tuschBuf, zeitBuf, tuschBis = 0;
 /* seconds until the fanfare has faded far enough for somebody to speak */
 export const tuschRest = () => ac && tuschBis ? Math.max(0, tuschBis - ac.currentTime) : 0;
 export const an = () => ac && ac.state === 'running';
@@ -22,6 +22,7 @@ export function starte(ctx) {
   if (regnet) regen(true); if (trommelt) trommle(trommelt); if (fluest) ducke();
   fetch('musik/tusch.mp3?v=' + MEDIEN).then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).then(b => { tuschBuf = b; }).catch(() => { });
 }
+export const holZeit = () => { if (ac && !zeitBuf) fetch('musik/zeit.mp3?v=1').then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).then(b => { zeitBuf = b; }).catch(() => { }); };
 const GRUND = { musik: .5, fx: 1.2, stimme: 1.1 }; let geduckt = 1;
 export const PEGEL = { musik: 1, fx: 1, stimme: 1 }; try { Object.assign(PEGEL, JSON.parse(lesen('ausreden:pegel'))); } catch { }
 export function pegel(n, v) { PEGEL[n] = v; schreiben('ausreden:pegel', JSON.stringify(PEGEL)); if (ac) bus[n].gain.setTargetAtTime(GRUND[n] * v * (n === 'musik' ? geduckt : 1), ac.currentTime, .03); }
@@ -89,6 +90,8 @@ export const fx = {
     rausch(t + .95, { f: 2600, f2: 700, q: .6, a: .008, d: .34, v: .95 }); klang(t + .95, { f: 170, f2: 48, d: .3, v: .6 });
   },
   stempel() { const t = ac.currentTime; klang(t, { f: 150, f2: 60, d: .11, v: .55 }); rausch(t, { f: 900, q: .7, d: .045, v: .45 }); },
+  /* five people whisper "Zeit." to each other, episode 11, one of them per call; fetched when the scene begins (werkzeug/fluestern.py) */
+  zeit(i, x = 0, v = 1) { if (!zeitBuf) return; const q = ac.createBufferSource(), g = ac.createGain(); q.buffer = zeitBuf; g.gain.value = v; q.connect(g).connect(pan(x, bus.fx)); q.start(ac.currentTime, .7 * (i % 5) + .02, .66); },
   tusch() { if (tuschBuf) { const q = ac.createBufferSource(); q.buffer = tuschBuf; q.connect(bus.fx); q.start(); tuschBis = ac.currentTime + 1.7; } },
   // episode 8
   /* an old cistern: a pull, a rush, a gurgle, and then it takes its time to fill */

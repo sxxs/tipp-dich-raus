@@ -179,8 +179,8 @@ DRÜBEN (froh): Das ist nett. Wir haben auch Zeit. Nach Ihnen. Ende.
 @schuss kabine11
 @schluessel ab
 OPA (froh): Wir haben ja Zeit.
-# Die Fahrer dahinter haben es gehört. Von nahem: Ein kleiner Zettel mit dem Wort „Zeit.“ hüpft von Fenster zu Fenster, und jeder Kopf beugt sich zum nächsten. Dann kippt in einem Fenster nach dem anderen die Handbremse hoch. Von weitem hört man nur noch die letzten, immer leiser.
-@musik aus
+# Die Fahrer dahinter haben es gehört. Von nahem: Ein kleiner Zettel mit dem Wort „Zeit.“ hüpft von Fenster zu Fenster, und jeder Kopf beugt sich zum nächsten. Dann kippt in einem Fenster nach dem anderen die Handbremse hoch. Von weitem hört man nur noch die letzten, immer leiser. Die Musik läuft weiter und wird so lange leise.
+@musik funk
 @schuss autos11 sofort
 @welle
 @schuss stau11

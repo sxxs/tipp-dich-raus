@@ -4,7 +4,7 @@
 import * as B from './buehne.js';
 import * as R from './regie.js';
 import * as T from 'three';
-import { fx } from './ton.js';
+import { fx, fluestert, holZeit } from './ton.js';
 import { warte, jetzt } from './uhr.js';
 import { klangfarbe } from './stimme.js';
 import { tippe, tastenSeite } from './tippen.js';
@@ -276,7 +276,7 @@ export const befehle11 = {
   },
   ampel(a, zack) { if (a[0] !== 'flackert') { r().ampel.setz(a[0], zack); return; } if (zack) return r().ampel.setz('rot', true); still(); r().ampel.flackert(); },
   async hell(a, zack) { B.licht(0, 2.6, .9, zack ? 1 : 0); if (zack) { B.st.hell = 1; return; } await lauf(12, p => { B.st.hellZ = B.st.hell = p; }); B.st.hellZ = 1; },
-  kabine() { Q.imWagen = true; Q.platz = {}; ordne(); },
+  kabine() { holZeit(); Q.imWagen = true; Q.platz = {}; ordne(); },
   async fenster(a, zack) {
     const h = f('HELD'), g = r().funk.g; if (zack) { Q.fenster = true; return ordne(); } still(); B.schuss(einstellung11('wagen11', false)); Q.fenster = true; haltungen(false); if (!await ruhe(.25)) return; const p0 = g.position.clone(), ziel = wo(h.handR); // hand over hand
     for (let i = 1; i <= 3; i++) { h.setz(i % 2 ? { armR: .5, foreR: -.6, armL: -.2, foreL: .9 } : { armR: .9, foreR: .4, armL: -.7, foreL: .2 }); h.impuls({ lean: -.05 }); fx.wusch(0); if (!await lauf(3, q => { const e = (i - 1 + weich(q)) / 3; g.position.set(p0.x + (ziel.x - .1 - p0.x) * e, p0.y + (ziel.y - p0.y) * e + Math.abs(Math.sin(e * 9.4)) * .12, p0.z + (ziel.z + .3 - p0.z) * e); })) return; } nimmFunk(false);
@@ -288,11 +288,12 @@ export const befehle11 = {
   klappe(a, zack) { const n = a[0]; entspannt(zack); Q.klappe = n; if (n === 'HELD') { Q.ruehrt || 0; } ordne(); if (n === 'OPA') stell(f('OPA'), RUHE.OPA, true); },
   stimme(a) { if (a[1] === 'funk') { Q.funkStimme = true; klangfarbe('DRÜBEN', { hoch: 620, tief: 3400 }); } else { Q.kurzStimme = a[1]; klangfarbe('KURZ', a[1] === 'hoerer' ? { hoch: 520, tief: 3600 } : null); if (a[1] === 'wagen') kurzDa(); } stimmen(); },
   async schluessel(a, zack) { if (zack) return r().kabine.schluessel(true, true); still(); if (!await ruhe(.25)) return; f('OPA').setz({ ...LAUNE.froh, armR: 1.6, foreR: 1.1, lookX: .6, lookY: .6 }); await r().kabine.schluessel(true, false); if (!await ruhe(.45)) return; f('OPA').setz(RUHE.OPA); },
-  /* From close by: the word hops from window to window, then the levers tip up. `hinten`, from far away: the last ones are only heard */
-  async welle(a, zack) {
-    if (zack) return; const D = r().dinge, P = Q.form.p; still();
+  /* From close by: the word hops from window to window, then the levers tip up. `hinten`, from far away: the last ones are only heard. The music goes on, quietly: with none at all the talk after it sounded like a fault */
+  async welle(a, zack) { if (zack) return; fluestert(true); try { await befehle11.wandert(a); } finally { fluestert(false); } },
+  async wandert(a) {
+    const D = r().dinge, P = Q.form.p; still();
     if (a[0] === 'hinten') { for (let i = 4; i < 11; i++) { fx.ratsch(.62 - (i - 4) * .08, -.5 - i * .04); r().autos[i]?.nickt(); if (!await ruhe(.15)) return; } alle({ kopf: 'vorn', mund: 'laechel' }); return; }
-    for (let i = -1; i < 4; i++) { if (P[i]) { P[i].kopf = 'l'; P[i].mund = 'offen'; } if (P[i + 1]) P[i + 1].kopf = 'r'; zeig(); const q = Q; await D.zeit(i); if (Q !== q) return; if (P[i]) { P[i].kopf = 'vorn'; P[i].mund = 'laechel'; } } D.zettelWeg(); zeig(); if (!await ruhe(.25)) return;
+    for (let i = -1; i < 4; i++) { if (P[i]) { P[i].kopf = 'l'; P[i].mund = 'offen'; } if (P[i + 1]) P[i + 1].kopf = 'r'; zeig(); const q = Q; fx.zeit(i + 1, .55 - i * .27); await D.zeit(i); if (Q !== q) return; if (P[i]) { P[i].kopf = 'vorn'; P[i].mund = 'laechel'; } } D.zettelWeg(); zeig(); if (!await ruhe(.25)) return;
     for (let i = 0; i < 4; i++) { D.hebel(i); if (!await ruhe(.2)) return; fx.ratsch(1 - i * .09, .4 - i * .25); r().autos[i].nickt(); if (!await ruhe(.12)) return; } await ruhe(.35);
   },
   async weste(a, zack) {

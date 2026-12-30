@@ -28,17 +28,22 @@ export async function menue(liste, fuss = profil().menueKlar ? '' : 'Lostippen o
 let V = ''; export const einrichten = version => { V = version; };
 const text = (tag, cls, t) => { const e = el(tag, cls); e.textContent = t; return e; };
 export function brett(o, ...teile) { ort(o); const h = el('div', 'heim ' + (o === 'heim' ? 'start' : o)); h.append(...teile); R.tafel(h); return h; }
-/* A picture that does not arrive is asked for again, five times within about half a minute. Meanwhile, and if it never comes, the empty frame says so instead of standing there green. It is drawn on a canvas and not hung up as an <img>: in Safari the frame sometimes stayed empty although the picture had probably arrived (seen by a player, not reproduced here; suspected: late decoding inside a turned, clipped, shadowed sheet) */
+/* A picture that does not arrive is asked for again, five times within about half a minute. Meanwhile, and if it never comes, the empty frame says so instead of standing there green. It is drawn on a canvas and not hung up as an <img>: in Safari the frame sometimes stayed empty although the picture had probably arrived (seen by a player, not reproduced here; not reproduced here). The canvas alone did not cure it: with the picture in the cache about every second reload still showed a bare frame, without the line, so the picture had arrived and was not painted. Therefore willReadFrequently (no layer of its own on the graphics card), a look whether paint has really landed, and no filter or clip-path around it (plakat) */
 const LEER = 'Das Bild wird noch aufgehängt.';
 export function foto(datei, cls = 'still') {
   const f = el('div', cls), i = el('img'), wo = `bilder/${datei}.webp?v=${V}`; let n = 0; i.fetchPriority = 'high'; const sagt = setTimeout(() => { f.dataset.leer = LEER; }, 1500);
-  i.onload = () => { const c = el('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext('2d').drawImage(i, 0, 0); clearTimeout(sagt); delete f.dataset.leer; f.replaceChildren(c); }; i.onerror = () => { f.dataset.leer = LEER; if (++n < 6) setTimeout(() => { i.src = `${wo}&${n + 1}`; }, 600 * 2 ** (n - 1)); }; i.src = wo; return f;
+  i.onload = async () => {
+    const c = el('canvas'), g = c.getContext('2d', { willReadFrequently: true }); c.width = i.naturalWidth; c.height = i.naturalHeight; await Promise.race([i.decode?.().catch(() => {}), new Promise(r => setTimeout(r, 1000))]);
+    for (let k = 0; k < 8; k++) { g.drawImage(i, 0, 0); if (g.getImageData(c.width >> 1, c.height >> 1, 1, 1).data[3]) break; await new Promise(r => setTimeout(r, 60 << k)); }
+    clearTimeout(sagt); delete f.dataset.leer; f.replaceChildren(c);
+  };
+  i.onerror = () => { f.dataset.leer = LEER; if (++n < 6) setTimeout(() => { i.src = `${wo}&${n + 1}`; }, 600 * 2 ** (n - 1)); }; i.src = wo; return f;
 }
 export const zettel = (t, cls = '') => { const z = el('div', 'zettel note ' + cls), p = el('div', 'p'); p.append(...[t].flat().map(x => text('span', '', x))); z.append(p); return z; };
 const platz = (cls = '') => el('div', 'platz ' + cls);
 /* the paper poster: a still, a small red line, a title, one or two lines, the large strip */
 function plakat(bild, klein, titel, zeilen, knopf) {
-  const z = el('div', 'zettel aushang'), p = el('div', 'p'), t = el('div', 'text'), gross = platz('gross' + (knopf.length > 8 ? ' lang' : '')); t.append(text('small', '', klein), text('h1', '', titel)); for (const x of zeilen) if (x) t.append(text('p', '', x)); t.append(gross); p.append(foto(bild), t); z.append(p); return { z, gross };
+  const z = el('div', 'zettel aushang'), p = el('div', 'p'), t = el('div', 'text'), gross = platz('gross' + (knopf.length > 8 ? ' lang' : '')); t.append(text('small', '', klein), text('h1', '', titel)); for (const x of zeilen) if (x) t.append(text('p', '', x)); t.append(gross); p.append(foto(bild), t); const blatt = el('i', 'blatt'); blatt.append(el('b')); z.append(blatt, p); /* the sheet with its cut edge and shadow lies behind, the photo is not inside it */ return { z, gross };
 }
 const zuletzt = (S, l) => { const t = l && S?.length ? stand(S, l).hier : ''; return t ? `Zuletzt: ${t}` : ''; };
 const fertig = (f, p = profil()) => p[f.nr > 1 ? 'fertig' + f.nr : 'fertig'];
