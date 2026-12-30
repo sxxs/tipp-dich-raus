@@ -42,18 +42,22 @@ if 'bau' in TEILE:
     def stumm(s): return np.zeros(int(s * SR))
     def setz(x, o, y): i = int(o * SR); x[i:i + len(y)] += y[:max(0, len(x) - i)]
     def schlag(ton, d=.25, hart=1): t = np.arange(int(d * 4 * SR)) / SR; return sum(a * np.sin(2 * np.pi * ton * f * t + k) * np.exp(-t / d / g) for k, (f, a, g) in enumerate(((1, 1, 1), (2.76, .7, .6), (5.4, .5, .35), (8.9, .3, .2)))) + hart * band(R.standard_normal(len(t)), 400, 5000) * np.exp(-t / .006) * 1.5
-    x = stumm(5)
-    for k, o in enumerate((0, .52, 1.02, 1.55, 2.02, 2.3, 2.52, 3.6)): setz(x, o + R.uniform(-.02, .02), schlag(310 + R.uniform(-9, 9), .02, 5) * (1 if k < 7 else .5))
-    schreib('hammer', fern(x), .32)
+    for k in range(4):  # single strokes of the hammer: the page puts them together anew each time, so that no rhythm ever comes back
+        x = stumm(.5); setz(x, 0, schlag((300, 322, 287, 341)[k], .013, 5) * (1, .85, .95, .7)[k]); schreib(f'hammer-{k + 1}', fern(x), .3)
     def bohrer(x, o, d, f0, f1): t = np.arange(int(d * SR)) / SR; f = f0 + (f1 - f0) * np.clip(t / .25, 0, 1) - 240 * np.clip((t - d * .6) / d / .4, 0, 1) + 7 * np.sin(2 * np.pi * 9 * t); p = 2 * np.pi * np.cumsum(f) / SR; y = sum(np.sin(p * k) / k for k in (1, 2, 3, 5, 7)) + .5 * band(R.standard_normal(len(t)), 1200, 6000); setz(x, o, y * np.clip(t / .05, 0, 1) * np.clip((d - t) / .06, 0, 1))
     x = stumm(5.4); bohrer(x, 0, .8, 120, 410); bohrer(x, 1.3, 1.1, 120, 420); [setz(x, 2.25 + k * .045, schlag(900, .012, 1) * 1.6) for k in range(6)]; bohrer(x, 3.4, .9, 120, 400); schreib('schrauber', fern(x), .2)
-    x = stumm(3.2); setz(x, 0, schlag(188, .5, 1)); setz(x, .24, schlag(203, .4, .6) * .5); setz(x, .41, schlag(231, .3, .5) * .3); setz(x, .53, schlag(229, .3, .5) * .2); schreib('stange', fern(x), .3)
+    x = stumm(3.2); setz(x, 0, schlag(188, .5, 1)); setz(x, .24, schlag(203, .4, .6) * .5); setz(x, .41, schlag(231, .3, .5) * .3); setz(x, .53, schlag(229, .3, .5) * .2); schreib('stange-3', fern(x), .3)  # rings like a bell, so the page plays it once
+    for k, os_ in enumerate((((0, 1), (.17, .35)), ((0, 1), (.31, .5), (.42, .25)))):  # a rod falls over and is held: a dull knock, no bell
+        x = stumm(1); [setz(x, o, tief(schlag(150 + 31 * k + 40 * o, .03, 4), 1400) * v) for o, v in os_]; schreib(f'stange-{k + 1}', fern(x, .16, 1500), .24)
     d = 5.2; t = np.arange(int(d * SR)) / SR; x = band(R.standard_normal(len(t)), 70, 700) * (.6 + .4 * np.abs(np.sin(2 * np.pi * 5.3 * t))) * np.sin(np.pi * t / d) ** .7; [setz(x, o, schlag(140, .05, 1) * .9) for o in np.arange(.5, d - .4, .74)]; schreib('kiste', fern(x, .12, 2200), .26)
 if 'krach' in TEILE:  # rare and loud: a truss that knocks against another one, a case that is heaved onto the next
     if 'bau' not in TEILE: stumm = lambda s: np.zeros(int(s * SR)); setz = lambda x, o, y: x.__setitem__(slice(int(o * SR), min(len(x), int(o * SR) + len(y))), x[int(o * SR):int(o * SR) + len(y)] + y[:max(0, len(x) - int(o * SR))])
     def rohr(f, d): t = np.arange(int(d * 5 * SR)) / SR; return sum(a * np.sin(2 * np.pi * f * m * t + k) * np.exp(-t / d / g) for k, (m, a, g) in enumerate(((1, 1, 1), (1.51, .5, .8), (2.76, .8, .6), (5.4, .6, .4), (8.9, .4, .25)))) + 2 * band(R.standard_normal(len(t)), 700, 7000) * np.exp(-t / .004)
-    for n_, os_ in ((1, (0, .07, .13, .24, .31, .45, .62, .7)), (2, (0, .05, .3, .36, .41))):
+    for n_, os_ in ((1, (0, .07, .13, .24, .31, .45, .62, .7)),):  # rings like bells: the page lets it be heard once
         x = stumm(2.4); [setz(x, o, rohr(R.uniform(330, 980), R.uniform(.05, .16)) * R.uniform(.5, 1) * (1 - o * .7)) for o in os_]; schreib(f'traverse-{n_}', fern(x, .5, 6500), .55)
+    def dumpf(d): t = np.arange(int(.3 * SR)) / SR; return sum(R.uniform(.4, 1) * np.sin(2 * np.pi * f * t + R.uniform(0, 6)) * np.exp(-t / d / R.uniform(.5, 1.2)) for f in R.uniform(170, 1300, 14)) * .5 + 5 * band(R.standard_normal(len(t)), 250, 2600) * np.exp(-t / .008)  # many partials without order, held by hand: no pitch
+    for n_, os_ in ((2, (0, .06, .21)), (3, (0, .13)), (4, (0, .04, .09, .33, .38))):
+        x = stumm(1.2); [setz(x, o, dumpf(R.uniform(.012, .03)) * R.uniform(.5, 1)) for o in os_]; schreib(f'traverse-{n_}', fern(x, .35, 2200), .3)
     def wumms(v): t = np.arange(int(.7 * SR)) / SR; return v * (2.6 * np.sin(2 * np.pi * (58 * t + 3.2 * (1 - np.exp(-t / .03)))) * np.exp(-t / .13) + band(R.standard_normal(len(t)), 90, 700) * np.exp(-t / .045) * 1.6 + band(R.standard_normal(len(t)), 900, 4000) * np.exp(-t / .012))
     for n_, os_ in ((1, ((0, 1), (.19, .4))), (2, ((0, .45), (.9, 1), (1.02, .3)))):
         x = stumm(2.6); [setz(x, o, wumms(v)) for o, v in os_]; [setz(x, os_[-1][0] + .06 + k * .05, rohr(1500 + 90 * k, .012) * .25 / (k + 1)) for k in range(4)]; schreib(f'wumms-{n_}', fern(x, .5, 4500), .6)
