@@ -64,8 +64,23 @@ export function kostprobe() {
   for (const e of ['keydown', 'keyup']) k.addEventListener(e, x => x.stopPropagation()); // the poster waits for a key of a real keyboard
   b.append(foto('kost-1', 'Ein Nachtwächter leuchtet mit der Taschenlampe. Im Dunkeln steht ein Kind.', 800, 500), s); z.append(t, i); k.append(b, z, h); runde(); return k;
 }
+/* While such a sheet is open no key reaches the play, not even when the focus has got lost, for example with a film that did not arrive */
+const stumm = d => { const weg = x => { if (!d.contains(x.target)) x.stopImmediatePropagation(); }, E = ['keydown', 'keyup']; for (const e of E) { d.addEventListener(e, x => x.stopPropagation()); window.addEventListener(e, weg, true); } d.addEventListener('close', () => E.forEach(e => window.removeEventListener(e, weg, true))); return d; }, knopf = (cls, t, f) => { const b = el('button', cls, t); b.type = 'button'; b.onclick = () => { b.blur(); f(); }; return b; };
 /* the film on its own sheet, over the first page of a laptop */
 export function kino(name) {
-  const d = el('dialog', 'kino'), f = film(name), zu = el('button', '', 'Schließen'); zu.type = 'button'; zu.onclick = () => d.close(); d.onclose = () => d.remove(); d.setAttribute('aria-label', FILME[name].titel); d.append(f, zu);
-  for (const e of ['keydown', 'keyup']) d.addEventListener(e, x => x.stopPropagation()); document.body.append(d); d.showModal(); f.querySelector('video')?.play().catch(() => { });
+  const d = stumm(el('dialog', 'kino')), f = film(name); d.onclose = () => d.remove(); d.setAttribute('aria-label', FILME[name].titel); d.append(f, knopf('', 'Schließen', () => d.close())); document.body.append(d); d.showModal(); f.querySelector('video')?.play().catch(() => { });
+}
+/* a small framed picture that opens a film, beside the first page where the window is wide enough */
+export function kinobild(name, titel) { const b = knopf('kinobild ' + name, '', () => kino(name)); b.append(foto('film-' + name, '', 1280, 720), el('i'), el('span', '', titel)); return b; }
+/* Everything for a visitor at a computer on one long sheet that comes up from below: both films, the pictures, the dialogues */
+export function vorschau() {
+  if (document.querySelector('dialog.vorschau')) return; const d = stumm(el('dialog', 'vorschau')), i = el('div', 'innen'), F = el('div', 'filme'), a = el('a', '', 'Fragen und Antworten für Erwachsene'), zu = () => { d.classList.add('zu'); setTimeout(() => d.close(), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320); };
+  a.href = 'erwachsene.html'; for (const [n, t] of [['kinder', 'Der Film zum Spiel'], ['eltern', 'Der Film für Erwachsene']]) { const x = el('section'); x.append(el('h2', '', t), film(n)); F.append(x); }
+  d.oncancel = e => { e.preventDefault(); zu(); }; d.onclose = () => { laeuft?.(); d.remove(); }; d.setAttribute('aria-label', 'Filme, Bilder und Hörproben'); i.append(knopf('zurueck', '↑ Zurück ins Theater', zu), F, el('h2', '', 'So geht es zu'), el('p', '', FADEN), blicke(), a, knopf('zurueck', '↑ Zurück ins Theater', zu)); d.append(i); document.body.append(d); d.showModal(); d.scrollTop = 0;
+}
+/* On the phone the title scrolls with the page, and iPhones let the page be pulled down beyond its beginning. Threads inside the page are cut off there. So they hang on a sheet of their own behind it and follow the letters */
+export function faeden(seite) {
+  const d = el('div', 'faeden'); d.setAttribute('aria-hidden', 'true'); seite.before(d); let L = []; const zieh = () => { for (const [f, y] of L) f.style.height = Math.max(0, y - seite.scrollTop) + 'px'; };
+  const miss = () => { d.replaceChildren(); const o = seite.getBoundingClientRect(); L = [...seite.querySelectorAll('.titel .bst')].map(b => { const r = b.getBoundingClientRect(), f = el('i'); f.style.left = r.left + r.width / 2 - o.left + 'px'; d.append(f); return [f, r.top - o.top + seite.scrollTop + r.height * .4]; }); zieh(); };
+  seite.addEventListener('scroll', zieh, { passive: true }); new ResizeObserver(miss).observe(seite.querySelector('.titel')); miss();
 }
