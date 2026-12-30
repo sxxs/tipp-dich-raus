@@ -8,7 +8,7 @@ Für einen Rechner mit SSH-Zugang zum Server. Name des Servers und Benutzer steh
 
 - `dig +short` für `tippdichraus.de`, `www.tippdichraus.de`, `tipp-dich-raus.de`, `www.tipp-dich-raus.de`: alle vier zeigen auf dieselbe Adresse wie `flipschach.de`. Gibt es AAAA-Einträge, müssen auch sie zum Server gehören, sonst scheitert das Zertifikat. Fehlt ein `www`-Name, anhalten und melden.
 - Auf dem Server: `apache2ctl -S`, `apache2ctl -M | grep -E 'rewrite|headers|deflate|mime'`, `ls /var/www /etc/apache2/sites-available`, Platz mit `df -h /var/www` (gebraucht werden 30 MB).
-- Protokolle: Der Virtual Host in `tippdichraus.de.conf` schreibt keine IP-Adressen. Nachsehen, ob `/etc/logrotate.d/apache2` auf 14 Tage steht und `other_vhosts_access.log` nichts von dieser Domain mitschreibt.
+- Protokolle: Der Virtual Host in `tippdichraus.de.conf` schreibt nur gekürzte IP-Adressen, bei `/tresor` keine. Das Format `kurzip` kommt aus `/etc/apache2/conf-enabled/weblog-kurzip.conf`. Nachsehen, ob `/etc/logrotate.d/apache2` auf 14 Tage steht und `other_vhosts_access.log` nichts von dieser Domain mitschreibt.
 
 ## 2. Einrichten
 
@@ -21,7 +21,7 @@ Für einen Rechner mit SSH-Zugang zum Server. Name des Servers und Benutzer steh
    sh ausreden/werkzeug/hochladen.sh
    ```
 4. `certbot --apache --redirect -d tippdichraus.de -d www.tippdichraus.de -d tipp-dich-raus.de -d www.tipp-dich-raus.de`
-5. In der Datei, die certbot anlegt (`…-le-ssl.conf`), prüfen, dass in **beiden** Virtual Hosts `LogFormat`, `CustomLog … ohneip` und `ErrorLogFormat` stehen. `certbot renew --dry-run` muss klappen.
+5. In der Datei, die certbot anlegt (`…-le-ssl.conf`), prüfen, dass in **beiden** Virtual Hosts `CustomLog … kurzip` und `ErrorLogFormat` stehen. `certbot renew --dry-run` muss klappen.
 
 ## 3. Prüfen
 
@@ -39,7 +39,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://tippdichraus.de/werkzeug/pruefe
 curl -sI https://flipschach.de/ | head -1                   # weiterhin 200
 ```
 
-Danach im Browser (Safari): Startseite, ein paar Sätze mit Ton, neu laden, „Weiter“, `erwachsene.html`, Impressum. Die Konsole meldet keine Fehler. Auf dem Server zeigt die letzte Zeile von `/var/log/apache2/tippdichraus-access.log` keine IP-Adresse.
+Danach im Browser (Safari): Startseite, ein paar Sätze mit Ton, neu laden, „Weiter“, `erwachsene.html`, Impressum. Die Konsole meldet keine Fehler. Auf dem Server zeigt die letzte Zeile von `/var/log/apache2/tippdichraus-access.log` nur eine gekürzte IP-Adresse (letzte Zahl 0).
 
 Ergebnis melden: jede Prüfung mit ihrer Ausgabe, ohne Servername und IP-Adresse. Erst danach kommt die Weiterleitung der alten Adresse auf `main`.
 
