@@ -153,6 +153,7 @@ function buchstabe(b, i) { // one paper letter; i: decides the colour
 }
 let vertippt = false; export const nochmalVertippen = () => { vertippt = false; }; /* for rehearsals */ const RUHIG = matchMedia('(prefers-reduced-motion: reduce)');
 /* The title in hanging letters, one row per entry. gag: once per page load one letter is a slip of the finger at first; it falls and the right one is lowered.
+   'selbst': the caller decides when.
    Afterwards the element knows `falsch` (the letter that belongs there, while the wrong one hangs) and `richtig()` (puts it right at once) */
 export function schriftzug(zeilen = ZEILEN, { gag = false } = {}) {
   const t = el('div', 'titel'), S = {}; t.setAttribute('role', 'img'); t.setAttribute('aria-label', TITEL); if (typeof zeilen === 'string') zeilen = [zeilen]; let n = 0;
@@ -160,7 +161,7 @@ export function schriftzug(zeilen = ZEILEN, { gag = false } = {}) {
   const v = gag && !vertippt && !RUHIG.matches && vertippe(zeilen, lesen('ausreden:vertippt')); if (!v) return t; vertippt = true; schreiben('ausreden:vertippt', v.ort);
   const s = S[v.ort], h = buchstabe(v.ist, s.farbe); h.classList.add('schief'); h.style.setProperty('--b', h.breit + 'em'); const breit = s.style.width; s.style.width = Math.max(h.breit, parseFloat(breit)) + 'em'; s.replaceChildren(h); t.falsch = v.soll;
   t.richtig = selbst => { if (!t.falsch || !t.isConnected) return; t.falsch = null; h.classList.add('faellt'); if (selbst) fx.griff('stempel', 3); else fx.papier(.6); const neu = buchstabe(v.soll, s.farbe); neu.classList.add('kommt'); if (selbst) neu.classList.add('schnell'); s.style.width = breit; s.append(neu); setTimeout(() => { if (t.isConnected) fx.klatsch(); }, selbst ? 160 : 760); setTimeout(() => h.remove(), 1000); };
-  nach(2700, () => t.richtig()); return t; // it hangs still after about a second
+  if (gag !== 'selbst') nach(2700, () => t.richtig()); return t; // it hangs still after about a second
 }
 export function unterzeile(klein, gross, ohne) { const z = el('div', 'zettel unter' + (ohne ? ' ohne' : '')), p = el('div', 'p'); if (klein) { const s = el('small'); s.textContent = klein; p.append(s); } p.append(gross); z.append(p); return z; }
 export async function titelBild(name, klein, gross, ms = 4300, los = false) { // ms: how long it hangs there at most. los: the play goes on while the letters still fly away
