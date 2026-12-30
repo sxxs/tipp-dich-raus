@@ -6,6 +6,7 @@ import { held, broemmel, schacht, kowalke, statue, guide, mundFuer, LAUNE } from
 import { card, F } from './papier.js';
 import { kennung } from './skript.js';
 import { FUNDE } from './kulissenfunde.js';
+import { WEG, VERHOERT, BESTELLT, TECHNIK } from './kulissenwerk.js';
 
 const VORN = 0, HINTEN = 1; // three's own names are not in the small build of the play
 const $ = s => document.querySelector(s), RUHIG = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -55,7 +56,7 @@ function nimm(key) {
 const versetz = v => { for (const t of teile) { if (v) t.weg.copy(t.ziel).multiplyScalar(offen); t.m.position[v ? 'add' : 'sub'](t.weg); if (!v) t.weg.set(0, 0, 0); } };
 
 /* ---------- walking around ---------- */
-let ansicht = 'buehne', tiefe = 0, tiefeZiel = 0; const cam = { a: 0, h: .06, d: 14, y: 2.5 }, will = { ...cam };
+const LESEN = ['papierkorb', 'werkstatt']; let ansicht = 'buehne', tiefe = 0, tiefeZiel = 0; const cam = { a: 0, h: .06, d: 14, y: 2.5 }, will = { ...cam };
 const SICHT = { buehne: { a: 0, h: .04, d: 15, y: 2.6 }, seite: { a: 1.38, h: .1, d: 17, y: 2.4 }, weit: { a: 1.02, h: .16, d: 19, y: 2.2 }, hinten: { a: 2.72, h: .1, d: 15, y: 2.4 }, figur: { a: .1, h: .03, d: 13, y: 2.1 }, zerlegt: { a: .72, h: .12, d: 14.5, y: 2.3 } };
 const geh = (s, sofort) => { Object.assign(will, SICHT[s]); if (sofort || RUHIG) Object.assign(cam, will); };
 const finger = new Map(); let spreiz = 0;
@@ -66,7 +67,7 @@ canvas.addEventListener('pointermove', e => { const v = finger.get(e.pointerId);
 const zoom = k => { will.d = Math.max(5, Math.min(26, will.d * k)); }; canvas.addEventListener('wheel', e => { e.preventDefault(); zoom(1 + Math.sign(e.deltaY) * .06); }, { passive: false });
 
 function zeige(was) {
-  ansicht = was; still(); ton?.a.pause(); ton?.b.classList.remove('an'); document.body.dataset.raum = was; const B = was === 'buehne'; ort.g.visible = B; saal.visible = B; besetzung.forEach(f => { f.g.visible = B; }); tisch.visible = was === 'figur';
+  ansicht = was; still(); ton?.a.pause(); ton?.b.classList.remove('an'); document.body.dataset.raum = was; document.body.classList.toggle('liest', LESEN.includes(was)); const B = was === 'buehne'; ort.g.visible = B; saal.visible = B; besetzung.forEach(f => { f.g.visible = B; }); tisch.visible = was === 'figur';
   document.querySelectorAll('[data-raum-knopf]').forEach(b => b.setAttribute('aria-current', b.dataset.raumKnopf === was)); if (was === 'figur') { if (!puppe) nimm('broemmel'); geh(offenZiel ? 'zerlegt' : 'figur', true); } if (B) geh('buehne', true); history.replaceState(null, '', '#' + was);
 }
 for (const b of document.querySelectorAll('[data-raum-knopf]')) b.onclick = () => zeige(b.dataset.raumKnopf);
@@ -93,13 +94,21 @@ function lippen() { if (!stimme || !stimme.a.duration) return; const p = stimme.
 
 /* ---------- the waste-paper basket ---------- */
 let ton = null; const el = (t, c, x) => Object.assign(document.createElement(t), { className: c ?? '', textContent: x ?? '' });
-for (const f of FUNDE) { const z = el('article'); z.append(el('b', 'stempel', f.stempel), el('h3', '', f.titel), el('p', '', f.text)); if (f.bild) { const i = new Image(); i.src = f.bild; i.alt = f.alt ?? ''; i.loading = 'lazy'; z.querySelector('h3').before(i); }
-  if (f.toene) { const r = el('div', 'toene'); for (const [n, src] of f.toene) { const b = el('button', '', n); b.type = 'button'; b.onclick = () => { const an = ton?.b === b && !ton.a.paused; ton?.a.pause(); ton?.b.classList.remove('an'); if (an) return; ton = { a: new Audio(src), b }; b.classList.add('an'); ton.a.onended = () => b.classList.remove('an'); ton.a.play().catch(() => b.classList.remove('an')); }; r.append(b); } z.append(r); } if (f.statt) { const p = el('p', 'statt'); p.append(el('b', '', 'Im Stück: '), f.statt); z.append(p); } $('#korb .blaetter').append(z); }
+const knoepfe = liste => { const r = el('div', 'toene'); for (const [n, src] of liste) { const b = el('button', '', n); b.type = 'button'; r.append(b);
+  b.onclick = () => { const an = ton?.b === b && !ton.a.paused; ton?.a.pause(); ton?.b.classList.remove('an'); if (an) return; ton = { a: new Audio(src), b }; b.classList.add('an'); ton.a.onended = () => b.classList.remove('an'); ton.a.play().catch(() => b.classList.remove('an')); }; } return r; };
+for (const f of FUNDE) { const z = el('article'); if (f.bild) { const i = new Image(); i.src = f.bild; i.alt = f.alt ?? ''; i.loading = 'lazy'; z.append(i); }
+  z.prepend(el('b', 'stempel', f.stempel)); z.append(el('h3', '', f.titel), el('p', '', f.text)); if (f.code) z.append(el('code', '', f.code)); if (f.toene) z.append(knoepfe(f.toene)); if (f.statt) { const p = el('p', 'statt'); p.append(el('b', '', 'Im Stück: '), f.statt); z.append(p); } $('#korb .blaetter').append(z); }
+
+/* ---------- the workshop ---------- */
+for (const [titel, text, o = {}] of WEG) { const li = el('li'); li.append(el('h3', '', titel), el('p', '', text)); if (o.code) li.append(el('code', '', o.code)); if (o.toene) li.append(knoepfe(o.toene)); if (o.raum) { const b = el('button', '', o.raum[1]); b.type = 'button'; b.onclick = () => zeige(o.raum[0]); li.append(b); } $('#weg').append(li); }
+for (const [soll, ist, src] of VERHOERT) { const z = el('article'), r = knoepfe([['Anhören', src]]), b = el('button', 'loes', 'Was schrieb Whisper?'), p = el('p', 'ist'); b.type = 'button'; p.setAttribute('aria-live', 'polite'); b.onclick = () => { p.textContent = `Whisper: „${ist}“`; b.remove(); }; r.append(b); z.append(el('p', '', `Drehbuch: „${soll}“`), r, p); $('#verhoert').append(z); }
+for (const [wer, code, src, mehr] of BESTELLT) { const z = el('article'); z.append(el('h3', '', wer), el('code', '', code), knoepfe([['Geliefert wurde das', src]])); if (mehr) z.append(el('p', '', mehr)); $('#bestellt').append(z); }
+for (const [t, x] of TECHNIK) { const z = el('article'); z.append(el('h3', '', t), el('p', '', x)); $('#technik').append(z); }
 
 function groesse() { R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.setSize(innerWidth, innerHeight, false); C.aspect = innerWidth / innerHeight; C.updateProjectionMatrix(); } addEventListener('resize', groesse); groesse();
 let last = performance.now(), acc = 0, n = 0;
 function bild(now) {
-  requestAnimationFrame(bild); const dt = Math.min(.1, (now - last) / 1000); last = now; if (ansicht === 'papierkorb' || document.hidden) return; const e = 1 - Math.exp(-dt * 5);
+  requestAnimationFrame(bild); const dt = Math.min(.1, (now - last) / 1000); last = now; if (LESEN.includes(ansicht) || document.hidden) return; const e = 1 - Math.exp(-dt * 5);
   for (const k in cam) cam[k] += (will[k] - cam[k]) * e; tiefe += (tiefeZiel - tiefe) * e; offen += (offenZiel - offen) * e;
   if (ansicht === 'figur') versetz(false); acc += dt; if (acc > 1 / 12) { acc %= 1 / 12; n++; if (ansicht === 'buehne') { ort.tick?.(n); besetzung.forEach(f => f.tick(n)); } else { lippen(); puppe.tick(n); } }
   if (ansicht === 'figur') { muender.forEach(m => { m.visible = offen > .3 || m === puppe.m[puppe.mund]; }); versetz(true); }
@@ -109,4 +118,4 @@ function bild(now) {
   saallicht.intensity = C.position.z < 0 && ansicht === 'buehne' ? 40 : 0; saal.visible = C.position.z < 6 && ansicht === 'buehne';
   wand.visible = C.position.z > wandZ - tiefe * 8; werk.intensity = C.position.z < 0 || ansicht === 'figur' ? 34 : 8; werk.position.z = ansicht === 'figur' ? 5 : -7; R.render(S, C);
 }
-const HIN = ['buehne', 'figur', 'papierkorb']; zeige(HIN.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'buehne'); requestAnimationFrame(bild); document.body.classList.add('da'); window.kulissen = { cam, will, geh, info: () => R.info.render };
+const HIN = ['buehne', 'figur', ...LESEN]; zeige(HIN.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'buehne'); requestAnimationFrame(bild); document.body.classList.add('da'); window.kulissen = { cam, will, geh, info: () => R.info.render };
