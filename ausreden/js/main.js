@@ -18,11 +18,12 @@ import { dienstakte, schonHier, angebot, kontrolle, zeile } from './dienstakte.j
 import { beginne, beiWechsel, uebernahmen, nurWenn, pauseImSpiel, lage } from './tresor.js';
 import { ausstellung, automat, nachspiel } from './ausstellung.js';
 import { sammlung, neue, meldung } from './sammlung.js';
-import { menue, HEIM, ort, imSpiel, brett, zettel, foto as still, heim, spielplan, namensseite, einrichten } from './heim.js';
+import { menue, HEIM, ort, imSpiel, brett, zettel, heim, spielplan, namensseite, einrichten } from './heim.js';
 import { GATTUNG, SPRUCH } from './titel.js';
 import { teilKnopf } from './teilen.js';
+import { film, blicke, kostprobe, kino, FADEN } from './einblick.js';
 
-const VERSION = '0.28.0', $ = s => document.querySelector(s), T = document.querySelector('#tippen');
+const VERSION = '0.29.0', $ = s => document.querySelector(s), T = document.querySelector('#tippen');
 let szenen; // scenes per episode number
 const folgeNr = n => FOLGEN.find(f => f.nr === n) ?? FOLGEN[0];
 function karte(kopf, titel, stempel, zeilen, text) {
@@ -92,17 +93,17 @@ async function testen() {
 /* three knocks open a theatre evening, and unlock the sound. A click counts too. erst: nobody has played on this device yet */
 async function klopfen(erst, f = weiterBei()?.f ?? FOLGEN.at(-1)) { // f: what is played next, its act chooses the music
   musikAkt(erst ? 1 : aktVon(f));
-  const titel = erst && R.schriftzug(undefined, { gag: true }), note = erst && zettel(['Du steckst nachts im Museum fest.', 'Alle fragen dich aus. Deine Antworten tippst du.', SPRUCH]); let schon = null; if (erst) { const b = R.el('button', 'karteichen schon', 'Ich war schon hier'); b.type = 'button'; b.onclick = () => { b.blur(); schon?.(); }; brett('erst', titel, note, ...(test ? [] : [b])); } else ort('klopfen');
+  const titel = erst && R.schriftzug(undefined, { gag: true }), note = erst && zettel(['Du steckst nachts im Museum fest.', 'Alle fragen dich aus. Deine Antworten tippst du.', SPRUCH]); let schon = null; if (erst) { const b = R.el('button', 'karteichen schon', 'Ich war schon hier'); b.type = 'button'; b.onclick = () => { b.blur(); schon?.(); }; const k = R.el('button', 'karteichen schon kinoknopf', 'Film ansehen'); k.type = 'button'; k.onclick = () => { k.blur(); kino('kinder'); }; brett('erst', titel, note, ...(test ? [] : [k, b])); } else ort('klopfen');
   T.classList.add('menue'); T.innerHTML = '<div class="zettel streifen klopf"><div class="papier"><i></i></div><div class="p">Klopf dreimal auf die <kbd>Leertaste</kbd></div></div>'; hinweis(erst ? 'Nach deinem Namen fragt später jemand' : ''); let klick = null; const maus = e => { if (!pausiert() && !e.target.closest?.('a, button, dialog')) klick?.(); }; addEventListener('click', maus);
   const einmal = () => new Promise(r => { const ja = () => { klick = null; aufUeberspringen(null); status.weiter = false; r(); }, taste = e => { if (titel?.falsch && e.key?.toLowerCase() === titel.falsch.toLowerCase()) { titel.richtig(true); aufUeberspringen(taste); } else ja(); }; klick = ja; status.weiter = true; aufUeberspringen(taste); }); // whoever types the letter that belongs into the title puts it right himself
   const frueher = new Promise(r => { schon = () => r('schon'); });
   for (let i = 0; i < 3; i++) { if (await Promise.race([einmal(), frueher]) === 'schon') { removeEventListener('click', maus); klick = null; aufUeberspringen(null); status.weiter = false; hinweis(''); T.replaceChildren(); T.classList.remove('menue'); R.tafel(); return 'schon'; } fx.rums(); const v = $('#vorhang'); v.classList.remove('klopf'); void v.offsetWidth; v.classList.add('klopf'); T.querySelector('.p').style.setProperty('--n', i + 1); if (i === 0) spiele('traum', true); await warte(.1); }
   removeEventListener('click', maus); T.firstChild.classList.add('fertig'); hinweis(''); if (erst) { titel.classList.add('weg'); note.classList.add('weg'); fx.wusch(1); } await warte(.8); T.replaceChildren(); T.classList.remove('menue'); R.tafel();
 }
-/* On a phone or tablet without a mouse: the poster of the play. A key press shows that there is a keyboard after all */
+/* On a phone or tablet without a mouse: the poster of the play, with the film, a taster and pictures. A key press shows that there is a keyboard after all */
 async function handzettel() {
-  const k = teilKnopf('knopf', 'Link an den Laptop schicken'), z = zettel([GATTUNG.replace(/\.$/, ', ab etwa 9 Jahren.'), 'Dafür brauchst du eine richtige Tastatur.']), t = R.el('div', 'text');
-  t.append(z, k, R.el('p', '', 'Tastatur schon angeschlossen? Drück eine Taste.'), R.el('a', '', 'Für Erwachsene')); t.lastChild.href = 'erwachsene.html'; brett('handy', R.schriftzug(), still('folge-1'), t); await R.wartetAufTaste(1e9); R.tafel();
+  const k = teilKnopf('knopf', 'Link an den Laptop schicken'), mehr = R.el('a', '', 'Film und Antworten für Erwachsene'), p = (cls, t) => R.el('p', cls, t), h = t => R.el('h2', '', t); mehr.href = 'erwachsene.html';
+  brett('handy', R.schriftzug(), film('kinder'), zettel([GATTUNG.replace(/\.$/, ', ab etwa 9 Jahren.'), 'Zum Spielen brauchst du eine richtige Tastatur.']), k, mehr, h('Kostprobe'), kostprobe(), h('So geht es zu'), p('', FADEN), blicke(), teilKnopf('knopf', 'Link an den Laptop schicken'), p('', 'Tastatur schon angeschlossen? Drück eine Taste.')); await R.wartetAufTaste(1e9); R.tafel();
 }
 /* ---------- the pause in the play, music and sound on the boards ---------- */
 let imVerhoer = false, test = false; const LEISER = ['stimme', 'fx']; // whoever tries out music in the pause must not hear the interrupted line go on

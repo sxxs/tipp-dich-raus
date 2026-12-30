@@ -39,6 +39,16 @@ curl -sI https://flipschach.de/ | head -1               # weiterhin 200
 
 Danach bei GitHub den Ablauf `tippdichraus.de` einmal neu starten: Er muss grün werden.
 
+## Die beiden Filme
+
+`filme/eltern.mp4` und `filme/kinder.mp4` liegen nur auf dem Server, nicht im Repository. Die Automatik bringt sie nicht mit und löscht sie auch nicht. Von Hand, vor dem Push einer Seite, die sie braucht:
+
+```sh
+sh ausreden/werkzeug/filme-hochladen.sh SERVER ORDNER     # ORDNER enthält eltern.mp4 und kinder.mp4, höchstens 40 MB je Film
+```
+
+Das Skript prüft danach, ob beide Filme ankommen, auch stückweise, denn sonst spielt Safari sie nicht ab. Fehlt ein Film, zeigt die Seite an seiner Stelle ein Bild. Bei einem neuen Film in `js/einblick.js` die Zahl `n` erhöhen. Nach einem Umzug des Servers einmal neu hochladen.
+
 ## Bei jedem Update: Braucht der Server etwas?
 
 Die Automatik holt nur das Spiel. Der Serverteil wird von Hand installiert und bleibt sonst unbemerkt alt. Deshalb vor jedem Push auf `main` vergleichen, mit dem Stand, der veröffentlicht werden soll. Das ändert nichts auf dem Server. `SERVER` ist der Name aus der eigenen `~/.ssh/config`:

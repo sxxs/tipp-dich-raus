@@ -1,5 +1,7 @@
 // Renders every picture from the running game: node ausreden/werkzeug/bilder.mjs [folge-3 verhoer vorschau icons ...]
 // Output: ../bilder/ (stills, link preview, icons). Needs Playwright with Chromium, starts its own server. About a minute.
+// blick-*: how the play looks with speech bubbles and typed lines, for erwachsene.html and the phone poster. kost-*: the taster on the phone poster.
+// film-*.jpg are not rendered here, they are single frames of the two films (trailer/LIESMICH.md).
 // The link preview is numbered: raise VORSCHAU when it changes (and the address in the head of index.html and erwachsene.html), messengers keep the old one.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module';
 import { ZEILEN, SPRUCH } from '../js/titel.js';
@@ -25,6 +27,7 @@ const BILDER = {
   'folge-15': { folge: 15, szene: 'schleifen', ab: /^@schuss guss15/, sek: 1.35 /* in the middle of the jump */ },
   'folge-16': { folge: 16, szene: 'tanz', ab: /^@leute tanzen/, sek: 1.6 },
   'folge-14': { folge: 14, szene: 'schirme', ab: /Halt\. Zu hoch/, sek: 1.2 },
+  'kost-1': { folge: 1, szene: 'prolog', ab: /Halt! Wer ist da/, sek: 2.2, kamera: [-.3, 2.7, 9.6, -.3, 2.55, 0] },
   verhoer: { sek: 5, kamera: [.15, 2.6, 11.2, .15, 2.4, 0] }
 };
 const TYP = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.txt': 'text/plain; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png' };
@@ -38,8 +41,8 @@ const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftsha
 const schreib = (name, url) => { const d = Buffer.from(url.split(',')[1], 'base64'); fs.writeFileSync(path.join(ZIEL, name), d); console.log(name, Math.round(d.length / 1024) + ' kB'); };
 
 /* one page with the game standing at the given place. The player is called "?", so that no name is on any sign */
-async function stelle({ folge, szene, ab, sek, kamera, stell }) {
-  const g = await b.newPage({ viewport: { width: 800, height: 500 } }); g.on('pageerror', e => console.error('page:', e.message));
+async function stelle({ folge, szene, ab, sek, kamera, stell, fein = 1 }) {
+  const g = await b.newPage({ viewport: { width: 800, height: 500 }, deviceScaleFactor: fein }); g.on('pageerror', e => console.error('page:', e.message));
   const zeile = folge ? await (async () => { const { lies } = await import('../js/skript.js'), s = lies(fs.readFileSync(path.join(WURZEL, `folgen/folge-${folge}.txt`), 'utf8')).find(x => x.id === szene), i = s.zeilen.findIndex(z => ab.test(z.text ?? (z.b ? `@${[z.b, ...z.a ?? []].join(' ')}` : ''))); if (i < 0) throw Error(`${szene}: ${ab} not found`); return i; })() : 0;
   const p = { iv: Array(60).fill(230), fertig: 3, fertig2: 1, fertig3: 1, fertig4: 1, fertig5: 1, best: 9, gesehen: ['nase'], tage: {}, lauf: folge ? { [folge]: { szene, zeile, merk: ['depot', 'mechaniker', 'diktat', 'specht', 'rundgang', 'genau', 'schirme'], quer: false } } : {}, zuletzt: folge ?? null };
   await g.addInitScript(x => { localStorage.setItem('ausreden:v1', x); localStorage.setItem('ausreden:stumm', '1'); }, JSON.stringify({ schema: 2, wer: '?', profile: { '?': p } }));
@@ -60,6 +63,28 @@ const foto = (g, w, h, kamera) => g.evaluate(([w, h, kamera]) => {
 const jpg = async (g, png, q) => g.evaluate(async ([u, q]) => { const i = new Image; i.src = u; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; c.getContext('2d').drawImage(i, 0, 0); return c.toDataURL('image/jpeg', q); }, [png, q]);
 
 for (const [name, o] of Object.entries(BILDER)) if (will(name)) { const { g, kamera } = await stelle(o); schreib(name + '.jpg', await jpg(g, await foto(g, BREIT, HOCH, kamera), .84)); await g.close(); }
+
+/* the whole picture as a player sees it. test: button of the test menu, folge: place in the play. bis: runs in the page after every key, true when the moment has come */
+const BLICKE = {
+  'blick-mantel': { folge: 1, szene: 'garderobe', ab: /Mäntel reden nicht/, wahl: 1, bis: s => s.text === 'Niemandem. Ich bin ein freier Mantel.' && s.erwartet === 'f' },
+  'blick-dino': { folge: 5, szene: 'doch', ab: /Das hätte man mir auch mal sagen/, bis: s => s.erwartet === 'K' && /^Das ist nicht so wichtig/.test(s.text) },
+  'blick-ampel': { folge: 11, szene: 'rot', ab: /Bei uns ist auch Rot/, bis: s => s.text === 'Wir haben Zeit. Ihr dürft gern zuerst.' && s.erwartet === 'g' },
+  'blick-verhoer': { test: 'Fall 1', bis: s => Array.isArray(s.erwartet) && s.text.join('').length > 40 },
+  'blick-wort': { test: 'Wort vor Gericht', bis: s => s.text === 'Es lernt gerade eine Fremdsprache, wirklich.' && s.erwartet === 'F' }
+};
+for (const [name, o] of Object.entries(BLICKE)) if (will(name)) {
+  let g; if (o.folge) ({ g } = await stelle({ ...o, sek: .5, fein: 1.5 })); else { g = await b.newPage({ viewport: { width: 800, height: 500 }, deviceScaleFactor: 1.5 }); await g.addInitScript(() => { let z = 5; Math.random = () => (z = z * 16807 % 2147483647) / 2147483647; }); await g.goto(URL0 + '?low&test'); await g.locator('.test button', { hasText: o.test }).first().click({ timeout: 60000 }); }
+  await g.evaluate(`new Promise((r, x) => { const bis = ${o.bis}, ab = Date.now(), los = () => { const s = spiel.status, e = s.erwartet; if (e && bis(s)) return r(); if (Date.now() - ab > 60000) return x(Error('the moment never came: ' + s.text)); if (e) dispatchEvent(new KeyboardEvent('keydown', { key: Array.isArray(e) ? e[${o.wahl ?? 0}] : e, cancelable: true })); else if (s.weiter && ${!!o.folge}) dispatchEvent(new KeyboardEvent('keydown', { key: ' ', cancelable: true })); setTimeout(los, Array.isArray(e) ? 700 : 130); }; los(); })`);
+  await g.waitForTimeout(500); const grund = await foto(g, 1200, 750); await g.evaluate(async u => { const i = new Image, c = document.querySelector('#buehne'); i.src = u; await i.decode(); i.style.cssText = 'position:fixed;inset:0;width:100%;height:100%'; c.replaceWith(i); document.querySelectorAll('#links, #rechts, #tasten').forEach(x => { x.style.display = 'none'; }); }, grund); // the stage in full quality below the live speech bubbles
+  schreib(name + '.jpg', await jpg(g, 'data:image/png;base64,' + (await g.screenshot({ timeout: 60000 })).toString('base64'), .8)); await g.close();
+}
+if (will('blick-ausstellung')) { // the way out of the exhibition about a made-up player
+  const g = await b.newPage({ viewport: { width: 800, height: 500 }, deviceScaleFactor: 1.5 }); await g.goto(URL0 + '?low&vorschau'); await g.waitForFunction(() => window.spiel, null, { timeout: 40000 });
+  await g.evaluate(async () => { const { beispiel } = await import('./js/testmenue.js'); localStorage.setItem('ausreden:stumm', '1'); localStorage.setItem('ausreden:v1', JSON.stringify({ schema: 2, wer: 'MILA', profile: { MILA: { iv: Array(60).fill(230), quote: { q: .06, n: 200 }, zeichen: 900, menueKlar: true, fertig: 3, best: 9, gesehen: ['nase'], lauf: {}, ...beispiel() } } })); }); await g.reload();
+  await g.locator('.streifen.menue', { hasText: 'Ausstellung' }).first().click({ timeout: 40000 }); await g.waitForTimeout(1500); await g.keyboard.type('Woche', { delay: 80 }); for (let i = 0; i < 20 && !(await g.evaluate(() => /Eine Frage noch/.test(document.querySelector('#tafel').textContent))); i++) { await g.waitForTimeout(1500); await g.keyboard.press(' '); }
+  await g.waitForTimeout(1500); await g.evaluate(() => { document.querySelectorAll('#links, #rechts').forEach(x => { x.style.display = 'none'; }); });
+  schreib('blick-ausstellung.jpg', await jpg(g, 'data:image/png;base64,' + (await g.screenshot({ timeout: 60000 })).toString('base64'), .8)); await g.close();
+}
 
 if (will('vorschau')) { // 1200 x 630: the torch scene, the title in hanging letters, the tagline on paper
   const { g } = await stelle(BILDER['folge-1']), grund = await foto(g, 1200, 630, [-.3, 3.7, 13.6, -.3, 4, 0]); await g.setViewportSize({ width: 1200, height: 630 });

@@ -15,7 +15,10 @@ a { color: #0f5558; text-underline-offset: .17em; text-decoration-thickness: .08
 .nav { display: flex; flex-wrap: wrap; gap: .5em .7em; margin: 0; font: 700 16px/1.2 Atkinson, system-ui, sans-serif; }
 .nav a, button { display: inline-flex; align-items: center; gap: .45em; min-height: 44px; padding: .5em 1em; border: 0; background: var(--gelb); color: var(--tusche); font: 700 16px/1.2 Atkinson, system-ui, sans-serif; text-decoration: none; cursor: pointer; }
 .nav a + a { background: #f1dfb4; } .nav a:hover, button:hover { background: var(--tusche); color: var(--creme); }
-.spruch { font: 700 1.16em/1.35 Atkinson, system-ui, sans-serif; } .bild { margin: 1.3em 0 0; } .bild img { display: block; width: 100%; height: auto; background: var(--petrol); }
+.spruch { font: 700 1.16em/1.35 Atkinson, system-ui, sans-serif; }
+.film, .blicke figure { margin: 1.3em 0 0; } .film video, .film img, .blicke img { display: block; width: 100%; height: auto; background: var(--tusche); } figcaption { padding-top: .45em; font: 700 .88em/1.4 Atkinson, system-ui, sans-serif; }
+.blicke { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17em), 1fr)); gap: 1.4em 1.3em; margin: 1.1em 0 1.6em; } .blicke figure { margin: 0; }
+.hoerprobe { padding-top: .6em; font: 700 .94em/1.4 Atkinson, system-ui, sans-serif; } .hoerprobe p { width: fit-content; margin: .6em 0 0; } .hoerprobe .getippt { margin-left: auto; padding: .35em .6em .4em; background: var(--gelb); }
 main > .nav:last-child { margin-top: 1.6em; }
 ul.namen { list-style: none; padding: 0; } .namen li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3em .8em; margin: 0; padding: .4em 0; border-bottom: 2px dotted rgba(23, 22, 28, .3); }
 .namen b { font: 700 1.05em/1.2 Atkinson, system-ui, sans-serif; overflow-wrap: anywhere; } .namen button { background: #f1dfb4; } .namen button.rot { background: var(--rot); color: #fff; } .namen button:hover { background: var(--tusche); color: var(--creme); }
@@ -23,6 +26,6 @@ ul.namen { list-style: none; padding: 0; } .namen li { display: flex; flex-wrap:
 .druck { display: none; }
 @media print {
   .druck { display: block; font-weight: 700; }
-  html, body, main { background: none; box-shadow: none; padding: 0; } body { font-size: 11pt; line-height: 1.45; } main { max-width: none; } .nav, #weitersagen, #namen, #liste, .bild { display: none; }
+  html, body, main { background: none; box-shadow: none; padding: 0; } body { font-size: 11pt; line-height: 1.45; } main { max-width: none; } .nav, #weitersagen, #namen, #liste, .film, .blicke { display: none; }
   h2 { margin-top: 1.2em; } a { color: inherit; } p, li { orphans: 3; widows: 3; } main p a[href^=http]::after { content: ' (' attr(href) ')'; font-size: .85em; overflow-wrap: anywhere; }
 }
