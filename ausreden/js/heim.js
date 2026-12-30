@@ -6,6 +6,7 @@ import { stand, weiterBei } from './folge.js';
 import { neue } from './sammlung.js';
 import { FOLGEN, aktVon, aktName } from './folgen.js';
 import { TITEL, SPRUCH } from './titel.js';
+import { nichts } from './einblick.js';
 
 const T = document.querySelector('#tippen'), { el } = R;
 /* Which board is up: heim, plan, folge, namen, tafel, ausweis, erst, klopfen, handy, or spiel for the play itself. The style sheet and the pause go by it */
@@ -55,7 +56,7 @@ export async function heim(szenen, akte) { // akte: { zeile, beiWechsel, ueberna
   P.push(A.gross);
   if (W && !p.fertig) { if (hier) tuer('Von vorn', 'Noch einmal ganz still stehen'); }
   else { tuer('Spielplan', 'Alle Folgen, alle Szenen'); if (W) tuer('Verhör', 'Lügen, bis es auffliegt.' + (best ? ` Rekord: ${best}` : '')); if (neue().length) tuer('Ausstellung', 'Neu: etwas unter einem Tuch', 'neu'); else tuer('Ausstellung', 'Alles über dich. Leider.'); }
-  L.push('Namen wechseln'); P.push(wechseln); if (p.fertig || akte.zeile()[1]) { const q = platz(); sicher.append(q, sagt); L.push('Dienstakte'); P.push(q); } brett('heim', titel, n, wechseln, sicher, A.z, tueren);
+  L.push('Namen wechseln'); P.push(wechseln); if (p.fertig || akte.zeile()[1]) { const q = platz(); sicher.append(q, sagt); L.push('Dienstakte'); P.push(q); } brett('heim', titel, n, wechseln, sicher, A.z, tueren, ...(p.fertig ? [nichts()] : [])); /* whoever has finished an episode finds the crooked sign at the edge again */
   const zeig = () => { const [t, tun] = akte.zeile(); sagt.textContent = t; sagt.className = tun ? 'neu' : ''; }, stand0 = akte.uebernahmen(); zeig();
   let raus; const halt = beiAenderung(() => { abgleich(); if (!hatName()) raus?.(null); }), halt2 = akte.beiWechsel(() => { zeig(); if (akte.uebernahmen() !== stand0 && !T.querySelector('.streifen:not(.wahl)')) raus?.('frisch'); }), w = await menue(L, undefined, { platz: k => P[k], anders: f => { raus = f; } }); halt(); halt2(); R.tafel(); return w === 'Weiter' ? { f: W.f, ab: hier ? { ...hier, weiter: true } : null } : w === 'Von vorn' ? { f: W.f, ab: null } : { w };
 }
