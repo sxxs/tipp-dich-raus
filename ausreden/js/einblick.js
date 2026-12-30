@@ -49,17 +49,19 @@ export function blicke() { const d = el('div', 'blicke'); for (const [datei, alt
 
 /* The taster: the opening of episode 1 with the keyboard of the phone. An invisible input lies over the paper strip. Phones complete and replace whole words, so what counts is how far the text in the field agrees with the sentence. Capitals are given for free here */
 export const PROBE = [['Halt! Wer ist da?', 'Niemand.'], ['Niemand? Und wer hat das gesagt?', 'Ich bin nur eine Statue.'], ['Statuen reden nicht.', 'Ich schon. Aber nur nachts.']]; export const SCHLUSS = 'Diese Statue kenne ich nicht.';
-export function kostprobe() {
+/* the way behind the scenes: the watchman says there is nothing, and one excuse gets everybody in */
+export const EINGANG = [['Halt! Da hinten ist nichts.', 'Dann störe ich ja keinen.']], HEREIN = 'Stimmt auch wieder.', HINTEN = 'kulissen.html';
+export function kostprobe(PROBE_ = PROBE, SCHLUSS_ = SCHLUSS, danach) {
   const k = el('div', 'kostprobe'), b = el('div', 'buehnchen'), s = el('p', 'sagt'), z = el('label', 'satz'), t = el('span'), i = el('input'), h = el('p', 'hilfe', 'Tipp auf den gelben Zettel und schreib den Satz ab.'), ton = new Audio(); let nr = 0, da = 0, los = false;
-  const sprich = () => { const u = nr < PROBE.length ? PROBE[nr][0] : SCHLUSS; ton.src = aufnahme('BRÖMMEL', u); ton.play().catch(() => { }); };
-  const zeig = () => { const soll = PROBE[nr][1]; t.replaceChildren(el('b', '', soll.slice(0, da)), el('i', '', soll.slice(da, da + 1)), soll.slice(da + 1)); i.setAttribute('aria-label', 'Abschreiben: ' + soll); }, runde = () => { s.textContent = PROBE[nr][0]; da = 0; i.value = ''; zeig(); };
+  const sprich = () => { const u = nr < PROBE_.length ? PROBE_[nr][0] : SCHLUSS_; ton.src = aufnahme('BRÖMMEL', u); ton.play().catch(() => { }); };
+  const zeig = () => { const soll = PROBE_[nr][1]; t.replaceChildren(el('b', '', soll.slice(0, da)), el('i', '', soll.slice(da, da + 1)), soll.slice(da + 1)); i.setAttribute('aria-label', 'Abschreiben: ' + soll); }, runde = () => { s.textContent = PROBE_[nr][0]; da = 0; i.value = ''; zeig(); };
   Object.assign(i, { type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: false, enterKeyHint: 'done' }); i.setAttribute('autocorrect', 'off'); s.setAttribute('aria-live', 'polite');
-  i.onfocus = () => { h.textContent = 'Groß und klein ist hier egal, im Spiel nicht.'; if (!los) { los = true; sprich(); } setTimeout(() => k.scrollIntoView({ block: 'start', behavior: 'smooth' }), 350); }; // after the keyboard has come up
+  i.onfocus = () => { h.textContent = 'Groß und klein ist hier egal, im Spiel nicht.'; if (!los) { los = true; sprich(); } if (!danach) setTimeout(() => k.scrollIntoView({ block: 'start', behavior: 'smooth' }), 350); }; // after the keyboard has come up
   i.oninput = () => {
-    if (nr >= PROBE.length) return; const soll = PROBE[nr][1], hat = i.value.trimStart(), gleich = (x, y) => x.toLowerCase() === y.toLowerCase(); let n = 0; while (n < hat.length && n < soll.length && gleich(hat[n], soll[n])) n++;
+    if (nr >= PROBE_.length) return; const soll = PROBE_[nr][1], hat = i.value.trimStart(), gleich = (x, y) => x.toLowerCase() === y.toLowerCase(); let n = 0; while (n < hat.length && n < soll.length && gleich(hat[n], soll[n])) n++;
     const falsch = n < hat.length && n < soll.length; da = n; if (falsch) { i.value = soll.slice(0, n); z.classList.remove('falsch'); void z.offsetWidth; z.classList.add('falsch'); } zeig(); if (n < soll.length) return;
-    nr++; if (nr < PROBE.length) { runde(); return sprich(); }
-    s.textContent = SCHLUSS; sprich(); i.blur(); z.remove(); h.textContent = 'Und jetzt? Weiter geht es am Laptop. Da gibt es die ganze Bühne, Ton und eine richtige Tastatur.'; h.classList.add('schluss');
+    nr++; if (nr < PROBE_.length) { runde(); return sprich(); }
+    s.textContent = SCHLUSS_; sprich(); i.blur(); z.remove(); if (danach) { h.textContent = ''; return danach(ton); } h.textContent = 'Und jetzt? Weiter geht es am Laptop. Da gibt es die ganze Bühne, Ton und eine richtige Tastatur.'; h.classList.add('schluss');
   };
   for (const e of ['keydown', 'keyup']) k.addEventListener(e, x => x.stopPropagation()); // the poster waits for a key of a real keyboard
   b.append(foto('kost-1', 'Ein Nachtwächter leuchtet mit der Taschenlampe. Im Dunkeln steht ein Kind.', 800, 500), s); z.append(t, i); k.append(b, z, h); runde(); return k;
@@ -70,13 +72,20 @@ const stumm = d => { const weg = x => { if (!d.contains(x.target)) x.stopImmedia
 export function kino(name) {
   const d = stumm(el('dialog', 'kino')), f = film(name); d.onclose = () => d.remove(); d.setAttribute('aria-label', FILME[name].titel); d.append(f, knopf('', 'Schließen', () => d.close())); document.body.append(d); d.showModal(); f.querySelector('video')?.play().catch(() => { });
 }
+/* A small crooked sign at the edge of the curtain, and once more under the long pages. It says that there is nothing here */
+export function nichts() { const b = knopf('nichts', 'Hier ist nichts.', hintereingang); b.setAttribute('aria-label', 'Hier ist nichts. (Hinter die Kulissen)'); return b; }
+export function hintereingang() {
+  const d = stumm(el('dialog', 'kino eingang')), a = el('a', '', 'Ich arbeite hier.'); let hin = false; const los = () => { if (!hin) { hin = true; location.href = HINTEN; } };
+  a.href = HINTEN; d.setAttribute('aria-label', 'Hinter die Kulissen'); const unten = el('p', 'unten'); unten.append(knopf('', 'Schon gut', () => d.close()), a);
+  d.append(kostprobe(EINGANG, HEREIN, ton => { unten.remove(); ton.onended = () => setTimeout(los, 250); setTimeout(los, 2600); }), unten); d.onclose = () => { d.querySelectorAll('audio').forEach(x => x.pause()); d.remove(); }; document.body.append(d); d.showModal(); d.querySelector('input').focus();
+}
 /* a small framed picture that opens a film, beside the first page where the window is wide enough */
 export function kinobild(name, titel) { const b = knopf('kinobild ' + name, '', () => kino(name)); b.append(foto('film-' + name, '', 1280, 720), el('i'), el('span', '', titel)); return b; }
 /* Everything for a visitor at a computer on one long sheet that comes up from below: both films, the pictures, the dialogues */
 export function vorschau() {
   if (document.querySelector('dialog.vorschau')) return; const d = stumm(el('dialog', 'vorschau')), i = el('div', 'innen'), F = el('div', 'filme'), a = el('a', '', 'Fragen und Antworten für Erwachsene'), zu = () => { d.classList.add('zu'); setTimeout(() => d.close(), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320); };
   a.href = 'erwachsene.html'; for (const [n, t] of [['kinder', 'Der Film zum Spiel'], ['eltern', 'Der Film für Erwachsene']]) { const x = el('section'); x.append(el('h2', '', t), film(n)); F.append(x); }
-  d.oncancel = e => { e.preventDefault(); zu(); }; d.onclose = () => { laeuft?.(); d.remove(); }; d.setAttribute('aria-label', 'Vorschau'); i.append(knopf('zurueck', '↑ Zurück ins Theater', zu), F, el('h2', '', 'So geht es zu'), el('p', '', FADEN), blicke(), a, knopf('zurueck', '↑ Zurück ins Theater', zu)); d.append(i); document.body.append(d); d.showModal(); d.scrollTop = 0;
+  d.oncancel = e => { e.preventDefault(); zu(); }; d.onclose = () => { laeuft?.(); d.remove(); }; d.setAttribute('aria-label', 'Vorschau'); i.append(knopf('zurueck', '↑ Zurück ins Theater', zu), F, el('h2', '', 'So geht es zu'), el('p', '', FADEN), blicke(), a, knopf('zurueck', '↑ Zurück ins Theater', zu), nichts()); d.append(i); document.body.append(d); d.showModal(); d.scrollTop = 0;
 }
 /* On the phone the title scrolls with the page, and iPhones let the page be pulled down beyond its beginning. Threads inside the page are cut off there. So they hang on a sheet of their own behind it and follow the letters */
 export function faeden(seite) {

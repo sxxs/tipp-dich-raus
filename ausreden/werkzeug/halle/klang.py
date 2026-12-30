@@ -1,10 +1,10 @@
 """The sound of the hall: a bed that loops, and single events the page scatters over time (js/kulissenklang.js).
-python klang.py <out folder> [bett|bau|proben|rufe]     needs fluidsynth with FluidR3_GM (MIT), ffmpeg, numpy, scipy, soundfile
-Murmur is made of the voices of the play, cut and layered until nobody can be understood. The builders are synthesis. Trumpet and violin practise the theme of the play and get it wrong."""
+python klang.py <out folder> [bett|bau|krach|proben [trompete|violine]|rufe]     needs fluidsynth with FluidR3_GM (MIT), ffmpeg, numpy, scipy, soundfile
+Murmur is made of the voices of the play, cut and layered until nobody can be understood. The builders are synthesis. Trumpet and violin practise the theme of the play and old pieces (composers dead for more than 70 years), get one spot wrong and repeat it until it fits."""
 import sys, os, glob, re, subprocess, tempfile, struct, hashlib
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve, resample_poly
-Z = sys.argv[1]; TEILE = sys.argv[2:] or ['bett', 'bau', 'proben', 'rufe']; SR = 32000; HIER = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(HIER, '../..'); R = np.random.default_rng(7); os.makedirs(Z, exist_ok=True)
+Z = sys.argv[1]; TEILE = sys.argv[2:] or ['bett', 'bau', 'proben', 'rufe', 'krach']; WER = [x for x in ('trompete', 'violine') if x in TEILE] or ['trompete', 'violine']; SR = 32000; HIER = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(HIER, '../..'); R = np.random.default_rng(7); os.makedirs(Z, exist_ok=True)
 band = lambda x, lo, hi, n=2: sosfilt(butter(n, [lo, hi], 'band', fs=SR, output='sos'), x); tief = lambda x, f, n=2: sosfilt(butter(n, f, 'low', fs=SR, output='sos'), x); hoch = lambda x, f, n=2: sosfilt(butter(n, f, 'high', fs=SR, output='sos'), x)
 def raum(rt=2.9, seed=1):  # a big bare hall: late, dense, darker with time, different left and right
     r = np.random.default_rng(seed); n = int(SR * rt * 1.2); t = np.arange(n) / SR; out = []
@@ -49,6 +49,14 @@ if 'bau' in TEILE:
     x = stumm(5.4); bohrer(x, 0, .8, 120, 410); bohrer(x, 1.3, 1.1, 120, 420); [setz(x, 2.25 + k * .045, schlag(900, .012, 1) * 1.6) for k in range(6)]; bohrer(x, 3.4, .9, 120, 400); schreib('schrauber', fern(x), .2)
     x = stumm(3.2); setz(x, 0, schlag(188, .5, 1)); setz(x, .24, schlag(203, .4, .6) * .5); setz(x, .41, schlag(231, .3, .5) * .3); setz(x, .53, schlag(229, .3, .5) * .2); schreib('stange', fern(x), .3)
     d = 5.2; t = np.arange(int(d * SR)) / SR; x = band(R.standard_normal(len(t)), 70, 700) * (.6 + .4 * np.abs(np.sin(2 * np.pi * 5.3 * t))) * np.sin(np.pi * t / d) ** .7; [setz(x, o, schlag(140, .05, 1) * .9) for o in np.arange(.5, d - .4, .74)]; schreib('kiste', fern(x, .12, 2200), .26)
+if 'krach' in TEILE:  # rare and loud: a truss that knocks against another one, a case that is heaved onto the next
+    if 'bau' not in TEILE: stumm = lambda s: np.zeros(int(s * SR)); setz = lambda x, o, y: x.__setitem__(slice(int(o * SR), min(len(x), int(o * SR) + len(y))), x[int(o * SR):int(o * SR) + len(y)] + y[:max(0, len(x) - int(o * SR))])
+    def rohr(f, d): t = np.arange(int(d * 5 * SR)) / SR; return sum(a * np.sin(2 * np.pi * f * m * t + k) * np.exp(-t / d / g) for k, (m, a, g) in enumerate(((1, 1, 1), (1.51, .5, .8), (2.76, .8, .6), (5.4, .6, .4), (8.9, .4, .25)))) + 2 * band(R.standard_normal(len(t)), 700, 7000) * np.exp(-t / .004)
+    for n_, os_ in ((1, (0, .07, .13, .24, .31, .45, .62, .7)), (2, (0, .05, .3, .36, .41))):
+        x = stumm(2.4); [setz(x, o, rohr(R.uniform(330, 980), R.uniform(.05, .16)) * R.uniform(.5, 1) * (1 - o * .7)) for o in os_]; schreib(f'traverse-{n_}', fern(x, .5, 6500), .55)
+    def wumms(v): t = np.arange(int(.7 * SR)) / SR; return v * (2.6 * np.sin(2 * np.pi * (58 * t + 3.2 * (1 - np.exp(-t / .03)))) * np.exp(-t / .13) + band(R.standard_normal(len(t)), 90, 700) * np.exp(-t / .045) * 1.6 + band(R.standard_normal(len(t)), 900, 4000) * np.exp(-t / .012))
+    for n_, os_ in ((1, ((0, 1), (.19, .4))), (2, ((0, .45), (.9, 1), (1.02, .3)))):
+        x = stumm(2.6); [setz(x, o, wumms(v)) for o, v in os_]; [setz(x, os_[-1][0] + .06 + k * .05, rohr(1500 + 90 * k, .012) * .25 / (k + 1)) for k in range(4)]; schreib(f'wumms-{n_}', fern(x, .5, 4500), .6)
 if 'proben' in TEILE:
     # ---------- somebody practises ----------
     def midi(prog, noten, ende):  # (start, length, pitch, loudness, bend at the start in cents, bend later)
@@ -70,15 +78,35 @@ if 'proben' in TEILE:
         N, o = [], 0
         for pause, liste, tempo, k in teile: M_, o = spiel(o + pause, liste, tempo, **k); N += M_
         schreib(name, fern(midi(prog, N, o + .6), .22, dumpf), spitze, '72k'); return o
-    # the trumpet: misses the top note, starts again, misses it again, gets through and slips on the very last
-    ueben('trompete-1', 56, [(0, THEMA[:3], .5, dict(falsch={1: (-1, 30)})), (1.1, THEMA[:3], .5, dict(falsch={1: (1, -40)})), (1.5, THEMA[1:2], .8, {}), (.5, THEMA[1:2], .8, {}), (.9, THEMA[:12], .5, dict(falsch={11: (-1, 60)}))], .3)
-    ueben('trompete-2', 56, [(0, [(i, 1 if i < 7 else 2.4, p) for i, p in enumerate((60, 62, 64, 65, 67, 69, 71, 72))], .36, dict(falsch={6: (-1, 40), 7: (0, -45)})), (.8, [(0, .7, 71), (1, 2.6, 72)], .5, dict(falsch={0: (0, 0)}))], .28)
-    ueben('trompete-3', 56, [(0, THEMA, .55, dict(laut=80, falsch={14: (1, 0)})), (.35, [(0, 1.6, 74)], .55, dict(laut=70))], .3)
-    # the violin: tunes, then tries the same tune slowly, and slides into every note
-    ST = [(0, 3.2, 69, 80, -70, 0), (1.2, 3.2, 62, 76, -55, -8), (4.6, 3, 69, 78, 0, 0), (5.4, 3.2, 76, 80, -110, 6), (8.9, 1.5, 62, 74, 0, 0), (9.2, 3, 55, 78, -90, 0), (12.6, .35, 76, 70, 0, 0), (13.0, .35, 69, 70, 0, 0), (13.4, .35, 62, 70, 0, 0), (13.8, 1.4, 55, 76, 0, 0)]
-    schreib('violine-1', fern(midi(40, ST, 15.6), .2, 4600), .24, '72k')
-    ueben('violine-2', 40, [(0, THEMA[:6], .66, dict(schmier=34, laut=78, falsch={4: (0, -75)})), (.9, THEMA[3:6], .8, dict(schmier=30, laut=80, falsch={1: (0, 55)})), (.8, THEMA[3:13], .62, dict(schmier=26, laut=80, falsch={8: (0, -60)}))], .24, 4600)
-    ueben('violine-3', 40, [(0, [(i * .5, .45, p) for i, p in enumerate((67, 69, 71, 72, 74, 76, 78, 79))], .62, dict(schmier=30, laut=76, falsch={6: (0, -60)})), (.3, [(i * .5, .45, p) for i, p in enumerate((79, 78, 76, 74, 72, 71, 69))] + [(3.5, 2.2, 67)], .55, dict(schmier=36, laut=76, falsch={3: (0, 60)}))], .22, 4600)
+    def stelle(liste, fehler, ab, anders, tempo, rest=None, **k):
+        """plays to the wrong note and one further, goes back to `ab` and tries again until it is right, then plays on. anders: what goes wrong at each attempt (halftones, cents)"""
+        T_ = [(0, liste[:min(fehler + 2, len(liste))], tempo, dict(k, falsch={fehler: anders[0]}))]
+        for i, w in enumerate(anders[1:]): T_.append(((.55, .8, .45)[i % 3], liste[ab:fehler + 1], tempo * (1.12 + .1 * i), dict(k, falsch={fehler: w})))
+        T_ += [(.7, liste[ab:fehler + 1], tempo * 1.35, k), (.6, liste[ab if rest is None else rest:], tempo, k)]; return T_
+    def folge_(*w): b, L_ = 0, []; [(L_.append((b, d * .9, p)) if p else None, b := b + d) for d, p in w]; return L_  # (length, pitch), 0 is a rest
+    gleich = lambda d, *p: folge_(*[(d, x) for x in p])
+    def an(*L_): o, r = 0, []; [(r.extend((b + o, d, p) for b, d, p in l), o := o + n) for l, n in L_]; return r
+    TELL = folge_(*[(.25, 67), (.25, 67), (.5, 67)] * 3, (.5, 72), (.5, 74), (.5, 76), *[(.25, 67), (.25, 67), (.5, 67)] * 2, (.25, 67), (.25, 67), (.5, 72), (.25, 76), (.25, 76), (.5, 74), (.5, 71), (1, 67))
+    BERG = gleich(.5, 57, 59, 60, 62, 64, 60) + [(3, .9, 64)] + [(b + 4, d, p) for b, d, p in gleich(.5, 63, 59)] + [(5, .9, 63), (6, .45, 62), (6.5, .45, 58), (7, .9, 62)] + [(b + 8, d, p) for b, d, p in gleich(.5, 57, 59, 60, 62, 64, 60, 64, 69, 67, 64, 60, 64)] + [(14, 1.8, 67)]
+    ZARA = folge_((3, 60), (3, 67), (3.4, 72), (.35, 76), (4, 75))
+    t_, v_ = dict(laut=86), dict(schmier=24, laut=79)
+    if 'trompete' in WER:
+        ueben('trompete-1', 56, stelle(THEMA, 10, 6, [(-1, 40), (1, -30), (0, -70)], .5, 6, **t_), .3)
+        ueben('trompete-2', 56, stelle([(i, 1 if i < 7 else 2.4, p) for i, p in enumerate((60, 62, 64, 65, 67, 69, 71, 72))], 6, 4, [(-1, 40), (-1, 60), (0, -60)], .36, 0, **t_), .28)
+        ueben('trompete-3', 56, stelle(ZARA, 2, 2, [(-1, 30), (1, -20), (0, -80)], .5, **t_), .3)   # the most famous sunrise of all, and it does not want to rise
+        ueben('trompete-4', 56, stelle(BERG, 13, 8, [(1, 0), (-1, 30)], .42, 8, **t_), .28)
+        ueben('trompete-5', 56, stelle(TELL, 11, 9, [(1, 0), (-2, 20), (0, -70)], .5, 9, **t_), .28)
+    NACHT = folge_((1, 67), (.5, 0), (.5, 62), (1, 67), (.5, 0), (.5, 62), (.5, 67), (.5, 62), (.5, 67), (.5, 71), (1.6, 74), (.4, 0), (1, 72), (.5, 0), (.5, 69), (1, 72), (.5, 0), (.5, 69), (.5, 72), (.5, 69), (.5, 66), (.5, 69), (1.6, 62))
+    ELISE = folge_(*[(.5, p) for p in (76, 75, 76, 75, 76, 71, 74, 72)], (1.5, 69), (.5, 60), (.5, 64), (.5, 69), (1.5, 71), (.5, 64), (.5, 68), (.5, 71), (1.5, 72), (.5, 64), *[(.5, p) for p in (76, 75, 76, 75, 76, 71, 74, 72)], (2.2, 69))
+    LENZ = folge_((.5, 64), (.5, 68), (.5, 68), (.5, 68), (.25, 66), (.25, 64), (1.5, 71), (.25, 71), (.25, 69), (.5, 68), (.5, 68), (.5, 68), (.25, 66), (.25, 64), (2, 71))
+    ODE = folge_(*[(1, p) for p in (64, 64, 65, 67, 67, 65, 64, 62, 60, 60, 62, 64)], (1.5, 64), (.5, 62), (2, 62))
+    if 'violine' in WER:
+        ST = [(0, 3.2, 69, 80, -70, 0), (1.2, 3.2, 62, 76, -55, -8), (4.6, 3, 69, 78, 0, 0), (5.4, 3.2, 76, 80, -110, 6), (8.9, 1.5, 62, 74, 0, 0), (9.2, 3, 55, 78, -90, 0), (12.6, .35, 76, 70, 0, 0), (13.0, .35, 69, 70, 0, 0), (13.4, .35, 62, 70, 0, 0), (13.8, 1.4, 55, 76, 0, 0)]
+        schreib('violine-1', fern(midi(40, ST, 15.6), .2, 4600), .24, '72k')  # tuning
+        ueben('violine-2', 40, stelle(NACHT, 8, 6, [(-1, 40), (0, 70), (0, -60)], .46, 4, **v_), .24, 4600)
+        ueben('violine-3', 40, stelle(LENZ, 6, 4, [(1, 0), (0, -80), (0, 60)], .56, 0, **v_), .22, 4600)
+        ueben('violine-4', 40, stelle(ELISE, 5, 0, [(1, 0), (-1, 20)], .5, 0, **v_), .22, 4600)
+        ueben('violine-5', 40, stelle([(b, d, p + 7) for b, d, p in ODE], 7, 4, [(1, 40), (0, -80), (0, 50)], .5, 0, **v_), .22, 4600)
 if 'rufe' in TEILE:  # somebody has had enough of it: recordings of the play, called across the hall
     def ruf(wer, text): h = 2166136261; b = (wer + '|' + text).encode(); [h := ((h ^ c) * 16777619) & 0xffffffff for c in b]; return lies(f'{A}/stimmen/{h:08x}.mp3')
     schreib('ruf-1', fern(hoch(ruf('SCHACHT', 'Nein! Nein! Auf keinen Fall!'), 260), 1.5, 5000), .3); schreib('ruf-2', fern(hoch(ruf('BRÖMMEL', 'Leise! Das Kind schläft.'), 220), 1.5, 5000), .3)

@@ -1,6 +1,6 @@
 // Checks the script of every episode, the menus, versions and pictures without a browser: node werkzeug/pruefen.mjs
 // --widerspruch prints the checks of the interrogation as tasks without solutions: somebody who does not know them solves them, before anything is recorded. --loesung adds the solutions
-import { HOERPROBEN, PROBE, SCHLUSS } from '../js/einblick.js';
+import { HOERPROBEN, PROBE, EINGANG, HEREIN, SCHLUSS } from '../js/einblick.js';
 import fs from 'fs';
 import { lies, alleSaetze, kennung, merken, wahlWorte } from '../js/skript.js';
 import { ALLE as FOLGEN, aktVon, aktName } from '../js/folgen.js';
@@ -185,7 +185,7 @@ export function huelle(sag) {
   for (const [d, start] of [['index.html', js.filter(d => !d.startsWith('kulissen'))], ['kulissen.html', ['kulissen.js']], ['erwachsene.html', [...seiten['erwachsene.html'].matchAll(/from '\.\/js\/(\w+\.js)'/g)].map(m => m[1])]]) { const M = JSON.parse(seiten[d].match(/<script type="importmap">([^]*?)<\/script>/)[1]).imports, da = new Set(start); for (const x of da) for (const m of code[x].matchAll(/from '\.\/(\w+\.js)'/g)) da.add(m[1]); for (const x of da) if (x !== 'main.js' && x !== 'umzug.js' && !M[`./js/${x}`]) sag(d, `${x} fehlt in der Importliste`); for (const k in M) if (!fs.existsSync(pfad(M[k].split('?')[0]))) sag(d, `Importliste nennt ${k}, das es nicht gibt`); }
   if (!code['stimme.js'].includes("pfad === 'liste.json' ? '' : '?v='")) sag('stimme.js', 'liste.json muss ohne ?v= geladen werden, sonst behält der Browser ein Jahr lang die alte Liste und neue Sätze bleiben stumm');
   { const m = x => code[x].match(/MEDIEN = '(?:\?v=)?([^']+)'/)?.[1]; if (m('einblick.js') !== m('ton.js')) sag('einblick.js', 'MEDIEN anders als in ton.js'); }
-  { for (const [wer, t] of [...Object.values(HOERPROBEN).flat().filter(Array.isArray), ...PROBE.map(p => ['BRÖMMEL', p[0]]), ['BRÖMMEL', SCHLUSS]]) if (!fs.existsSync(pfad(`stimmen/${kennung(wer, t)}.mp3`))) sag('einblick.js', `keine Aufnahme: ${wer}: ${t}`); }
+  { for (const [wer, t] of [...Object.values(HOERPROBEN).flat().filter(Array.isArray), ...PROBE.map(p => ['BRÖMMEL', p[0]]), ['BRÖMMEL', SCHLUSS], ['BRÖMMEL', EINGANG[0][0]], ['BRÖMMEL', HEREIN]]) if (!fs.existsSync(pfad(`stimmen/${kennung(wer, t)}.mp3`))) sag('einblick.js', `keine Aufnahme: ${wer}: ${t}`); }
   const V = code['main.js'].match(/VERSION = '([^']+)'/)[1], alt = {}; const zeig = (wo, v) => { if (v !== V) (alt[wo] ??= new Set()).add(v); }; // MEDIEN in ton.js is no version of the game
   for (const d in seiten) { for (const m of seiten[d].matchAll(/\?v=(\d+\.\d+\.\d+)/g)) zeig(d, m[1]); for (const m of seiten[d].matchAll(/Version (\d+\.\d+\.\d+)/g)) zeig(d, m[1]); }
   if (fs.existsSync(pfad('../index.html'))) zeig('../index.html', text('../index.html').match(/href="https:\/\/tippdichraus\.de\/">\s*<span class="version">v([\d.]+)/)?.[1]); zeig('../README.md', text('../README.md').match(/tippdichraus\.de\/\)\*\* \| v([\d.]+)/)?.[1]); for (const m of text('../CLAUDE.md').matchAll(/typing game[^(\n]*\(v([\d.]+)\)/g)) zeig('../CLAUDE.md', m[1]);

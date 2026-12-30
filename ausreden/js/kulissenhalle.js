@@ -12,7 +12,7 @@ const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const lade = src => new Promise((ok, nein) => { const i = new Image(); i.onload = () => { const t = new T.CanvasTexture(i); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; ok(t); }; i.onerror = nein; i.src = src; });
 
 export async function halle(R, S, rueckseiten) {
-  const [D, licht, wand, boden] = await Promise.all([import('../kulissen/halle/halle.js').then(m => m.default), ...['licht', 'wand', 'boden'].map(n => lade(`kulissen/halle/${n}.webp`))]); for (const t of [wand, boden]) t.wrapS = t.wrapT = 1002; licht.channel = 1;
+  const [D, licht, wand, boden] = await Promise.all([import('../kulissen/halle/halle.js').then(m => m.default), ...['licht', 'wand', 'boden'].map(n => lade(`kulissen/halle/${n}.jpg`))]); for (const t of [wand, boden]) t.wrapS = t.wrapT = 1002; licht.channel = 1;
   const stoffe = [], G = {}, stell = (g, m, x = 0, y = 0, z = 0) => { m.position.set(x, y, z); g.add(m); return m; };
   const basis = o => { const m = new T.MeshBasicMaterial(o); stoffe.push([m, new T.Color(m.color)]); return m; };
   /* floor and walls: close-up of the concrete times the light */
@@ -74,7 +74,7 @@ export async function halle(R, S, rueckseiten) {
     groesse(w, h) { const p = Math.min(devicePixelRatio || 1, guete > 1 ? 2 : 1.25); maß = [w, h]; R.setPixelRatio(p); R.setSize(w, h, false); ziel.setSize(w * p | 0, h * p | 0); linse.uniforms.px.value.set(1 / w / p, 1 / h / p); linse.uniforms.gr.value = Math.min(26, h * p / 48); const eng = w / h < .95; haenge(eng); ordne(); },
     /* where a sign is on the screen: left, top, right, bottom */
     rahmen(C, z) { const q = []; for (const [i, j] of [[-1, -1], [1, 1]]) { v.set(z.m.position.x + i * 2.65, z.m.position.y + j * .58, z.m.position.z).project(C); q.push((v.x + 1) / 2 * maß[0], (1 - v.y) / 2 * maß[1]); } return [q[0], q[3], q[2], q[1]]; },
-    dimm(k, nebel) { dunst += (nebel - dunst) * .06; const x = k + dunst; if (Math.abs(x - hell) < .004) return; hell = x; for (const [m, c] of stoffe) m.color.copy(c).multiplyScalar(k); for (const [u, w] of strahl) u.value = w * k * (w < 1 ? dunst : 1); },
+    dimm(k, nebel) { dunst += (nebel - dunst) * .06; const x = k + dunst; if (Math.abs(x - hell) < .004 && (k < 1 || hell === x)) return; hell = x; for (const [m, c] of stoffe) m.color.copy(c).multiplyScalar(k); for (const [u, w] of strahl) u.value = w * k * (w < 1 ? dunst : 1); },
     male(C, scharf, blende, spiel, dt) { if (guete < 1 && !fest) return R.render(S, C); const n = linse.uniforms; n.nah.value = C.near; n.fern.value = C.far; n.scharf.value = scharf; n.blende.value = blende; n.spiel.value = spiel; n.zeit.value = (n.zeit.value + .37) % 7; R.setRenderTarget(ziel); R.render(S, C); zahl = { ...R.info.render }; R.setRenderTarget(null); R.render(SL, KL);
       if (!fest && document.visibilityState === 'visible') { bilder++; if (bilder > 20) lang += dt; if (bilder === 65) { const t = lang / 45; if (t > .03) { guete--; this.groesse(...maß); } bilder = lang = 0; } } }
   };
