@@ -13,7 +13,7 @@ concurrency:
 jobs:
   online:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - name: Scripts, menus, versions, recordings
@@ -31,3 +31,5 @@ jobs:
             sleep 15
           done
           echo "::error::tippdichraus.de still shows ${ist:-nothing}, expected $soll"; exit 1
+      - name: Is every file there?
+        run: node ausreden/werkzeug/server/onlinetest.mjs

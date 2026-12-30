@@ -4,7 +4,7 @@ Der Server sieht alle zwei Minuten nach, ob sich auf `main` etwas in `ausreden/`
 
 - `abholen.sh` läuft als eigener Benutzer `tippdichraus`, der nur in den Ordner des Spiels schreiben darf. Es kopiert nur Dateiarten, die das Spiel braucht, keine Programme für den Server und keine `.htaccess`, und führt nichts aus dem Repository aus.
 - Passen die Versionsnummern nicht zusammen, veröffentlicht es nichts.
-- `https://tippdichraus.de/stand.txt` nennt den veröffentlichten Stand (`git rev-parse HEAD:ausreden`). Der Ablauf `tippdichraus.de` unter „Actions“ bei GitHub prüft das nach jedem Push. Kommt die Version nicht an, schlägt er fehl, und GitHub schickt eine Mail.
+- `https://tippdichraus.de/stand.txt` nennt den veröffentlichten Stand (`git rev-parse HEAD:ausreden`). Der Ablauf `tippdichraus.de` unter „Actions“ bei GitHub prüft das nach jedem Push. Danach fragt er mit `onlinetest.mjs` jede Datei der Seite einmal ab, denn `stand.txt` merkt nicht, wenn das Skript eine Dateiart auslässt. Kommt die Version nicht an oder fehlt eine Datei, schlägt er fehl, und GitHub schickt eine Mail.
 
 ## Einmal einrichten
 
