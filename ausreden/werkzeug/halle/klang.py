@@ -81,4 +81,4 @@ if 'proben' in TEILE:
     ueben('violine-3', 40, [(0, [(i * .5, .45, p) for i, p in enumerate((67, 69, 71, 72, 74, 76, 78, 79))], .62, dict(schmier=30, laut=76, falsch={6: (0, -60)})), (.3, [(i * .5, .45, p) for i, p in enumerate((79, 78, 76, 74, 72, 71, 69))] + [(3.5, 2.2, 67)], .55, dict(schmier=36, laut=76, falsch={3: (0, 60)}))], .22, 4600)
 if 'rufe' in TEILE:  # somebody has had enough of it: recordings of the play, called across the hall
     def ruf(wer, text): h = 2166136261; b = (wer + '|' + text).encode(); [h := ((h ^ c) * 16777619) & 0xffffffff for c in b]; return lies(f'{A}/stimmen/{h:08x}.mp3')
-    schreib('ruf-1', fern(hoch(ruf('SCHACHT', 'Nein! Nein! Auf keinen Fall!'), 260), .3, 3200), .3); schreib('ruf-2', fern(hoch(ruf('BRÖMMEL', 'Leise! Das Kind schläft.'), 220), .3, 3200), .3)
+    schreib('ruf-1', fern(hoch(ruf('SCHACHT', 'Nein! Nein! Auf keinen Fall!'), 260), 1.5, 5000), .3); schreib('ruf-2', fern(hoch(ruf('BRÖMMEL', 'Leise! Das Kind schläft.'), 220), 1.5, 5000), .3)
