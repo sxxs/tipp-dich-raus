@@ -3,7 +3,7 @@
 import { kennung } from './skript.js';
 const V = new URL(import.meta.url).search, MEDIEN = '?v=0.10.0'; // MEDIEN: as in ton.js, which must not be loaded here
 const el = (tag, cls = '', t = '') => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = t; return e; };
-const foto = (datei, alt, b, h) => { const i = el('img'); i.width = b; i.height = h; i.alt = alt; i.loading = 'lazy'; i.src = `bilder/${datei}.jpg${V}`; return i; };
+const foto = (datei, alt, b, h) => { const i = el('img'); i.width = b; i.height = h; i.alt = alt; i.loading = 'lazy'; i.src = `bilder/${datei}.webp${V}`; return i; };
 
 /* n: raise it when the film changes, browsers keep the old one for a year */
 export const FILME = {
@@ -11,7 +11,7 @@ export const FILME = {
   eltern: { n: 1, titel: 'Der Film für Erwachsene, 95 Sekunden', alt: 'Die Nachtwache fragt: „Und wem gehören Sie?“ Getippt wird: „Niemandem. Ich bin ein freier Mantel.“' }
 };
 export function film(name) {
-  const { n, titel, alt } = FILME[name], f = el('figure', 'film'), v = el('video'), q = el('source'); v.controls = true; v.preload = 'none'; v.playsInline = true; v.width = 1280; v.height = 720; v.poster = `bilder/film-${name}.jpg${V}`; v.setAttribute('aria-label', titel);
+  const { n, titel, alt } = FILME[name], f = el('figure', 'film'), v = el('video'), q = el('source'); v.controls = true; v.preload = 'none'; v.playsInline = true; v.width = 1280; v.height = 720; v.poster = `bilder/film-${name}.webp${V}`; v.setAttribute('aria-label', titel);
   q.src = `filme/${name}.mp4?v=${n}`; q.type = 'video/mp4'; q.onerror = () => { v.replaceWith(foto('film-' + name, alt, 1280, 720)); f.querySelector('figcaption').remove(); }; v.append(q); f.append(v, el('figcaption', '', titel)); return f;
 }
 /* Short dialogues with the recorded voices: [who speaks, text], or only the text that is typed. pruefen.mjs checks that the recordings exist */

@@ -31,7 +31,7 @@ export function brett(o, ...teile) { ort(o); const h = el('div', 'heim ' + (o ==
 /* A picture that does not arrive is asked for again, five times within about half a minute. Meanwhile, and if it never comes, the empty frame says so instead of standing there green. It is drawn on a canvas and not hung up as an <img>: in Safari the frame sometimes stayed empty although the picture had probably arrived (seen by a player, not reproduced here; suspected: late decoding inside a turned, clipped, shadowed sheet) */
 const LEER = 'Das Bild wird noch aufgehängt.';
 export function foto(datei, cls = 'still') {
-  const f = el('div', cls), i = el('img'), wo = `bilder/${datei}.jpg?v=${V}`; let n = 0; i.fetchPriority = 'high'; const sagt = setTimeout(() => { f.dataset.leer = LEER; }, 1500);
+  const f = el('div', cls), i = el('img'), wo = `bilder/${datei}.webp?v=${V}`; let n = 0; i.fetchPriority = 'high'; const sagt = setTimeout(() => { f.dataset.leer = LEER; }, 1500);
   i.onload = () => { const c = el('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext('2d').drawImage(i, 0, 0); clearTimeout(sagt); delete f.dataset.leer; f.replaceChildren(c); }; i.onerror = () => { f.dataset.leer = LEER; if (++n < 6) setTimeout(() => { i.src = `${wo}&${n + 1}`; }, 600 * 2 ** (n - 1)); }; i.src = wo; return f;
 }
 export const zettel = (t, cls = '') => { const z = el('div', 'zettel note ' + cls), p = el('div', 'p'); p.append(...[t].flat().map(x => text('span', '', x))); z.append(p); return z; };

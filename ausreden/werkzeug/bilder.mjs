@@ -1,7 +1,7 @@
 // Renders every picture from the running game: node ausreden/werkzeug/bilder.mjs [folge-3 verhoer vorschau icons ...]
 // Output: ../bilder/ (stills, link preview, icons). Needs Playwright with Chromium, starts its own server. About a minute.
 // blick-*: how the play looks with speech bubbles and typed lines, for erwachsene.html and the phone poster. kost-*: the taster on the phone poster.
-// film-*.jpg are not rendered here, they are single frames of the two films (trailer/LIESMICH.md).
+// film-*.webp are not rendered here, they are single frames of the two films (trailer/LIESMICH.md).
 // The link preview is numbered: raise VORSCHAU when it changes (and the address in the head of index.html and erwachsene.html), messengers keep the old one.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module';
 import { ZEILEN, SPRUCH } from '../js/titel.js';
@@ -30,7 +30,7 @@ const BILDER = {
   'kost-1': { folge: 1, szene: 'prolog', ab: /Halt! Wer ist da/, sek: 2.2, kamera: [-.3, 2.7, 9.6, -.3, 2.55, 0] },
   verhoer: { sek: 5, kamera: [.15, 2.6, 11.2, .15, 2.4, 0] }
 };
-const TYP = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.txt': 'text/plain; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png' };
+const TYP = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.txt': 'text/plain; charset=utf-8', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.png': 'image/png' };
 const server = http.createServer((q, a) => {
   const p = decodeURIComponent(new URL(q.url, 'http://x').pathname), datei = path.join(WURZEL, p === '/' ? 'index.html' : p); if (!datei.startsWith(WURZEL) || !fs.existsSync(datei) || fs.statSync(datei).isDirectory()) { a.writeHead(404); return a.end(); }
   let d = fs.readFileSync(datei); if (p === '/js/buehne.js') d += '\nglobalThis.__schritt = () => ({ R, C, S, spot });'; // the game itself keeps its camera private
@@ -60,9 +60,10 @@ const foto = (g, w, h, kamera) => g.evaluate(([w, h, kamera]) => {
   const v = c.createRadialGradient(w / 2, h * .48, h * .45, w / 2, h * .48, w * .66); v.addColorStop(0, 'rgba(6,4,14,0)'); v.addColorStop(1, 'rgba(6,4,14,.5)'); c.fillStyle = v; c.fillRect(0, 0, w, h);
   return gross.toDataURL('image/png');
 }, [w, h, kamera ?? null]);
-const jpg = async (g, png, q) => g.evaluate(async ([u, q]) => { const i = new Image; i.src = u; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; c.getContext('2d').drawImage(i, 0, 0); return c.toDataURL('image/jpeg', q); }, [png, q]);
+/* everything is WebP except the link preview: not every messenger shows WebP there */
+const pack = async (g, png, q, typ = 'image/webp') => g.evaluate(async ([u, q, typ]) => { const i = new Image; i.src = u; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; c.getContext('2d').drawImage(i, 0, 0); return c.toDataURL(typ, q); }, [png, q, typ]);
 
-for (const [name, o] of Object.entries(BILDER)) if (will(name)) { const { g, kamera } = await stelle(o); schreib(name + '.jpg', await jpg(g, await foto(g, BREIT, HOCH, kamera), .84)); await g.close(); }
+for (const [name, o] of Object.entries(BILDER)) if (will(name)) { const { g, kamera } = await stelle(o); schreib(name + '.webp', await pack(g, await foto(g, BREIT, HOCH, kamera), .77)); await g.close(); }
 
 /* the whole picture as a player sees it. test: button of the test menu, folge: place in the play. bis: runs in the page after every key, true when the moment has come */
 const BLICKE = {
@@ -76,14 +77,14 @@ for (const [name, o] of Object.entries(BLICKE)) if (will(name)) {
   let g; if (o.folge) ({ g } = await stelle({ ...o, sek: .5, fein: 1.5 })); else { g = await b.newPage({ viewport: { width: 800, height: 500 }, deviceScaleFactor: 1.5 }); await g.addInitScript(() => { let z = 5; Math.random = () => (z = z * 16807 % 2147483647) / 2147483647; }); await g.goto(URL0 + '?low&test'); await g.locator('.test button', { hasText: o.test }).first().click({ timeout: 60000 }); }
   await g.evaluate(`new Promise((r, x) => { const bis = ${o.bis}, ab = Date.now(), los = () => { const s = spiel.status, e = s.erwartet; if (e && bis(s)) return r(); if (Date.now() - ab > 60000) return x(Error('the moment never came: ' + s.text)); if (e) dispatchEvent(new KeyboardEvent('keydown', { key: Array.isArray(e) ? e[${o.wahl ?? 0}] : e, cancelable: true })); else if (s.weiter && ${!!o.folge}) dispatchEvent(new KeyboardEvent('keydown', { key: ' ', cancelable: true })); setTimeout(los, Array.isArray(e) ? 700 : 130); }; los(); })`);
   await g.waitForTimeout(500); const grund = await foto(g, 1200, 750); await g.evaluate(async u => { const i = new Image, c = document.querySelector('#buehne'); i.src = u; await i.decode(); i.style.cssText = 'position:fixed;inset:0;width:100%;height:100%'; c.replaceWith(i); document.querySelectorAll('#links, #rechts, #tasten').forEach(x => { x.style.display = 'none'; }); }, grund); // the stage in full quality below the live speech bubbles
-  schreib(name + '.jpg', await jpg(g, 'data:image/png;base64,' + (await g.screenshot({ timeout: 60000 })).toString('base64'), .8)); await g.close();
+  schreib(name + '.webp', await pack(g, 'data:image/png;base64,' + (await g.screenshot({ timeout: 60000 })).toString('base64'), .8)); await g.close();
 }
 if (will('blick-ausstellung')) { // the way out of the exhibition about a made-up player
   const g = await b.newPage({ viewport: { width: 800, height: 500 }, deviceScaleFactor: 1.5 }); await g.goto(URL0 + '?low&vorschau'); await g.waitForFunction(() => window.spiel, null, { timeout: 40000 });
   await g.evaluate(async () => { const { beispiel } = await import('./js/testmenue.js'); localStorage.setItem('ausreden:stumm', '1'); localStorage.setItem('ausreden:v1', JSON.stringify({ schema: 2, wer: 'MILA', profile: { MILA: { iv: Array(60).fill(230), quote: { q: .06, n: 200 }, zeichen: 900, menueKlar: true, fertig: 3, best: 9, gesehen: ['nase'], lauf: {}, ...beispiel() } } })); }); await g.reload();
   await g.locator('.streifen.menue', { hasText: 'Ausstellung' }).first().click({ timeout: 40000 }); await g.waitForTimeout(1500); await g.keyboard.type('Woche', { delay: 80 }); for (let i = 0; i < 20 && !(await g.evaluate(() => /Eine Frage noch/.test(document.querySelector('#tafel').textContent))); i++) { await g.waitForTimeout(1500); await g.keyboard.press(' '); }
   await g.waitForTimeout(1500); await g.evaluate(() => { document.querySelectorAll('#links, #rechts').forEach(x => { x.style.display = 'none'; }); });
-  schreib('blick-ausstellung.jpg', await jpg(g, 'data:image/png;base64,' + (await g.screenshot({ timeout: 60000 })).toString('base64'), .8)); await g.close();
+  schreib('blick-ausstellung.webp', await pack(g, 'data:image/png;base64,' + (await g.screenshot({ timeout: 60000 })).toString('base64'), .8)); await g.close();
 }
 
 if (will('vorschau')) { // 1200 x 630: the torch scene, the title in hanging letters, the tagline on paper
@@ -96,7 +97,7 @@ if (will('vorschau')) { // 1200 x 630: the torch scene, the title in hanging let
       el('position:absolute;inset:0;background:linear-gradient(rgba(7,19,23,.72),rgba(7,19,23,.35) 38%,transparent 55%)'), el('position:absolute;left:0;right:0;top:14px', ...zeilen.map(z => reihe(z, 134))),
       el('position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;rotate:-.6deg;filter:drop-shadow(0 6px 0 rgba(10,5,12,.4)) drop-shadow(0 10px 14px rgba(0,0,0,.5))', papier)));
   }, [grund, ZEILEN, SPRUCH]); await g.waitForTimeout(400);
-  const png = 'data:image/png;base64,' + (await g.screenshot({ timeout: 60000 })).toString('base64'); schreib(`vorschau-${VORSCHAU}.jpg`, await jpg(g, png, .86)); await g.close();
+  const png = 'data:image/png;base64,' + (await g.screenshot({ timeout: 60000 })).toString('base64'); schreib(`vorschau-${VORSCHAU}.jpg`, await pack(g, png, .86, 'image/jpeg')); await g.close();
 }
 if (will('icons')) { // the nose from episode 1 on yellow paper. voll: paper up to the edge, for systems that cut out their own shape
   const form = 'M25.5 13q6.5-2.6 13 0c1.5 9 4 14.5 8.5 19.5 7.5 8.5 2.5 17.5-5.5 16.5q-3.2-.3-5-2.3-4.5 2.6-9 0-1.8 2-5 2.3c-8 1-13-8-5.5-16.5 4.5-5 7-10.5 8.5-19.5z', loch = x => `<ellipse cx="${x}" cy="42.6" rx="3.3" ry="2.4" fill="#17161c"/>`;

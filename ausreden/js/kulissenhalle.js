@@ -12,7 +12,7 @@ const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const lade = src => new Promise((ok, nein) => { const i = new Image(); i.onload = () => { const t = new T.CanvasTexture(i); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; ok(t); }; i.onerror = nein; i.src = src; });
 
 export async function halle(R, S, rueckseiten) {
-  const [D, licht, wand, boden] = await Promise.all([import('../kulissen/halle/halle.js').then(m => m.default), ...['licht', 'wand', 'boden'].map(n => lade(`kulissen/halle/${n}.jpg`))]); for (const t of [wand, boden]) t.wrapS = t.wrapT = 1002; licht.channel = 1;
+  const [D, licht, wand, boden] = await Promise.all([import('../kulissen/halle/halle.js').then(m => m.default), ...['licht', 'wand', 'boden'].map(n => lade(`kulissen/halle/${n}.webp`))]); for (const t of [wand, boden]) t.wrapS = t.wrapT = 1002; licht.channel = 1;
   const stoffe = [], G = {}, stell = (g, m, x = 0, y = 0, z = 0) => { m.position.set(x, y, z); g.add(m); return m; };
   const basis = o => { const m = new T.MeshBasicMaterial(o); stoffe.push([m, new T.Color(m.color)]); return m; };
   /* floor and walls: close-up of the concrete times the light */

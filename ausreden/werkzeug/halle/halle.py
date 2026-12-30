@@ -1,6 +1,6 @@
 """Bakes the light of the event hall behind the scenes with Blender (pip install bpy pillow numpy). The page flies through it in real time, the light is already in it.
 python halle.py <out folder> <samples> [kachel|flaechen|teile|alles]
-kachel: wand.jpg, boden.jpg, close-ups of the concrete to repeat. flaechen: licht.jpg, the light on floor, walls and signpost wall. teile: halle.js, trusses, cases, molton with light per corner, and where everything stands.
+kachel: wand.webp, boden.webp, close-ups of the concrete to repeat. flaechen: licht.webp, the light on floor, walls and signpost wall. teile: halle.js, trusses, cases, molton with light per corner, and where everything stands.
 Coordinates in this file are those of the page: x right, y up, z towards the audience. 4 units are about a grown-up. The stage stands at 0, the floor of the hall lies at -1."""
 import bpy, json, math, os, random, sys, base64
 import numpy as np
@@ -183,7 +183,7 @@ if TEIL in ('kachel', 'alles'):  # close-up from the front under raking light, e
                 for v in (.6, 2.4): e = np.hypot(x % 3 - u, y % 3 - v); f *= 1 - .78 * np.clip((.085 - e) / .02, 0, 1); f *= 1 + .16 * np.clip(1 - np.abs(e - .11) / .03, 0, 1)
             a *= f[..., None]
         else: a = matt(a)
-        Image.fromarray((srgb(np.clip(a, 0, 1)) * 255 + .5).astype('uint8')).save(os.path.join(ZIEL, n + '.jpg'), quality=88, subsampling=0); os.remove(r.filepath)
+        Image.fromarray((srgb(np.clip(a, 0, 1)) * 255 + .5).astype('uint8')).save(os.path.join(ZIEL, n + '.webp'), quality=82, method=6); os.remove(r.filepath)
     for q in (k, co, so): bpy.data.objects.remove(q)
     w.node_tree.nodes['Background'].inputs[1].default_value = 1; c.samples = PROBEN; c.use_denoising = False
 if TEIL != 'kachel':
@@ -202,7 +202,7 @@ if TEIL != 'kachel':
                         for j in range(-2, 3): u = p[2 + i:2 + i + h_, 2 + j:2 + j + b_]; k = np.exp(-(i * i + j * j) / 4 - ((u - t).mean(2, keepdims=True) / .22) ** 2); s = s + u * k; g = g + k
                     t = s / g
                 a[y:y + h_, x:x + b_] = np.expm1(t) / 8
-        finally: Image.fromarray((srgb(film(a)) * 255 + np.random.rand(2048, 2048, 1)).clip(0, 255).astype('uint8')).save(os.path.join(ZIEL, 'licht.jpg'), quality=88, subsampling=0)
+        finally: Image.fromarray((srgb(film(a)) * 255 + np.random.rand(2048, 2048, 1)).clip(0, 255).astype('uint8')).save(os.path.join(ZIEL, 'licht.webp'), quality=92, method=6)  # dark and smooth, below 90 it shows steps
     if TEIL in ('teile', 'alles'):
         allein(te); ca = bpy.data.cameras.new('c'); co = neu('c', ca); co.location = B((0, 5, 34)); sc.camera = co; at = me.color_attributes.new('licht', 'FLOAT_COLOR', 'CORNER'); me.color_attributes.active_color = at; bk.target = 'VERTEX_COLORS'; bk.view_from = 'ABOVE_SURFACE'; bk.use_pass_glossy = True; bpy.ops.object.bake(type='COMBINED')
         a = np.empty(len(me.loops) * 4, 'f'); at.data.foreach_get('color', a); a = (srgb(film(a.reshape(-1, 4)[:, :3])) * 255 + .5).clip(0, 255).astype('uint8'); idx = np.empty(len(me.loops), 'i'); me.loops.foreach_get('vertex_index', idx); P = np.array(V); lo, hi = P.min(0), P.max(0); Q = ((P - lo) / (hi - lo) * 65535 + .5).astype('u2'); sm = np.zeros(len(me.loops), bool)
