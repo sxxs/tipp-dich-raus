@@ -85,5 +85,5 @@ export function faeden(seite) {
   seite.addEventListener('scroll', zieh, { passive: true }); new ResizeObserver(miss).observe(seite.querySelector('.titel')); miss();
   /* the slip of the finger in the title: it hangs long enough to be noticed, waits while the title is scrolled away, and a tap puts it right as well. Its thread goes up and brings the right letter down */
   const t = seite.querySelector('.titel'), tausch = () => { clearInterval(uhr); if (!t.falsch) return; const n = [...t.querySelectorAll('.bst')].findIndex(b => b.querySelector('.schief')); L[n]?.[0].classList.add('tauscht'); t.richtig(); setTimeout(miss, 1000); }; let da = 0;
-  const uhr = setInterval(() => { if (!t.isConnected || !t.falsch) return clearInterval(uhr); if (seite.scrollTop < 60 && !document.hidden && ++da >= 16) tausch(); }, 250); t.addEventListener('click', tausch);
+  const uhr = setInterval(() => { if (!t.isConnected || !t.falsch) return clearInterval(uhr); if (seite.scrollTop < 60 && !document.hidden && ++da >= 12) tausch(); }, 250); t.addEventListener('click', tausch);
 }
