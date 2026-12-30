@@ -90,7 +90,7 @@ if 'proben' in TEILE:
     BERG = gleich(.5, 57, 59, 60, 62, 64, 60) + [(3, .9, 64)] + [(b + 4, d, p) for b, d, p in gleich(.5, 63, 59)] + [(5, .9, 63), (6, .45, 62), (6.5, .45, 58), (7, .9, 62)] + [(b + 8, d, p) for b, d, p in gleich(.5, 57, 59, 60, 62, 64, 60, 64, 69, 67, 64, 60, 64)] + [(14, 1.8, 67)]
     ZARA = folge_((3, 60), (3, 67), (3.4, 72), (.35, 76), (4, 75))
     t_, v_ = dict(laut=86), dict(schmier=24, laut=79)
-    WEIT = (1300, .02)  # the trumpet practises far away, behind a door: almost only the room is heard, and little of the brightness
+    WEIT = (800, .01)  # both practise far away, behind a door: almost only the room is heard, and little of the brightness
     if 'trompete' in WER:
         ueben('trompete-1', 56, stelle(THEMA, 10, 6, [(-1, 40), (1, -30), (0, -70)], .5, 6, **t_), .2, *WEIT)
         ueben('trompete-2', 56, stelle([(i, 1 if i < 7 else 2.4, p) for i, p in enumerate((60, 62, 64, 65, 67, 69, 71, 72))], 6, 4, [(-1, 40), (-1, 60), (0, -60)], .36, 0, **t_), .2, *WEIT)
@@ -103,11 +103,11 @@ if 'proben' in TEILE:
     ODE = folge_(*[(1, p) for p in (64, 64, 65, 67, 67, 65, 64, 62, 60, 60, 62, 64)], (1.5, 64), (.5, 62), (2, 62))
     if 'violine' in WER:
         ST = [(0, 3.2, 69, 80, -70, 0), (1.2, 3.2, 62, 76, -55, -8), (4.6, 3, 69, 78, 0, 0), (5.4, 3.2, 76, 80, -110, 6), (8.9, 1.5, 62, 74, 0, 0), (9.2, 3, 55, 78, -90, 0), (12.6, .35, 76, 70, 0, 0), (13.0, .35, 69, 70, 0, 0), (13.4, .35, 62, 70, 0, 0), (13.8, 1.4, 55, 76, 0, 0)]
-        schreib('violine-1', fern(midi(40, ST, 15.6), .2, 4600), .24, '72k')  # tuning
-        ueben('violine-2', 40, stelle(NACHT, 8, 6, [(-1, 40), (0, 70), (0, -60)], .46, 4, **v_), .24, 4600)
-        ueben('violine-3', 40, stelle(LENZ, 6, 4, [(1, 0), (0, -80), (0, 60)], .56, 0, **v_), .22, 4600)
-        ueben('violine-4', 40, stelle(ELISE, 5, 0, [(1, 0), (-1, 20)], .5, 0, **v_), .22, 4600)
-        ueben('violine-5', 40, stelle([(b, d, p + 7) for b, d, p in ODE], 7, 4, [(1, 40), (0, -80), (0, 50)], .5, 0, **v_), .22, 4600)
+        schreib('violine-1', fern(midi(40, ST, 15.6), WEIT[1], WEIT[0]), .2, '72k')  # tuning
+        ueben('violine-2', 40, stelle(NACHT, 8, 6, [(-1, 40), (0, 70), (0, -60)], .46, 4, **v_), .2, *WEIT)
+        ueben('violine-3', 40, stelle(LENZ, 6, 4, [(1, 0), (0, -80), (0, 60)], .56, 0, **v_), .2, *WEIT)
+        ueben('violine-4', 40, stelle(ELISE, 5, 0, [(1, 0), (-1, 20)], .5, 0, **v_), .2, *WEIT)
+        ueben('violine-5', 40, stelle([(b, d, p + 7) for b, d, p in ODE], 7, 4, [(1, 40), (0, -80), (0, 50)], .5, 0, **v_), .2, *WEIT)
 if 'rufe' in TEILE:  # somebody has had enough of it: recordings of the play, called across the hall
     def ruf(wer, text): h = 2166136261; b = (wer + '|' + text).encode(); [h := ((h ^ c) * 16777619) & 0xffffffff for c in b]; return lies(f'{A}/stimmen/{h:08x}.mp3')
     schreib('ruf-1', fern(hoch(ruf('SCHACHT', 'Nein! Nein! Auf keinen Fall!'), 260), 1.5, 5000), .3); schreib('ruf-2', fern(hoch(ruf('BRÖMMEL', 'Leise! Das Kind schläft.'), 220), 1.5, 5000), .3)
