@@ -23,7 +23,7 @@ import { GATTUNG, SPRUCH } from './titel.js';
 import { teilKnopf } from './teilen.js';
 import { film, blicke, kostprobe, kinobild, vorschau, faeden, FADEN } from './einblick.js';
 
-const VERSION = '0.29.1', $ = s => document.querySelector(s), T = document.querySelector('#tippen');
+const VERSION = '0.29.2', $ = s => document.querySelector(s), T = document.querySelector('#tippen');
 let szenen; // scenes per episode number
 const folgeNr = n => FOLGEN.find(f => f.nr === n) ?? FOLGEN[0];
 function karte(kopf, titel, stempel, zeilen, text) {
@@ -93,7 +93,7 @@ async function testen() {
 /* three knocks open a theatre evening, and unlock the sound. A click counts too. erst: nobody has played on this device yet */
 async function klopfen(erst, f = weiterBei()?.f ?? FOLGEN.at(-1)) { // f: what is played next, its act chooses the music
   musikAkt(erst ? 1 : aktVon(f));
-  const titel = erst && R.schriftzug(undefined, { gag: true }), note = erst && zettel(['Du steckst nachts im Museum fest.', 'Alle fragen dich aus. Deine Antworten tippst du.', SPRUCH]); let schon = null; if (erst) { const b = R.el('button', 'karteichen schon', 'Ich war schon hier'); b.type = 'button'; b.onclick = () => { b.blur(); schon?.(); }; const k = R.el('button', 'lasche', 'Filme, Bilder und Hörproben'); k.type = 'button'; k.onclick = () => { k.blur(); vorschau(); }; brett('erst', titel, note, ...(test ? [] : [kinobild('kinder', 'Film zum Spiel'), kinobild('eltern', 'Film für Erwachsene'), k, b])); } else ort('klopfen');
+  const titel = erst && R.schriftzug(undefined, { gag: true }), note = erst && zettel(['Du steckst nachts im Museum fest.', 'Alle fragen dich aus. Deine Antworten tippst du.', SPRUCH]); let schon = null; if (erst) { const b = R.el('button', 'karteichen schon', 'Ich war schon hier'); b.type = 'button'; b.onclick = () => { b.blur(); schon?.(); }; const k = R.el('button', 'lasche', 'Vorschau'); k.type = 'button'; k.onclick = () => { k.blur(); vorschau(); }; brett('erst', titel, note, ...(test ? [] : [kinobild('kinder', 'Film zum Spiel'), kinobild('eltern', 'Film für Erwachsene'), k, b])); } else ort('klopfen');
   T.classList.add('menue'); T.innerHTML = '<div class="zettel streifen klopf"><div class="papier"><i></i></div><div class="p">Klopf dreimal auf die <kbd>Leertaste</kbd></div></div>'; hinweis(''); let klick = null; const maus = e => { if (!pausiert() && !e.target.closest?.('a, button, dialog')) klick?.(); }; addEventListener('click', maus);
   const einmal = () => new Promise(r => { const ja = () => { klick = null; aufUeberspringen(null); status.weiter = false; r(); }, taste = e => { if (titel?.falsch && e.key?.toLowerCase() === titel.falsch.toLowerCase()) { titel.richtig(true); aufUeberspringen(taste); } else ja(); }; klick = ja; status.weiter = true; aufUeberspringen(taste); }); // whoever types the letter that belongs into the title puts it right himself
   const frueher = new Promise(r => { schon = () => r('schon'); });
@@ -139,7 +139,7 @@ async function hol(f) {
 }
 function knoepfe() {
   const tb = $('#ton'), zeig = () => { const t = istStumm() ? 'Ton aus' : 'Ton an'; tb.querySelector('span').textContent = t; tb.setAttribute('aria-label', t); tb.classList.toggle('stumm', istStumm()); }; tb.onclick = () => { stumm(!istStumm()); zeig(); tb.blur(); }; zeig();
-  const w = teilKnopf(); w.id = 'teilen'; w.addEventListener('click', () => w.blur()); $('#rechts').append(w); $('#einblick').onclick = e => { e.currentTarget.blur(); vorschau(); }; addEventListener('wheel', e => { if (e.deltaY > 12 && !e.ctrlKey && /^(erst|heim)$/.test(document.body.dataset.ort) && !test && !pausiert() && !document.querySelector('dialog[open]')) vorschau(); }, { passive: true }); $('#menue').onclick = e => { e.currentTarget.blur(); pausenmenue(); };
+  const w = teilKnopf(); w.id = 'teilen'; w.addEventListener('click', () => w.blur()); $('#rechts').append(w); $('#einblick').onclick = e => { e.currentTarget.blur(); vorschau(); }; $('#menue').onclick = e => { e.currentTarget.blur(); pausenmenue(); };
   new MutationObserver(() => { const s = imSpiel(), m = $('#menue'); if (s && document.hidden) sichtbar(); m.querySelector('span').innerHTML = s ? 'Pause <kbd>Esc</kbd>' : 'Musik'; m.setAttribute('aria-label', s ? 'Pause' : 'Musik und Ton'); }).observe(document.body, { attributeFilter: ['data-ort'] });
 }
 async function los() {

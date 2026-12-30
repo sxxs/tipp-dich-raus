@@ -76,7 +76,7 @@ export function kinobild(name, titel) { const b = knopf('kinobild ' + name, '', 
 export function vorschau() {
   if (document.querySelector('dialog.vorschau')) return; const d = stumm(el('dialog', 'vorschau')), i = el('div', 'innen'), F = el('div', 'filme'), a = el('a', '', 'Fragen und Antworten für Erwachsene'), zu = () => { d.classList.add('zu'); setTimeout(() => d.close(), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320); };
   a.href = 'erwachsene.html'; for (const [n, t] of [['kinder', 'Der Film zum Spiel'], ['eltern', 'Der Film für Erwachsene']]) { const x = el('section'); x.append(el('h2', '', t), film(n)); F.append(x); }
-  d.oncancel = e => { e.preventDefault(); zu(); }; d.onclose = () => { laeuft?.(); d.remove(); }; d.setAttribute('aria-label', 'Filme, Bilder und Hörproben'); i.append(knopf('zurueck', '↑ Zurück ins Theater', zu), F, el('h2', '', 'So geht es zu'), el('p', '', FADEN), blicke(), a, knopf('zurueck', '↑ Zurück ins Theater', zu)); d.append(i); document.body.append(d); d.showModal(); d.scrollTop = 0;
+  d.oncancel = e => { e.preventDefault(); zu(); }; d.onclose = () => { laeuft?.(); d.remove(); }; d.setAttribute('aria-label', 'Vorschau'); i.append(knopf('zurueck', '↑ Zurück ins Theater', zu), F, el('h2', '', 'So geht es zu'), el('p', '', FADEN), blicke(), a, knopf('zurueck', '↑ Zurück ins Theater', zu)); d.append(i); document.body.append(d); d.showModal(); d.scrollTop = 0;
 }
 /* On the phone the title scrolls with the page, and iPhones let the page be pulled down beyond its beginning. Threads inside the page are cut off there. So they hang on a sheet of their own behind it and follow the letters */
 export function faeden(seite) {
