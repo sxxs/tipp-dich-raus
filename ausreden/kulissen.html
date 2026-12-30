@@ -44,7 +44,7 @@
     "./js/wissen.js": "./js/wissen.js?v=0.29.3",
     "./js/folgen.js": "./js/folgen.js?v=0.29.3",
     "./js/kulissen.js": "./js/kulissen.js?v=0.29.3",
-    "./js/kulissenwerk.js": "./js/kulissenwerk.js?v=0.29.3", "./js/kulissenbaum.js": "./js/kulissenbaum.js?v=0.29.3", "./js/kulissenhalle.js": "./js/kulissenhalle.js?v=0.29.3", "./js/kulissenarchiv.js": "./js/kulissenarchiv.js?v=0.29.3", "./js/kulissenfunde.js": "./js/kulissenfunde.js?v=0.29.3",
+    "./js/kulissenwerk.js": "./js/kulissenwerk.js?v=0.29.3", "./js/kulissenbaum.js": "./js/kulissenbaum.js?v=0.29.3", "./js/kulissenklang.js": "./js/kulissenklang.js?v=0.29.3", "./js/kulissenhalle.js": "./js/kulissenhalle.js?v=0.29.3", "./js/kulissenarchiv.js": "./js/kulissenarchiv.js?v=0.29.3", "./js/kulissenfunde.js": "./js/kulissenfunde.js?v=0.29.3",
     "./js/einblick.js": "./js/einblick.js?v=0.29.3",
     "./js/teilen.js": "./js/teilen.js?v=0.29.3",
     "./js/vertipper.js": "./js/vertipper.js?v=0.29.3",
@@ -84,7 +84,7 @@
 </head>
 <body>
   <canvas id="welt" aria-label="Die Papierbühne zum Drehen"></canvas>
-  <header><a href="./">↑ Nach vorn</a><h1>Hinter den Kulissen</h1></header>
+  <header><a href="./" aria-label="Nach vorn">↑<span> Nach vorn</span></a><button type="button" id="halle-ton" aria-label="Hallenklang" aria-pressed="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path class="welle" d="M15 9a4 4 0 0 1 0 6M17.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="strich" d="M15 9l6 6M21 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><h1>Hinter den Kulissen</h1></header>
   <p id="wink">Zieh am Bild und geh herum</p>
   <section class="pult" id="pult-buehne"><p>Von vorn ist es ein Museum, von der Seite sind es ein paar Bögen Papier.</p><div class="reihe"><button type="button" data-sicht="buehne">Von vorn</button><button type="button" data-sicht="seite">Von der Seite</button><button type="button" data-sicht="hinten">Von hinten</button><button type="button" data-sicht="nah">Ganz nah</button><button type="button" id="papier" aria-pressed="true">Papier: an</button></div><label><span>Bögen <i>auseinander</i>ziehen</span> <input id="tiefe" type="range" min="0" max="1" step=".01" value="0"></label></section>
   <section class="pult" id="pult-licht"><p id="lichttext" aria-live="polite">Fünf Lichter hat der Museumssaal. Schalte sie aus und schau, was fehlt.</p><div class="reihe" id="lampen"></div><div class="reihe zwei"><label>Verdacht <input id="verdacht" type="range" min="0" max="1" step=".01" value="0"></label><button type="button" id="alarm" aria-pressed="false">Alarm!</button><button type="button" data-sicht="licht">Von vorn</button><button type="button" data-sicht="lampen">Von der Seite</button></div></section>

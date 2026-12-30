@@ -9,6 +9,7 @@ import { FUNDE } from './kulissenfunde.js';
 import { MODELLE, WEG, VERHOERT, BESTELLT, TECHNIK, LAMPEN, TONBILD } from './kulissenwerk.js';
 import { baum } from './kulissenbaum.js';
 import { halle, STATIONEN } from './kulissenhalle.js';
+import { klang } from './kulissenklang.js';
 import { statistik, losung } from './kulissenarchiv.js';
 
 const VORN = 0, HINTEN = 1; // three's own names are not in the small build of the play
@@ -184,5 +185,5 @@ function bild(now) {
   H.dimm(1 - dunkel, flug || ansicht === 'halle' ? 1 : .4); dunkel += ((ansicht === 'licht' ? .62 : 0) - dunkel) * e; if (!flug) for (const z of H.zeichen) if (ansicht === 'halle') { C.updateMatrixWorld(); const [l, o, r, u] = H.rahmen(C, z); Object.assign(z.b.style, { left: l + 'px', top: o + 'px', width: r - l + 'px', height: u - o + 'px' }); }
   H.male(C, fokus, q.b, q.s, dt);
 }
-let dunkel = 0;
-const HIN = ['halle', 'buehne', 'licht', 'figur', ...LESEN]; nimm('broemmel'); zeige(HIN.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'halle'); requestAnimationFrame(bild); document.body.classList.add('da'); window.kulissen = { H, gehZu, cam, will, geh, info: () => H.zahl, sofort: (was, sicht) => { flug = null; zeige(was, sicht); }, moment: (a, b, t) => { zeige(a); const A = pose(a); zeige(b); const B = pose(b, will); flug = { P: weg(A, B, a, b), A, B, t, dauer: 1e9, von: a, nach: b, fertig() {} }; document.body.classList.add('fliegt'); } };
+let dunkel = 0; const K = klang($('#halle-ton'), C);
+const HIN = ['halle', 'buehne', 'licht', 'figur', ...LESEN]; nimm('broemmel'); zeige(HIN.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'halle'); requestAnimationFrame(bild); document.body.classList.add('da'); window.kulissen = { H, K, gehZu, cam, will, geh, info: () => H.zahl, sofort: (was, sicht) => { flug = null; zeige(was, sicht); }, moment: (a, b, t) => { zeige(a); const A = pose(a); zeige(b); const B = pose(b, will); flug = { P: weg(A, B, a, b), A, B, t, dauer: 1e9, von: a, nach: b, fertig() {} }; document.body.classList.add('fliegt'); } };

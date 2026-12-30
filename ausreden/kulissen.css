@@ -42,3 +42,5 @@ body.liest #welt { visibility: visible; } .lese { background: #17100dd9; } @medi
 #vorhang { position: fixed; inset: 0; z-index: 9; background: #0c0b0f; opacity: 0; pointer-events: none; transition: opacity .24s; } #vorhang.zu { opacity: 1; }
 @media (max-width: 480px) { nav { flex-wrap: nowrap; } nav button { flex: 1 1 0; line-height: 1.15; } .pult { bottom: 72px; } .lese { padding-bottom: 90px; } }
 body.liest header { background: linear-gradient(#17100d, #17100dd0 60%, #17100d00); }
+#halle-ton { pointer-events: auto; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; flex: none; background: none; border: 0; color: var(--creme); cursor: pointer; } #halle-ton.aus .welle, #halle-ton:not(.aus) .strich { display: none; } #halle-ton.aus { opacity: .7; } header a { white-space: nowrap; }
+@media (max-width: 480px) { header { gap: 4px; } header a { min-width: 40px; justify-content: center; font-size: 24px; text-decoration: none; } header a span { display: none; } }
