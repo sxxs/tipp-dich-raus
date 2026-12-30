@@ -18,7 +18,7 @@ V=$(sed -n "s/.*const VERSION = '\([0-9.]*\)'.*/\1/p" js/main.js)
 [ -s index.html ] && [ -s js/main.js ] && [ -s folgen/folge-1.txt ] || { echo 'incomplete, nothing published' >&2; exit 1; }
 # code and sounds first, pages last; nothing is deleted, whoever is playing may still need the old files
 rsync -rt --no-links --chmod=D755,F644 --exclude=/werkzeug/ --exclude='.*' --exclude='/*.html' --include='*/' \
-  --include='*.js' --include='*.css' --include='*.txt' --include='*.json' --include='*.webmanifest' --include='*.mp3' --include='*.jpg' --include='*.webp' --include='*.png' --include='*.svg' --include='*.ico' --include='*.woff2' --include=/LICENSE \
+  --include='*.js' --include='*.css' --include='*.txt' --include='*.json' --include='*.webmanifest' --include='*.mp3' --include='*.jpg' --include='*.png' --include='*.webp' --include='*.svg' --include='*.ico' --include='*.woff2' --include=/LICENSE \
   --exclude='*' --prune-empty-dirs ./ "$ZIEL/"
 rsync -t --no-links --chmod=F644 ./*.html "$ZIEL/"
 echo "$NEU" > "$ZIEL/stand.txt"
