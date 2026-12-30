@@ -74,10 +74,10 @@ if 'proben' in TEILE:
         N = []; b0 = liste[0][0]
         for i, (b, d, p) in enumerate(liste): h, c = falsch.get(i, (0, 0)); N.append((o + (b - b0) * schlagl + R.uniform(-.025, .03), d * schlagl, p + tr + h, int(laut + R.integers(-7, 7)), -R.uniform(10, 60) + c, R.uniform(-schmier, schmier) + c))
         return N, o + (liste[-1][0] - b0 + liste[-1][1]) * schlagl
-    def ueben(name, prog, teile, spitze, dumpf=4200):
+    def ueben(name, prog, teile, spitze, dumpf=4200, trocken=.22):
         N, o = [], 0
         for pause, liste, tempo, k in teile: M_, o = spiel(o + pause, liste, tempo, **k); N += M_
-        schreib(name, fern(midi(prog, N, o + .6), .22, dumpf), spitze, '72k'); return o
+        schreib(name, fern(midi(prog, N, o + .6), trocken, dumpf), spitze, '72k'); return o
     def stelle(liste, fehler, ab, anders, tempo, rest=None, **k):
         """plays to the wrong note and one further, goes back to `ab` and tries again until it is right, then plays on. anders: what goes wrong at each attempt (halftones, cents)"""
         T_ = [(0, liste[:min(fehler + 2, len(liste))], tempo, dict(k, falsch={fehler: anders[0]}))]
@@ -90,12 +90,13 @@ if 'proben' in TEILE:
     BERG = gleich(.5, 57, 59, 60, 62, 64, 60) + [(3, .9, 64)] + [(b + 4, d, p) for b, d, p in gleich(.5, 63, 59)] + [(5, .9, 63), (6, .45, 62), (6.5, .45, 58), (7, .9, 62)] + [(b + 8, d, p) for b, d, p in gleich(.5, 57, 59, 60, 62, 64, 60, 64, 69, 67, 64, 60, 64)] + [(14, 1.8, 67)]
     ZARA = folge_((3, 60), (3, 67), (3.4, 72), (.35, 76), (4, 75))
     t_, v_ = dict(laut=86), dict(schmier=24, laut=79)
+    WEIT = (1300, .02)  # the trumpet practises far away, behind a door: almost only the room is heard, and little of the brightness
     if 'trompete' in WER:
-        ueben('trompete-1', 56, stelle(THEMA, 10, 6, [(-1, 40), (1, -30), (0, -70)], .5, 6, **t_), .3)
-        ueben('trompete-2', 56, stelle([(i, 1 if i < 7 else 2.4, p) for i, p in enumerate((60, 62, 64, 65, 67, 69, 71, 72))], 6, 4, [(-1, 40), (-1, 60), (0, -60)], .36, 0, **t_), .28)
-        ueben('trompete-3', 56, stelle(ZARA, 2, 2, [(-1, 30), (1, -20), (0, -80)], .5, **t_), .3)   # the most famous sunrise of all, and it does not want to rise
-        ueben('trompete-4', 56, stelle(BERG, 13, 8, [(1, 0), (-1, 30)], .42, 8, **t_), .28)
-        ueben('trompete-5', 56, stelle(TELL, 11, 9, [(1, 0), (-2, 20), (0, -70)], .5, 9, **t_), .28)
+        ueben('trompete-1', 56, stelle(THEMA, 10, 6, [(-1, 40), (1, -30), (0, -70)], .5, 6, **t_), .2, *WEIT)
+        ueben('trompete-2', 56, stelle([(i, 1 if i < 7 else 2.4, p) for i, p in enumerate((60, 62, 64, 65, 67, 69, 71, 72))], 6, 4, [(-1, 40), (-1, 60), (0, -60)], .36, 0, **t_), .2, *WEIT)
+        ueben('trompete-3', 56, stelle(ZARA, 2, 2, [(-1, 30), (1, -20), (0, -80)], .5, **t_), .2, *WEIT)   # the most famous sunrise of all, and it does not want to rise
+        ueben('trompete-4', 56, stelle(BERG, 13, 8, [(1, 0), (-1, 30)], .42, 8, **t_), .2, *WEIT)
+        ueben('trompete-5', 56, stelle(TELL, 11, 9, [(1, 0), (-2, 20), (0, -70)], .5, 9, **t_), .2, *WEIT)
     NACHT = folge_((1, 67), (.5, 0), (.5, 62), (1, 67), (.5, 0), (.5, 62), (.5, 67), (.5, 62), (.5, 67), (.5, 71), (1.6, 74), (.4, 0), (1, 72), (.5, 0), (.5, 69), (1, 72), (.5, 0), (.5, 69), (.5, 72), (.5, 69), (.5, 66), (.5, 69), (1.6, 62))
     ELISE = folge_(*[(.5, p) for p in (76, 75, 76, 75, 76, 71, 74, 72)], (1.5, 69), (.5, 60), (.5, 64), (.5, 69), (1.5, 71), (.5, 64), (.5, 68), (.5, 71), (1.5, 72), (.5, 64), *[(.5, p) for p in (76, 75, 76, 75, 76, 71, 74, 72)], (2.2, 69))
     LENZ = folge_((.5, 64), (.5, 68), (.5, 68), (.5, 68), (.25, 66), (.25, 64), (1.5, 71), (.25, 71), (.25, 69), (.5, 68), (.5, 68), (.5, 68), (.25, 66), (.25, 64), (2, 71))

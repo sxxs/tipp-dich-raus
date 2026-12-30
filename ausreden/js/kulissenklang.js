@@ -21,7 +21,7 @@ export function klang(knopf, C) {
     if (!laut || document.hidden || ac.state !== 'running') return; const t = ac.currentTime;
     if (t > bau) { bau = t + zufall(7, 19); spiel(['hammer', 'schrauber', 'stange', 'kiste'][+wahl('bau', 4).slice(4) - 1], zufall(.16, .32)); }
     if (t > krach && !still) { krach = t + zufall(40, 95); const n = wahl(Math.random() < .5 ? 'traverse' : 'wumms', 2), d = await spiel(n, .95); if (d) beimKrach(n); }
-    if (t > uhr && !probt && !still) { uhr = t + zufall(28, 60); probt = zuletzt.wer === 'trompete' ? 'violine' : 'trompete'; zuletzt.wer = probt; const d = await spiel(wahl(probt, 5), .42); probt = null; uhr = ac.currentTime + d + zufall(18, 42); if (d && Math.random() < .4) setTimeout(() => { if (!still) spiel(wahl('ruf', 2), .4); }, (d - 1.6) * 1000); }
+    if (t > uhr && !probt && !still) { uhr = t + zufall(28, 60); probt = zuletzt.wer === 'trompete' ? 'violine' : 'trompete'; zuletzt.wer = probt; const d = await spiel(wahl(probt, 5), probt === 'trompete' ? .3 : .42); probt = null; uhr = ac.currentTime + d + zufall(18, 42); if (d && Math.random() < .4) setTimeout(() => { if (!still) spiel(wahl('ruf', 2), .4); }, (d - 1.6) * 1000); }
   }
   knopf.onclick = e => { e.stopPropagation(); laut = !laut; schreiben('kulissen:stumm', laut ? '0' : '1'); zeig(); an(); regel(); }; zeig();
   for (const n of ['pointerup', 'touchend', 'keyup']) addEventListener(n, an, { passive: true });
