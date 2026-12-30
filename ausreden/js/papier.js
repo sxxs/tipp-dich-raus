@@ -29,21 +29,26 @@ const grain = (() => {
 const bumpSource = new T.CanvasTexture(grain);
 bumpSource.wrapS = bumpSource.wrapT = T.RepeatWrapping;
 
+/* Only for the page behind the scenes. ohne: draw without paper (no fibres, no cut edge, no crooked cuts). fein: more pixels for a close look */
+export const probe = { ohne: false, fein: 1 };
+const schief = () => probe.ohne ? (rnd(), 0) : rnd() - .5;
+
 /* Paint on a canvas whose unit is one metre, origin at the bottom centre, y upwards. */
 export function paint(w, h, draw, px = 130) {
+  px *= probe.fein;
   const c = document.createElement('canvas');
   c.width = Math.ceil(w * px); c.height = Math.ceil(h * px);
   const g = c.getContext('2d');
   g.scale(px, px); g.translate(w / 2, h); g.scale(1, -1);
   const finish = (path, col, o) => {
-    const e = o.edge ?? .05;
+    const e = probe.ohne ? 0 : o.edge ?? .05;
     g.lineJoin = 'round';
     if (e) {
       g.save(); g.translate(e * .22, -e * .5); g.strokeStyle = '#7d5a35'; g.lineWidth = e * 1.5; g.stroke(path); g.restore();
       g.strokeStyle = F.pappe; g.lineWidth = e * 1.35; g.stroke(path);
     }
     g.fillStyle = col; g.fill(path);
-    if (o.shade !== 0) {
+    if (o.shade !== 0 && !probe.ohne) {
       g.save(); g.clip(path);
       const s = o.shade ?? .2, y0 = o.y0 ?? 0, y1 = o.y1 ?? h;
       const l = g.createLinearGradient(-w * .2, y1, w * .2, y0);
@@ -58,12 +63,12 @@ export function paint(w, h, draw, px = 130) {
     // straight scissor cuts
     cut(pts, col, o = {}) {
       const j = o.jit ?? .03, p = new Path2D();
-      pts.forEach((q, i) => p[i ? 'lineTo' : 'moveTo'](q[0] + (rnd() - .5) * j, q[1] + (rnd() - .5) * j));
+      pts.forEach((q, i) => p[i ? 'lineTo' : 'moveTo'](q[0] + schief() * j, q[1] + schief() * j));
       p.closePath(); finish(p, col, o); return p;
     },
     // rounded cuts through the midpoints
     kurve(pts, col, o = {}) {
-      const j = o.jit ?? .02, q = pts.map(a => [a[0] + (rnd() - .5) * j, a[1] + (rnd() - .5) * j]), p = new Path2D(), n = q.length;
+      const j = o.jit ?? .02, q = pts.map(a => [a[0] + schief() * j, a[1] + schief() * j]), p = new Path2D(), n = q.length;
       const m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
       const s = m(q[n - 1], q[0]); p.moveTo(s[0], s[1]);
       for (let i = 0; i < n; i++) { const e = m(q[i], q[(i + 1) % n]); p.quadraticCurveTo(q[i][0], q[i][1], e[0], e[1]); }
@@ -84,7 +89,7 @@ export function paint(w, h, draw, px = 130) {
   draw(k);
   // colour grain only where paper is
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = .13;
-  g.fillStyle = g.createPattern(grain, 'repeat'); g.fillRect(0, 0, c.width, c.height);
+  g.scale(probe.fein, probe.fein); g.fillStyle = g.createPattern(grain, 'repeat'); if (!probe.ohne) g.fillRect(0, 0, c.width, c.height);
   return c;
 }
 
@@ -94,7 +99,7 @@ export function card(w, h, draw, o = {}) {
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
   const b = bumpSource.clone(); b.repeat.set(w * .55, h * .55); b.needsUpdate = true;
   const geo = new T.PlaneGeometry(w, h); geo.translate(0, h / 2, 0);
-  const mat = new T.MeshStandardMaterial({ map: t, roughness: .93, side: T.DoubleSide, bumpMap: b, bumpScale: o.bump ?? 1.4 });
+  const mat = new T.MeshStandardMaterial({ map: t, roughness: .93, side: T.DoubleSide, bumpMap: b, bumpScale: probe.ohne ? 0 : o.bump ?? 1.4 });
   if (!o.solid) { mat.alphaTest = .45; mat.alphaToCoverage = true; }
   if (o.glow) { mat.emissive = new T.Color(o.glow); mat.emissiveMap = t; mat.emissiveIntensity = o.glowI ?? 1; }
   const m = new T.Mesh(geo, mat);
