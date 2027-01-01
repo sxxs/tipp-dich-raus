@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tests tresor.py on a free port with an empty folder: python3 ausreden/werkzeug/server/tresortest.py"""
-import base64, json, os, secrets, socket, sqlite3, subprocess, sys, tempfile, time, urllib.error, urllib.request
+import atexit, base64, json, os, secrets, socket, sqlite3, subprocess, sys, tempfile, time, urllib.error, urllib.request
 from datetime import date, timedelta
 
 hier, fehler, zahl = os.path.dirname(os.path.abspath(__file__)), [], 0
@@ -8,9 +8,12 @@ def ok(was, gut, *mehr):
     global zahl
     zahl += 1
     if not gut: fehler.append(f'{was}: {mehr}')
+LAEUFT = []
+atexit.register(lambda: [p.kill() for p in LAEUFT if p.poll() is None])  # also when the test breaks off
 def start(ordner):
     with socket.socket() as s: s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]
     p = subprocess.Popen([sys.executable, os.path.join(hier, 'tresor.py')], env={**os.environ, 'TRESOR_ORDNER': ordner, 'TRESOR_PORT': str(port)}, stderr=subprocess.PIPE)
+    LAEUFT.append(p)
     for _ in range(100):
         try: urllib.request.urlopen(f'http://127.0.0.1:{port}/tresor'); return p, port
         except OSError: time.sleep(.05)
@@ -20,6 +23,12 @@ def frag(x, von='1.1.1.1', roh=None, **kopf):
     try:
         with urllib.request.urlopen(r) as a: return a.status, json.loads(a.read())
     except urllib.error.HTTPError as e: return e.code, json.loads(e.read() or b'{}')
+def zu_gross():  # the server answers 413 and closes while the test is still sending. macOS then often reports the broken line instead of the answer: refused as well
+    try: return frag({'was': 'leg', 'nr': nr(), 'v': 0, 'stand': paket(600_000)})[0]
+    except (BrokenPipeError, ConnectionResetError): return 413
+    except urllib.error.URLError as e:
+        if isinstance(e.reason, (BrokenPipeError, ConnectionResetError)): return 413
+        raise
 nr = lambda: secrets.token_hex(32)
 paket = lambda n=200: base64.b64encode(secrets.token_bytes(n)).decode()
 with tempfile.TemporaryDirectory() as t:
@@ -27,7 +36,7 @@ with tempfile.TemporaryDirectory() as t:
     ok('unknown', frag({'was': 'hol', 'nr': A})[0] == 404); c, x = frag({'was': 'leg', 'nr': A, 'v': 0, 'stand': a1}); v1 = x.get('v'); ok('first', c == 200 and v1 > 1.7e12, c, x); ok('get', frag({'was': 'hol', 'nr': A}) == (200, {'v': v1, 'stand': a1}))
     c, x = frag({'was': 'leg', 'nr': A, 'v': v1, 'stand': a2}); v2 = x.get('v'); ok('second, large', c == 200 and v2 > v1, c, x); ok('stale is refused and told', frag({'was': 'leg', 'nr': A, 'v': v1, 'stand': a1}) == (409, {'v': v2, 'stand': a2})); ok('v 0 does not overwrite and is not told what is there', frag({'was': 'leg', 'nr': A, 'v': 0, 'stand': a1}) == (409, {'v': v2})); ok('a version of something that is not there', frag({'was': 'leg', 'nr': nr(), 'v': v1, 'stand': a1})[0] == 404)
     for was, x in {'number': {'was': 'hol', 'nr': 'x'}, 'kind': {'was': 'alles', 'nr': A}, 'no base64': {'was': 'leg', 'nr': A, 'v': 2, 'stand': '<b>'}, 'version': {'was': 'leg', 'nr': A, 'v': True, 'stand': a1}, 'list': []}.items(): ok('bad ' + was, frag(x)[0] == 400)
-    ok('no json', frag(None, roh=b'{')[0] == 400); ok('nested', frag(None, roh=b'[' * 200_000)[0] == 400); ok('other origin', frag({'was': 'hol', 'nr': A}, Origin='https://example.org')[0] == 400); ok('form', frag({'was': 'hol', 'nr': A}, **{'Content-Type': 'text/plain'})[0] == 400); ok('too large', frag({'was': 'leg', 'nr': nr(), 'v': 0, 'stand': paket(600_000)})[0] == 413)
+    ok('no json', frag(None, roh=b'{')[0] == 400); ok('nested', frag(None, roh=b'[' * 200_000)[0] == 400); ok('other origin', frag({'was': 'hol', 'nr': A}, Origin='https://example.org')[0] == 400); ok('form', frag({'was': 'hol', 'nr': A}, **{'Content-Type': 'text/plain'})[0] == 400); ok('too large', zu_gross() == 413 and p.poll() is None and frag({'was': 'hol', 'nr': A})[0] == 200)
     p.terminate(); p.wait(); db = sqlite3.connect(t + '/tresor.db')
     ok('number is hashed, older version kept', db.execute('SELECT count(*) FROM stand WHERE nr=?', (bytes.fromhex(A),)).fetchone()[0] == 0 and db.execute('SELECT inhalt FROM frueher').fetchall() == [(base64.b64decode(a1),)]); ok('copy of the night', os.listdir(t + '/kopien') == [f'tresor-{date.today()}.db'])
     ok('files only for the owner', os.stat(t + '/tresor.db').st_mode & 0o77 == 0)

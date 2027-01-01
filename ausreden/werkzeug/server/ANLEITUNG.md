@@ -1,54 +1,42 @@
 # tippdichraus.de auf dem eigenen Server
 
-> Der Server wird deklarativ aus einem privaten Repository verwaltet. Änderungen am Server gehören dorthin. Die Befehle unten beschreiben, was eingerichtet ist; von Hand wird nichts mehr installiert.
+Wie der Server eingerichtet ist, steht im privaten Repository des Besitzers: Virtual Hosts, Zertifikate, Dienste, Abholskript, Zeitplan und Tresor, für die echte Seite und für die Probebühne. Jede Änderung am Server wird dort eingetragen und von dort angewendet, nie von Hand auf dem Server.
 
-Für einen Rechner mit SSH-Zugang zum Server. Name des Servers und Benutzer stehen absichtlich nicht hier, dieses Repository ist öffentlich. Es ist derselbe Server wie bei Flip Schach: Zugang und Aufbau stehen dort in `docs/WEB.md`.
+In dieses Repository gehören keine Servernamen, IP-Adressen, Benutzer oder Zugangsdaten. Es ist öffentlich.
 
-**Regeln für Claude:** Ändere nur, was hier steht. Bestehende Virtual Hosts, Zertifikate und Ordner bleiben unberührt. Existiert eine der neuen Dateien oder der Ordner schon, halte an und frage. Schreibe keine Zugangsdaten, Servernamen oder IP-Adressen in dieses Repository.
+## Was in diesem Ordner liegt
 
-## 1. Vorher ansehen (ändert nichts)
+Das private Repository nimmt vier Dateien aus einem festgelegten Commit, der auf `origin/main` oder `origin/prod` liegen muss. Sie dürfen nicht umbenannt oder verschoben werden:
 
-- `dig +short` für `tippdichraus.de`, `www.tippdichraus.de`, `tipp-dich-raus.de`, `www.tipp-dich-raus.de`: alle vier zeigen auf dieselbe Adresse wie `flipschach.de`. Gibt es AAAA-Einträge, müssen auch sie zum Server gehören, sonst scheitert das Zertifikat. Fehlt ein `www`-Name, anhalten und melden.
-- Auf dem Server: `apache2ctl -S`, `apache2ctl -M | grep -E 'rewrite|headers|deflate|mime'`, `ls /var/www /etc/apache2/sites-available`, Platz mit `df -h /var/www` (gebraucht werden 30 MB).
-- Protokolle: Der Virtual Host in `tippdichraus.de.conf` schreibt nur gekürzte IP-Adressen, bei `/tresor` keine. Das Format `kurzip` kommt aus `/etc/apache2/conf-enabled/weblog-kurzip.conf`. Nachsehen, ob `/etc/logrotate.d/apache2` auf 14 Tage steht und `other_vhosts_access.log` nichts von dieser Domain mitschreibt.
+| Datei | Wofür |
+|---|---|
+| `htaccess` | Regeln für Apache: Zwischenspeicher, Dateiarten, Sicherheitskopfzeilen |
+| `tresor.py` | bewahrt die verschlüsselten Spielstände auf: `TRESOR.md` |
+| `tresortest.py` | prüft `tresor.py`, hier, unter „Actions“ und auf dem Server vor jeder neuen Fassung |
+| `onlinetest.mjs` | prüft von außen, ob jede Datei der Seite richtig ankommt. Darf nur eingebaute Module von Node importieren |
 
-## 2. Einrichten
+Die Anleitungen:
 
-1. Ordner `/var/www/tippdichraus` anlegen, Besitzer `www-data`.
-2. `tippdichraus.de.conf` nach `/etc/apache2/sites-available/` kopieren, `a2ensite tippdichraus.de`, `apache2ctl configtest`, `systemctl reload apache2`.
-3. Hochladen, erst zur Probe:
-   ```sh
-   export AUSREDEN_SERVER=benutzer@server
-   sh ausreden/werkzeug/hochladen.sh --dry-run
-   sh ausreden/werkzeug/hochladen.sh
-   ```
-4. `certbot --apache --redirect -d tippdichraus.de -d www.tippdichraus.de -d tipp-dich-raus.de -d www.tipp-dich-raus.de`
-5. In der Datei, die certbot anlegt (`…-le-ssl.conf`), prüfen, dass in **beiden** Virtual Hosts `CustomLog … kurzip` und `ErrorLogFormat` stehen. `certbot renew --dry-run` muss klappen.
+- `AUTOMATIK.md`: wie eine Version auf den Server kommt, und ob er dafür etwas braucht
+- `STAGING.md`: die Probebühne und der Weg einer Version bis zur echten Seite
+- `TRESOR.md`: die verschlüsselten Spielstände
 
-## 3. Prüfen
+## Von außen prüfen
 
 ```sh
 curl -sI http://tippdichraus.de/ | head -3                  # 301 auf https://tippdichraus.de/
 curl -sI https://www.tippdichraus.de/ | head -3             # 301 auf https://tippdichraus.de/
 curl -sI https://tipp-dich-raus.de/ | head -3               # ebenso
 curl -sI https://www.tipp-dich-raus.de/ | head -3           # ebenso
-curl -sI https://tippdichraus.de/ | grep -iE 'HTTP|cache-control|content-security|set-cookie'  # 200, no-cache, kein Cookie
+curl -sI https://tippdichraus.de/ | grep -iE 'HTTP|cache-control|content-security|set-cookie'  # 200, no-cache, CSP, kein Cookie
 curl -s  https://tippdichraus.de/js/main.js | grep -o "VERSION = '[^']*'"
 curl -sI "https://tippdichraus.de/js/main.js?v=1.0" | grep -i cache-control                    # immutable
 curl -sI https://tippdichraus.de/bilder/vorschau-1.jpg | grep -i content-type                  # image/jpeg
 curl -s -o /dev/null -w '%{http_code}\n' https://tippdichraus.de/.htaccess                     # 403
 curl -s -o /dev/null -w '%{http_code}\n' https://tippdichraus.de/werkzeug/pruefen.mjs           # 404
-curl -sI https://flipschach.de/ | head -1                   # weiterhin 200
+node ausreden/werkzeug/server/onlinetest.mjs                # jede Datei, mit dem Stand von prod im Ordner
 ```
 
-Danach im Browser (Safari): Startseite, ein paar Sätze mit Ton, neu laden, „Weiter“, `erwachsene.html`, Impressum. Die Konsole meldet keine Fehler. Auf dem Server zeigt die letzte Zeile von `/var/log/apache2/tippdichraus-access.log` nur eine gekürzte IP-Adresse (letzte Zahl 0).
+Danach im Browser (Safari): Startseite, ein paar Sätze mit Ton, neu laden, „Weiter“, `erwachsene.html`, Impressum. Die Konsole meldet keine Fehler.
 
-Ergebnis melden: jede Prüfung mit ihrer Ausgabe, ohne Servername und IP-Adresse. Erst danach kommt die Weiterleitung der alten Adresse auf `main`.
-
-## Später
-
-Neue Versionen holt sich der Server selbst: `AUTOMATIK.md`. Ohne die Automatik: Stand von `main` holen, `hochladen.sh --dry-run`, `hochladen.sh`, dann die Zeile mit `VERSION` prüfen.
-
-## Verschlüsselte Spielstände
-
-Das Programm, das die Spielstände für den Losungssatz aufbewahrt, wird von Hand installiert: `TRESOR.md`. Das Spiel läuft auch ohne.
+`datenschutz.html` verspricht gekürzte IP-Adressen in den Protokollen und bei `/tresor` gar keine. Wer im privaten Repository etwas an den Protokollen ändert, muss das einhalten.

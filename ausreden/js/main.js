@@ -13,7 +13,7 @@ import * as Rueck from './rueckblick.js';
 import { probe, tippeAllein } from './probe.js';
 import { testmenue, beispiel } from './testmenue.js';
 import { blatt } from './fakten.js';
-import { FOLGEN, aktVon } from './folgen.js';
+import { FOLGEN, aktVon, WERKSTATT } from './folgen.js';
 import { dienstakte, schonHier, angebot, kontrolle, zeile } from './dienstakte.js';
 import { beginne, beiWechsel, uebernahmen, nurWenn, pauseImSpiel, lage } from './tresor.js';
 import { ausstellung, automat, nachspiel } from './ausstellung.js';
@@ -145,15 +145,15 @@ function knoepfe() {
 async function los() {
   Rueck.mitNachspiel(() => meldung() ?? nachspiel()); einrichten(VERSION); knoepfe(); const q = new URLSearchParams(location.search);
   await Promise.race([Promise.allSettled([document.fonts.load('20px Bowlby'), document.fonts.load('700 20px Atkinson')]), new Promise(r => setTimeout(r, 3000))]); R.einrichten();
-  if (matchMedia('(hover: none) and (pointer: coarse)').matches && !q.has('probe') && !q.has('test')) await handzettel(); // before anything large is loaded
+  if (matchMedia('(hover: none) and (pointer: coarse)').matches && !/probe|test/.test(WERKSTATT)) await handzettel(); // before anything large is loaded
   try { B.init($('#buehne')); } catch (e) { ort('tafel'); R.tafel(R.unterzeile('Bühne kaputt', 'Dieser Browser kann leider kein WebGL.', true)); console.error(e); return; }
   szenen = {}; await Promise.all(FOLGEN.map(hol)); $('#klemmt')?.remove();
   addEventListener('pause', () => { if (esc && !pausiert()) esc(); else pausenmenue(); }); addEventListener('klemmt', () => window.klemmt());
   addEventListener('click', () => { if (!ac) { starte(); setTimeout(vorbereiten, 0); } }, true); // the first click unlocks the sound just as the first key does
   document.addEventListener('visibilitychange', sichtbar);
   window.spiel = { B, R, status, profil, lauf: laufend, szenen, Rueck, T: { spieleVerhoer } }; // for tests and tinkering
-  if (q.has('probe')) { ort('spiel'); return probe(szenen, menue, { klopfen: () => klopfen(true), handzettel }); }
-  if (q.has('test')) return testen();
+  if (WERKSTATT === 'probe') { ort('spiel'); return probe(szenen, menue, { klopfen: () => klopfen(true), handzettel }); }
+  if (WERKSTATT === 'test') return testen();
   if (q.has('folge')) { const n = +q.get('folge'); q.delete('folge'); history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '') + location.hash); if (hatName()) { await klopfen(false, folgeNr(n)); await abend('f', null, folgeNr(n)); } } // direct link to an episode, used once
   const direkt = ({ 1: [10, 'applaus'], 2: [11, null] })[q.get('akt')]; // ?akt=2: the beginning of act 2, ?akt=1: the curtain call before it. Also for somebody who has never played here
   if (direkt) { q.delete('akt'); history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '') + location.hash); const [n, szene] = direkt; await klopfen(false, folgeNr(n)); await abend('f', szene && { szene, zeile: 0 }, folgeNr(n)); }

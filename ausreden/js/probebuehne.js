@@ -27,11 +27,11 @@
   if (!offen) { // <plaintext> turns the rest of the page into text that is not shown: no script of it runs
     document.write('<title>Probe: Tipp dich raus!</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1d5a5c;color:#17161c;font:700 20px/1.45 system-ui,sans-serif}main{max-width:26em;margin:16px;padding:1.4em 1.6em;background:#fff4dc}p{margin:0 0 1em}a{display:inline-block;padding:.6em 1em;background:#ffd23f;color:inherit}</style></head><body><main><p>Hier probieren wir neue Folgen von „Tipp dich raus!“ aus. Das fertige Spiel findest du auf einer anderen Seite.</p><a href="https://tippdichraus.de/">Zum Spiel</a></main><plaintext hidden>'); return;
   }
-  /* open: the title of the tab and a small sign with the version. It is gone while an episode is played */
+  /* open: the title of the tab and a small sign with the version, a link to the test menu (?test, every act, episode and scene) and from there back to the play. It is gone while an episode is played */
   addEventListener('DOMContentLoaded', function () {
     document.title = 'Probe: ' + document.title;
-    var d = document.createElement('div'), s = document.createElement('style'), kopf = document.querySelector('body > header'), buehne = document.getElementById('buehne'); d.id = 'probebuehne'; d.textContent = 'Probebühne ' + version;
-    s.textContent = '#probebuehne{width:max-content;padding:.45em .8em;background:#17161c;color:#fff4dc;font:700 14px/1 Atkinson,system-ui,sans-serif;pointer-events:none}' + (kopf ? '#probebuehne{margin-left:auto}@media(max-width:600px){body>header{flex-wrap:wrap}#wink{top:100px}}' : buehne ? '#probebuehne{position:fixed;left:14px;top:9px;z-index:12}body[data-ort=spiel] #probebuehne{display:none}' : '#probebuehne{margin:0 auto 10px}@media print{#probebuehne{display:none}}');
+    var d = document.createElement('a'), test = /[?&]test\b/.test(location.search), s = document.createElement('style'), kopf = document.querySelector('body > header'), buehne = document.getElementById('buehne'); d.id = 'probebuehne'; d.href = test ? './' : './?test'; d.textContent = 'Probebühne ' + version + (test ? ' · Zum Spiel' : ' · Testmenü');
+    s.textContent = '#probebuehne{display:block;width:max-content;padding:.65em .8em;background:#17161c;color:#fff4dc;font:700 14px/1 Atkinson,system-ui,sans-serif;text-decoration:none}#probebuehne:hover,#probebuehne:focus-visible{background:#ffd23f;color:#17161c}' + (kopf ? '#probebuehne{margin-left:auto}@media(max-width:600px){body>header{flex-wrap:wrap}#wink{top:100px}}' : buehne ? '#probebuehne{position:fixed;left:14px;top:9px;z-index:12}body[data-ort=spiel] #probebuehne{display:none}body[data-ort=test] .test>.p>header{margin-top:28px}' : '#probebuehne{margin:0 auto 10px}@media print{#probebuehne{display:none}}');
     document.head.appendChild(s); if (kopf) kopf.appendChild(d); else document.body.insertBefore(d, document.body.firstChild);
   });
 })();

@@ -1,8 +1,8 @@
-# Checks the game and then whether the own server has fetched it: main at tippdichraus.de (ausreden/werkzeug/server/AUTOMATIK.md), staging at staging.tippdichraus.de (STAGING.md). Holds no secrets and touches no server.
+# Checks the game and then whether the own server has fetched it: prod at tippdichraus.de (ausreden/werkzeug/server/AUTOMATIK.md), main at staging.tippdichraus.de (STAGING.md). Holds no secrets and touches no server.
 name: tippdichraus.de
 on:
   push:
-    branches: [main, staging]
+    branches: [main, prod]
     paths: ['ausreden/**']
   workflow_dispatch:
 permissions:
@@ -11,7 +11,7 @@ concurrency:
   group: tippdichraus-${{ github.ref_name }}
   cancel-in-progress: true
 env:
-  SEITE: ${{ github.ref_name == 'staging' && 'https://staging.tippdichraus.de' || 'https://tippdichraus.de' }}
+  SEITE: ${{ github.ref_name == 'prod' && 'https://tippdichraus.de' || 'https://staging.tippdichraus.de' }}
 jobs:
   online:
     runs-on: ubuntu-latest
@@ -32,7 +32,7 @@ jobs:
             if [ "$ist" = "$soll" ]; then echo "online after about $((i * 15 - 15)) s"; exit 0; fi
             sleep 15
           done
-          if [ -z "$ist" ]; then echo "::error::$SEITE/stand.txt cannot be fetched. Is the server part installed? See ausreden/werkzeug/server/$([ "$GITHUB_REF_NAME" = staging ] && echo STAGING.md || echo AUTOMATIK.md)"; exit 1; fi
+          if [ -z "$ist" ]; then echo "::error::$SEITE/stand.txt cannot be fetched. Is the server part installed? See ausreden/werkzeug/server/$([ "$GITHUB_REF_NAME" = prod ] && echo AUTOMATIK.md || echo STAGING.md)"; exit 1; fi
           echo "::error::$SEITE still shows $ist, expected $soll"; exit 1
       - name: Is every file there?
         run: node ausreden/werkzeug/server/onlinetest.mjs "$SEITE"
