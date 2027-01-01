@@ -14,7 +14,7 @@
 
 ## Titel und Adresse ändern
 
-Neue Versionen kommen auf den Branch `staging` und werden unter staging.tippdichraus.de ausprobiert, danach rückt `main` auf denselben Commit vor (`server/STAGING.md`). Der eigene Server holt sich beide selbst (`server/AUTOMATIK.md`, Notbehelf `hochladen.sh`). `../js/umzug.js` leitet die alte Adresse bei GitHub weiter und gibt den Spielstand einmal mit; `spieltest.mjs Umzug` prüft das.
+Neue Versionen kommen auf den Branch `staging` und werden unter staging.tippdichraus.de ausprobiert, danach rückt `main` auf denselben Commit vor (`server/STAGING.md`). Der eigene Server holt sich beide selbst (`server/AUTOMATIK.md`). `../js/umzug.js` leitet die alte Adresse bei GitHub weiter und gibt den Spielstand einmal mit; `spieltest.mjs Umzug` prüft das.
 
 Titel, Sprüche und öffentliche Adresse stehen in `../js/titel.js`. Fest eingetragen sind sie außerdem im Kopf von `../index.html` und `../erwachsene.html` (`title`, `description`, `canonical`, `og:…`), im Text von `../erwachsene.html` (auch die Zeile `druck`, die nur auf Papier erscheint), `../impressum.html` und `../datenschutz.html` und in `../manifest.webmanifest`. Danach `bilder.mjs vorschau` laufen lassen. Ordner und Speicherschlüssel (`ausreden:…`) behalten ihren Namen.
 

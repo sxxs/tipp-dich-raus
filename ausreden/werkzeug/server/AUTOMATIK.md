@@ -57,4 +57,3 @@ Das Skript prüft danach, ob beide Filme ankommen, auch stückweise, denn sonst 
   - Enthält `staging` Neueres: den Commit lokal prüfen, nach dem Ja des Besitzers direkt auf `main` pushen (fast forward, nie `--force`), danach `main` in `staging` einarbeiten.
   - Nie `main` auf einen Stand von `staging` setzen, der ungeprüfte Commits enthält.
 - **Die Automatik anhalten:** im privaten Repository.
-- `hochladen.sh` ist nur noch für den Notfall. Es schreibt an der Automatik vorbei, auch die `.htaccess`. Danach stimmen Besitzer und Rechte der Dateien nicht mehr, und die Automatik kann sie nicht überschreiben, bis das private Repository wieder angewendet ist. Vorher dem Besitzer Bescheid geben.
