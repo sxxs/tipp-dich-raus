@@ -50,7 +50,7 @@ export const ALLE = [
   { nr: 16, wort: 'Besuch', datei: 'folge-16.txt', held: 'eiswagen', titel: 'Alle Vögel sind schon da', vorgabe: ['stopfen'], frage: 'Wer hebt hier beide Hände?', beruf: 'Bauleitung (heute ganz leise)', stempel: 'NICHT WECKEN', amt: 'BAUSTELLE AN DER AMPEL · AUSWEIS', lob: 'Du hast alles geflüstert. Nur gefreut haben sie sich laut.',
     kurz: { landen: 'Landen', fremde: 'Dreißig', rede: 'Rede', stopfen: 'Stopfen', schnarchen: 'Chrr', tanz: 'Tanz', weiss: 'Weiß', schein: 'Fünf Uhr' },
     wege: [['stopfen', 'In ein Glockenspiel passt mehr hinein, als man denkt. Es muss nur weich sein.'], ['schnarchen', 'Vier Schrauben, und jede quietscht. Einer hier schläft im Stehen.']] },
-  { nr: 17, wort: 'Nichts', datei: 'folge-17.txt', held: 'eiswagen', titel: 'Einmal nichts, bitte', vorgabe: ['kalt'], probt: true, frage: 'Wer sagt hier niemals Nein?', beruf: 'Gast (hatte nur nichts)', stempel: 'BEZAHLT', amt: 'BAUSTELLE AN DER AMPEL · AUSWEIS', lob: 'Du hast nichts bestellt und alles aufgegessen.',
+  { nr: 17, wort: 'Nichts', datei: 'folge-17.txt', held: 'eiswagen', titel: 'Einmal nichts, bitte', vorgabe: ['kalt'], frage: 'Wer sagt hier niemals Nein?', beruf: 'Gast (hatte nur nichts)', stempel: 'BEZAHLT', amt: 'BAUSTELLE AN DER AMPEL · AUSWEIS', lob: 'Du hast nichts bestellt und alles aufgegessen.',
     kurz: { funkstille: 'Funkstille', gasthof: 'Gasthof', halb: 'Nur Strom', dasselbe: 'Dasselbe', gaestebuch: 'Buch', sechs: 'Sechs Uhr', kalt: 'Kalt', zahlen: 'Rechnung' },
     wege: [['kalt', 'Kalt geht hier auch. Dafür braucht es allerdings einen Stecker.'], ['zahlen', 'Nichts kostet hier nichts. Die Rechnung dauert trotzdem.']] }
 ];

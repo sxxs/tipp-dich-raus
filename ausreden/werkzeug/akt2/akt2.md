@@ -37,7 +37,7 @@ Plan für Folge 11 bis 20. Akt 3 beginnt mit Folge 21. An Kindern ist nichts dav
 | Sagt doch beide: der Eiswagen! Oder: Drüben! | Wer genannt wird, muss losfahren. Opa lässt jeden vor, und der Bäcker drüben sagt auch: „Nach Ihnen.“ | 13, 19, 20 |
 | Dann eben der mit der Eile! | „Vor Ihnen stehen zwölf.“ | 13 |
 | Zur Schule kannst du doch laufen! | `Dann stehen hier alle bis nächstes Jahr, und ich habe es angesagt.` | 17 |
-| Vierzehn Autos haben Strom! | „An ein Auto darf das nicht. Seite vierzig.“ | 17 |
+| Vierzehn Autos haben Strom! | `Hier stehen aber nur Autos.` Das Gerät braucht eine Steckdose, man sieht es am Stecker | 17 |
 | Schaltet die Sicherung wieder ein! | „Das war die letzte. Neue gibt es im Laden.“ „Hinter der Ampel.“ | 19 |
 | Dann geht einer hinüber und sagt Bescheid! | Das Brautpaar geht und kommt zurück: „Alle sagen: Nach Ihnen.“ | 19, 20 |
 
@@ -72,7 +72,7 @@ Stumm sind das angeschnallte Huhn, die Braut und zehn Pappleute, darunter die Fr
 
 **Erster Wendepunkt (Schluss 13):** Das Kind gesteht am Funk, dass es ein Kind ist. „Ich auch.“ **Umkehr (Schluss 16):** der Leihschein. `Es sollte doch nur später grün werden, nicht nie.` **Tiefster Punkt (19):** Beide Kinder wollen ankommen, und das Funkgerät geht aus. **Ende (20):** Drei Tage lang hat jeder jeden vorgelassen. Das Bett aus Folge 10 lehnt als Erstes nicht ab.
 
-**Vier Hindernisse hintereinander, keines zweimal:** In 17 fehlt der Strom, in 18 wollen die Leute nicht, in 19 will Drüben nicht, in 20 wollen alle, aber keiner als Erster.
+**Vier Hindernisse hintereinander, keines zweimal:** In 17 kommt nur die halbe Nachricht an, in 18 wollen die Leute nicht, in 19 will Drüben nicht, in 20 wollen alle, aber keiner als Erster.
 
 **Eine Uhr.** Am Schluss von 16 hängt Kurz ihre Uhr an die Ampel und zählt ab da laut: einunddreißig Stunden (16), einundzwanzig, dann neunzehn (17), vierzehn, dann elf (18), neun (19), fünf Minuten (20).
 
@@ -124,12 +124,13 @@ Stumm sind das angeschnallte Huhn, die Braut und zehn Pappleute, darunter die Fr
 
 ### Tag C: Jetzt will das Kind los
 
-**17 Hier hält sonst keiner.** Frisch gewaschen, hellgrün, der Hof des Gasthauses.
-*Problem:* Du willst Grün, aber das Funkgerät ist leer, und an der einzigen Steckdose ist immer erst das dran, was du gerade bestellt hast.
-*Verlauf:* Acht Uhr früh, noch einundzwanzig Stunden. `Drüben, bitte kommen!` Nichts. KURZ: „Leer. Die Hochzeit war lang.“ Eine Batterie hat sie: „Für den Notfall.“ `Das ist doch einer!` „Seite vierzig. Ein Notfall ist, wenn es dunkel ist.“ Alle blinzeln in die Sonne. „An ein Auto darf es auch nicht. Auch Seite vierzig.“ Opa: „Zur Schule kannst du laufen.“ Das Kind will aber die anderen hier herausholen. Frau Rast hat eine Steckdose: „Für Gäste. Gast ist, wer bestellt.“ Also bestellt es. Sauerbraten? „Drei Tage.“ `Und etwas Schnelleres?` „Brot.“ Das Brot muss gerührt werden, und das Rührgerät braucht die Steckdose. „Licht und eins dazu. Mehr hält die Leitung nicht.“ Damit es schneller geht, sollen die bekleckerten Stühle nur kurz abgespült werden: Das macht die Pumpe, und danach wachst Frau Rast sie auch noch. Jede Bestellung schiebt das Funkgerät eine Zeile weiter nach unten, und jede ist morgen um sechs fertig: Der Ofen geht mit Holz und braucht die ganze Nacht, das Wachs klebt so lange. `Wir bleiben nur, bis es grün wird.` „Also länger.“ Frau Rast ist der erste Mensch im Akt, dem das Kind nicht ausweichen will: Sie hat dreißig Jahre auf Gäste gewartet.
-*Für immer:* Der Teig ist angesetzt, die Stühle sind gewachst, und vierzehn Autos stehen im Gästebuch.
-*Schluss:* Das Kind sucht im Gästebuch das Funkgerät. Letzte Zeile: heute Abend. Daneben steht die Spalte „Abreise“, bei allen: sechs Uhr. Ein Eintrag ist in Opas Schrift. `Opa, du auch?` „Es gibt Waffeln.“ Von draußen KURZ: „Noch neunzehn.“
-*Wiederkehr:* „Hier hält sonst keiner.“ (Rast, dann Opa: „Wir halten gern.“). „Das eilt nicht.“ (Rast zum Brot, dann das Kind auf Opas Frage nach der Schule).
+**17 Einmal nichts, bitte** (gebaut, es gilt `folgen/folge-17.txt`, Entscheidungen in `plan-17.md`). Frischer Morgen im Hof des Gasthauses.
+*Problem:* Drüben weiß noch nicht, dass es nur bis fünf Uhr früh grün werden kann. Das Funkgerät ist leer, und an der einzigen Steckdose steht Frau Rast, bei der man sogar nichts bestellen kann.
+*Verlauf:* Jede höfliche Absage wird serviert, und jede Bestellung zieht das Funkgerät aus der Dose. Mitten in `Bis morgen früh um fünf wird es grün, oder nie mehr!` geht der Strom weg, nach „grün“. Vierzehn Leute frühstücken nichts, dann ist das Nichts aus, und es gibt Brot, das die ganze Nacht geht. Das Kind schreibt `Heute jemand.` ins Gästebuch und gibt die Dose her, weil es gerade gehupt hat.
+*Für immer:* Alle auf beiden Seiten glauben, dass es um fünf von selbst grün wird. Der Teig geht, das Rührgerät braucht die Dose bis zum Abend, alle stehen für sechs Uhr im Gästebuch.
+*Schluss:* Alle jubeln, drüben hupt es. `Oder nie mehr.` KURZ: „Noch neunzehn Stunden.“
+
+**Was sich dadurch für 18 bis 20 ändert:** Die Texte zu 18, 19 und 20 hier sind älter als das gebaute 17. Pumpe, Wachs und „Klebrig liefere ich nicht“ gibt es nicht. 18 beginnt mit dem Glauben, es werde von selbst grün, und braucht für den Dorfplatz einen anderen Anlass. 19 muss Notbatterie, Seite vierzig, „Licht und eins dazu“ und das Waffeleisen selbst einführen. 20 braucht für „Ladungssicherung“ einen neuen Anlass.
 
 **18 Hier wohnt man.** Bunt, ein Dorfplatz aus Stühlen, Schleifen als Fähnchen.
 *Problem:* Du willst, dass alle um fünf losfahren, und sie wählen dich zum Bürgermeister, damit alle bis sechs bleiben.
@@ -203,7 +204,7 @@ Drüben ist die ganze Nacht am Gerät geblieben, spricht nach und fragt nicht, w
 | 14 | Tag B, sieben bis halb zehn | Die Eile bekommt einen Einfall ohne Grün | der Bräutigam drängt, Lehne hält die Klappe zu | alles in den Laster | laster, schirme | Folge 5: Regen, dann geht der Dino |
 | 15 | Tag B, elf Uhr | Der Einzige mit Eile geht zu Fuß | der Bräutigam drängt | er geht durch die Gasse | fluestern, tafel | Folge 6 |
 | 16 | Abend B, spät | Auf jedem Auto schlafen Vögel | das Paar will tanzen, das Kind hält | der ganze Himmel | fluestern, zeigen | Folge 7 und 8 |
-| 17 | Tag C, Morgen | Das Funkgerät ist leer, die Steckdose besetzt | das Kind drängt, Frau Rast hält | Tische, Kabel, Wasser | karte, zuruf | Folge 9 |
+| 17 | Tag C, Morgen | Die Warnung bricht nach „grün“ ab | das Kind drängt, Frau Rast hält | der Teig geht, alle stehen im Gästebuch | karte, zuruf | Folge 9 |
 | 18 | Tag C, Nachmittag bis sechs | Der Stau beschließt, auf alles zu warten | das Kind drängt, der Stau hält | aus dem Stau wird ein Dorf | rede, buch | Folge 9 |
 | 19 | Abend C, bis acht | Drüben hat Zeit, dann fehlt ein Erster, dann der Strom | das Kind drängt, Drüben hält | nichts, das Licht geht aus | schoen, ehrlich | Folge 9 |
 | 20 | Nacht C/D, kurz vor fünf | Jeder will nur Zweiter sein | die Uhr drängt | das Dorf packt, dann das Bett | vorne, hinten | Folge 10, einige Zeit nach dem Wegweiser |
@@ -250,7 +251,7 @@ Um fünf ist die Schule noch zu. Alle halten auf der Lieferseite vor dem Tor und
 - An Tag B meldet Drüben jedes Mal, was auf der anderen Seite geschieht: die Torte im Regen (14), die Torte bei der Trauung (15), Vögel auf dem Bäckerwagen (16).
 - Bis 19 fliegt die Bauleitung einmal je Folge fast auf, meist vor Kurz, und das Kind redet sich mit einer Wahl heraus. Der Preis ist immer derselbe: Die Ampel wird gesperrt, und das Kind wird abgeholt.
 - Bis 18 fragt Opa nach der neuen Schule, und das Kind weicht aus. In 19 fragt das Kind.
-- Die Stühle stehen anders: Stapel, Kino, Kreis, im Laster, Gasse, unter Lampions, gewachst im Hof, Dorfplatz zum Trocknen, zwei von Frau Rast am Tisch, zurück auf dem Laster.
+- Die Stühle stehen anders: Stapel, Kino, Kreis, im Laster, Gasse, unter Lampions, in 17 nur Stuhl 53 im Hof, Dorfplatz, zwei von Frau Rast am Tisch, zurück auf dem Laster.
 
 **Nie**
 

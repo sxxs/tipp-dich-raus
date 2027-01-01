@@ -5,7 +5,7 @@ import { rund, innen, streu } from './pappe11.js';
 import { fx } from './ton.js';
 import { warte } from './uhr.js';
 import { HOF17, SCHUSS17 } from './mass17.js';
-import { FARBE17, KABEL17, TAKT17, steckerSeite, geraet17, hand17, griff17, stift17Bild } from './dinge17.js';
+import { FARBE17, TAKT17, steckerSeite, geraet17, hand17, griff17, stift17Bild } from './dinge17.js';
 
 const O = { cast: false };
 
@@ -19,11 +19,9 @@ export function wand17(ort) {
     schrank: () => put(g, card(1.5, 2.5, k => { const p = rund(k, -.75, -.6, 1.4, 2.55, [.1, .16, .1, .1], '#f6eccb', { edge: .045 }); innen(k, p, () => { k.flat(-.75, 1.12, 1.5, .03, '#b9a877'); k.line([[.54, 0], [.54, 1.85]], 'rgba(150,120,60,.28)', .06); }); rund(k, .14, 1.34, .46, .26, .07, '#8fb47a', { edge: .024 }); k.text('Polar', .37, 1.42, .13, '#fffdf3', 'Bowlby'); }, { ...O, px: 240 }), dx - .98, 1.2, -.75),
     kasse: () => { const m = put(g, geraet17('kasse', 300), dx - 1.32, 1.0, -.72); m.scale.set(1.75, 1.75, 1); return m; } };
   const lage = () => { if (!da) return; const Z = H.zustand(); for (const n of ['schrank', 'kasse']) { const an = n === 'schrank' ? Z.kuehl !== 'weg' : Z.kasse !== 'weg' || Z.dose === 'kasse'; if (an) L[n] ??= ecke[n](); if (L[n]) L[n].visible = an; } };
-  /* thrown out: in an arc into the air, and then it dangles over its own cable */
-  const kabel = was => { const [c, h, d] = KABEL17[was], q = gruppe(g), s = steckerSeite(was); q.add(s); s.scale.setScalar(.8); const m = put(q, card(.7, 2.5, k => { for (const [f, w] of [['#4b3620', d + .034], [c, d], [h, d * .28]]) { k.g.strokeStyle = f; k.g.lineWidth = w; k.g.lineCap = 'round'; k.g.beginPath(); k.g.moveTo(-.2, 1.9); k.g.bezierCurveTo(-.2, 2.42, .24, 2.42, .24, 1.8); k.g.lineTo(.24, 0); k.g.stroke(); } }, { ...O, px: 240 }), .2, -1.64, -.01); q.userData = { s, m }; return q; };
-  r.faellt = async (was, zack) => { bau(); const ich = ++nr; if (liegt) liegt.visible = false; liegt = null; if (!was || was === 'frei' || was === 'funk') return; liegt = L['k_' + was] ??= kabel(was); liegt.visible = true; const { s, m } = liegt.userData, ziel = [dx + .36, dy - .44]; const setz = (x, y, a) => { liegt.position.set(x, y, -.62); s.rotation.z = a; }; if (zack) return setz(...ziel, Math.PI / 2 * -1); m.visible = false;
-    const von = [dx + .06, dy + .02]; for (let i = 1; i <= 6; i++) { if (ich !== nr) return; const p = i / 6; setz(von[0] + (ziel[0] - von[0]) * p, von[1] + (ziel[1] - von[1]) * p + Math.sin(p * Math.PI) * .36, 3.1 - p * 4.67); m.visible = i > 3; await warte(TAKT17 * .8); } fx.tock?.(-.2);
-    for (let i = 0; i < 16; i++) { if (ich !== nr) return; const a = Math.sin(i * 1.1) * .26 * (1 - i / 16); liegt.rotation.z = a * .5; s.rotation.z = -1.57 + a; await warte(TAKT17); } if (ich === nr) liegt.rotation.z = 0; };
+  /* thrown out: in an arc into the air, and down it goes, out of the picture. What counts now is what comes into the hole */
+  r.faellt = async (was, zack) => { bau(); const ich = ++nr; if (liegt) liegt.visible = false; liegt = null; if (zack || !was || was === 'frei' || was === 'funk') return; const q = liegt = L['k_' + was] ??= (() => { const s = put(g, steckerSeite(was)); s.scale.setScalar(.8); return s; })(); q.visible = true;
+    for (let i = 1; i <= 11; i++) { if (ich !== nr) return; const p = i / 6; q.position.set(dx + .06 + p * .3, dy + .02 + p * 1.5 - p * p * 1.55, -.62); q.rotation.z = 3.1 - p * 3.9; await warte(TAKT17 * .8); } if (ich !== nr) return; q.visible = false; fx.tock?.(-.2); };
   r.sicht = s => { da = s === 'dose17'; if (da) bau(); else r.faellt(null); if (g) g.visible = da; lage(); }; r.tick = lage; r.zustand = () => 0; r.zurueck = () => { da = false; r.faellt(null); if (g) g.visible = false; };
   H.teile.add(r); return ort.wand17 = r;
 }
@@ -51,7 +49,7 @@ export function mitschrift17(ort) {
   r.leer = () => { Z.n = 0; zug = 99; regt = tn; if (L) lageL(); };
   /* she reads it once more. The pencil runs down the lines, and stops: not warm, and not cold either. rast: what her hand and her face do */
   r.liest = (rast, zack) => { bauS(); const ich = ++nr, gilt = () => ich === nr && wo === 'schreib17', an = (x, y) => { const q = [S.g.position.x + x * .85, S.g.position.y + y * .85, 2.12]; /* the pencil comes from below, and her face stays free */ S.stift.position.set(q[0], q[1], 2.1); S.stift.rotation.z = -2.15; rast.hand([q[0] + .36, q[1] - .24, 2.14]); }, zeig = i => { S.strich.visible = i >= 2; S.strich.position.y = YS[Math.min(3, i)] - .135; }; S.stift.visible = true;
-    if (zack) { an(.5, YS[3]); zeig(3); rast.miene(3); return lauf = Promise.resolve(); } zeig(0); return lauf = (async () => { for (let i = 0; i < 4; i++) { rast.miene(i); if (i > 1) fx.kritzel?.(); for (const x of i < 2 ? [-.3, .1, .46] : [-.5, -.15, .2, .46]) { if (!gilt()) return; an(x, YS[i] - (i > 1 ? .07 : 0)); if (x > 0) zeig(i); await warte(TAKT17 * .9); } } rast.miene(4); for (let i = 0; i < 4; i++) { if (!gilt()) return; an(.5, YS[3] + (i % 2) * .05); await warte(TAKT17); } })(); };
+    if (zack) { an(.5, YS[3]); zeig(3); rast.miene(3); return lauf = Promise.resolve(); } zeig(0); return lauf = (async () => { for (let i = 0; i < 4; i++) { rast.miene(i); if (i > 1) fx.kritzel?.(); for (const x of i < 2 ? [-.1, .46] : [-.5, -.15, .2, .46]) { if (!gilt()) return; an(x, YS[i] - (i > 1 ? .07 : 0)); if (x > 0) zeig(i); await warte(TAKT17 * .7); } } rast.miene(4); for (let i = 0; i < 3; i++) { if (!gilt()) return; an(.5, YS[3] + (i % 2) * .05); await warte(TAKT17); } })(); };
   r.fertig = () => lauf ?? Promise.resolve(); r.ort = () => [.84, 1.43, 4.0];
   r.sicht = s => { if (s !== wo) { nr++; if (s === 'lang17') { bauL(); r.leer(); } } wo = s; if (s === 'schreib17') bauS(); if (L) L.g.visible = s === 'lang17'; if (S) S.g.visible = S.stift.visible = s === 'schreib17'; };
   r.tick = () => { tn++; if (wo === 'lang17') lageL(); }; r.zustand = () => 0; r.zurueck = () => { wo = ''; nr++; lauf = null; Z.n = 0; if (L) L.g.visible = false; if (S) S.g.visible = S.stift.visible = false; }; H.teile.add(r); return ort.mitschrift17 = r;
