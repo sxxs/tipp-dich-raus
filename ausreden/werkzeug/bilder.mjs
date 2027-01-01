@@ -26,6 +26,7 @@ const BILDER = {
   'folge-13': { folge: 13, szene: 'kommen', ab: /Ihnen fällt doch bestimmt/, sek: 1.2 },
   'folge-15': { folge: 15, szene: 'schleifen', ab: /^@schuss guss15/, sek: 1.35 /* in the middle of the jump */ },
   'folge-16': { folge: 16, szene: 'tanz', ab: /^@leute tanzen/, sek: 1.6 },
+  'folge-17': { folge: 17, szene: 'gasthof', ab: /^@rast haube/, sek: 1.45, stell: async ({ B }) => { B.st.ort().hof17.zeit('klar'); (await import(new URL('js/hof17.js', document.baseURI).href)).licht17('haube17'); } } /* the cover is up, and it still steams. A little later in the morning than in the play: small, the picture needs the light */,
   'folge-14': { folge: 14, szene: 'schirme', ab: /Halt\. Zu hoch/, sek: 1.2 },
   'kost-1': { folge: 1, szene: 'prolog', ab: /Halt! Wer ist da/, sek: 2.2, kamera: [-.3, 2.7, 9.6, -.3, 2.55, 0] },
   verhoer: { sek: 5, kamera: [.15, 2.6, 11.2, .15, 2.4, 0] }

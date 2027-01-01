@@ -60,10 +60,10 @@
 #   @lampe glimmt|waechst|aus       ein Punkt am Funkgerät, zu wenig zum Funken | er wächst, und sobald er groß ist, knistert es im Gerät: Jetzt könnte man reden | aus
 #   @rast wischt|schreibt|haube|rennt|kueche|winkt|nimmt|block|wanne|hand   sie wischt das Spinnennetz weg, und nur sie bewegt sich | sie schreibt auf den Block | sie hebt die silberne Haube: ein leerer Teller, er dampft | sie rennt mit der Haube herbei und hebt sie: kein Dampf, sie trägt den Teller zurück | sie verschwindet in der Tür, ab da hört man sie nur | sie steht im Tor und winkt mit der Kelle hinaus | sie nimmt das Kabel vom Nagel und hält es bereit | sie blättert im Block zurück | sie steht mit einer Wanne Mehl in der Tür, am Arm das Rührgerät, und liest sehr lange, was im Buch steht | sie rührt mit einem Holzlöffel, ihr Arm ist kurz und die Wanne riesig, der Löffel bewegt sich kaum
 #   @opa misst|muetzen|telefon17|tor|serviette|abnehmen   er macht über dem Kopf des Kindes einen Strich an den Türrahmen und schreibt „Bauleitung“ daneben | er hängt die letzte gewaschene Mütze auf die Leine, ab da hängen sie dort | Telefon am Ohr, mit einem Finger im anderen | er hält das Tor auf und zieht vor jedem die Mütze | er sitzt mit umgebundener Serviette | er nimmt die erste Mütze wieder von der Leine
-#   @leute herein|sitzen17|schauen17|anstehen|jubeln17   vierzehn Verschlafene kommen einzeln durch das Tor, jeder grüßt, der Letzte ist Lehne | sie sitzen am langen Tisch, Messer und Gabel in den Händen | alle schauen auf ihren Teller | sie stehen am Gästebuch an | nur Köpfe und winkende Hände über dem Zaun
+#   @leute herein|sitzen17|kauen17|schauen17|ertappt|anstehen|jubeln17   vierzehn Verschlafene kommen einzeln durch das Tor, jeder grüßt, der Letzte ist Lehne | sie sitzen am langen Tisch, Messer und Gabel in den Händen | eine gute Sekunde nur Kauen mit vollen Backen, ohne Blase | alle schauen auf ihren Teller | der Reihe nach senkt jeder den Blick, und einer schiebt seinen Teller weg | sie stehen am Gästebuch an | nur Köpfe und winkende Hände über dem Zaun
 #   @lehne huhn53|strich           er trägt Stuhl dreiundfünfzig herein, darauf brütet das Huhn, und stellt ihn an den Tisch. Er selbst bleibt stehen | er stößt sich am Türrahmen den Kopf, reibt ihn und sieht weiter unten den Strich
 #   @kurz kasten|blaettert17       sie hält den Stecker an den Kasten der Ampel, davor hängt ein dickes Schloss | sie liest im Gästebuch
-#   @teig fliegt|tuch              das kleine Rührgerät jault, Mehl stäubt über alle Teller und Gesichter | Frau Rast deckt ein Tuch über die Wanne. Es hebt sich in der Mitte ein Stück
+#   @teig fliegt|liegt|tuch        das kleine Rührgerät jault, Mehl stäubt über alle Teller und Gesichter (läuft unter dem nächsten Satz weiter) | warten, bis es liegt | Frau Rast deckt ein Tuch über die Wanne. Es hebt sich in der Mitte ein Stück
 #   @hupen [einmal]                weit weg hupt jemand fröhlich, dann noch einer, dann sehr viele | nur der eine
 #   Im getippten Satz „Bis morgen früh …“ (tippt17, wie tippt16): Bei „Bis“ kommt Frau Rast aus der Tür, den Kessel unter dem Arm, und schreibt im Gehen mit, denn das könnte eine Bestellung sein. Auf den letzten Buchstaben von „grün“ steckt sie den Bleistift in den Dutt und zieht den Stecker, das Lämpchen geht aus, die Musik hört auf, und das Rauschen im Gerät auch. Den Rest tippt der Spieler in die Stille, während sie mit beiden Händen den Kessel einsteckt
 #   @blick                         was das Kind sieht, jedes ein eigenes Bild: das Lämpchen und die Zeile im Buch (ihr Arm war das Bild davor). Erst dann kommt die Wahl
@@ -71,7 +71,7 @@
 #   Sie kommen alle mit dem Ende einer Bewegung zurück, nicht mit dem Ende des Bilds: @leute herein läuft weiter, während geredet wird, @lehne huhn53 wartet darauf
 #   Schreibfläche: gaestebuch (eine Zeile auf liniertem Papier, darüber nur „Heute niemand.“)
 #   Töne, neu: kasse, brumm (der Kühlschrank), haube (ein feines Kling), ruehr, hupen (weit weg, einer und viele)
-#   Einstellungen: ampel11 wie bisher. Neu: tritt17 (nah: Opa und das Kind auf dem Trittbrett, zwischen ihnen das Funkgerät), haus17 (nur Räder und Autos), spalt17 (dasselbe, aber zwischen den Rädern das Haus mit der offenen Tür), lauf17 (fährt mit Frau Rast mit, wenn sie rennt), tuch17 (die Serviette von oben, zeigt @dose frei von selbst), hof17 (der ganze Hof, von der Seite), kueche17 (aus der dunklen Küche durch die Tür hinaus, das Kind hell und klein), dose17 (nah: Dose, Nagel, ein Stecker), schloss17 (nah: das Schloss am Kasten und der Stecker davor, zeigt @kurz kasten von selbst), buch17 (die volle Seite im Gästebuch), haube17 (nah, von der Seite: Haube, Dampf, der leere Teller leicht zur Kamera gekippt), tuer17 (der Türrahmen), funk17 (nah: das Kind vor dem Gerät, am Rand Dose und Küchentür), tor17 (das Tor von innen, Opa hält es auf, alle strömen dem Kind entgegen), tafel17 (von vorn: der lange Tisch, alle Gesichter hinter leeren Tellern), papier17 (eine Seite, groß: erst das Gästebuch, in sechs der Block), zaun17 (von vorn: das Kind groß mit dem Block, hinter ihm über dem Zaun nur Köpfe und winkende Hände, darüber die rote Ampel mit der Uhr)
+#   Einstellungen: ampel11 wie bisher. Neu: tritt17 (nah: Opa und das Kind auf dem Trittbrett, zwischen ihnen das Funkgerät), haus17 (nur Räder und Autos), spalt17 (dasselbe, aber zwischen den Rädern das Haus mit der offenen Tür), lauf17 (fährt mit Frau Rast mit, wenn sie rennt), tuch17 (die Serviette von oben, zeigt @dose frei von selbst), hof17 (der ganze Hof, von der Seite), kueche17 (aus der dunklen Küche durch die Tür hinaus, das Kind hell und klein), dose17 (nah: Dose, Nagel, ein Stecker), schloss17 (nah: das Schloss am Kasten und der Stecker davor, zeigt @kurz kasten von selbst), buch17 (die volle Seite im Gästebuch), haube17 (nah, von der Seite: Haube, Dampf, der leere Teller leicht zur Kamera gekippt), tuer17 (der Türrahmen), funk17 (nah: das Kind vor dem Gerät, am Rand Dose und Küchentür), tor17 (das Tor von innen, Opa hält es auf, alle strömen dem Kind entgegen), tafel17 (von vorn: der lange Tisch, alle Gesichter hinter leeren Tellern), lang17 (dasselbe über die Schulter von Frau Rast: vorn ihr Block, er wächst mit dem getippten Satz), papier17 (eine Seite, groß: erst das Gästebuch, in sechs der Block), zaun17 (von vorn: das Kind groß mit dem Block, hinter ihm über dem Zaun nur Köpfe und winkende Hände, darüber die rote Ampel mit der Uhr)
 #   Kühlschrank und Kasse sieht je nur ein Weg. Beide sind eine Karte mit Ton, nichts daran bewegt sich einzeln.
 #   Pausen: Zwischen zwei getippten Sätzen höchstens drei kurze gesprochene, nie viel mehr als zehn Sekunden.
 #   Für VORHER in pruefen.mjs: „So. Jetzt ist später.“ braucht „Später vielleicht.“, „Danach kam der Tee.“ braucht „So. Jetzt ist später.“, „Hörst du? Das war ein Ja.“ braucht „Hat Drüben das noch gehört?“, „Wohin geht der denn?“ braucht „die ganze Nacht gehen“, „Ich komme ja schon!“ braucht „bitte kommen“, „Na also. Drüben hat es auch gehört.“ braucht „Hat Drüben das noch gehört?“
@@ -386,18 +386,19 @@ LEHNE (prueft): „Bauleitung“. Wer ist denn so klein?
 @leute sitzen17
 @opa serviette
 LEHNE (neutral): Ich nehme, was die Bauleitung hat.
-# Alle nicken. Frau Rast leckt den Bleistift an und greift schon nach dem Tellerwärmer.
+# Alle nicken. Frau Rast zückt den Block und greift schon nach dem Tellerwärmer.
 @schuss frau17
 RAST (froh): Also für alle nichts. Schön warm?
-@schuss tafel17
+# Über ihre Schulter: Jeder Teil des Satzes steht sofort auf dem Block, und der Tisch antwortet darauf. Alle nicken, die einen schütteln den Kopf (nicht warm), dann die anderen (nicht kalt), Opa wehrt den Tee ab.
+@schuss lang17
 > Wir nehmen alle dasselbe, bitte nichts, aber nicht warm und auch nicht kalt, dazu keinen Tee, auch nicht später, und sonst möchten wir wirklich nichts mehr. | gross=rotphase
-# Sie schreibt bis zum letzten Wort mit, liest es noch einmal und stellt den Tellerwärmer weg. Vor jedem steht ein leerer Teller mit Petersilie.
-@tisch nichts
-# Nah: Opa und zwei andere schneiden das Nichts klein, führen die Gabel zum Mund und kauen mit vollen Backen.
+# Nah: Sie liest es noch einmal, und der Bleistift bleibt zwischen „nicht warm“ und „nicht kalt“ stehen. Sie stellt den Tellerwärmer weg. Vor jedem steht ein leerer Teller mit Petersilie.
+# Nah: Opa und zwei andere schneiden das Nichts klein, führen die Gabel zum Mund und kauen mit vollen Backen. Frau Rast redet darüber.
 @schuss kauen17
-@warte 2
-@schuss frau17
+@tisch nichts
 RAST (stutzt): Nicht warm und nicht kalt? Dann ist die Dose ja frei.
+# Eine Sekunde lang nur dicke Backen. Opa tupft sich den Mund ab.
+@leute kauen17
 # Sie nimmt das Kabel vom Nagel und hält den Stecker schon vor die Dose. Das Kind strahlt.
 @schuss dose17
 @rast nimmt
@@ -443,9 +444,9 @@ KURZ (froh): Ja, hier. „Heute niemand. Regen.“
 > Und an dem Tag, als wir gekommen sind?
 @musik aus
 KURZ (neutral): „Vierzehn Autos. Geklingelt hat keiner.“
-# Niemand sagt etwas. Am langen Tisch rückt einer seinen Teller gerade.
+# Niemand sagt etwas. Einer nach dem anderen schaut auf seinen Teller, und einer schiebt ihn ein Stück weg. Das Kind schaut ins Buch.
 @schuss tafel17
-@warte 1.6
+@leute ertappt
 KURZ (glaubt): Sehr ordentlich geführt.
 # Das Kind zieht das Buch zu sich. Die Zeile von heute ist noch leer. Es schreibt.
 @schuss gaestebuch
@@ -474,6 +475,8 @@ RAST (froh): Ach, das rühre ich mit der Hand.
 @musik rotphase
 @teig fliegt
 RAST (schreck): Ich beeile mich auch!
+@teig liegt
+@schuss zeit17
 > Lassen Sie sich ruhig Zeit.
 # Sie atmet auf. Das Rührgerät schnurrt.
 RAST (froh): Dann darf der Teig die ganze Nacht gehen.
@@ -514,10 +517,9 @@ OPA (froh): Natürlich. Das Brot ist morgen früh um sechs fertig.
 LEHNE (neutral): Wieso? Frau Rast sagt, da ist es schon eine Stunde grün.
 @schuss kind17
 > Von allein wird die doch nicht grün!
-@schuss kurz17
+@schuss runde17
 # Kurz nickt. Sie kennt sich aus.
 KURZ (neutral): Stimmt. Das muss die Bauleitung ansagen.
-@schuss runde17
 LEHNE (froh): Hat sie ja.
 # Alle schauen auf die Weste. Frau Rast blättert in ihrem Block zurück, bis sie es gefunden hat, und hält es dem Kind hin. Nah: ihre Schrift, jedes Wort.
 @schuss papier17

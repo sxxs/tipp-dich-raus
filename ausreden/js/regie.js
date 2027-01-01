@@ -1,7 +1,7 @@
 // Direction: speech, performance of typed lines, curtain, title boards.
 import * as B from './buehne.js';
 import { fx, an, tuschRest } from './ton.js';
-import { warte, nach } from './uhr.js';
+import { warte, nach, jetzt } from './uhr.js';
 import { sprich, still, klangfarbe } from './stimme.js';
 import { name, lesen, schreiben } from './speicher.js';
 import { paint, F, rnd } from './papier.js';
@@ -114,11 +114,11 @@ export async function sag(wer, laune, roh, { weiter = false, kurz = false, kurzV
   if (weiter) await wartetAufTaste(schnell ? 500 + text.length * 40 : kurz ? 250 : ton ? 650 : 650 + text.length * 40);
 }
 /* The hero performs what was typed, in the typed rhythm, compressed to about a second. */
-export async function vortrag(text, iv, { laenge = 1350, gut = true, art = '', ernst = false } = {}) {
+export async function vortrag(text, iv, { laenge = 1350, gut = true, art = '', ernst = false, flott = false /* keeps its time on slow machines too, where every letter would cost a whole frame */ } = {}) {
   const f = B.fig.HELD; stille(true); const sp = neueBlase('HELD', text, art), sum = iv.reduce((a, b) => a + Math.min(b, 900), 0) || 1, k = Math.min(.55, laenge / sum); let ab = false; aufUeberspringen(() => { ab = true; }); status.weiter = true; mag('HELD');
   const voll = !!(f.beide?.visible && f.beide.parent); // both hands are holding something: they stay there
   f.setz({ ...(voll ? {} : f.hoerer.visible || f.besen.visible ? ruheArm(f) : { armR: 1.15, foreR: .75 }), ...(f.traegt || voll ? {} : { armL: -.75, foreL: -.5 }), lean: gut ? -.03 : .06, lookX: -1, lookY: .1, browA: ernst ? .32 : gut ? -.08 : .4, browY: .12, lid: gut && !ernst ? .22 : 0 });
-  for (let i = 0; i < sp.length; i++) { sp[i].className = ''; if (ab) continue; const c = text[i]; if (/[a-zäöüß]/i.test(c)) { f.sagMund(B.mundFuer(c)); f.impuls({ nod: .02 }); } else f.sagMund('zu'); await warte(Math.min(900, iv[i] ?? 60) * k / 1000); }
+  let soll = 0; const t0 = jetzt(); for (let i = 0; i < sp.length; i++) { sp[i].className = ''; if (ab) continue; const c = text[i]; if (/[a-zäöüß]/i.test(c)) { f.sagMund(B.mundFuer(c)); f.impuls({ nod: .02 }); } else f.sagMund('zu'); const d = Math.min(900, iv[i] ?? 60) * k / 1000; if (!flott) { await warte(d); continue; } soll += d; const hin = soll - (jetzt() - t0) / 1000; if (hin > .03) await warte(hin); }
   f.sagMund(gut && !ernst ? 'grins' : 'zu'); if (!ab) await warte(.32); aufUeberspringen(null); status.weiter = false; f.setz({ ...(voll ? {} : ruheArm(f)), ...(f.traegt || voll ? {} : { armL: -.12, foreL: .12 }), lean: 0, ...ernst ? { browA: .32, browY: .16, lid: 0 } : { browA: .1, browY: 0, lid: .1 } });
 }
 

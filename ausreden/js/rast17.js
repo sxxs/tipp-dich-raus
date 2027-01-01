@@ -11,6 +11,7 @@ import * as B from './buehne.js';
 import { HOF17 } from './mass17.js';
 import { FARBE17, TAKT17, TON17, griff17, geraet17, steckerSeite, haube17Bild, teller17, wanneBild, stift17Bild, KABEL17 } from './dinge17.js';
 import { arm17 } from './bilder17.js';
+import { wand17 } from './nah17.js';
 
 const O = { cast: false }, TAKT = TAKT17, HAUT = FARBE17.haut, HAUT2 = FARBE17.haut2, KLEID = '#2f9150', KLEID2 = '#1d6635', AERMEL = '#3c9c5a', WEISS = '#fffdf3', WEISS2 = '#dfe3c6', HAAR = '#fffaf0', HAAR2 = '#dcd3bd', GOLD = '#c9963c', BRAUE = '#cbbfa6';
 /* shoulder x, y and length of her arms */
@@ -70,6 +71,7 @@ export function rast(parent) {
     if (t === 'kessel' || t === 'waermer') L = [-.62, .92]; if (t === 'wanne') { L = [-.7, .66]; R = [.62, 1.12]; } if (t === 'haube') { R = [1.18, 1.62]; L = [-.62, 1.1 + w * .12]; } if (t === 'teller') R = [.62, 1.2]; if (t?.startsWith('stecker')) R = [.66, 1.3];
     switch (Z.tu) {
       case 'schreibt': L = t === 'kessel' || t === 'waermer' ? [-.26, 1.0] : [-.24, 1.06]; R = [.02 + (Z.starr ? 0 : ((tn * 5) % 9) * .012), 1.13 + (tn % 2) * .022]; if (Z.stift === 'Dutt') R = [.2, .95]; break;
+      case 'haelt17': L = [-.34, .98]; R = [.3, 1.0]; break;
       case 'liest': if (t !== 'wanne') { L = [-.3, 1.2]; R = [.1, 1.16 + (tn % 14 < 4 ? .06 : 0)]; } break;
       case 'traegt': if (!t) { L = [-.36, 1.02]; R = [.5 + w * .18, .88]; } break;
       case 'streicht': L = [-.52, 1.2]; break;
@@ -92,7 +94,7 @@ export function rast(parent) {
   f.geh = (x, { rennt: r = false, zack = false, v = 3.2 } = {}) => { bau(); holt?.(true); holt = null; rennt = !!r; tempo = v; if (zack) { ziel = null; f.P.x = f.Z.x = x; return Promise.resolve(true); } ziel = x; if (Math.abs(f.P.x - x) < .01) { ziel = null; f.Z.x = x; /* pulled aside a moment ago, by the socket */ return Promise.resolve(true); } return new Promise(ok => { holt = ok; }); };
   f.punkt = p => { punkt = p; }; // steckt: where her hand is, x and y of the courtyard
   f.ruhig = () => { if (ziel !== null) { f.P.x = f.Z.x = ziel; ziel = null; } holt?.(true); holt = null; rennt = false; if (da) { const t = tn; tn = 30; f.P.x = f.Z.x; f.P.y = f.Z.y; steh(true); tn = t; /* her hands never rest: always the same moment */ f.g.position.x = f.P.x; } };
-  f.zustand = () => da ? { ...Z } : 0; f.zurueck = () => { if (!da) return; holt?.(false); holt = null; ziel = null; rennt = false; punkt = null; amRand = null; for (const s in BAND) BAND[s].visible = false; streck = 0; Object.assign(Z, { tu: 'steht', traegt: null, stift: 'Tasche', rueck: false, starr: false }); f.atem = 1; f.blink = 20; zeig(); masse(false); };
+  f.zustand = () => da ? { ...Z } : 0; f.zurueck = () => { if (!da) return; holt?.(false); holt = null; ziel = null; rennt = false; punkt = null; amRand = schreibHand = null; for (const s in BAND) BAND[s].visible = false; streck = 0; Object.assign(Z, { tu: 'steht', traegt: null, stift: 'Tasche', rueck: false, starr: false }); f.atem = 1; f.blink = 20; zeig(); masse(false); };
   const alt = f.sofort.bind(f); f.sofort = o => { alt(o); if (da && 'x' in (o ?? {}) && ziel !== null && !rennt) { ziel = null; holt?.(true); holt = null; } if (da) { f.g.position.x = f.P.x; f.g.position.y = f.P.y; } };
   f.extra = () => {
     if (!da) return; tn++; if (f.blink < 1.5 && !Z.starr && !Z.rueck && f.P.lid < 1.4) for (const e of f.eyes) f.schliesst(e, true); const P = f.P; let los = false; if (ziel !== null) { const v = (rennt ? tempo : .9) / 12, d = ziel - P.x; los = true; if (Math.abs(d) <= v) { P.x = f.Z.x = ziel; ziel = null; holt?.(true); holt = null; } else { P.x += Math.sign(d) * v; f.Z.x = P.x; } f.g.position.x = P.x; }
@@ -101,8 +103,8 @@ export function rast(parent) {
     { const b = baender(); f.armL.visible = !b?.includes('L'); f.armR.visible = !b?.includes('R'); } f.armR.scale.y = weit; f.armR.position.z = Z.tu === 'hebt' && B.st.ort()?.haube17?.zustand().da ? 1.12 : Z.rueck ? -.05 : .22; if (Z.starr) f.head.rotation.z = P.tilt; Object.assign(f.Z, arme()); if (Z.tu === 'ruehrt' || Z.tu === 'schreibt' || Z.tu === 'steckt' || Z.tu === 'winkt') { const a = arme(); for (const n in a) P[n] += (a[n] - P[n]) * .5; } miene(f); if (f.mund === 'zu' && P.browA > .34 && P.lid < .2) { f.m.zu.visible = f.m.froh.visible = f.m.oh.visible = false; f.m.klein.visible = true; } else f.m.klein.visible = f.mund === 'klein'; aufrecht(f);
   };
   /* from close by an arm that holds something is one piece, from the shoulder to the hand. hebt: the cover, streicht: whatever `f.streicht` names in the courtyard [x, y, z] */
-  const BAND = {}; let amRand = null; f.streicht = p => { amRand = p; };
-  const baender = () => { const A = B.st.ort(), H = A?.hof17; for (const s in BAND) BAND[s].visible = false; if (!H || !da || !f.g.visible || Z.rueck) return null; const s = H.schuss(), h = Z.tu === 'hebt' && s === 'haube17' && A.haube17?.zustand().da, t = amRand && (Z.tu === 'streicht' && ['still17', 'kuehl17'].includes(s) || h), z = f.g.position.z + .28; if (!h && !t) return null;
+  const BAND = {}; let amRand = null, schreibHand = null; f.streicht = p => { amRand = p; }; /* schreib17: her right arm, from the shoulder to the pencil on the pad [x, y, z] */ f.schreibHand = p => { schreibHand = p; };
+  const baender = () => { const A = B.st.ort(), H = A?.hof17; for (const s in BAND) BAND[s].visible = false; if (!H || !da || !f.g.visible || Z.rueck) return null; const s = H.schuss(), h = Z.tu === 'hebt' && s === 'haube17' && A.haube17?.zustand().da, t = amRand && (Z.tu === 'streicht' && ['still17', 'kuehl17'].includes(s) || h), z = f.g.position.z + .28; const w = s === 'schreib17' && schreibHand; if (w) { const m = BAND.R ??= arm17(H.g, .42); m.visible = true; m.zieh([f.P.x + .46, f.P.y + 1.22, z], w, .42, -.5); return 'R'; } if (!h && !t) return null;
     if (h) { const m = BAND.R ??= arm17(H.g, .42), [x, y] = A.haube17.knauf(); m.visible = true; m.zieh([f.P.x + .5, f.P.y + 1.32, z], [x, y + .03, 2.06], .5 - .62 * A.haube17.hoehe(), -.3); }
     if (t) { const m = BAND.L ??= arm17(H.g, .36); m.visible = true; m.hand(h ? 'finger' : 'flach'); m.zieh([f.P.x - .5 + (h ? .3 : 0), f.P.y + 1.34 - (h ? .2 : 0), z], amRand, h ? -.2 : .3, h ? .1 : .35); } return (h ? 'R' : '') + (t ? 'L' : ''); };
   B.beimSchuss.add(() => { if (BAND.L || BAND.R) baender(); });
@@ -112,23 +114,23 @@ export function rast(parent) {
 /* ---------- the one movement at the one hole ---------- */
 /* seen from close by there are only her hands: the right one pulls, the left one plugs in */
 function haende(H) {
-  return H.haende17 ??= (() => { const g = gruppe(H.g), h = { g }; for (const [n, s] of [['R', 1], ['L', -1]]) { const q = h[n] = gruppe(g); q.userData.hand = put(q, card(1.3, 6.0, k => griff17(k, .05 * s, 5.7, .62, .0, s, 10), { cast: false, px: 130 }), 0, -5.7, 0); q.userData.st = {}; q.visible = false; } h.stecker = (n, was) => { const q = h[n], S = q.userData.st; for (const w in S) S[w].visible = false; if (was) { const m = S[was] ??= (() => { const a = steckerSeite(was); a.rotation.z = Math.PI / 2; a.scale.setScalar(.95); return put(q, a, 0, .2, -.02); })(); m.visible = true; } }; h.weg = () => { h.R.visible = h.L.visible = false; h.stecker('R', null); h.stecker('L', null); }; H.teile.add({ zurueck: () => { H.steckt17 = (H.steckt17 ?? 0) + 1; h.weg(); }, sicht: s => { if (s !== 'dose17') h.weg(); } }); return h; })();
+  return H.haende17 ??= (() => { const g = gruppe(H.g), h = { g }; for (const [n, s] of [['R', 1], ['L', -1]]) { const q = h[n] = gruppe(g); q.userData.hand = put(q, card(1.1, 2.9, k => griff17(k, .05 * s, 2.6, .6, .0, s, 5), { cast: false, px: 300 }), 0, -2.6, 0); q.userData.st = {}; q.visible = false; } h.stecker = (n, was) => { const q = h[n], S = q.userData.st; for (const w in S) S[w].visible = false; if (was) { const m = S[was] ??= (() => { const a = steckerSeite(was); a.rotation.z = Math.PI / 2; a.scale.setScalar(.95); return put(q, a, 0, .2, -.02); })(); m.visible = true; } }; h.weg = () => { h.R.visible = h.L.visible = false; h.stecker('R', null); h.stecker('L', null); }; H.teile.add({ zurueck: () => { H.steckt17 = (H.steckt17 ?? 0) + 1; h.weg(); }, sicht: s => { if (s !== 'dose17') h.weg(); } }); return h; })();
 }
 /* out, nail, in. langsam: nearly twice as long; ab 'nagel': the plug is already in her hand; bis 'nagel': she takes the cable from the nail and holds the plug before the hole, and there it stays. Without a change of place nothing is drawn twice */
-export async function umstecken(ort, was, { langsam, schnell, bis, ab, zack } = {}) {
-  const H = ort.hof17, f = B.fig.RAST, ich = H.steckt17 = (H.steckt17 ?? 0) + 1, gilt = () => ich === H.steckt17, [dx, dy] = HOF17.dose, [nx, ny] = HOF17.nagel, DZ = -.55, alt = H.zustand().dose, hand = haende(H), nah = () => H.schuss() === 'dose17', DOSE = [dx, dy], NAGEL = [nx, ny - .12];
+export async function umstecken(ort, was, { langsam, schnell, bis, ab, raus, zack } = {}) {
+  const H = ort.hof17, f = B.fig.RAST, ich = H.steckt17 = (H.steckt17 ?? 0) + 1, W = wand17(ort), gilt = () => ich === H.steckt17, [dx, dy] = HOF17.dose, [nx, ny] = HOF17.nagel, DZ = -.55, alt = H.zustand().dose, hand = haende(H), nah = () => H.schuss() === 'dose17', DOSE = [dx, dy], NAGEL = [nx, ny - .12];
   const fertig = () => { hand.weg(); f.strecktSich(0); f.punkt(null); f.traegt(null, true); if (f.zustand().tu === 'steckt') f.tu('steht', false); };
   if (zack) { hand.weg(); if (bis) { H.stecker('frei', true); H.inHand([dx - .2, dy - .4, DZ + .05]); f.punkt([dx - .22, dy - .3]); f.traegt('stecker:funk', true); f.tu('steckt', true); } else { H.stecker(was, true); H.schlaufe(was === 'funk' ? 'dose' : 'nagel', true); f.punkt(null); f.strecktSich(0); f.traegt(null, true); } return true; }
   const T0 = TAKT * (langsam ? 1.4 : schnell ? .55 : 1), x0 = f.P.x, lage = (n, p, w) => { const q = hand[n], [x, y] = p; q.position.set(x, y, DZ); q.rotation.z = (n === 'R' ? 1 : -1) * .42; q.visible = nah(); hand.stecker(n, w); if (!nah()) { f.punkt([x, y]); const fehlt = x - .95 - f.P.x; if (Math.abs(fehlt) > .02 && Math.abs(fehlt) < 2.2) { f.Z.x += klemme(x > dx + .4 ? HOF17.steckt.x + .55 - f.Z.x : HOF17.steckt.x - f.Z.x, -.3, .3); } f.strecktSich(Math.max(0, Math.min(.42, (y - 2.3) * .9))); } if (w === 'funk') H.inHand([x + .02, y - .1, DZ + .05]); };
   /* a hand on its way from a to b in n frames */ const fahr = async (n, a, b, w, i0) => { for (let i = 1; i <= i0; i++) { if (!gilt()) return false; const p = 1 - (1 - i / i0) ** 2; lage(n, [a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p], w); await warte(T0); } return gilt(); };
-  const R0 = [dx + 1.25, dy - 1.5], L0 = [dx - 1.3, dy - 1.5], RAUS = [dx + .34, dy - .34], VOR = [dx - .22, dy - .3]; f.tu('steckt', false); f.traegt(null, true);
+  const R0 = [dx + .7, dy - 1.5], L0 = [dx - .85, dy - 1.5], RAUS = [dx + .34, dy - .34], VOR = [dx - .22, dy - .3]; f.tu('steckt', false); f.traegt(null, true);
   if (ab === 'nagel') { if (!await fahr('L', VOR, DOSE, 'funk', 3)) return false; }
   else {
     const lose = H.zustand().kabel === 'schlaff';
     if (lose) { if (!await fahr('R', R0, [dx + .8, dy - .7], null, 2)) return false; if (!await fahr('R', [dx + .8, dy - .7], NAGEL, 'funk', 3)) return false; H.schlaufe('nagel'); TON17.klack(); await warte(T0 * 2); hand.R.visible = false; }
     else if (alt !== 'frei') {
-      if (!await fahr('R', R0, [dx + .03, dy - .06], null, 3)) return false; TON17.plopp(); H.stecker('frei', false); if (!await fahr('R', DOSE, RAUS, alt, 2)) return false;
-      if (alt === 'funk') { if (!await fahr('R', RAUS, NAGEL, 'funk', 4)) return false; H.schlaufe('nagel', false); TON17.klack(); hand.stecker('R', null); if (!await fahr('R', NAGEL, [nx + .5, ny - 1.9], null, 3)) return false; } else if (!await fahr('R', RAUS, [dx + 1.2, dy - 2.0], alt, 3)) return false; hand.R.visible = false;
+      /* seen from close by: for a moment nothing but the lamp, and its plug in the hole */ if (alt === 'funk' && nah()) { await warte(.4); if (!gilt()) return false; } if (!await fahr('R', R0, [dx + .03, dy - .06], null, 3)) return false; TON17.plopp(); H.stecker('frei', false); raus?.(); if (alt !== 'funk' && nah()) W.faellt(alt); if (!await fahr('R', DOSE, RAUS, alt === 'funk' ? alt : nah() ? null : alt, 2)) return false;
+      if (alt === 'funk') { if (!await fahr('R', RAUS, NAGEL, 'funk', 4)) return false; H.schlaufe('nagel', false); TON17.klack(); hand.stecker('R', null); if (!await fahr('R', NAGEL, [nx + .3, ny - 2.1], null, 3)) return false; } else if (!await fahr('R', RAUS, [dx + .8, dy - 1.7], nah() ? null : alt, 3)) return false; hand.R.visible = false;
     }
     if (was === 'frei') { fertig(); return true; }
     /* the hole is empty. One looks at it */ await warte(alt === 'frei' && !lose ? TAKT : .3); if (!gilt()) return false;
@@ -139,6 +141,6 @@ export async function umstecken(ort, was, { langsam, schnell, bis, ab, zack } = 
 }
 /* the plug of the mixer comes to the hole, and the curly cable is in it. It stops, and goes away again */
 export async function zoegert(ort, zack) {
-  const H = ort.hof17, hand = haende(H); if (zack) return hand.weg(); const ich = H.steckt17 = (H.steckt17 ?? 0) + 1, [dx, dy] = HOF17.dose, q = hand.L, lage = (x, y) => { q.position.set(x, y, -.55); q.rotation.z = -.42; q.visible = H.schuss() === 'dose17'; hand.stecker('L', 'ruehr'); }, A = [dx - 1.3, dy - 1.5], V = [dx - .36, dy - .36];
+  const H = ort.hof17, hand = haende(H); if (zack) return hand.weg(); const ich = H.steckt17 = (H.steckt17 ?? 0) + 1, [dx, dy] = HOF17.dose, q = hand.L, lage = (x, y) => { q.position.set(x, y, -.55); q.rotation.z = -.42; q.visible = H.schuss() === 'dose17'; hand.stecker('L', 'ruehr'); }, A = [dx - .85, dy - 1.5], V = [dx - .3, dy - .32];
   for (const p of [.3, .6, .85, 1, 1, .97, 1, 1, 1, 1, .9, .6, .25]) { if (ich !== H.steckt17) return; lage(A[0] + (V[0] - A[0]) * p, A[1] + (V[1] - A[1]) * p); await warte(TAKT); } if (ich === H.steckt17) hand.weg();
 }
