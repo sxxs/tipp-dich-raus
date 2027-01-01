@@ -6,7 +6,7 @@ In dieses Repository gehören keine Servernamen, IP-Adressen, Benutzer oder Zuga
 
 ## Was in diesem Ordner liegt
 
-Das private Repository nimmt vier Dateien aus einem festgelegten Commit, der auf `origin/staging` oder `origin/main` liegen muss. Sie dürfen nicht umbenannt oder verschoben werden:
+Das private Repository nimmt vier Dateien aus einem festgelegten Commit, der auf `origin/main` oder `origin/prod` liegen muss. Sie dürfen nicht umbenannt oder verschoben werden:
 
 | Datei | Wofür |
 |---|---|
@@ -34,7 +34,7 @@ curl -sI "https://tippdichraus.de/js/main.js?v=1.0" | grep -i cache-control     
 curl -sI https://tippdichraus.de/bilder/vorschau-1.jpg | grep -i content-type                  # image/jpeg
 curl -s -o /dev/null -w '%{http_code}\n' https://tippdichraus.de/.htaccess                     # 403
 curl -s -o /dev/null -w '%{http_code}\n' https://tippdichraus.de/werkzeug/pruefen.mjs           # 404
-node ausreden/werkzeug/server/onlinetest.mjs                # jede Datei, mit dem Stand von main im Ordner
+node ausreden/werkzeug/server/onlinetest.mjs                # jede Datei, mit dem Stand von prod im Ordner
 ```
 
 Danach im Browser (Safari): Startseite, ein paar Sätze mit Ton, neu laden, „Weiter“, `erwachsene.html`, Impressum. Die Konsole meldet keine Fehler.

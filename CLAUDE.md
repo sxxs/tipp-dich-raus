@@ -9,7 +9,7 @@
 │   ├── folgen/ stimmen/ musik/ bilder/   # content
 │   ├── js/ lib/ fonts/                   # program
 │   └── werkzeug/                         # tests, renderers, server
-├── .github/workflows/     # checks after every push to staging or main whether the server has fetched it
+├── .github/workflows/     # checks after every push to main or prod whether the server has fetched it
 ├── CLAUDE.md README.md LICENSE
 ```
 
@@ -17,23 +17,23 @@ The folder keeps its old name on purpose: the server and `stand.txt` compare `gi
 
 ## Deployment
 
-The own server fetches `ausreden/` every two minutes: branch `staging` to https://staging.tippdichraus.de/, `main` to https://tippdichraus.de/. No GitHub Pages.
+The own server fetches `ausreden/` every two minutes: branch `main` to https://staging.tippdichraus.de/, `prod` to https://tippdichraus.de/. No GitHub Pages.
 
-**Never push a new version straight to `main`:** strangers use the live page, many of them children. The way of every version:
-1. Push it to `staging`, wait for the action, have it tried at the staging address.
-2. After the owner's yes for exactly this commit: `git push origin <commit>:main`. `main` moves to the same commit, nothing is changed in between. If git refuses, `main` has commits that `staging` lacks: merge them into `staging` and begin again. Never force.
+Work goes to `main`, the default branch: a push there, also one by mistake, reaches only the staging address. **`prod` is the live page: never push there without the owner's yes for exactly this commit.** Strangers use it, many of them children. Never commit on `prod`, it only moves forward to commits of `main`. There is no branch `staging` any more, do not create one: nothing fetches it. The way of every version:
+1. Push it to `main`, wait for the action, have it tried at the staging address.
+2. After the owner's yes for exactly this commit: `git push origin <commit>:prod`. `prod` moves to the same commit, nothing is changed in between. If git refuses, `prod` has commits that `main` lacks: merge them into `main` and begin again. Never force.
 
-The only exception: the live page is broken and `staging` already holds newer commits that nobody has tried. Then a revert made from `origin/main` goes to `main` directly, after local tests and the owner's yes (`AUTOMATIK.md`, "Später").
+The only exception: the live page is broken and `main` already holds newer commits that nobody has tried. Then a revert made from `origin/prod` goes to `prod` directly, after local tests and the owner's yes (`AUTOMATIK.md`, "Später").
 
 The staging address opens only with a fixed link that the owner has. The secret in it belongs into no file, commit, log or message of this repository. The same files run on both addresses, only `js/probebuehne.js` and `OHNE` in `tresor.js` look at the host name. Purpose, target state of the server, checks: `ausreden/werkzeug/server/STAGING.md`.
 
 The server is managed declaratively from a private repository of the owner. Changes of the server go there, never by hand on the server.
 
-Here remain `htaccess`, `tresor.py`, `tresortest.py` and `onlinetest.mjs` in `ausreden/werkzeug/server/`: the private repository takes them from a fixed commit, never rename or move them. They do not come with a push. **Before `main` moves forward check whether the server needs something** (`AUTOMATIK.md`, "Bei jedem Update"): `git diff --stat origin/main COMMIT -- ausreden/werkzeug/server/htaccess ausreden/werkzeug/server/tresor.py`. No output: nothing to do. Otherwise name the commit on `staging` to the owner and wait until it is applied from the private repository, a new `htaccess` on staging first; even a changed comment in `tresor.py` restarts the Tresor. A new kind of file (as WebP once was), the script that fetches, Apache or the timer: only possible in the private repository, tell the owner. Report the result also when nothing has to be done.
+Here remain `htaccess`, `tresor.py`, `tresortest.py` and `onlinetest.mjs` in `ausreden/werkzeug/server/`: the private repository takes them from a fixed commit, never rename or move them. They do not come with a push. **Before `prod` moves forward check whether the server needs something** (`AUTOMATIK.md`, "Bei jedem Update"): `git diff --stat origin/prod COMMIT -- ausreden/werkzeug/server/htaccess ausreden/werkzeug/server/tresor.py`. No output: nothing to do. Otherwise name the commit on `main` to the owner and wait until it is applied from the private repository, a new `htaccess` on staging first; even a changed comment in `tresor.py` restarts the Tresor. A new kind of file (as WebP once was), the script that fetches, Apache or the timer: only possible in the private repository, tell the owner. Report the result also when nothing has to be done.
 
 ## The game (folder `ausreden`)
 
-Called "Ausreden" until 0.10; folder, address and storage keys keep that name. Paper theatre typing game in episodes (v0.31.2). Physical keyboard required. Lives at https://tippdichraus.de/ on an own Apache server, which fetches `ausreden/` from `main` every two minutes (`werkzeug/server/AUTOMATIK.md`). The action `tippdichraus.de` turns red when a push does not arrive there: look at it after every push to `staging` or `main`. Changes to `server/htaccess` do not come with a push, they are applied from the private repository. Vanilla ES modules, no build step, no service worker.
+Called "Ausreden" until 0.10; folder, address and storage keys keep that name. Paper theatre typing game in episodes (v0.31.2). Physical keyboard required. Lives at https://tippdichraus.de/ on an own Apache server, which fetches `ausreden/` from `prod` every two minutes (`werkzeug/server/AUTOMATIK.md`). The action `tippdichraus.de` turns red when a push does not arrive there: look at it after every push to `main` or `prod`. Changes to `server/htaccess` do not come with a push, they are applied from the private repository. Vanilla ES modules, no build step, no service worker.
 
 **Learning goal:** fast typing of real German sentences with any fingers, not ten-finger technique. Frequent words and patterns (`GRIFFE` in `tippen.js`) repeat in ever new funny lines; a pattern typed cleanly and quickly gives a stamp, a sound and a chain.
 
