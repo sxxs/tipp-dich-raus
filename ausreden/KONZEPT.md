@@ -34,7 +34,7 @@ Bis Folge 6 bringt jede Folge eine Neuerung. Ab Folge 7 ist das nicht mehr nöti
 Aus Folge 4 gelernt:
 
 - Das `@` findet niemand durch Suchen. Deshalb wird es beim ersten Mal sofort erklärt, beim zweiten nach zwei Sekunden, danach wie jede Taste erst nach Zögern. Alle anderen Tasten bleiben bei der Regel.
-- Unterstrichen sind Griffe, häufige Buchstabenfolgen für einen Rutsch (0.31.0): Der Strich füllt sich beim Tippen, leuchtet auf, wenn der Griff sitzt, und wird blass, wenn nicht. Erklärt wird er beim ersten gelungenen Griff und danach gelegentlich wieder, nie im Verhör. Wer nie einen schafft, bekommt gesagt, was der Strich will.
+- Unterstrichen sind Griffe, häufige Buchstabenfolgen für einen Rutsch (0.32.0): Der Strich füllt sich beim Tippen, leuchtet auf, wenn der Griff sitzt, und wird blass, wenn nicht. Erklärt wird er beim ersten gelungenen Griff und danach gelegentlich wieder, nie im Verhör. Wer nie einen schafft, bekommt gesagt, was der Strich will.
 - Fast richtige Griffe (Q ohne AltGr, AltGr noch gedrückt, 1 statt !) bekommen einen Hinweis und zählen nicht als Tippfehler.
 - Das `!` nutzt sich ab. Es gehört zu Panik, Befehlen und Schildern, trockene Sätze enden mit einem Punkt.
 - Ein Bindestrich steht nur, wo ihn die Rechtschreibung verlangt.

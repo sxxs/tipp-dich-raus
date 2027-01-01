@@ -19,7 +19,7 @@ export function starte(ctx) {
   halle = ac.createConvolver(); halle.buffer = ir; const hv = ac.createGain(); hv.gain.value = .5; halle.connect(hv).connect(comp);
   for (const [n, v, h] of [['musik', GRUND.musik * PEGEL.musik, 0], ['fx', GRUND.fx * PEGEL.fx, .2], ['stimme', GRUND.stimme * PEGEL.stimme, .1]]) { const g = ac.createGain(); g.gain.value = v; g.connect(comp); const s = ac.createGain(); s.gain.value = h; g.connect(s).connect(halle); bus[n] = g; }
   bus.halle = halle; ac.resume?.();
-  if (regnet) regen(true); if (trommelt) trommle(trommelt); if (fluest) ducke();
+  if (regnet) regen(true); if (funkt) funkrauschen(true); if (trommelt) trommle(trommelt); if (fluest) ducke();
   fetch('musik/tusch.mp3?v=' + MEDIEN).then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).then(b => { tuschBuf = b; }).catch(() => { });
 }
 export const holZeit = () => { if (ac && !zeitBuf) fetch('musik/zeit.mp3?v=1').then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).then(b => { zeitBuf = b; }).catch(() => { }); };
@@ -192,7 +192,25 @@ export const fx = {
     else if (art === 'besen') rausch(t, { f: 1300, f2: 4200 * h, q: .8, a: .05, d: .13, v: .3 * v });
     else if (art === 'blech') { rausch(t, { f: 1050 * h, q: 1.2, d: .05, v: .34 * v }); klang(t, { f: 230 * h, f2: 120, d: .06, v: .2 * v }); }
     else { klang(t, { f: 620 * h, f2: 560 * h, d: .05, v: .2 * v }); rausch(t, { f: 1700 * h, q: 5, d: .03, v: .16 * v }); }
-  }
+  },
+  // episode 17: the socket. Out, nail, in: three small sounds, always in this order. Dry and close, so that the one in the middle of the sentence is heard
+  plopp17(v = 1) { const t = ac.currentTime; klang(t, { f: 210, f2: 1020, a: .003, d: .085, v: 1 * v, x: -.3 }); klang(t + .01, { typ: 'triangle', f: 430, f2: 1500, d: .06, v: .4 * v, x: -.3 }); rausch(t, { f: 1900, q: 1.2, a: .001, d: .03, v: .5 * v, x: -.3 }); },
+  klack17(v = 1) { const t = ac.currentTime; klang(t, { typ: 'triangle', f: 1150, f2: 760, d: .05, v: .34 * v, x: -.2 }); rausch(t, { f: 2600, q: 3, d: .022, v: .4 * v, x: -.2 }); klang(t + .11, { typ: 'triangle', f: 900, f2: 700, d: .035, v: .12 * v, x: -.2 }); },
+  klick17(v = 1) { const t = ac.currentTime; klang(t, { f: 320, f2: 150, d: .06, v: .6 * v, x: -.3 }); rausch(t, { f: 3300, q: 2, d: .018, v: .55 * v, x: -.3 }); rausch(t + .045, { f: 2100, q: 3, d: .02, v: .3 * v, x: -.3 }); },
+  knister17(v = 1) { const t = ac.currentTime; for (let i = 0; i < 4; i++) rausch(t + i * .018 + Math.random() * .02, { f: 2200 + Math.random() * 3400, q: 3, a: .001, d: .012, v: (.16 + Math.random() * .2) * v, x: .25 }); },
+  /* the silver cover: one fine ring */
+  haube17(v = 1) { const t = ac.currentTime; for (const [f, d, a] of [[1568, 1.3, .2], [3150, .8, .09], [4720, .45, .05], [1574, 1.2, .1]]) klang(t, { f, a: .002, d, v: a * v, x: .05 }); rausch(t, { f: 4200, q: 2, d: .02, v: .16 * v }); },
+  summ17(x = -.3) { const t = ac.currentTime; for (const f of [110, 220, 331]) klang(t, { typ: 'triangle', f, f2: f * 1.01, a: .12, d: 1.1, v: f === 110 ? .2 : .07, x }); },
+  /* the refrigerator, one second of it: called again as long as it shakes. leise: it only hums */
+  brumm17(leise) { const t = ac.currentTime, v = leise ? .3 : 1; for (const f of [49, 98.6, 147]) klang(t, { typ: 'sawtooth', f, f2: f * .98, a: .05, d: 1.15, v: (f < 60 ? .42 : .15) * v, cut: leise ? 300 : 620, x: -.35 }); if (!leise) for (let i = 0; i < 11; i++) { rausch(t + i * .09 + Math.random() * .03, { f: 2400 + Math.random() * 2600, q: 5, d: .02, v: .2, x: Math.random() * 1.2 - .6 }); klang(t + i * .09, { typ: 'triangle', f: 1700 + Math.random() * 900, d: .03, v: .05, x: .3 }); } },
+  /* the cash register: crank, keys, bell, drawer, and a long strip of paper */
+  kasse17() { const t = ac.currentTime; for (let i = 0; i < 12; i++) { rausch(t + i * .05, { f: 1600 + (i % 3) * 420, q: 3, d: .02, v: .5, x: -.25 }); klang(t + i * .05, { typ: 'triangle', f: 300 + (i % 4) * 46, d: .02, v: .18, x: -.25 }); } for (const [f, v] of [[2093, .3], [4190, .12], [2640, .1]]) klang(t + .68, { f, a: .001, d: 1.0, v, x: -.25 }); klang(t + .74, { f: 190, f2: 74, d: .16, v: .7, x: -.25 }); rausch(t + .74, { f: 1100, q: .9, d: .07, v: .5, x: -.25 }); for (let i = 0; i < 15; i++) rausch(t + .95 + i * .062, { f: 3000 + (i % 2) * 500, q: 2.4, d: .03, v: .17, x: -.2 }); },
+  /* a very small mixer in a very large bowl. One second, jaul: it starts; then it purrs */
+  ruehr17(jaul) { const t = ac.currentTime, f = jaul ? 250 : 330; for (const [m, v] of [[1, .13], [2.01, .07], [3.02, .03]]) klang(t, { typ: 'sawtooth', f: f * m, f2: (jaul ? 520 : 322) * m, a: .05, d: 1.05, v: jaul ? v : v * .5, cut: 2200, x: -.35 }); for (let i = 0; i < 6; i++) rausch(t + i * .17, { f: 900, q: 1, a: .02, d: .08, v: .07, x: -.35 }); },
+  faltet17() { const t = ac.currentTime; rausch(t, { f: 1500, f2: 800, q: .7, a: .1, d: .4, v: .15 }); rausch(t + .34, { typ: 'lowpass', f: 700, a: .01, d: .14, v: .22 }); },
+  /* somebody is glad, far away on the other side: i: which car, ab: in how many seconds */
+  hupe17(i = 0, v = 1, ab = 0) { const t = ac.currentTime + ab, f = [392, 330, 440, 370, 294, 466, 415, 349][i % 8], x = .35 + (i % 3) * .18; for (const [z, d] of i % 3 === 1 ? [[0, .34]] : i % 3 === 2 ? [[0, .1], [.17, .1], [.34, .26]] : [[0, .11], [.18, .36]]) for (const m of [1, 1.26]) klang(t + z, { typ: 'square', f: f * m, a: .015, d, v: .075 * v, cut: 1500, x }); },
+  hupen17(n = 8) { for (let i = 0; i < n; i++) { const d = i < 1 ? 0 : i < 2 ? .8 : 1.35 + (i - 2) * .17 + (i % 2) * .05; fx.hupe17(i, i < 2 ? 1 : .8, d); } },
 };
 
 /* Rain, outside only: a quiet loop with drops on an umbrella. Switched with the place, starts as soon as there is sound at all */
@@ -225,6 +243,12 @@ function trommle(n) {
   if (fell) { fell.g.gain.setTargetAtTime(FELL(), t, .12); return; }
   const q = ac.createBufferSource(), a = ac.createBiquadFilter(), b = ac.createBiquadFilter(), g = ac.createGain(); q.buffer = weiss; q.loop = true; a.type = 'highpass'; a.frequency.value = 500; b.type = 'lowpass'; b.frequency.value = 3900; g.gain.value = 0; g.gain.setTargetAtTime(FELL(), t, .25); q.connect(a).connect(b).connect(g).connect(pan(0, bus.fx)); q.start();
   fell = { g, q, uhr: setInterval(() => { if (ac.state !== 'running') return; const z = ac.currentTime, laut = trommelt > 1; for (let i = 0; i < (laut ? 7 : 2); i++) { const s = z + Math.random() * .24, x = Math.random() * 1.4 - .7, h = laut && spricht ? .5 : 1; if (laut) klang(s, { f: 260 + Math.random() * 190, f2: 150, a: .001, d: .035, v: (.05 + Math.random() * .07) * h, x }); rausch(s, { f: 1000 + Math.random() * 1500, q: 4, a: .001, d: .022, v: ((laut ? .06 : .028) + Math.random() * .04) * h, x }); } }, 240) };
+}
+
+/* Episode 17: the noise inside the radio while it is on. Off means off in the same moment: it goes with the plug. Remembered also without sound */
+let funkt = false, rohr = null; export const funktGerade = () => funkt; export function funkrauschen(an) {
+  funkt = !!an; if (!ac) return; const t = ac.currentTime; if (!funkt) { if (rohr) { rohr.g.gain.cancelScheduledValues(t); rohr.g.gain.setValueAtTime(0, t); rohr.q.stop(t + .02); rohr = null; } return; } if (rohr) return;
+  const q = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain(); q.buffer = weiss; q.loop = true; b.type = 'bandpass'; b.frequency.value = 2300; b.Q.value = .6; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.055, t + .5); q.connect(b).connect(g).connect(pan(.2, bus.fx)); q.start(); rohr = { q, g };
 }
 
 // before the first key press there is no audio context: effects stay silent instead of failing

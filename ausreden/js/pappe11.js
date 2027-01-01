@@ -22,6 +22,9 @@ export const ZEIT = {
   // episode 14: rain, clouds like a lid, no shadows, the red lamp is the only strong colour. And after it: everything washed, short sharp shadows
   regen: { himmel: ['#8e9aa8', '#c5ccd0'], wolke: '#a9b2ba', fern: ['#a9b5b6', '#8fa39c', '#76927f'], gras: ['#4f8f52', '#5b9a59', '#3f7a48'], weg: '#8f949c', dx: 0, nass: true, schatten: 'rgba(28,48,56,.13)',
     licht: { himmel: ['#eef4f8', '#b6c4ba', 2.6], warm: ['#dfe8ee', 5, -3.6, 4.6, 4.2], kalt: ['#dce9f5', 7, 3.8, 5, 3.6], spot: ['#e6eef4', 17], bg: '#101a22' } },
+  // episode 17: the next morning, light green. Without blue and grey, so that the red lamp is the only strong colour. The courtyard behind the house has its own light, see mass17.js
+  morgen: { himmel: ['#cfeecb', '#fff6d0'], wolke: '#fffdf0', fern: ['#c6e2b4', '#aed597', '#93c67c'], gras: ['#8fd060', '#a6de72', '#74b74c'], weg: '#d6cfb4', dx: -1.3, glitzer: true, schatten: 'rgba(58,92,44,.32)',
+    licht: { himmel: ['#fbffec', '#d9e8b8', 2.9], warm: ['#ffe9a4', 15, 4.8, 4.0, 4.2], kalt: ['#e0f6dc', 6, -3.8, 5, 3.6], spot: ['#fff0bc', 28], bg: '#16281a' } },
   nachher: { himmel: ['#6fc0ea', '#f2f7e4'], wolke: '#ffffff', fern: ['#a5d6cb', '#86c78c', '#69b45a'], gras: ['#6cc34a', '#84d456', '#55ad3f'], weg: '#b9bcb8', dx: -.25, glitzer: true, schatten: 'rgba(16,52,44,.4)',
     licht: { himmel: ['#ffffff', '#f2f0cc', 3.0], warm: ['#fff0b8', 12, 4.2, 4.6, 4.2], kalt: ['#e6f6ff', 7, -3.8, 5, 3.6], spot: ['#fff0c4', 32], bg: '#0d1a22' } }
 };
