@@ -1,5 +1,7 @@
 # Der Tresor: verschlüsselte Spielstände auf dem Server
 
+> Der Server wird deklarativ aus einem privaten Repository verwaltet. Änderungen am Server gehören dorthin. Die Befehle unten beschreiben, was eingerichtet ist; von Hand wird nichts mehr installiert.
+
 Für einen Rechner mit SSH-Zugang zum Server. Es gelten die Regeln aus `ANLEITUNG.md`: nur ändern, was hier steht, bei unerwarteten Abweichungen anhalten und fragen, keine Zugangsdaten, Servernamen oder IP-Adressen in dieses Repository.
 
 `tresor.py` ist ein kleines Python-Programm ohne weitere Pakete. Es lauscht nur auf `127.0.0.1:8417`, Apache reicht `/tresor` dorthin durch. Es wird von Hand installiert. Die Automatik, die neue Spielversionen holt, fasst es nie an: Was aus dem Repository kommt, wird auf dem Server nicht von selbst ausgeführt.

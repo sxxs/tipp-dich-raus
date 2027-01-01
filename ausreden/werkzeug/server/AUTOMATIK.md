@@ -1,10 +1,14 @@
 # Neue Versionen automatisch veröffentlichen
 
-Der Server sieht alle zwei Minuten nach, ob sich auf `main` etwas in `ausreden/` geändert hat, und holt es sich. GitHub bekommt keinen Zugang zum Server. Ein Push auf `main` genügt dann, die Seite zieht nach etwa zwei Minuten nach.
+> Der Server wird deklarativ aus einem privaten Repository verwaltet. Änderungen am Server gehören dorthin. Die Befehle unten beschreiben, was eingerichtet ist; von Hand wird nichts mehr installiert.
+
+Der Server sieht alle zwei Minuten nach, ob sich auf `main` etwas in `ausreden/` geändert hat, und holt es sich. GitHub bekommt keinen Zugang zum Server. Die Seite zieht etwa zwei Minuten nach einem Push auf `main` nach.
+
+Neue Versionen kommen nie direkt auf `main`. Sie kommen zuerst auf den Branch `staging`, den derselbe Server auf dieselbe Weise nach https://staging.tippdichraus.de/ holt. Erst nach dem Ja des Besitzers rückt `main` auf denselben Commit vor: `STAGING.md`.
 
 - `abholen.sh` läuft als eigener Benutzer `tippdichraus`, der nur in den Ordner des Spiels schreiben darf. Es kopiert nur Dateiarten, die das Spiel braucht, keine Programme für den Server und keine `.htaccess`, und führt nichts aus dem Repository aus.
 - Passen die Versionsnummern nicht zusammen, veröffentlicht es nichts.
-- `https://tippdichraus.de/stand.txt` nennt den veröffentlichten Stand (`git rev-parse HEAD:ausreden`). Der Ablauf `tippdichraus.de` unter „Actions“ bei GitHub prüft das nach jedem Push. Danach fragt er mit `onlinetest.mjs` jede Datei der Seite einmal ab, denn `stand.txt` merkt nicht, wenn das Skript eine Dateiart auslässt. Kommt die Version nicht an oder fehlt eine Datei, schlägt er fehl, und GitHub schickt eine Mail.
+- `https://tippdichraus.de/stand.txt` nennt den veröffentlichten Stand (`git rev-parse HEAD:ausreden`). Der Ablauf `tippdichraus.de` unter „Actions“ bei GitHub prüft das nach jedem Push auf `main` und `staging`. Danach fragt er mit `onlinetest.mjs` jede Datei der Seite einmal ab, denn `stand.txt` merkt nicht, wenn das Skript eine Dateiart auslässt. Kommt die Version nicht an oder fehlt eine Datei, schlägt er fehl, und GitHub schickt eine Mail.
 
 ## Einmal einrichten
 
@@ -51,7 +55,7 @@ Das Skript prüft danach, ob beide Filme ankommen, auch stückweise, denn sonst 
 
 ## Bei jedem Update: Braucht der Server etwas?
 
-Die Automatik holt nur das Spiel. Der Serverteil wird von Hand installiert und bleibt sonst unbemerkt alt. Deshalb vor jedem Push auf `main` vergleichen, mit dem Stand, der veröffentlicht werden soll. Das ändert nichts auf dem Server. `SERVER` ist der Name aus der eigenen `~/.ssh/config`:
+Die Automatik holt nur das Spiel. Der Serverteil kommt nicht mit einem Push und bleibt sonst unbemerkt alt. Deshalb vor jedem Push auf `main` vergleichen, mit dem Stand, der veröffentlicht werden soll. Das ändert nichts auf dem Server. `SERVER` ist der Name aus der eigenen `~/.ssh/config`:
 
 ```sh
 S=SERVER
@@ -60,18 +64,24 @@ gleich htaccess /var/www/tippdichraus/.htaccess
 gleich abholen.sh /usr/local/bin/tippdichraus-abholen
 gleich tippdichraus.service /etc/systemd/system/tippdichraus.service
 gleich tippdichraus.timer /etc/systemd/system/tippdichraus.timer
+gleich htaccess /var/www/tippdichraus-staging/.htaccess
+gleich tippdichraus-staging.service /etc/systemd/system/tippdichraus-staging.service
+gleich tippdichraus-staging.timer /etc/systemd/system/tippdichraus-staging.timer
 ansible-playbook -i "$S," ausreden/werkzeug/server/tresor.yml --check --diff     # der Tresor, siehe TRESOR.md
 ```
 
-- **Viermal „gleich“ und `changed=0`:** Am Server ist nichts zu tun.
-- **Sonst:** Unterschiede zeigen und fragen, bevor etwas installiert wird. Den Tresor bringt das Playbook ohne `--check` auf den neuen Stand, die anderen Dateien die passende Zeile `install` von oben, nach den Dateien der Automatik auch `systemctl daemon-reload`.
+- **Siebenmal „gleich“ und `changed=0`:** Am Server ist nichts zu tun.
+- **Sonst:** Unterschiede zeigen und fragen. Die Änderung kommt in das private Repository und wird von dort angewendet, zuerst für die Probeadresse. `abholen.sh` gibt es nur einmal: Eine neue Fassung gilt sofort für beide Adressen.
 - **Reihenfolge:** Erst der Serverteil, dann der Push. Der neue Serverteil muss auch mit der bisherigen Spielversion zurechtkommen, denn sie ist in manchen Browsern noch offen.
 - **Ohne Zugang zum Server:** `git diff --stat origin/main -- ausreden/werkzeug/server` zeigt nur, ob dieses Update den Serverteil ändert. Dann dazusagen, dass der Vergleich mit dem Server noch aussteht.
-- `tippdichraus.de.conf` fehlt hier, weil certbot die Datei auf dem Server ergänzt hat. Ändert sie sich im Repository, von Hand vergleichen.
+- `tippdichraus.de.conf` und `staging.tippdichraus.de.conf` fehlen hier, weil die Dateien auf dem Server auch die Zeilen für das Zertifikat enthalten. Ändern sie sich im Repository, einzeln vergleichen.
 
 ## Später
 
-- **Zurück zur vorigen Version:** die Änderung auf `main` rückgängig machen (`git revert`), der Server zieht nach.
+- **Die echte Seite ist kaputt, zurück zur vorigen Version:** einen Zweig von `origin/main` anlegen, dort `git revert` und eine neue Versionsnummer, die es auch auf `staging` noch nicht gab.
+  - Enthält `staging` nichts Neueres: diesen Commit auf `staging` ausprobieren, dann `main` vorrücken.
+  - Enthält `staging` Neueres: den Commit lokal prüfen, nach dem Ja des Besitzers direkt auf `main` pushen (fast forward, nie `--force`), danach `main` in `staging` einarbeiten.
+  - Nie `main` auf einen Stand von `staging` setzen, der ungeprüfte Commits enthält.
 - **Anhalten:** `systemctl disable --now tippdichraus.timer`.
-- **`htaccess`, `abholen.sh` oder die Dienstdateien geändert:** von Hand neu installieren. Bei `htaccess` steht ein Hinweis im Journal.
+- **`htaccess`, `abholen.sh` oder die Dienstdateien geändert:** über das private Repository neu installieren. Bei `htaccess` steht ein Hinweis im Journal.
 - `hochladen.sh` ist nur noch für den Notfall. Danach gehören die Dateien dem angemeldeten Benutzer: `chown -R` wiederholen.
