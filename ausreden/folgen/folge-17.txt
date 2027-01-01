@@ -66,12 +66,12 @@
 #   @teig fliegt|tuch              das kleine Rührgerät jault, Mehl stäubt über alle Teller und Gesichter | Frau Rast deckt ein Tuch über die Wanne. Es hebt sich in der Mitte ein Stück
 #   @hupen [einmal]                weit weg hupt jemand fröhlich, dann noch einer, dann sehr viele | nur der eine
 #   Im getippten Satz „Bis morgen früh …“ (tippt17, wie tippt16): Bei „Bis“ kommt Frau Rast aus der Tür, den Kessel unter dem Arm, und schreibt im Gehen mit, denn das könnte eine Bestellung sein. Auf den letzten Buchstaben von „grün“ steckt sie den Bleistift in den Dutt und zieht den Stecker, das Lämpchen geht aus, die Musik hört auf, und das Rauschen im Gerät auch. Den Rest tippt der Spieler in die Stille, während sie mit beiden Händen den Kessel einsteckt
-#   @blick                         das Kind schaut aufs Lämpchen, auf ihren Arm, auf die Zeile im Buch. Erst dann kommt die Wahl
+#   @blick                         was das Kind sieht, jedes ein eigenes Bild: das Lämpchen und die Zeile im Buch (ihr Arm war das Bild davor). Erst dann kommt die Wahl
 #   @ton brumm, @ton kasse         sind TON17 in dinge17.js. @schuss papier17 ist im Gästebuch die aufgeschlagene Schreibfläche, auf der Kurz nur liest, in sechs der Block von Frau Rast (block17)
 #   Sie kommen alle mit dem Ende einer Bewegung zurück, nicht mit dem Ende des Bilds: @leute herein läuft weiter, während geredet wird, @lehne huhn53 wartet darauf
 #   Schreibfläche: gaestebuch (eine Zeile auf liniertem Papier, darüber nur „Heute niemand.“)
 #   Töne, neu: kasse, brumm (der Kühlschrank), haube (ein feines Kling), ruehr, hupen (weit weg, einer und viele)
-#   Einstellungen: ampel11 wie bisher. Neu: tritt17 (nah: Opa und das Kind auf dem Trittbrett, zwischen ihnen das Funkgerät), haus17 (vorn eine Reihe Räder, dahinter das Haus mit der offenen Tür), hof17 (der ganze Hof, von der Seite), kueche17 (aus der dunklen Küche durch die Tür hinaus, das Kind hell und klein), dose17 (nah: Dose, Nagel, ein Stecker), schloss17 (nah: das Schloss am Kasten und der Stecker davor, zeigt @kurz kasten von selbst), buch17 (die volle Seite im Gästebuch), haube17 (nah, von der Seite: Haube, Dampf, der leere Teller leicht zur Kamera gekippt), tuer17 (der Türrahmen), funk17 (nah: das Kind vor dem Gerät, am Rand Dose und Küchentür), tor17 (das Tor von innen, Opa hält es auf, alle strömen dem Kind entgegen), tafel17 (von vorn: der lange Tisch, alle Gesichter hinter leeren Tellern), papier17 (eine Seite, groß: erst das Gästebuch, in sechs der Block), zaun17 (von vorn: das Kind groß mit dem Block, hinter ihm über dem Zaun nur Köpfe und winkende Hände, darüber die rote Ampel mit der Uhr)
+#   Einstellungen: ampel11 wie bisher. Neu: tritt17 (nah: Opa und das Kind auf dem Trittbrett, zwischen ihnen das Funkgerät), haus17 (nur Räder und Autos), spalt17 (dasselbe, aber zwischen den Rädern das Haus mit der offenen Tür), lauf17 (fährt mit Frau Rast mit, wenn sie rennt), tuch17 (die Serviette von oben, zeigt @dose frei von selbst), hof17 (der ganze Hof, von der Seite), kueche17 (aus der dunklen Küche durch die Tür hinaus, das Kind hell und klein), dose17 (nah: Dose, Nagel, ein Stecker), schloss17 (nah: das Schloss am Kasten und der Stecker davor, zeigt @kurz kasten von selbst), buch17 (die volle Seite im Gästebuch), haube17 (nah, von der Seite: Haube, Dampf, der leere Teller leicht zur Kamera gekippt), tuer17 (der Türrahmen), funk17 (nah: das Kind vor dem Gerät, am Rand Dose und Küchentür), tor17 (das Tor von innen, Opa hält es auf, alle strömen dem Kind entgegen), tafel17 (von vorn: der lange Tisch, alle Gesichter hinter leeren Tellern), papier17 (eine Seite, groß: erst das Gästebuch, in sechs der Block), zaun17 (von vorn: das Kind groß mit dem Block, hinter ihm über dem Zaun nur Köpfe und winkende Hände, darüber die rote Ampel mit der Uhr)
 #   Kühlschrank und Kasse sieht je nur ein Weg. Beide sind eine Karte mit Ton, nichts daran bewegt sich einzeln.
 #   Pausen: Zwischen zwei getippten Sätzen höchstens drei kurze gesprochene, nie viel mehr als zehn Sekunden.
 #   Für VORHER in pruefen.mjs: „So. Jetzt ist später.“ braucht „Später vielleicht.“, „Danach kam der Tee.“ braucht „So. Jetzt ist später.“, „Hörst du? Das war ein Ja.“ braucht „Hat Drüben das noch gehört?“, „Wohin geht der denn?“ braucht „die ganze Nacht gehen“, „Ich komme ja schon!“ braucht „bitte kommen“, „Na also. Drüben hat es auch gehört.“ braucht „Hat Drüben das noch gehört?“
@@ -84,9 +84,12 @@
 @auf OPA -2.9 sofort z=1
 @auf KURZ 1.3 sofort z=1
 @lampe aus
-@schuss tritt17 sofort
+@schuss reihe17 sofort
 @musik rotphase
 @vorhang auf los
+# Weit: eine lange Reihe Autos, innen beschlagen, außen weiß getupft, Gras an den Reifen, zwischen zweien ein Spinnennetz. Ganz hinten klein die rote Ampel.
+@warte 2.4
+@schuss tritt17 sofort
 # Nah: Ein Kind mit Weste und viel zu großer Jacke sitzt auf dem Trittbrett eines Eiswagens, die Augen weit offen. Neben ihm schläft Opa, die Mütze über dem Gesicht. Zwischen ihnen steht ein Funkgerät.
 OPA (muede): Gleich morgen früh.
 > Opa, es ist schon morgen früh.
@@ -94,21 +97,25 @@ OPA (muede): Gleich morgen früh.
 @schuss ampel11
 KURZ (neutral): Bis morgen früh um fünf muss sie grün sein. Sonst nie mehr.
 OPA (froh): Und die neue kommt nächstes Jahr. So lange frei!
+@schuss duo17
 > Und auf der anderen Seite weiß es noch keiner.
 OPA (stutzt): Hast du deshalb nicht geschlafen?
 # Statt zu antworten hat das Kind schon das Funkgerät in beiden Händen.
 @funk held
+@schuss ruf17
 > Drüben, bitte kommen! Ohne euch wird es nicht grün.
 # Nichts. Nicht einmal ein Rauschen. Kurz nimmt das Gerät, schüttelt es am Ohr und hält den Stecker an den Kasten der Ampel. Davor hängt ein dickes Schloss.
 @kurz kasten
 KURZ (neutral): Leer.
+@schuss ampel11
 OPA (froh): Dann gehen wir eben hinüber.
 KURZ (streng): Die Bauleitung bleibt am Gerät. Und das braucht nur eine Steckdose.
 # Das Kind schaut die Reihe entlang: Räder, Räder, Räder.
 @schuss haus17
 > Hier stehen aber nur Autos.
-# Die Kamera schaut zwischen den Rädern hindurch. Dahinter steht ein Haus, die Tür ist offen, es dampft heraus. Opa nimmt das Kind an der Hand.
+# Die Kamera schaut zwischen den Rädern hindurch. Dahinter steht ein Haus, die Tür ist offen, es dampft heraus. Erst jetzt sieht man es.
 @musik aus
+@schuss spalt17
 OPA (froh): Und ein Haus.
 @titel 1000 los
 
@@ -135,9 +142,10 @@ OPA (froh): Ich auch.
 @dose funk
 @lampe glimmt
 RAST (froh): Gern. Es muss nur erst warm werden. Und was möchten Sie dazu?
+@schuss kind17
 > Nichts, danke.
 # Sie zieht Block und Bleistift aus der Schürze und schreibt es auf.
-@schuss hof17
+@schuss frau17
 @rast schreibt
 RAST (neutral): Einmal nichts. Warm oder kalt?
 > Dann warm, aber bitte schnell.
@@ -154,7 +162,7 @@ RAST (prueft): Und, schmeckt es?
 RAST (froh): Danke. Selbst gemacht.
 # Das Kind schaut zum Nagel, an dem das Kabel hängt.
 @musik rotphase
-@schuss hof17
+@schuss mitte17
 > Könnten Sie das Funkgerät wieder einstecken?
 RAST (froh): Gern. Gleich nach dem Nachschlag.
 # Sie geht in die Küche. Opa stellt das Kind an den Türrahmen, zieht einen Strich über seinem Kopf und schreibt „Bauleitung“ daneben.
@@ -166,10 +174,11 @@ OPA (froh): So groß bist du. Nächstes Jahr messen wir wieder.
 RAST (schreck): Sind Sie noch da?
 > Ja, aber nicht mehr lange.
 # Sie erschrickt und rennt, das einzige Mal in dieser Folge. Haube auf den Tisch, Haube hoch: ein leerer Teller, und diesmal dampft nichts. Sie fühlt mit dem Finger.
-@schuss hof17
+@schuss lauf17
 @rast rennt
 RAST (traurig): Zu schnell. Das ist ja noch kalt.
 # Sie trägt den Teller zurück zum Tellerwärmer.
+@schuss frau17
 RAST (prueft): Und der Tee? Jetzt oder später?
 > Später vielleicht.
 @rast schreibt
@@ -200,24 +209,31 @@ RAST (froh): Später ist schön. Dann sind Sie ja noch da.
 # Aus der dunklen Küche heraus, durch die Tür: draußen hell und klein das Kind am Tisch, vor ihm schon drei leere Teller aufeinander. Dahinter hängt Opa am Tor die letzte von vielen gewaschenen Mützen auf die Leine. Frau Rast schiebt einen riesigen alten Kühlschrank ins Bild, bis unter das Vordach, und es wird dunkel.
 RAST (prueft): Wie kalt hätten Sie es denn gern?
 > Egal, nur bitte ohne Stecker.
-@schuss hof17
+@schuss kuehl17
 # Sie macht die Tür vom Kühlschrank auf und hält die Hand hinein.
 RAST (stutzt): Ohne Stecker ist das Kalte aber warm.
 # Stecker heraus, Stecker hinein. Der ganze Hof bebt, die Mützen hüpfen auf der Leine, Opa hält seine Tasse fest.
+@schuss dose17
 @ton brumm
 @dose schrank
+@schuss hof17
 RAST (froh): Der lief nicht mehr, seit der letzte Gast ein Eis wollte.
+@schuss zweie17
 > Und wie lange braucht der jetzt?
+@schuss kuehl17
 RAST (neutral): Bis morgen.
 > So lange kann ich nicht bleiben.
 # Sie streicht über die Tür vom Kühlschrank.
 @musik aus
 RAST (traurig): Das hat er damals auch gesagt.
 # Das Kind schaut auf die Dose und dann auf sie.
+@schuss kind17
 > Dann nehme ich es doch lieber warm.
-# Sie strahlt, zieht den Kühlschrank heraus und steckt den Tellerwärmer wieder ein. Es summt wie vorher.
+# Nah: Der Stecker vom Kühlschrank kommt heraus, der vom Tellerwärmer wieder hinein. Es summt wie vorher, und sie strahlt.
+@schuss dose17
 @musik rotphase
 @dose waermer
+@schuss kuehl17
 RAST (froh): Warm geht auch viel schneller.
 @vorhang zu
 @geh halb
@@ -239,16 +255,19 @@ RAST (froh): Warm geht auch viel schneller.
 # Aus der dunklen Küche heraus, durch die Tür: draußen hell und klein das Kind am Tisch, vor ihm schon drei leere Teller aufeinander. Dahinter hängt Opa am Tor die letzte von vielen gewaschenen Mützen auf die Leine. Frau Rast trägt eine alte Kasse an der Kamera vorbei hinaus, groß wie ein Koffer, mit Kurbel, Tasten und Kabel.
 RAST (prueft): Zusammen oder getrennt?
 > Zusammen, Opa hatte auch nichts.
-@schuss hof17
-# Stecker heraus, Stecker hinein. Die Kasse rattert, klingelt und schiebt einen langen leeren Zettel heraus.
+# Nah: Stecker heraus, Stecker hinein. Dann die Kasse vor der dunklen Küchentür: Sie rattert, klingelt, die Lade schießt heraus, und ein langer leerer Zettel wächst aus ihr.
+@schuss dose17
 @dose kasse
-@ton kasse
+@schuss kasse17
 RAST (neutral): Dreimal nichts. Macht nichts.
+@schuss zweie17
 OPA (froh): Mir auch nicht.
 # Das Kind sucht in allen Taschen der großen Jacke und legt eine kleine Münze auf den Tisch.
 > Hier, bitte, das stimmt so.
 RAST (stutzt): So viel? Da bekommen Sie noch etwas heraus.
+@schuss haube17
 > Behalten Sie es ruhig, wir brauchen nur noch die Dose.
+@schuss dose17
 # Sie nickt, zieht den Stecker der Kasse heraus und hat das Kabel vom Funkgerät schon in der Hand. Dann sieht sie den Tisch. Sie legt das Kabel noch einmal hin und faltet die Serviette zusammen, ganz langsam, einmal und noch einmal.
 @dose frei
 @musik aus
@@ -256,8 +275,10 @@ RAST (traurig): Ach. Das ging aber schnell.
 # Das Kind schaut auf die Dose, auf die Serviette und dann auf sie.
 > Na gut, vielleicht noch etwas Kleines.
 # Die Serviette ist schon wieder auseinandergefaltet. Das Kabel kommt an den Nagel, der Tellerwärmer hinein.
+@schuss dose17
 @musik rotphase
 @dose waermer
+@schuss kasse17
 RAST (froh): Klein und warm. Kommt sofort!
 @vorhang zu
 
@@ -272,20 +293,25 @@ RAST (froh): Klein und warm. Kommt sofort!
 @dose waermer sofort
 @lampe aus
 @opa telefon17
-@schuss hof17 sofort
+@schuss mitte17 sofort
 @musik rotphase
 @vorhang auf los
 # Aus drei Tellern ist ein Turm geworden. Opa hat das Telefon am Ohr, Frau Rast hat den Block in der Hand.
 OPA (froh): Deine Mutter fragt, was du zum Frühstück hattest.
+@schuss kind17
 > Nichts. Aber ganz viel davon.
+@schuss mitte17
 OPA (prueft): Morgen um acht wartet sie vor der neuen Schule. Möchtest du da eigentlich hin?
 # Das Kind schaut schnell zur Dose.
 > Ich möchte jetzt erst mal nur Strom.
 # Frau Rast hat mitgeschrieben.
+@schuss frau17
 @rast schreibt
 RAST (froh): Einmal Strom. Und was dazu?
+@schuss kind17
 > Fragen Sie lieber die Leute draußen, die hatten noch gar nichts.
 # Der Bleistift bleibt in der Luft stehen.
+@schuss frau17
 RAST (schreck): Vierzehn Leute? Und noch nicht einmal nichts?
 # Sie schaut den Tellerwärmer an. Da passt genau ein Teller hinein. Sie zieht ihn heraus und klemmt ihn unter den Arm. Nah: Das Loch ist leer, daneben hängt das Kabel am Nagel.
 @schuss dose17
@@ -320,7 +346,7 @@ RAST (froh): So. Jetzt ist später.
 # Das Kind sieht das dunkle Lämpchen.
 > Hat Drüben das noch gehört?
 # Opa steckt das Telefon ein, nimmt das Kind an der Hand und legt am Tor die andere hinter das Ohr. Frau Rast ist schneller am Tor und winkt mit der Kelle hinaus.
-@schuss hof17
+@schuss tor17
 @musik rotphase
 @rast winkt
 OPA (glaubt): Wenn ja, hupen sie bestimmt. Komm, wir horchen.
@@ -361,22 +387,33 @@ LEHNE (prueft): „Bauleitung“. Wer ist denn so klein?
 @opa serviette
 LEHNE (neutral): Ich nehme, was die Bauleitung hat.
 # Alle nicken. Frau Rast leckt den Bleistift an und greift schon nach dem Tellerwärmer.
+@schuss frau17
 RAST (froh): Also für alle nichts. Schön warm?
+@schuss tafel17
 > Wir nehmen alle dasselbe, bitte nichts, aber nicht warm und auch nicht kalt, dazu keinen Tee, auch nicht später, und sonst möchten wir wirklich nichts mehr. | gross=rotphase
 # Sie schreibt bis zum letzten Wort mit, liest es noch einmal und stellt den Tellerwärmer weg. Vor jedem steht ein leerer Teller mit Petersilie.
 @tisch nichts
+# Nah: Opa und zwei andere schneiden das Nichts klein, führen die Gabel zum Mund und kauen mit vollen Backen.
+@schuss kauen17
+@warte 2
+@schuss frau17
 RAST (stutzt): Nicht warm und nicht kalt? Dann ist die Dose ja frei.
 # Sie nimmt das Kabel vom Nagel und hält den Stecker schon vor die Dose. Das Kind strahlt.
+@schuss dose17
 @rast nimmt
 RAST (froh): Sie sind dran, sobald die Teller leer sind.
+@schuss paar17
 > Die sind doch alle leer!
 # Alle hören auf zu kauen und schauen auf ihren Teller. Frau Rast hält Wort und steckt das Funkgerät ein. Dann schaut sie auch.
 @musik aus
+@schuss dose17
 @dose funk
 @lampe glimmt
+@schuss tafel17
 @leute schauen17 sofort
+@warte .3
+@schuss frau17
 RAST (schreck): Leer? Dann ist das Nichts ja aus.
-@warte .5
 RAST (neutral): Dann gibt es eben etwas.
 @vorhang zu
 
@@ -396,7 +433,7 @@ RAST (neutral): Dann gibt es eben etwas.
 @lampe glimmt
 @schuss papier17 sofort
 @musik rotphase
-@vorhang auf
+@vorhang auf los
 # Auf der Fensterbank lag ein dickes Gästebuch. Kurz hat es aufgeschlagen und liest mit dem Finger, Zeile um Zeile. In der Küche staubt es. Das Funkgerät hängt an der Dose, das Lämpchen ist noch ein Punkt.
 @kurz blaettert17
 KURZ (neutral): „Heute niemand.“ „Heute niemand.“
@@ -414,12 +451,12 @@ KURZ (glaubt): Sehr ordentlich geführt.
 @schuss gaestebuch
 > Heute jemand. | ohne
 # In der Tür steht Frau Rast, bis zu den Ellbogen voll Mehl, unter dem Arm eine Wanne, in der Hand ein winziges Rührgerät. Sie liest die Zeile. Sehr lange. Es ist ganz still im Hof. Da hupt es, weit weg, auf der anderen Seite der Ampel. Ein einziges Mal, fröhlich. Das Kind horcht auf.
-@schuss hof17
+@schuss starr17
 @rast wanne
-@warte .6
+@schuss hupe17
 @hupen einmal
 OPA (froh): Hörst du? Das war ein Ja.
-# Frau Rast geht zur Dose, den Stecker vom Rührgerät in der Hand. Dort steckt das Funkgerät, und gerade jetzt wird das Lämpchen groß, und es knistert. Man könnte reden. Sie schaut das Kind an und steckt ihren Stecker in die Schürze. Dann nimmt sie einen Holzlöffel. Ihr Arm ist kurz, die Wanne ist riesig, der Löffel bewegt sich kaum.
+# Frau Rast geht zur Dose, den Stecker vom Rührgerät in der Hand. Dort steckt das Funkgerät, und gerade jetzt wird das Lämpchen groß, und es knistert. Man könnte reden. Sie legt das Rührgerät weg und nimmt einen Holzlöffel. Ihr Arm ist kurz, die Wanne ist riesig, der Löffel bewegt sich kaum.
 @lampe waechst
 @rast hand
 RAST (froh): Ach, das rühre ich mit der Hand.
@@ -430,7 +467,8 @@ RAST (froh): Ach, das rühre ich mit der Hand.
 ? So eilig ist das Funken nun auch wieder nicht. | frech luege
   RAST (froh): Das hört man hier gern. Dann bis heute Abend.
 # Das Kabel kommt an den Nagel, ganz ordentlich. Das Lämpchen geht aus. Das kleine Rührgerät jault in der großen Wanne, Mehl stäubt über alle Teller und Gesichter.
-@schuss tafel17
+# Nah: der Stecker vom Funkgerät kommt an den Nagel, ein winziger rosa Stecker in das Loch. Das Lämpchen war gerade noch groß.
+@schuss dose17
 @dose ruehr
 @lampe aus
 @musik rotphase
@@ -442,10 +480,12 @@ RAST (froh): Dann darf der Teig die ganze Nacht gehen.
 # Sie deckt ein Tuch über die Wanne. Alle beugen sich vor.
 > Wohin geht der denn?
 @musik aus
+@schuss paar17
 OPA (neutral): Nach oben.
 # Das Tuch hebt sich in der Mitte ein kleines Stück.
+@schuss ruehr17
 @teig tuch
-@warte .8
+@warte 1.3
 @vorhang zu
 
 == sechs Danach
@@ -466,13 +506,18 @@ OPA (neutral): Nach oben.
 @vorhang auf
 # Alle stehen am Gästebuch an, und jeder schreibt sich ein. Die Seite ist voll mit lauter verschiedenen Handschriften, und hinter jedem Namen steht „sechs Uhr“. Ganz unten schreibt gerade Opa.
 > Opa, du auch?
-@schuss hof17
+@schuss runde17
 OPA (froh): Natürlich. Das Brot ist morgen früh um sechs fertig.
+@schuss kind17
 > Um sechs ist es doch viel zu spät.
+@schuss runde17
 LEHNE (neutral): Wieso? Frau Rast sagt, da ist es schon eine Stunde grün.
+@schuss kind17
 > Von allein wird die doch nicht grün!
+@schuss kurz17
 # Kurz nickt. Sie kennt sich aus.
 KURZ (neutral): Stimmt. Das muss die Bauleitung ansagen.
+@schuss runde17
 LEHNE (froh): Hat sie ja.
 # Alle schauen auf die Weste. Frau Rast blättert in ihrem Block zurück, bis sie es gefunden hat, und hält es dem Kind hin. Nah: ihre Schrift, jedes Wort.
 @schuss papier17
@@ -482,6 +527,7 @@ RAST (froh): Hier. „Bis morgen früh um fünf wird es grün.“
 > Und was kam danach?
 @musik aus
 RAST (froh): Danach kam der Tee.
+@schuss kind17
 # Stille. Dann hupt es wieder, weit weg, auf der anderen Seite der Ampel. Einer, fröhlich wie vorhin. Dann noch einer. Dann alle.
 @warte .7
 @hupen
