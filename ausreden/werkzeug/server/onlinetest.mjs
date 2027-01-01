@@ -1,5 +1,5 @@
 // Is every file of the page on the server, and is it the right one? node ausreden/werkzeug/server/onlinetest.mjs [address]
-// stand.txt only says which state was fetched last. A kind of file that abholen.sh does not know (WebP, once) would be missing without a word. So the list here comes from git and not from abholen.sh.
+// stand.txt only says which state was fetched last. A kind of file that the script on the server does not know (WebP, once) would be missing without a word. So the list here comes from git and not from that script.
 // Sounds, pictures and fonts: only the head, the length has to be right. Text: the whole file. Reads only, about 2300 short requests.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { execFileSync } from 'node:child_process';
 const ADRESSE = (process.argv[2] ?? 'https://tippdichraus.de').replace(/\/$/, ''), WURZEL = fileURLToPath(new URL('../..', import.meta.url)), GANZ = /\.(html|css|js|json|txt|webmanifest|svg)$|LICENSE$/, ZUGLEICH = 12;
