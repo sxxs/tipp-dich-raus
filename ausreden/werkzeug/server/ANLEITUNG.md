@@ -1,5 +1,7 @@
 # tippdichraus.de auf dem eigenen Server
 
+> Der Server wird deklarativ aus einem privaten Repository verwaltet. Änderungen am Server gehören dorthin. Die Befehle unten beschreiben, was eingerichtet ist; von Hand wird nichts mehr installiert.
+
 Für einen Rechner mit SSH-Zugang zum Server. Name des Servers und Benutzer stehen absichtlich nicht hier, dieses Repository ist öffentlich. Es ist derselbe Server wie bei Flip Schach: Zugang und Aufbau stehen dort in `docs/WEB.md`.
 
 **Regeln für Claude:** Ändere nur, was hier steht. Bestehende Virtual Hosts, Zertifikate und Ordner bleiben unberührt. Existiert eine der neuen Dateien oder der Ordner schon, halte an und frage. Schreibe keine Zugangsdaten, Servernamen oder IP-Adressen in dieses Repository.

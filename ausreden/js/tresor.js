@@ -20,7 +20,8 @@ async function frag(x, eilig) {
   let r; try { r = await fetch('tresor', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: J(x), cache: 'no-store', keepalive: !!eilig, signal: eilig ? undefined : AbortSignal.timeout?.(20000) }); } catch { throw new Stoerung('netz'); }
   let d = null; try { d = await r.json(); } catch { } if (![200, 404, 409, 410].includes(r.status) || !d) throw new Stoerung(r.status === 429 ? 'voll' : 'server'); return { code: r.status, ...d };
 }
-let da = null; /* is there a server that keeps saves? null: not known. Where the service is not installed the sentence is not offered */
+/* the staging address has no store of its own, and it never asks the one of the live game */ export const OHNE = globalThis.location?.hostname?.replace(/\.$/, '') === 'staging.tippdichraus.de';
+let da = OHNE ? false : null; /* is there a server that keeps saves? null: not known. Where the service is not installed the sentence is not offered */
 export async function gibtEs() { if (da === null) try { const r = await fetch('tresor', { cache: 'no-store', signal: AbortSignal.timeout?.(8000) }); da = r.ok && (await r.json()).tresor === 1; } catch { return false; } return da; }
 const Schl = {}; const schl = satz => Schl[satz] ??= schluessel(satz);
 
@@ -29,7 +30,7 @@ let laeuft = false, fehl = null; const hoerer = new Set(); /* calls f when the s
 const melde = () => { for (const f of [...hoerer]) f(); };
 /* lage: 'niemand' | 'ohne' (never had a sentence) | 'fehlt' (had one, it is gone from this browser) | 'gut' | 'offen' (something is not there yet) | 'gestoert' | 'geloescht' | 'neuer' | 'kaputt' */
 export function lage(n = name()) {
-  if (!hatName()) return { art: 'niemand' }; const e = eintrag(n); if (!e) return { art: profil().gesichert ? 'fehlt' : 'ohne', wann: profil().gesichert };
+  if (!hatName()) return { art: 'niemand' }; const e = eintrag(n); if (!e) return { art: profil().gesichert && !OHNE ? 'fehlt' : 'ohne', wann: profil().gesichert };
   return { art: e.art ?? (fehl ? 'gestoert' : K(profilVon(n)) === e.basis && K(markeVon(n)) === K(e.kette) ? 'gut' : 'offen'), wann: e.wann, satz: e.satz, grund: fehl };
 }
 

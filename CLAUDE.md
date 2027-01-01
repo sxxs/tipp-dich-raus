@@ -1,6 +1,6 @@
 # Claude Code Instructions
 
-"Tipp dich raus!": paper theatre typing game (v0.31.1), https://tippdichraus.de/. One project, one repository since 0.22.1; before that it was the folder `ausreden` of `sxxs/misc-public`, where only the pages stay that forward the old address on github.io.
+"Tipp dich raus!": paper theatre typing game (v0.32.0), https://tippdichraus.de/. One project, one repository since 0.22.1; before that it was the folder `ausreden` of `sxxs/misc-public`, where only the pages stay that forward the old address on github.io.
 
 ## Repository Structure
 
@@ -9,7 +9,7 @@
 │   ├── folgen/ stimmen/ musik/ bilder/   # content
 │   ├── js/ lib/ fonts/                   # program
 │   └── werkzeug/                         # tests, renderers, server
-├── .github/workflows/     # checks after every push to main whether the server has fetched it
+├── .github/workflows/     # checks after every push to staging or main whether the server has fetched it
 ├── CLAUDE.md README.md LICENSE
 ```
 
@@ -17,13 +17,23 @@ The folder keeps its old name on purpose: the server and `stand.txt` compare `gi
 
 ## Deployment
 
-The own server fetches `ausreden/` from `main` every two minutes. No GitHub Pages. A push to `main` publishes.
+The own server fetches `ausreden/` every two minutes: branch `staging` to https://staging.tippdichraus.de/, `main` to https://tippdichraus.de/. No GitHub Pages.
+
+**Never push a new version straight to `main`:** strangers use the live page, many of them children. The way of every version:
+1. Push it to `staging`, wait for the action, have it tried at the staging address.
+2. After the owner's yes for exactly this commit: `git push origin <commit>:main`. `main` moves to the same commit, nothing is changed in between. If git refuses, `main` has commits that `staging` lacks: merge them into `staging` and begin again. Never force.
+
+The only exception: the live page is broken and `staging` already holds newer commits that nobody has tried. Then a revert made from `origin/main` goes to `main` directly, after local tests and the owner's yes (`AUTOMATIK.md`, "Später").
+
+The staging address opens only with a fixed link that the owner has. The secret in it belongs into no file, commit, log or message of this repository. The same files run on both addresses, only `js/probebuehne.js` and `OHNE` in `tresor.js` look at the host name. Purpose, target state of the server, checks: `ausreden/werkzeug/server/STAGING.md`.
+
+The server is managed declaratively from a private repository of the owner. Changes of the server go there, never by hand on the server.
 
 The server part (`ausreden/werkzeug/server/`: Tresor, `htaccess`, `abholen.sh` and its units) does not come with a push. **Before every push to `main` check whether the server needs an update:** run the comparison in `AUTOMATIK.md` ("Bei jedem Update"), it only reads. Report the result to the owner, also when nothing has to be done. If something differs, show it and ask before installing, and install before the push. Without access to the server say that the check is still open.
 
 ## The game (folder `ausreden`)
 
-Called "Ausreden" until 0.10; folder, address and storage keys keep that name. Paper theatre typing game in episodes (v0.31.1). Physical keyboard required. Lives at https://tippdichraus.de/ on an own Apache server, which fetches `ausreden/` from `main` every two minutes (`werkzeug/server/AUTOMATIK.md`; first set up with `ANLEITUNG.md`). The action `tippdichraus.de` turns red when a push does not arrive there: look at it after every push to `main`. Changes to `server/htaccess` have to be installed by hand. Vanilla ES modules, no build step, no service worker.
+Called "Ausreden" until 0.10; folder, address and storage keys keep that name. Paper theatre typing game in episodes (v0.32.0). Physical keyboard required. Lives at https://tippdichraus.de/ on an own Apache server, which fetches `ausreden/` from `main` every two minutes (`werkzeug/server/AUTOMATIK.md`; first set up with `ANLEITUNG.md`). The action `tippdichraus.de` turns red when a push does not arrive there: look at it after every push to `staging` or `main`. Changes to `server/htaccess` do not come with a push, they have to be installed. Vanilla ES modules, no build step, no service worker.
 
 **Learning goal:** fast typing of real German sentences with any fingers, not ten-finger technique. Frequent words and patterns (`GRIFFE` in `tippen.js`) repeat in ever new funny lines; a pattern typed cleanly and quickly gives a stamp, a sound and a chain.
 
@@ -57,6 +67,7 @@ Called "Ausreden" until 0.10; folder, address and storage keys keep that name. P
 - Home and boards (`heim.js`): one large strip, at most three small ones with exactly one line each, no percentages. All first letters on a board differ, also with those of the scene names (none with H, V or Z). Every action has a visible button too, Esc always leads back, never a dialog before replaying
 - The title is mistyped once per page load by a neighbour key (`vertipper.js`, with a block list); no wrong letter for `!`
 - `js/umzug.js` (classic script, first in the head of every page) forwards the old github.io address and hands the saves over once behind `#`; never overwrite a player there. The pages on github.io have to stay
+- `js/probebuehne.js` (classic script) is the very first script or link in the head of every page, also of new ones (checked by `pruefen.mjs`). On every host but the staging one its first line ends it. Without the secret it turns the rest of the page into text that is not shown, so no script of it runs; it has to stay synchronous. During play its sign is hidden
 - No request to another host, no tracking, no names or typed sentences in shared links (`teilen.js`). "Für Erwachsene" (with imprint and privacy statement) stays reachable from home, first visit, pause and phone poster. Never write "Tippspiel": in German that is betting on football
 - Progress is claimed only when it is real (`schneller` in `rueckblick.js`), a voice that does not arrive never blocks the play, slow computers get a cheaper picture by themselves (`BILD` in `buehne.js`)
 - Own text (episode 6, `?>` in the script): kept exactly as typed, never judged, corrected or praised; no clock, suspicion, typos or statistics; no figure speaks it; plain text only (`textContent` or canvas). Sad, insulting and sexual texts come off the sign and only their group is stored. The lines for `offen` must fit everything, also something serious that slips through
@@ -97,15 +108,15 @@ Called "Ausreden" until 0.10; folder, address and storage keys keep that name. P
 
 **What visitors see who cannot play (`js/einblick.js`):** the phone poster and `erwachsene.html` share the films, six pictures of the running play with captions, and short dialogues with the recorded voices; the phone has a taster to type as well. At a computer a first visitor sees both films beside the note and a tab "Vorschau" at the bottom that opens everything on one sheet (`vorschau`, only by a press, never by scrolling); whoever has played before finds the same sheet behind the small button "Vorschau". The two films lie only on the server (`werkzeug/filme-hochladen.sh`), never in the repository, because one of them contains a private voice recording. The thread of the captions: in every episode somebody misunderstands something or takes it literally, and the interrogation adapts to the player. Keys pressed inside these parts must never reach the window, or the play starts.
 
-**Versioning:** bump `0.31.1` in `VERSION` in `main.js`, all `?v=` of `index.html`, `erwachsene.html` (there also in the text), `impressum.html` and `datenschutz.html`, `README.md` and here; `pruefen.mjs` reports what was forgotten. `MEDIEN` in `ton.js` (voices, music, fanfare) is raised only when sound has been rendered again under an existing name; new sentences need nothing, because `stimmen/liste.json` is loaded without `?v=`
+**Versioning:** bump `0.32.0` in `VERSION` in `main.js`, all `?v=` of `index.html`, `erwachsene.html` (there also in the text), `impressum.html` and `datenschutz.html`, `README.md` and here; `pruefen.mjs` reports what was forgotten. Every push to `staging` that changes the game needs a new number, a small correction too: files with `?v=` stay in the browser for a year, testers would keep the old ones. `MEDIEN` in `ton.js` (voices, music, fanfare) is raised only when sound has been rendered again under an existing name; new sentences need nothing, because `stimmen/liste.json` is loaded without `?v=`
 
 **Rehearsal stage:** `?probe` lists interesting places (`stellen.js`), each plays by itself and saves nothing (`probe.js`), and the boards around the play with invented players (`BRETTER`). Add a place there whenever the user should look at or listen to a change
 
-**Testing:** run both before every push: `node ausreden/werkzeug/pruefen.mjs` (scripts, menus, versions, pictures, the fixed lists of `eigentest.mjs`, about a minute) and `node ausreden/werkzeug/spieltest.mjs` (plays forty routes in a browser, about fifteen minutes, not while voices are being rendered: both need much memory, `NACHEINANDER=1` needs less; `"Folge 2"` as argument plays only that episode, `Zeichen` only the real key events for `@ ( ) " / -`, `Reste` only what episodes 4, 5 and 6 leave behind on the figures, `"Folge 8: Ente"` the duck while everybody looks down through the hole of episode 8, `"Eigener Text"` every group of reactions at the gaps of episode 6, `Hülle` home, names, bookmarks, failures, sharing, phone poster and the jammed cloth, about a minute, `Verhör` the interrogation with right answers, with wrong ones and back to the choice; every line must be typed to its end). `?low` (cheap rendering) and `window.spiel.status.erwartet` (expected key) allow a bot to play it
+**Testing:** run both before every push: `node ausreden/werkzeug/pruefen.mjs` (scripts, menus, versions, pictures, the fixed lists of `eigentest.mjs`, about a minute) and `node ausreden/werkzeug/spieltest.mjs` (plays forty routes in a browser, about fifteen minutes, not while voices are being rendered: both need much memory, `NACHEINANDER=1` needs less; `"Folge 2"` as argument plays only that episode, `Zeichen` only the real key events for `@ ( ) " / -`, `Reste` only what episodes 4, 5 and 6 leave behind on the figures, `"Folge 8: Ente"` the duck while everybody looks down through the hole of episode 8, `"Eigener Text"` every group of reactions at the gaps of episode 6, `Hülle: Probebühne` the door of the staging address, `Hülle` home, names, bookmarks, failures, sharing, phone poster and the jammed cloth, about a minute, `Verhör` the interrogation with right answers, with wrong ones and back to the choice; every line must be typed to its end). `?low` (cheap rendering) and `window.spiel.status.erwartet` (expected key) allow a bot to play it
 
 ## Git Workflow
 
-- Work on feature branches, merge to `main` when both tests are green and the owner has agreed to that version
+- Work on feature branches, merge to `staging` when both tests are green. `main` only follows, to a commit that was tried there and that the owner has agreed to (see Deployment)
 - Semantic versioning, one version for the whole game
 
 ## Language

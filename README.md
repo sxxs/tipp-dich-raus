@@ -2,7 +2,7 @@
 
 Ein Papptheater für die Tastatur. Ein Kind steckt nachts im Museum fest und redet sich mit immer neuen Ausreden heraus. Getippt werden ganze deutsche Sätze aus häufigen Wörtern, mit beliebigen Fingern.
 
-**[Play](https://tippdichraus.de/)** | v0.31.1 (sechzehn Folgen)
+**[Play](https://tippdichraus.de/)** | v0.32.0 (sechzehn Folgen)
 
 ![Ein Nachtwächter leuchtet einer verdächtig lebendigen Statue ins Gesicht](ausreden/bilder/vorschau-1.jpg)
 
@@ -29,7 +29,7 @@ python3 -m http.server -d ausreden 8000
 
 Vor jedem Push: `node ausreden/werkzeug/pruefen.mjs` und `node ausreden/werkzeug/spieltest.mjs` (braucht Playwright).
 
-Was auf `main` liegt, holt sich der Server nach etwa zwei Minuten selbst. Bis Version 0.22.1 lag das Spiel in [sxxs/misc-public](https://github.com/sxxs/misc-public).
+Was auf `main` liegt, holt sich der Server nach etwa zwei Minuten selbst. Neue Versionen kommen zuerst auf den Branch `staging` und werden dort ausprobiert (`ausreden/werkzeug/server/STAGING.md`). Bis Version 0.22.1 lag das Spiel in [sxxs/misc-public](https://github.com/sxxs/misc-public).
 
 ## Lizenz
 

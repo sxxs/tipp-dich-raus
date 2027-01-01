@@ -5,7 +5,7 @@ import { name, hatName, profil, profilVon, sichern, kannSpeichern } from './spei
 import { brett, menue, ort } from './heim.js';
 import { wuerfle, glatt, lies, kennt } from './losung.js';
 import { alsStand, sauber, STAND } from './verschmelzen.js';
-import { lage, faellig, geprueft, vergissDort, gibtEs, richteEin, schauNach, nimm, loesche, gleicheAb, beiWechsel, Stoerung } from './tresor.js';
+import { lage, faellig, geprueft, vergissDort, gibtEs, richteEin, schauNach, nimm, loesche, gleicheAb, beiWechsel, OHNE, Stoerung } from './tresor.js';
 
 const T = document.querySelector('#tippen'), { el } = R, text = (tag, cls, t) => { const e = el(tag, cls); e.textContent = t; return e; };
 const zeit = t => { const d = new Date(t), h = new Date(); return (d.toDateString() === h.toDateString() ? 'heute' : 'am ' + d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })) + ' um ' + d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); };
@@ -80,7 +80,7 @@ async function frage(titel, zeilen, { vorher, knopf, zurueck = 'Zurück' } = {})
 const WAS = ['wie viele es sind', 'was für welche es sind', 'wer es ist', 'was sie tun', 'wie sie es tun', 'was das letzte Wort ist'];
 /* "I have been here before". n: the player whose sentence is missing. Returns whether somebody has been brought back */
 export async function schonHier(n) {
-  let vorher = '', titel = 'Willkommen zurück!', zeilen = ['Tipp deinen Losungssatz. Große und kleine Buchstaben, Punkte und kleine Tippfehler sind egal.']; if (!await gibtEs()) return einlesen(n, 'Das Museum ist gerade nicht zu erreichen. Mit einer Datei geht es trotzdem.');
+  let vorher = '', titel = 'Willkommen zurück!', zeilen = ['Tipp deinen Losungssatz. Große und kleine Buchstaben, Punkte und kleine Tippfehler sind egal.']; if (!await gibtEs()) return einlesen(n, (OHNE ? 'Auf der Probebühne gibt es keine Losungssätze.' : 'Das Museum ist gerade nicht zu erreichen.') + ' Mit einer Datei geht es trotzdem.');
   for (; ;) {
     const v = await frage(titel, zeilen, { vorher, knopf: ['Ich habe eine Datei', { datei: 1 }] }); if (v === null) return false; if (v.datei) { if (await einlesen(n)) return true; continue; } vorher = v; warte(blatt(KOPF, 'Die Verwaltung sucht …', []));
     let f; try { f = await schauNach(v); } catch (e) { if (!(e instanceof Stoerung)) console.warn(e); titel = 'Das Museum geht nicht ans Telefon'; zeilen = [e.message === 'voll' ? 'Hier wurde zu oft hintereinander gesucht. Warte zehn Minuten, dann geht es wieder.' : 'Dein Satz ist richtig geschrieben. Es liegt an der Verbindung, nichts ist verloren. Versuch es gleich noch einmal.']; continue; }
