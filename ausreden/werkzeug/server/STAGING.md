@@ -20,6 +20,7 @@ Vor Schritt 3 gilt weiter `AUTOMATIK.md`, „Bei jedem Update: Braucht der Serve
 - **Ein Programm:** Auf beiden Adressen laufen dieselben Dateien. Nur `js/probebuehne.js` und `OHNE` in `js/tresor.js` sehen nach dem Namen der Adresse.
 - **Der feste Link:** `https://staging.tippdichraus.de/#probe=GEHEIMNIS` öffnet die Seite. Das Geheimnis kommt in den lokalen Speicher des Browsers und verschwindet sofort aus der Adresse. Der Link geht auf jeder Seite und wird pro Browser einmal gebraucht. Ohne ihn erscheinen nur zwei Sätze und ein Link zum echten Spiel.
 - **Was der Link nicht ist:** Er schützt keine Geheimnisse, denn das Repository ist öffentlich. Er verhindert, dass sich Fremde in eine Testversion verirren.
+- **Das Schild:** „Probebühne“ mit der Version, auf jeder Seite. Ein Klick öffnet das Testmenü (`?test`): alle Akte, Folgen und Szenen, auch eine noch nicht freigegebene Folge, dazu Verhör und Fakten. Dort wird nichts gespeichert. Ein zweiter Klick führt zurück zum Spiel. Auf tippdichraus.de gehen `?test`, `?probe` und `?vorschau` nicht, dort öffnet sich das normale Spiel. Während einer Folge ist das Schild weg, zurück geht es über „Pause“.
 - **Spielstände:** Der Browser hält die Spielstände der beiden Adressen getrennt. Einen Losungssatz gibt es auf der Probebühne nicht, das Spiel sagt das.
 - **Einen Spielstand mitbringen:** Auf der echten Seite „Dienstakte“, dann „Mitnehmen“ (ab dem Ende von Folge 1). Auf der Probebühne „Ich war schon hier“, dann „Datei aussuchen“. Wer dort schon spielt, nimmt „Dienstakte“, „Einlesen“.
 
