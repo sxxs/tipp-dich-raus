@@ -3,7 +3,7 @@
 # So wird eine Folge geschrieben:
 #   == name Titel      neue Szene. Gespeichert wird bei jedem gesprochenen Satz
 #   FIGUR (laune): …   jemand spricht. Launen: neutral glaubt stutzt prueft streng schreck froh traurig muede
-#   > Text             Zeile zum Tippen.  | luecken=1..3  | verkleidung  | milde  | ohne (kein Vortrag)  | merke=wort  | luege (nur dann darf „Eiskalt gelogen“ dastehen). Jeder Satz wird immer ganz getippt
+#   > Text             Zeile zum Tippen.  | luecken=1..3  | verkleidung  | milde (kein Verdacht, kein Urteil)  | klein (groß oder klein ist egal: nur hier, bis der Held einen Namen hat)  | ohne (kein Vortrag)  | merke=wort  | luege (nur dann darf „Eiskalt gelogen“ dastehen). Jeder Satz wird immer ganz getippt
 #   ? Text | frech     Antwort zur Wahl, auch mit gross und merke=wort. Eingerückte Zeilen darunter sind die Reaktion. Anfangsbuchstaben müssen verschieden sein.
 #   @befehl …          Regie, siehe js/folge.js
 #   @geh name          weiter in einer anderen Szene. Ohne @geh folgt die nächste im Skript
@@ -27,18 +27,18 @@
 @vorhang auf
 @suchlicht
 BRÖMMEL (streng): Halt! Wer ist da?
-> Niemand. | milde ohne luege
+> Niemand. | milde klein ohne luege
 BRÖMMEL (stutzt): Niemand? Und wer hat das gesagt?
 @musik schleich
 @schuss held
-> Ich bin nur eine Statue. | verkleidung milde luege
+> Ich bin nur eine Statue. | verkleidung milde klein luege
 @schuss zwei
 BRÖMMEL (prueft): Statuen reden nicht.
-> Ich schon. Aber nur nachts. | milde luege
+> Ich schon. Aber nur nachts. | milde klein luege
 BRÖMMEL (stutzt): Diese Statue kenne ich nicht.
-> Ich bin nur die Vertretung. | milde luege
+> Ich bin nur die Vertretung. | milde klein luege
 BRÖMMEL (prueft): Vertretung? Für wen?
-> Die echte Statue ist krank. | milde luege
+> Die echte Statue ist krank. | milde klein luege
 BRÖMMEL (glaubt): Ach so. Das hätte man mir auch mal sagen können.
 BRÖMMEL (neutral): Und wie heißt die Vertretung?
 @name

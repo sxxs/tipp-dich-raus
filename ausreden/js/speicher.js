@@ -7,7 +7,7 @@ export function schreiben(key, text) { let ok = true; try { localStorage.setItem
 /* whether progress is really being kept (the last write worked) */
 export const kannSpeichern = () => geht;
 
-const neu = () => ({ iv: [], griffe: {}, wahl: [], fertig: 0, best: 0, zeichen: 0, erst: null, gesehen: [], tage: {}, lauf: {}, zuletzt: null, gelernt: [], tuch: {}, worte: {}, gericht: {} }); // gericht: words that have been acquitted, see gericht.js, worte: { word that was mistyped once: its latest five tries, 1 = without a typo }, gelernt: explanations of the interrogation that have been shown, tuch: see sammlung.js
+const neu = () => ({ iv: [], griffe: {}, wahl: [], fertig: 0, best: 0, zeichen: 0, erst: null, gesehen: [], tage: {}, lauf: {}, zuletzt: null, gelernt: [], tuch: {}, worte: {}, gericht: {}, kann: {} }); // gericht: words that have been acquitted, see gericht.js, worte: { word that was mistyped once: its latest five tries, 1 = without a typo }, kann: { sign that needs ⇧, or -, or A for all capitals: how often it was typed without a slip, 9 at most }, getauft: has just got a name, the first capital comes with an announcement, both see tippen.js, gelernt: explanations of the interrogation that have been shown, tuch: see sammlung.js
 const objekt = x => !!x && typeof x === 'object' && !Array.isArray(x);
 /* One bookmark per episode: lauf[nr] = { szene, zeile, merk, quer }, zuletzt: the episode played last. Saves up to 0.10 had a single one in the profile itself. Harmless when repeated */
 function umziehen(p) {
@@ -19,6 +19,7 @@ function umziehen(p) {
 const art = x => x === null ? 'null' : Array.isArray(x) ? 'array' : typeof x;
 function heil(p) { // fills up what is missing or of the wrong kind
   const n = neu(), x = { ...n, ...p }; for (const k in n) if (n[k] !== null && art(x[k]) !== art(n[k])) x[k] = n[k];
+  if (!objekt(p.kann)) { /* saves up to 0.32.0: what the finished episodes have taught is known, but not for sure */ for (const [f, z] of [['fertig', '?'], ['fertig2', '!'], ['fertig4', ':-'], ['fertig5', '()"/']]) if (x[f]) for (const c of z) x.kann[c] = 1; if (x.zeichen >= 200) x.kann.A = 2; }
   x.wahl = x.wahl.filter(w => typeof w === 'string'); /* answers used to be stored as line numbers */ umziehen(x); for (const k of ['eigen', 'reaktion']) if (!objekt(x[k])) delete x[k]; return x;
 }
 /* what is stored now, or null. Damaged text is put aside before anything overwrites it */

@@ -29,11 +29,11 @@ Bis Folge 6 bringt jede Folge eine Neuerung. Ab Folge 7 ist das nicht mehr nöti
 
 - Lange Wörter wachsen Stück für Stück: Dinozahn, Dinozahnbürste, Dinozahnbürstenhalter. Man tippt den bekannten Anfang noch einmal und hängt etwas an.
 - Zwei Schwierigkeiten in einer Folge: Die erste Antwort ist kürzer oder leichter, die freche länger oder schwerer.
-- Neue Zeichen stehen beim ersten Mal in einer Zeile mit `milde`.
+- Neue Zeichen stehen beim ersten Mal in einer Zeile mit `milde`. Das heißt: kein Verdacht und kein Urteil. Groß und klein zählt auch dort, nur nicht in den fünf Sätzen mit `klein` am Anfang von Folge 1.
 
 Aus Folge 4 gelernt:
 
-- Das `@` findet niemand durch Suchen. Deshalb wird es beim ersten Mal sofort erklärt, beim zweiten nach zwei Sekunden, danach wie jede Taste erst nach Zögern. Alle anderen Tasten bleiben bei der Regel.
+- Das `@` findet niemand durch Suchen. Deshalb wird es beim ersten Mal sofort erklärt, beim zweiten nach zwei Sekunden, danach wie jede Taste erst nach Zögern. Seit 0.32.1 gilt das auch für Zeichen mit ⇧, den Strich und die ersten Großbuchstaben (siehe „Aus Rückmeldungen gelernt“). Alle anderen Tasten bleiben bei der Regel.
 - Unterstrichen sind Griffe, häufige Buchstabenfolgen für einen Rutsch (0.32.0): Der Strich füllt sich beim Tippen, leuchtet auf, wenn der Griff sitzt, und wird blass, wenn nicht. Erklärt wird er beim ersten gelungenen Griff und danach gelegentlich wieder, nie im Verhör. Wer nie einen schafft, bekommt gesagt, was der Strich will.
 - Fast richtige Griffe (Q ohne AltGr, AltGr noch gedrückt, 1 statt !) bekommen einen Hinweis und zählen nicht als Tippfehler.
 - Das `!` nutzt sich ab. Es gehört zu Panik, Befehlen und Schildern, trockene Sätze enden mit einem Punkt.
@@ -44,8 +44,14 @@ Aus Folge 5 gelernt:
 
 - Neue Zeichen bekommen ihren ersten Auftritt dort, wo sie im Alltag stehen: die Klammer auf dem Schild, das Zitat im Protokoll, der Schrägstrich im Formular. Erst danach nimmt sie jemand wörtlich.
 - Drei Zeichen in einer Folge gehen, wenn jedes eine eigene Wirkung hat und die Einführungen Szenen auseinanderliegen.
-- Klammern und Anführungszeichen gibt es doppelt. Wer `(` und `)` verwechselt oder `'` statt `"` drückt, bekommt einen Hinweis, keinen Tippfehler. Weil diese Zeichen auf den Tasten stehen, leuchtet nichts vor dem Zögern auf.
+- Klammern und Anführungszeichen gibt es doppelt. Wer `(` und `)` verwechselt oder `'` statt `"` drückt, bekommt einen Hinweis, keinen Tippfehler. Dass sie auf den Tasten stehen, hilft nicht jedem: Auch sie werden beim ersten Mal sofort erklärt.
 - Hinweise zur Tastatur können falsch sein, wenn sie nicht deutsch ist. Nach dem dritten vergeblichen Versuch sagt das Spiel deshalb nur noch: Such das Zeichen.
+
+Aus Rückmeldungen gelernt (0.32.1):
+
+- Der nächste Buchstabe darf nicht aussehen, als wäre er schon getippt. Er ist blass wie alles, was noch kommt, und hat einen festen roten Strich. Schwarz wird er erst durch die richtige Taste.
+- Was die Hilfe verlangt, muss auch gelten. Bis der Name auf dem Schild steht (fünf Sätze in Folge 1), ist groß und klein egal, und das steht auch da. Danach zählt es für immer. Gesagt wird das einmal, am ersten Großbuchstaben. Wer es verwechselt, bekommt einen Hinweis, keinen Tippfehler. Wer auf die Tasten schaut und weitertippt, auch nicht: Bis die richtige Taste kommt, zählt nichts, und der Hinweis bleibt stehen. Egal bleibt es nur, wo Eile der Witz ist (Ente, Huhn, Stempel), in Menüs und beim ersten Buchstaben einer Wahl. Dort verlangt auch niemand ⇧, und der Streifen zeigt, was getippt wurde.
+- Zeichen, die ⇧ brauchen, findet nicht jeder. Jedes wird beim ersten Mal sofort erklärt, beim zweiten nach zwei Sekunden, danach erst nach Zögern. Wer danebengreift, bekommt die Hilfe beim nächsten Mal wieder früher. Solange jemand ein neues Zeichen sucht, steigt kein Verdacht, und die Pause verdirbt kein Urteil. Auf der leuchtenden Papptaste steht das Zeichen über der Taste, wie auf der echten: So findet man auch das nächste selbst.
 
 ### Was noch zu wenig geübt wird
 

@@ -11,7 +11,7 @@ import { TITEL, ADRESSE } from '../js/titel.js';
 import { WO, WEIL, WO3, WEIL3, WO4, WEIL4, WEIL5, FRECH, THEMEN, extraSaetze, ORT, koeder, HUHNSAETZE, NOTEN, note } from '../js/texte.js';
 import { GRUPPEN, LUECKEN, istEigenwort, alleEigenworte, merkworte } from '../js/eigen.js';
 import { feste } from './eigentest.mjs';
-export const OPTIONEN = new Set(['luecken', 'milde', 'ohne', 'gross', 'verkleidung', 'enthuellung', 'merke', 'frech', 'ruhig', 'luege', 'sofort']);
+export const OPTIONEN = new Set(['luecken', 'milde', 'klein', 'ohne', 'gross', 'verkleidung', 'enthuellung', 'merke', 'frech', 'ruhig', 'luege', 'sofort']);
 const pfad = p => new URL('../' + p, import.meta.url), text = p => fs.readFileSync(pfad(p), 'utf8');
 /* Walks through an episode like folge.js does; waehler(liste, nr) returns the index of the answer. Returns every line the player has to type, in full. */
 export function weg(szenen, waehler, akte = [], ab = null) { // akte: remembered from the episode before. ab: { szene, merk } as from the scene menu. ablauf: all lines and commands in the order they happen

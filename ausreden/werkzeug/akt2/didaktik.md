@@ -41,7 +41,7 @@ Grundlage: `akt2.md`, `uebung.md`, `KONZEPT.md` und ein Blick in `tippen.js`, `v
 **Wer bei Folge 11 anfängt**, kennt weder das Spiel noch seine Tasten. Daraus folgt:
 
 - Der erste Satz im Plan („Drüben, bitte kommen: Hier steht ein Bett an der Ampel.“) hat 55 Zeichen und einen Doppelpunkt. Besser zwei: „Drüben, bitte kommen!“, dann „Hier steht ein Bett an der Ampel.“ Der Funkruf kommt in jeder Folge wieder und sitzt bald von allein.
-- Die ersten drei Sätze laufen mit `milde` (groß oder klein ist egal).
+- Die ersten drei Sätze laufen mit `milde` (kein Verdacht, kein Urteil; groß und klein zählt trotzdem).
 - In getippten Sätzen von 11 bis 13 stehen keine Ziffern, Klammern, Anführungszeichen, `/` oder `@`. „Vierzehn“ und „dreiundfünfzig“ sind Wörter.
 - Wo Folge 14 bis 16 ein Zeichen brauchen (Baustellenbuch), gilt es als neu: erst ein kurzer Satz mit `milde`, dann der Witz.
 - Bei zwei Antworten ist die erste kurz. So macht sich ein langsames Kind die Folge selbst leichter.
