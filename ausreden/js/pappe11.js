@@ -13,6 +13,9 @@ export const ZEIT = {
   // episode 12: the sun is low, orange from the side. The red lamp is stronger than the sky
   abend: { himmel: ['#6f8fc0', '#ffc78a'], wolke: '#ffe1c4', fern: ['#c9a99a', '#a99a7c', '#86915a'], gras: ['#8fa24a', '#a5ad54', '#728540'], weg: '#cdb193', dx: -1.6, schatten: 'rgba(66,40,56,.34)',
     licht: { himmel: ['#ffe9d2', '#e2b48c', 2.35], warm: ['#ffb066', 24, 5, 3.2, 4.2], kalt: ['#c4c8f0', 6, -3.8, 5, 3.6], spot: ['#ffcf90', 28], bg: '#0d1a22' } },
+  // episode 18: the long afternoon. The sun stands low, the shadows are violet and longer than who throws them. The sets of the episode have their own light, see dorf18.js
+  gold: { himmel: ['#48a8ff', '#ffe9a6'], wolke: '#ffe9b4', fern: ['#c2b98c', '#a3ad5c', '#869a3e'], gras: ['#8fb53c', '#b4c94c', '#5d8838'], weg: '#dcb893', dx: -2.4, schatten: 'rgba(70,40,80,.42)',
+    licht: { himmel: ['#fff4e4', '#a694d0', 2.9], warm: ['#ff9434', 40, 4.8, 4.4, 4.6], kalt: ['#8490ff', 13, -4.8, 3.8, 4.4], spot: ['#ffd88a', 12], bg: '#1a1420' } },
   // episode 13: dark blue with small stars and no moon. Red comes from the lamp on the right; what else is lit: licht13 in nacht13.js
   nacht: { himmel: ['#1b2858', '#48609c'], wolke: '#33467c', fern: ['#34487c', '#2b3f6c', '#24385c'], gras: ['#2c5558', '#34625f', '#203f47'], weg: '#444c66', dx: 0, sterne: true, schatten: 'rgba(6,10,30,.34)',
     licht: { himmel: ['#c3ccff', '#6f74a8', 1.5], warm: ['#ffd9a0', 9, -.6, 2.4, 6.4], kalt: ['#ff6a50', 7, 3.6, 5, 2.4], spot: ['#d8dcff', 11], bg: '#060a18' } },

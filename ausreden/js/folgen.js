@@ -52,7 +52,10 @@ export const ALLE = [
     wege: [['stopfen', 'In ein Glockenspiel passt mehr hinein, als man denkt. Es muss nur weich sein.'], ['schnarchen', 'Vier Schrauben, und jede quietscht. Einer hier schläft im Stehen.']] },
   { nr: 17, wort: 'Nichts', datei: 'folge-17.txt', held: 'eiswagen', titel: 'Einmal nichts, bitte', vorgabe: ['kalt'], frage: 'Wer sagt hier niemals Nein?', beruf: 'Gast (hatte nur nichts)', stempel: 'BEZAHLT', amt: 'BAUSTELLE AN DER AMPEL · AUSWEIS', lob: 'Du hast nichts bestellt und alles aufgegessen.',
     kurz: { funkstille: 'Funkstille', gasthof: 'Gasthof', halb: 'Nur Strom', dasselbe: 'Dasselbe', gaestebuch: 'Buch', sechs: 'Sechs Uhr', kalt: 'Kalt', zahlen: 'Rechnung' },
-    wege: [['kalt', 'Kalt geht hier auch. Dafür braucht es allerdings einen Stecker.'], ['zahlen', 'Nichts kostet hier nichts. Die Rechnung dauert trotzdem.']] }
+    wege: [['kalt', 'Kalt geht hier auch. Dafür braucht es allerdings einen Stecker.'], ['zahlen', 'Nichts kostet hier nichts. Die Rechnung dauert trotzdem.']] },
+  { nr: 18, wort: 'Dorf', datei: 'folge-18.txt', held: 'eiswagen', titel: 'Seid ihr fertig?', vorgabe: ['hallo'], frage: 'Wer gründet denn aus Versehen ein Dorf?', beruf: 'Bürgermeister (aus Versehen)', stempel: 'FERTIG', amt: 'BAUSTELLE AN DER AMPEL · AUSWEIS', lob: 'Alle waren startklar. Weg ist trotzdem keiner.',
+    kurz: { startklar: 'Gras', geschenke: 'Papier mit Herzen', hausnummern: 'Nummern', hallo: 'Tschüss', ueben: 'Umzug', ortsschild: 'Ortsschild', stimme: 'Leihstimme', abfahrt: 'Abfahrt', zurueck: 'Schritt', elf: 'Elf Stunden' },
+    wege: [['hallo', 'Drei Tage lang hintereinander. Von vorne kennt sich hier noch keiner.'], ['ueben', 'Losfahren kann man üben. Auch ohne Auto, aber dann bitte langsam.']] }
 ];
 /* ten episodes make an act; the programme shows one act at a time */
 export const aktVon = f => Math.ceil(f.nr / 10), aktName = a => a + '. Akt';

@@ -2,6 +2,7 @@
 // The text stands there exactly as typed, letter by letter, with straight quotation marks.
 import * as T from 'three';
 import { card, paint, put, gruppe, F, reseed } from './papier.js';
+import { schildBild } from './dinge18.js';
 
 const D = 4, HOCH = 2 * D * Math.tan(15 * Math.PI / 180); // distance from the lens, height of the picture there
 const OBEN = HOCH * .425, UNTEN = -HOCH * .235; // free between the valance and the strip with the typed line
@@ -115,7 +116,9 @@ const EIGEN = {
   // episode 11: the slate of the ice-cream van, chalk in the hero's hand
   tafel: { w: 3.2, h: 1.38, px: 400, grund: k => { k.cut([[-1.56, .04], [1.56, .05], [1.55, 1.34], [-1.55, 1.33]], '#b98b52', { edge: .04, jit: .015, shade: .16 }); k.cut([[-1.43, .16], [1.43, .17], [1.42, 1.22], [-1.42, 1.21]], '#2c4a45', { edge: 0, jit: .01, shade: .1 }); for (let i = 0; i < 7; i++) k.ell(-1.05 + i * .36, .5 + (i * .618 % 1) * .42, .34, .1, 'rgba(255,255,255,.035)', { edge: 0 }); /* wiped, not washed */ }, mal: malKreide },
   // episode 17: the guest book of Frau Rast, lined, with a red margin. Kurz reads in it (`buch17`), then the child writes one line into it
-  gaestebuch: { w: 3.2, h: 1.38, px: 400, grund: k => { k.cut([[-1.56, .04], [1.56, .05], [1.55, 1.34], [-1.55, 1.33]], '#8a5a3a', { edge: .04, jit: .012, shade: .16 }); for (const d of [.03, .015, 0]) k.cut([[-1.5 + d, .09 - d], [1.5 - d, .1 - d], [1.49 - d, 1.3 - d], [-1.49 + d, 1.29 - d]], d ? '#e8dcbc' : '#fffbea', { edge: .014, jit: .008, shade: d ? .1 : .05 }); for (const y of BUCH_Y) k.line([[-1.44, 1.38 - y - .06], [1.44, 1.38 - y - .06]], 'rgba(96,150,120,.42)', .01); k.line([[-1.2, .1], [-1.2, 1.28]], 'rgba(214,84,70,.45)', .012); }, mal: malBuch }
+  gaestebuch: { w: 3.2, h: 1.38, px: 400, grund: k => { k.cut([[-1.56, .04], [1.56, .05], [1.55, 1.34], [-1.55, 1.33]], '#8a5a3a', { edge: .04, jit: .012, shade: .16 }); for (const d of [.03, .015, 0]) k.cut([[-1.5 + d, .09 - d], [1.5 - d, .1 - d], [1.49 - d, 1.3 - d], [-1.49 + d, 1.29 - d]], d ? '#e8dcbc' : '#fffbea', { edge: .014, jit: .008, shade: d ? .1 : .05 }); for (const y of BUCH_Y) k.line([[-1.44, 1.38 - y - .06], [1.44, 1.38 - y - .06]], 'rgba(96,150,120,.42)', .01); k.line([[-1.2, .1], [-1.2, 1.28]], 'rgba(214,84,70,.45)', .012); }, mal: malBuch },
+  // episode 18: the old sign of a village, „Bad“ is still to be read. The same drawing as in every picture of the village, whole with every letter
+  ortsschild: { w: 3.2, h: 1.98, px: 400, grund: () => { }, mal: malOrt }
 };
 export const ANFANG = { aushang: 'Gleich hier:', anzeige: 'Grund der Verspätung:', zettel: 'Name:' };
 /* one or more lines of a note, letter by letter. The stranger's hand trembles a little */
@@ -127,6 +130,7 @@ function malNotiz(g, e) {
 function malKreide(g, e) { g.font = '700 100px Atkinson'; const voll = g.measureText(e.kopf || 'x').width / 100, vor = e.druck ? e.vor.filter(q => q !== e.kopf) : [], s = Math.min(e.druck ? .21 : .46, 2.5 / voll), t = e.kopf.slice(0, e.kopfN), x = 1.6 - voll * s / 2, y = e.druck ? .58 + vor.length * .205 : .42 + s * .34; /* high up on the slate: the strip hangs over its lower half */ if (e.druck) { /* printed: the word above, and the line nobody reads below */ g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = '700 .15px Atkinson'; g.fillStyle = '#fffbe8'; g.fillText('Heute:', 1.6, .36); g.font = `700 ${e.fein ? .12 : .085}px Atkinson`; g.fillStyle = e.fein ? F.gelb : '#bcd6cf'; g.fillText('Nur solange der Vorrat reicht.', 1.6, 1.15); if (e.fein) g.fillRect(.72, 1.185, 1.76, .02); g.font = '700 .21px Atkinson'; g.fillStyle = '#fffbe8'; vor.forEach((q, i) => g.fillText(q, 1.6, .58 + i * .205)); } g.font = `700 ${s}px Atkinson`; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = '#fffbe8'; g.fillText(t, x, y); if (e.kopfN < e.kopf.length) { g.fillStyle = F.gelb; g.fillRect(x + breit(g, t) + .03, y + .06, s * .42, .035); } }
 /* one line: what somebody reads aloud stands there word for word. seite: 0 to 2 while it is read, nothing while it is written in. Brown ink: Frau Rast, blue: the child */
 const BUCH = [['Heute niemand.', 'Heute niemand.', 'Heute niemand.', 'Heute niemand.'], ['Heute niemand.', 'Heute niemand. Regen.', 'Heute niemand.', 'Heute niemand.'], ['Heute niemand.', 'Vierzehn Autos.', 'Geklingelt hat keiner.']];
+function malOrt(g, e) { const E = EIGEN.ortsschild; reseed(1818); g.drawImage(paint(E.w, E.h, k => { schildBild(k, 0, .05, 3.06, e.text); if (e.strich && !e.text) k.rect(-.03, .28, .06, .62, '#17161c', { edge: 0, shade: 0 }); }, 300), 0, 0, E.w, E.h); }
 function malBuch(g, e) {
   const schrift = (t, y, s, c) => { g.save(); g.font = `700 ${s}px Atkinson`; g.fillStyle = c; g.translate(.46, y); g.transform(1, 0, -.14, 1, 0, 0); g.fillText(t, 0, 0); g.restore(); }; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
   if (e.seite !== undefined && e.seite !== null) { BUCH[e.seite].forEach((t, i) => schrift(t, BUCH_Y[i], .2, '#7a4a2a')); return; }

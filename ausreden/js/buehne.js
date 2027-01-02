@@ -97,7 +97,7 @@ export function setzOrt(name, tag = false) { // tag: the same place by day
 export const BALKEN = 3.5; // height at which the beam in the store rests on the hero's head
 export const ortIst = () => ortName;
 export const zielwerte = () => [...ziel].map(x => Math.round(x * 100) / 100);
-export function schuss(name, sofort) { for (const f of beimSchuss) f(name?.name ?? name); Fl.zeig(name, sofort); if (Fl.offen()) return; const s = Array.isArray(name) ? name : SCHUSS[name] ?? SCHUSS.zwei; ziel.set(s); const hart = HART.has(name?.name ?? name) || /17$/.test(name?.name ?? name) /* episode 17: always a cut */; if (sofort || s.name === 'blick' || hart || warHart) { cam.set(s); lowN = -1; } /* also in the cheap mode the new picture is there at once, before anybody speaks in it */ warHart = hart; /* that picture hangs in front of the lens: on a flight it would pass through the lamps */ }
+export function schuss(name, sofort) { for (const f of beimSchuss) f(name?.name ?? name); Fl.zeig(name, sofort); if (Fl.offen()) return; const s = Array.isArray(name) ? name : SCHUSS[name] ?? SCHUSS.zwei; ziel.set(s); const hart = HART.has(name?.name ?? name) || /1[78]$/.test(name?.name ?? name) /* episodes 17 and 18: always a cut */; if (sofort || s.name === 'blick' || hart || warHart) { cam.set(s); lowN = -1; } /* also in the cheap mode the new picture is there at once, before anybody speaks in it */ warHart = hart; /* that picture hangs in front of the lens: on a flight it would pass through the lamps */ }
 /* a camera on wheels, for the length of one picture: called for every frame */
 export const fahre = s => { ziel.set(s); cam.set(s); };
 export function auf(name, x, o = {}) { // bring a character on, sliding in from the wing

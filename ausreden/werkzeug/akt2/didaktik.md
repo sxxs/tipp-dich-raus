@@ -2,6 +2,8 @@
 
 Grundlage: `akt2.md`, `uebung.md`, `KONZEPT.md` und ein Blick in `tippen.js`, `verhoer.js` und `folge.js`. Zahlen zu Akt 1 sind gezählt, alle Zeitangaben zu Kindern sind geschätzt.
 
+Dieser Text entstand vor den Drehbüchern. Die Beispielsätze und Antworten in den Abschnitten 4 bis 6 sind Vorschläge, viele davon werden so nicht gespielt. Was gespielt wird, steht in `folgen/`. Gezählt ist nur der Abschnitt zu Folge 18.
+
 ## 1. Der Kern
 
 1. Akt 1 übte „ich, nicht, das, war“. Akt 2 übt, was man braucht, wenn man **für andere spricht**.
@@ -27,6 +29,8 @@ Grundlage: `akt2.md`, `uebung.md`, `KONZEPT.md` und ein Blick in `tippen.js`, `v
 | 20 (offen) | alles, was in 11 bis 19 zu selten war | lange Sätze aus bekannten Teilen | nichts | Beide Geschichten kommen zusammen | 40 bis 44 |
 
 17 bis 20 ist Vorrat, die Handlung entscheidet.
+
+Ab Folge 14 ist diese Tabelle überholt, auch Titel und Nummern. Es gelten `akt2.md` und die Drehbücher. Der eigene Text mit dem Ortsnamen steht in Folge 18.
 
 **Wiederkehr:** Jedes Leitwort kommt auf **jedem Weg** seiner Folge mindestens viermal vor, in den nächsten beiden Folgen je zweimal. `dass` und `wird` bleiben bis Folge 20 in jeder Folge. Beide Wege zusammen zu zählen täuscht.
 
@@ -129,9 +133,34 @@ Zwischen 10 und 11 darf kein Witz stehen.
 | Stempel und Ketten (`GRIFFE`) | bleibt, dazu `wenn`, `dass`, `wird`, `werden`, `über`, alle als ganze Wörter. Ohne `wird` bekäme das häufigste Wort von Folge 11 keinen Stempel |
 | Schwitzen | bleibt. Die Sprüche müssen je Akt verschieden sein: „Statuen schwitzen nicht“ passt nicht zum Eiswagen |
 | Voller Verdacht, Ablenkung mit der Ente | bekommt einen anderen Sinn: Hier verdächtigt ihn niemand, das Funkgerät rauscht. Statt der Ente ein kurzer Satz wie „Moment, das Huhn ist dran.“ |
-| Eigener Text | ruht bis Folge 15, dort einmal: „Unser Ort heißt: …“. Der Name steht auf dem Ortsschild und in 16 noch einmal. Das ist Technik aus Folge 6. Wer nichts schreibt, wohnt in „Rot“ |
+| Eigener Text | ruht bis Folge 18, dort einmal: „Bad …“. Der Name steht auf dem Ortsschild und auf dem Foto, am Ende streicht ihn das Kind durch. Das ist Technik aus Folge 6. Klappt es mit dem eigenen Namen nicht, steht dort „Irgendwo“ |
 | Klammern, Zitate, Ziffern | ruhen bis Folge 15 |
 | Zeitdruck | erst in 14 und 16. Wer langsam ist, hört eine andere Reaktion („Ich frage gern noch mal.“), nie ein anderes Ende. Keine Uhr im Bild |
+
+## Folge 18: gezählt
+
+Aus `folgen/folge-18.txt` gezählt, je Weg. Wo zwei Zahlen stehen, hängen sie vom Weg (hallo oder ueben) und von den Antworten ab. Der Ortsname zählt als Satz, aber nicht bei Zeichen und Länge.
+
+| Was | Zahl |
+|---|---|
+| getippte Sätze | 40, davon einer eigener Text (Ortsname, höchstens 18 Zeichen) |
+| Zeichen | 1878 bis 1938 |
+| mittlere Länge | 48 bis 50, die längste im Akt (11 bis 17: 33 bis 42) |
+| längster Satz | 144 |
+| Wörter, das gedruckte „Bad“ mitgezählt | 333 bis 343, davon 190 bis 193 verschiedene |
+| Ausrufezeichen, Fragezeichen | 5, 4 |
+
+**Wörter:** und (8 bis 10), nicht (7 oder 8), ihr (7 oder 9), ich (9), alle (6 oder 7), dann (6), hier (4 oder 5), jeder (4), wird (4), nur (3 oder 4), eben (3), keiner (2 oder 3), bleibt (3 oder 4), fährt (2 oder 3), wenn, bis, wer, noch, los, müsst (je 2), muss (1 oder 2), vor (1 oder 2), vorher, sofort, erst, müssen, brauchen, dass (je 1). Je nach Weg verschieden: hinter (nur ueben, 1), euch (hallo 2 oder 3, ueben 0 oder 1). Gar nicht getippt: solange (das sagt nur Kurz), weil, und „fahren“ und „bleiben“ für sich allein (nur losfahren, hierbleiben).
+
+**Satzformen:**
+
+- Ansage an viele: „Dann dreht euch bitte einmal um.“, „Ihr packt jetzt alles ein und nichts wieder aus“
+- Bedingung mit wenn: „Grün wird sie nur, wenn ich vorher mit Drüben funke.“, „Wenn keiner fährt, bleibt es ein ganzes Jahr rot.“
+- Nebensatz mit wer, was, der: „wer fertig ist, macht das Licht an“, „gibt jeder zurück, was er geliehen hat“, auf ueben „hinter dem, der vor ihm fährt“
+- bis als Zeitgrenze in beiden Antworten auf Lehnes Frage: „bis alle weg sind“, „bis keiner mehr da ist“
+- wird mit Partizip: „dann wird schön eingepackt“, „wird die Ampel abgeschlossen“
+
+Die Regel „jedes Leitwort viermal auf jedem Weg“ halten nur alle, jeder, dann, nicht, und, ihr, ich, wird und hier ein.
 
 ## 8. Das Verhör
 
