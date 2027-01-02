@@ -2,12 +2,12 @@
 
 Ein Papptheater für die Tastatur. Ein Kind steckt nachts im Museum fest und redet sich mit immer neuen Ausreden heraus. Getippt werden ganze deutsche Sätze aus häufigen Wörtern, mit beliebigen Fingern.
 
-**[Play](https://tippdichraus.de/)** | v0.32.1 (siebzehn Folgen)
+**[Play](https://tippdichraus.de/)** | v0.33.1 (achtzehn Folgen)
 
 ![Ein Nachtwächter leuchtet einer verdächtig lebendigen Statue ins Gesicht](ausreden/bilder/vorschau-1.jpg)
 
 - Für Kinder von etwa 9 bis 13, gebraucht wird eine richtige Tastatur mit deutscher Belegung
-- Folge 1 „Ich bin nicht hier“, danach sechzehn weitere Folgen und das „Verhör“, das so lange weitergeht, bis die Lügen auffliegen
+- Folge 1 „Ich bin nicht hier“, danach siebzehn weitere Folgen und das „Verhör“, das so lange weitergeht, bis die Lügen auffliegen
 - Verdacht steigt bei Pausen mitten im Satz, gemessen am eigenen Tempo, und bei Tippfehlern
 - Gesprochene Figuren, die Stimmen sind künstlich erzeugt (Qwen3-TTS)
 - Kein Konto, keine Werbung, kein Tracking. Der Fortschritt bleibt im Browser

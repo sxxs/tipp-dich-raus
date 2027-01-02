@@ -233,6 +233,7 @@ export async function ablenkung11(o = {}) {
 }
 const henne = () => { const K = r().kabine; if (!r().huhn11) { const h = r().huhn11 = huhn(); K.sitz.HUHN.add(h.g); } return r().huhn11; };
 
+export { henne as henne11 };
 /* Seen from the meadow the hen sits in the side window of the cab, as in every scene. While the child leans out of it there is no room */
 function nest() { const g = henne().g, aussen = !INNEN.has(Q.schuss) && !Q.imWagen; (aussen ? r().g : r().kabine.sitz.HUHN).add(g); g.position.set(...aussen ? [-.93, 1.98, -1.2] : [0, 0, 0]); g.scale.setScalar(aussen ? .56 : 1); }
 /* ---------- the shots ---------- */

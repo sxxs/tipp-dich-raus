@@ -1,0 +1,640 @@
+# Folge 18: Seid ihr fertig?
+#
+# Format: siehe folge-1.txt, eigener Text wie in folge-6.txt. Achte Folge des zweiten Akts, sie beginnt am Nachmittag desselben Tages wie Folge 17. Man versteht sie auch ohne: Die erste Szene sagt, dass die Ampel morgen früh um fünf abgeschlossen wird und dann ein Jahr rot bleibt, dass sie nur grün wird, wenn das Kind vorher funkt, dass sie es nur bleibt, solange einer fährt und einer funkt, und dass das Funkgerät erst am Abend Strom bekommt. Deshalb müssen dann alle sofort los.
+#
+# Das Problem in einem Satz: Heute Abend kannst du endlich funken, bis dahin müssen vierzehn Autos fertig zum Losfahren sein, und aus allem, was du dafür ansagst, bauen sie ein Dorf.
+# Der Wunsch: Das Kind will alle startklar haben. Die Frage: Kriegt es sie weg? Die Antwort: Ja, alle sitzen am Steuer. Dann merken sie, dass einer allein zurückbleibt.
+#
+# Die Form: eine Gründung aus Versehen. Jede Ansage zum Aufbrechen wird richtig verstanden und gern befolgt, und jedes Mal steht danach ein Stück Dorf mehr da: Wer Geliehenes schön eingepackt zurückgibt, macht ein Geschenk daraus, Nummern bringen Post, Platz machen bringt einen Platz. In 17 bekam das Kind immer genau, was es sagte. Hier bekommt es mehr.
+# Warum man es nicht einfach erklären kann: Man kann. Das Kind sagt die Wahrheit in den ersten Sätzen, Kurz zeigt die Stelle im Buch, und Lehne nimmt sein Nicken zurück. Keiner ist dumm, und keiner bleibt aus Irrtum. Sie bleiben am Ende, obwohl sie es wissen („Das wissen wir.“), weil sie das Kind nicht allein an der Ampel stehen lassen.
+# Die Regel, ein einziger Satz (startklar): Grün bleibt sie nur, solange einer fährt und einer funkt. Einer fährt: Deshalb genügt es nicht, wenn einer losfährt, und alle müssen vorher fertig sein. Einer funkt: Das darf nur die Bauleitung (hausnummern, wie „Funk nur für die Bauleitung.“ in 13), Kurz darf nur blättern. Und es geht nur an der einen Steckdose.
+# Der Knoten, und er wird ausgesprochen (abfahrt): Steigt das Kind bei Opa ein, funkt keiner mehr, und es wird wieder rot. Bliebe es zurück, stünde es allein im Dunkeln, bis es jemand holt. Opa fährt nicht ohne das Kind, und ohne die beiden will auch kein anderer fahren.
+# Dass einer funken muss, solange gefahren wird, ist neu. Es passt zu „Die Bauleitung bleibt am Gerät.“ (17) und zu „Die Bauleitung bleibt, bis es grün ist.“ (12), und es hat ein Loch, das hier keiner ausspricht: Um fünf wird der Kasten abgeschlossen. Ist die Ampel dann grün, bleibt sie grün, auch wenn keiner mehr funkt. Das gehört 20.
+#
+# Neu zum Tippen: nichts. Aus der Lage kommen wenn, vorher, bis, vor, sofort, noch, jeder, keiner, alle, auf dem Weg ueben einmal hinter. „solange“ sagt nur Kurz. 40 getippte Sätze auf jedem Weg, einer davon ist eigener Text (der Ortsname). Getippte Ausrufezeichen: fünf.
+#
+# SICHERHEIT: wie Folge 11. Alles steht, Motoren aus, niemand auf der Fahrbahn. Die Wiese liegt neben Straße und Ampel: Dort stehen Ring, Leine, Ortsschild und Klapptisch, dort wird geschenkt, geübt und fotografiert, und dort geht der Bräutigam um das Schild. Die Straße vor der Ampel bleibt leer. Opa ist in jeder Szene im Bild, in startklar liegt er neben dem Kind im Gras. Die Mutter weiß, wo das Kind ist, und erlaubt in stimme noch eine Nacht. Niemand bittet das Kind um ein Geheimnis. Stecker und Dose fasst nur Frau Rast an. In der Mütze liegen Schlüssel, gestartet wird kein Auto, es gehen nur die Scheinwerfer an. Den Hammer hat Lehne. Der Herd, von dem er redet, kommt nie ins Bild.
+#
+# Was hier NIEMAND sagt:
+# Warum Opa gerade heute ein Foto mit dem Kind will. Morgen ist die Reise zu Ende, und er fährt allein zurück (19).
+# Dass das Kind, das nirgends ankommen wollte, hier für einen Nachmittag dazugehört. Man sieht es an der Lücke, die auf dem Foto in der Mitte frei wird, und es rutscht ihm heraus: „Das sind meine Nachbarn.“ Und in zurueck sagt es nicht mehr „Ich muss hier weg“, es will die anderen davor bewahren, seinetwegen festzusitzen.
+# Dass Lehne mit den Stühlen entscheidet: Für den großen Satz lädt er sie auf, und nach den Schlüsseln stellt er sie wieder hin.
+# Dass das Schild am Ende zur Ampel zeigt. Hinter dem durchgestrichenen Namen kommt nur noch Rot.
+# Dass die Braut das Kind kennt (16). Sie gibt ihre Stimme trotzdem.
+#
+# Doppeldeutig und wiederkehrend, und wo es zündet:
+#   fertig                   startklar, getippt: bereit > sofort Opa, im Gras: „Fix und fertig.“ > abfahrt, im großen Satz wieder: bereit, und alle machen das Licht an > getippt: „Ihr wart eben noch alle fertig!“ > Lehne: „Sind wir auch. Mit der Fahrerei.“
+#   einpacken                startklar, getippt: ordentlich verstauen > geschenke, sofort: in Papier mit Herzen. Und wer etwas eingepackt bekommt, packt es aus. Ausgesprochen vom Kind: „Halt, ihr sollt einpacken und nicht auspacken!“ > abfahrt, im großen Satz: „alles ein und nichts wieder aus“
+#   leihen                   startklar, getippt: Sachen > geschenke, Bräutigam: „Und danke fürs Leihen!“ > stimme, getippt: „wer leiht mir seine?“
+#   ein Herd                 geschenke, Lehne: Zum Topf, den er zurückbekommt, fehlt nur noch ein Herd > abfahrt, nach „Das wissen wir.“: Mehr fehlt ihm hier nicht
+#   schnell                  hausnummern, getippt: sein Auto finden > sofort Kurz: die Post
+#   der Reihe nach           hausnummern, Wahl für den Weg hallo, getippt: einer nach dem anderen > sofort im Bild: Alle stehen in einer Reihe, und jeder winkt einem Rücken
+#   gerade                   hausnummern, Opa: Die Elf steht nicht schief > sofort Kurz: „Elf ist ungerade.“
+#   ganz zum Schluss         hausnummern, getippt: kein Problem, es kommt eben als Letzter > abfahrt: Dann ist keiner mehr da
+#   zusammen                 Weg hallo, getippt: Ihr kennt euch doch > sofort Lehne: „Ja. Hintereinander.“ Im Stau sieht man drei Tage lang nur den Vordermann
+#   Umzug, ziehen            Weg ueben, Frau Rast: lauter Leute hintereinander, und wo ziehen sie hin? > Opa: „So. Wieder zu Hause.“ Sie sind im Kreis gegangen und stehen vor ihren eigenen Nummern
+#   ein Platz                ortsschild, getippt: eine freie Stelle auf der Straße > sofort Lehne: „Gern. Rund oder eckig?“ > „Rund. Da steht keiner hinten.“ > dieselbe Szene, getippt: eine Lücke auf dem Foto > Opa: „Ja. Deiner.“ Es ist der Platz, an den das Kind gehört
+#   die Augen zu             ortsschild, Lehne will ein zweites Foto > zurueck: Deshalb stehen alle wieder da, und der Rücktritt gilt als Schritt für das Foto: „Jetzt habe ich die Augen auf.“
+#   zurücktreten             ortsschild, getippt, fürs Foto: einen Schritt nach hinten > zurueck, getippt: kein Bürgermeister mehr sein > sofort und ohne ein Wort derselbe Schritt, dasselbe Lächeln. Ausgesprochen vom Kind: „Nein, ich will kein Bürgermeister mehr sein!“
+#   Stimme                   stimme, getippt: wer laut rufen kann > sofort: Alle geben ihre, und das ist eine Wahl > abfahrt: Lehne ruft damit „Licht an!“ nach hinten weiter > zurueck, Lehne, wörtlich wie beim ersten Mal: „Meine haben Sie.“
+#   über hundertdreißig      stimme, getippt auf die Frage nach dem Alter > Kurz denkt an Jahre > Opa, die Hand flach auf dem Kopf des Kindes: „Doch. Genau bis hier.“ Zentimeter, und gelogen war es nicht
+#   Ausrede                  stimme, getippt: die reine Wahrheit > Die Mutter hält sie für eine Ausrede, und zwar für eine, die man sich merken muss. Dass das Kind nicht wegkann, stimmt in der nächsten Szene wirklich
+#   der Ortsname (eigener Text)   ortsschild: Da wollte Opa schon immer mal hin > zurueck: durchgestrichen. „Ab hier nicht mehr.“ Das Kind meint ab jetzt, auf einem Ortsschild heißt es ab dieser Stelle > der Bräutigam geht hindurch und war verreist > getippt: „Und, ist es da wenigstens grün?“ „Rot. Wie zu Hause.“
+#   sind Sie dran            startklar, Rast: heute Abend bekommt das Kind die Dose > elf, Rast: „Jetzt sind Sie dran.“
+#   Nachbarn                 ortsschild, getippt, ganz leise: das Kind gehört dazu > elf, Lehne, letzter Satz: Drüben, wo auch keiner fährt: „Sehr nette Nachbarn.“
+#   Wir haben doch Zeit.     startklar, Opa: Das Foto passt heute noch hinein > elf, Drüben, aus dem Gerät > getippt: „Das sagen hier auch alle.“ Wer 11 kennt, weiß, wer damit angefangen hat. Gesagt wird das nicht
+#
+# ABSURDE AUSREDEN: „Ich bin schon über hundertdreißig.“ und „Opa und ich sind zusammen fast achtzig, das muss reichen.“ (vor Kurz, die Bauleitung fliegt fast auf). Die beste ist keine: „Opa, schreib Mama, ich bin Bürgermeister geworden und kann hier nicht weg.“
+#
+# EIGENER TEXT (ort): Auf dem alten Ortsschild rollt Frau Rast sonst Teig aus, und nur ein Wort ist übrig geblieben, „Bad“. Das Kind zieht es nach und schreibt dahinter, was es will. So ist alles ein Ortsname, auch ein Tier, eine Pizza oder Tastensalat. Niemand spricht ihn aus, alle sagen „da“ und „hier“. Opas Satz passt auf jeden. Die Lücke ort steht in js/eigen.js (max 18, Ersatz „Irgendwo“, Gruppen leer, ernst, beleidigung, sexuell und offen), die Schreibfläche heißt ortsschild. Der Text steht danach in jedem Bild mit dem Schild, auf dem Foto und durchgestrichen.
+#
+# Bewusst nicht: „zuerst“ (20). „Nach Ihnen“ sagt niemand (20). Warum das Kind Zeit hatte und dass Opa allein zurückfährt (19). Notbatterie, Sicherung, Waffeleisen (19). „Mit dem Brot fahren“ schlägt keiner vor, das Kind will „auch ohne Brot“ los (20). Keiner schnallt das Ei an (20). Keine Versammlung, keine Abstimmung mit Händen, kein Beschluss: Die Wahl ist vorbei, bevor sie jemand bemerkt. Das Kind ist „Bürgermeister“ wie im Spiel, niemand sagt „der Bürgermeister“ oder „Herr“, die Anrede bleibt „Sie“ und „die Bauleitung“.
+#
+# Was für später dasteht: Das Kind hat vierzehn Schlüssel in Opas Mütze. Das Foto. Das durchgestrichene Ortsschild, der Stuhlring und die Leine mit den Schleifen auf der Wiese. Nummern an allen Autos. Stuhl dreiundfünfzig mit Huhn und Ei steht jetzt im Ring. Das Lämpchen ist an, die Dose ist frei. Die Mutter steht um acht vor der Schule.
+# Was 19 und 20 deshalb ändern: 19 beginnt nicht mehr mit der fehlenden Hälfte. Drüben kennt die Frist und schiebt auf, mit dem Satz, den das Kind in 11 selbst gesagt hat. Das spricht erst 19 aus. Den letzten Versuch (13) und die Regel, dass beide denselben nennen müssen, muss 19 neu sagen. Das Gerät steht auf dem Klapptisch auf der Wiese, nicht im Hof. Notbatterie, Sicherung und Waffeleisen führt 19 selbst ein. Drüben hat sich im ersten Gespräch nicht erklären lassen, dass ein Jahr Rot nicht bis fünf warten kann, dort beginnt der Streit. Warum bisher niemand hinübergegangen ist, bleibt offen, bis 19 das Brautpaar mit dem Zettel schickt. 20: Das Kind gibt jedem den Schlüssel zurück und Opa die Mütze, bevor er sie vor dem Bett abnimmt. Gefragt wurde bisher nur, wer fertig ist, nie, wer anfängt. Den Knoten löst der Leihschein aus 16: Um fünf wird abgeschlossen, und ist sie dann grün, bleibt sie grün. Das Kind muss das Grün also nur bis fünf halten und darf danach bei Opa einsteigen. Das Gerät braucht so lange Strom, und der Streit, wer anfängt, spielt in diesen letzten Minuten. Was das Dorf hier mit dem Bürgermeister macht, niemanden stehen lassen, gilt auch beim Losfahren: Alle fahren gern, aber keiner allein. „Solange einer fährt“ hilft 20: Ist der Erste los, müssen alle dicht hinterher, und um fünf muss noch einer rollen. Um fünf ist das Brot erst Teig. Der Abbau von Ring, Leine und Schild braucht Hände und Zeit, die Leine ist der Anlass für „Ladungssicherung“.
+#
+# Die Rechnung: startklar ist drei Uhr nachmittags am dritten Tag, noch vierzehn Stunden. elf ist sechs Uhr abends, noch elf Stunden. Vierzehn Autos haben die Nummern eins bis vierzehn von vorn: Eiswagen eins, Laster zwei, Kurz ganz hinten vierzehn. Das Brautpaar hat ein Auto und einen Schlüssel, mit ihm und Opa sind es fünfzehn Erwachsene, deshalb nennt bei den Stimmen niemand eine Zahl.
+# Wem was gehört: der Topf Lehne, die Hängematte Opa (Kurz hat darin geschlafen), die Socken der Neun (geliehen hatte sie die Zehn). Das Kind hat nichts verliehen, deshalb schenkt ihm Opa den Pinsel.
+# Lehne und die Rücken (Weg hallo): Getanzt hat er in 16 im Dunkeln, und beim Frühstück in 17 stand er hinter der Bank. Hier sagt niemand etwas davon.
+# Kurz und die Familie: Sie hört in 18 weder „Deine Mutter“ noch „neue Schule“ noch „Mama“. In hausnummern trägt sie Post nach hinten, in ortsschild flüstert Opa, nachdem alle weggelaufen sind, in stimme ist sie mit dem Buch unterwegs.
+# Warum nicht der Lautsprecher aus 11: Er braucht Strom, und die einzige Dose hat der Teig. Opa sagt es in stimme.
+#
+# Ohne Befehl, aus den Buchstaben (tippt18): das Papier reißt, der rote Strich wächst, und im langen Satz in abfahrt packt das Dorf von vorn nach hinten ein (gross18). Bei einem falschen Buchstaben fliegt der Schmetterling auf, beim nächsten richtigen setzt er sich.
+#
+# Musik: rotphase am Nachmittag, sie wird mit jedem Stück Dorf voller (erst ein Instrument, dann zwei). Sie hört auf vor „Ja. Deiner.“, vor „Und bis dahin stehst du allein im Dunkeln?“ und bei „Dann trete ich eben zurück.“ und kommt zurück, sobald wieder gewöhnlich geredet wird. funk in elf, aus nach „Ende.“, und sie kommt nicht wieder.
+#
+# Figuren: HELD (Kostüm weste), OPA, DRÜBEN, LEHNE, KURZ, BRÄUTIGAM, RAST und LEUTE wie bisher. BRAUT stumm, Gummistiefel. Das Huhn brütet auf Stuhl dreiundfünfzig, in startklar sieht man es durch das offene Tor im Hof. Keine neue Stimme. Neue Haltungen, teuer: liegen (auch sprechend, von oben), hintereinander im Profil (fünf Figuren vorn, der Rest ist eine Karte), einen Schritt zurück. Billig: auspacken, klatschen, Lehne lächelt und winkt.
+#
+# Befehle dieser Folge (js/regie18.js; was hier fehlt, machen regie13.js bis regie11.js):
+#   @ort strasse nachmittag|gold    bunt und warm, blauer Himmel, Schönwetterwolken, links die Wiese, rechts das Tor zum Hof, daraus duftet es | dasselbe, tiefe Sonne, lange Schatten. abend wie in Folge 12, dazu Schleifen und Lampions
+#   @dorf 1 bis 6                   wie weit das Dorf ist, gilt ab da für jedes Bild: 1 Hängematte zwischen zwei Autos, Topf auf einer Motorhaube, Socken an der Antenne, am Rand der Straße Kisten und die Stühle vom Fest in Stapeln | 2 Geschenkpapier im Gras, alles Geliehene hat Schleifen und liegt ausgepackt herum | 3 rote Nummern an allen Türen | 4 auf der Wiese ein Ring aus Stühlen, die Mitte ist frei, Schleifen an einer Leine, die Straße ist leer | 5 das Ortsschild an einem Pfosten auf der Wiese | 6 der Name darauf ist durchgestrichen. Mit sofort steht es schon
+#   @leute liegen18|pakete|auspacken|reihe18|umdrehen|zweite|hallo18|fahren18|stau18|nummer1|foto|luecke|klatschen18|steuer|aussteigen|nicken
+#                                   alle liegen auf dem Rücken, leere Kompottgläser mit Löffeln im Gras | jeder hält ein Paket mit Schleife, man erkennt Topf und Hängematte | alle tauschen ihre Pakete und reißen sie auf, das Papier fliegt (die Pakete tauscht der Befehl, aufgerissen werden sie vom nächsten getippten Satz, mit jedem Wort eins) | alle hintereinander, der Blick auf den Rücken davor | alle drehen sich gleichzeitig um | jeder zweite dreht sich wieder nach vorn, nun stehen Lehne und die Drei Nase an Nase, dahinter ebenso, Opa bleibt übrig und schaut Lehne über die Schulter | alle reden, schütteln Hände, Gläser mit Kompott gehen hin und her | sie gehen hintereinander und halten ein Lenkrad, das es nicht gibt | einer läuft sacht auf den anderen auf | jeder steht wieder vor seiner eigenen Nummer | aufgereiht, der Pfosten einen guten Meter hinter ihnen, alle machen einen Schritt zurück und lächeln (beide Male dieselbe Funktion, `schritt`) | in der Mitte rücken sie auseinander, genau so breit wie ein Kind | hinten stellen sie die Kisten ab und klatschen | alle sitzen am Steuer, auf der Wiese stehen nur noch Schild und Leine (eine Karte, für jedes Auto wiederholt) | sie dürfen aussteigen: Wie viele schon draußen sind, sagt der nächste getippte Satz, zwei, drei mit jedem Wort | alle nicken. In stimm18 hebt stattdessen jeder etwas hoch, von vorn nach hinten
+#   @lichter18 an|opa|aus           ein Paar Scheinwerfer nach dem anderen geht an, von vorne nach hinten, vierzehn gelbe Kreise in der tiefen Sonne | das vom Eiswagen geht aus, danach schneidet der Befehl zu Opa und dem Kind (duo18) | die übrigen gehen im festen Takt aus, das letzte zögert, und gesprochen und getippt wird darunter weiter
+#   @opa liegt18|foto|pinsel|mappe|schuhe|misst18|tippt18|schluessel    er liegt dabei, die Mütze auf dem Bauch | er hält das Telefon weit von sich | er hält dem Kind Pinsel und Farbe hin | er hält das Foto auf dem Telefon dem Kind hin | er putzt sich vor Nummer eins die Schuhe ab | er legt dem Kind die Hand flach auf den Kopf (schneidet zu duo18) | er tippt mit einem Finger auf das Telefon | er legt seinen Schlüssel in die Mütze
+#   @lehne nickt18|topf|ruft18|laedt18|stuehle18|schild|horcht|augen18|laechelt|winkt18    er nickt, im Liegen | er dreht seinen Topf in der Hand | er holt Luft, für den Ruf danach | Stühle auf den Laster, den mit dem Huhn neben sich in die Kabine | er stellt den letzten Stuhl in den Ring | er schlägt den Pfosten ein | die Hand hinter dem Ohr | er reißt die Augen auf und blinzelt nicht, bis ein anderer redet | er lächelt | er winkt nach drüben (schneidet zu wink18)
+#   @kurz blaettert|post|foto|weiss|schritt    sie blättert im Buch | sie geht mit einem Umschlag von Tür zehn nach vorn zu Tür neun, es sind zwei Schritte | sie nimmt das Telefon und hält es | (wissen18) die Uhr tickt, dann schauen alle von der Ampel zum Kind | sie geht um das Schild herum, einen Schritt weiter, und schaut zurück
+#   @braeutigam papier|verreist    er zieht eine Rolle Papier mit Herzen aus dem Auto | er geht am Schild vorbei, bleibt dahinter stehen, schaut sich um und kommt zurück
+#   @hat pinsel|malt|schluessel      es hält Pinsel und einen Topf roter Farbe | die Nummern, dreimal dieselbe Tür (elf18), jedes Mal eine andere Zahl | es hält mit beiden Armen die Mütze voller Schlüssel. Heißt absichtlich nicht @held, das wird beim Vorspulen übersprungen
+#   @muetze herum                   nah: nur der Rand der Mütze, Hände kommen ins Bild, Schlüssel fallen hinein, kling
+#   @strich                         der rote Strich wächst mit den getippten Buchstaben, von Ecke zu Ecke
+#   @rast loeffel|schild|gibt       sie steht am Zaun, den Kochlöffel in der Hand, hinter ihr im Hof rührt das kleine Rührgerät in der Wanne, sein Stecker steckt | sie bringt das alte Schild, gelb, mit Mehl und Teigresten, nur „Bad“ ist noch zu lesen | sie steckt das Funkgerät ein und geht
+#   @lampe waechst, @dose ruehr|funk      wie in 17
+#   Schreibfläche: ortsschild (gelb, schwarze Schrift, zweite Fassung mit rotem Strich)
+#   Töne, neu: papier reißt (alle auf einmal), kling (Schlüssel), klick (Scheinwerfer), hammer, tueren (viele Autotüren hintereinander), brumm18 (alle brummen mit geschlossenem Mund, kein Wort)
+#   Einstellungen: ampel11 wie bisher. Neu: gras18 (von oben: alle liegen wie Sardinen im Gras, das Kind steht dazwischen, Opa, Lehne und der Bräutigam sind vorn und können reden), pakete18 (von vorn: nur Pakete mit Beinen), tuer18 (von der Seite: zwei Autos hintereinander, neun und zehn), reihe18 (genau von der Seite, alle im Profil hintereinander, für beide Wege), rund18 (von oben: auf der Wiese der Ring aus Stühlen, daneben die Autoreihe, es sieht aus wie ein Dorf auf einer Landkarte), foto18 (von vorn, durch den Rahmen vom Telefon, auch für das fertige Foto), ruf18 (das Kind vorn neben dem Schild, die Autoreihe läuft weit nach hinten, auch für die Scheinwerfer), muetze18 (nah: der Rand der Mütze), elf18 (eine Autotür, groß: die schiefe Elf und noch einmal dieselbe, das Bild gekippt wie Opas Kopf; kommt nach „Warte, Opa, die Elf“ und bei Opas Antwort von selbst), zaun18 (der Hof hinter dem Zaun, Frau Rast, und auf dem Weg ueben geht dort der Umzug vorbei), platz18 (die Straße mit allem, was vom Dorf schon dasteht), duo18 (nur Opa und das Kind), nah18 (Opa am Steuer, das Kind davor, zwischen seinen Lichtern; dasselbe Bild wie ruf18, nur nah), schild18 (das Ortsschild groß, dahinter die rote Ampel), funk18 (vorn das Kind mit Mütze und Gerät, hinter ihm das ganze Dorf unter den Schleifen) Dazu: kurz18 (das Kind und Kurz nah vor der Reihe), lehne18 (Lehne groß, der Bräutigam daneben), stimm18 (die Reihe näher, vorn Kurz mit dem Buch: Sie zählt die Stimmen), jubel18 (die Reihe näher, vorn Opa, das Kind und der Bräutigam), wissen18 (Kurz groß vor der Ampel mit der Uhr, dahinter die Gesichter, das Kind von hinten), ende18 (das Ende vom Ort: das durchgestrichene Schild und die Ampel dahinter).
+#   Weitererzählen soll ein Kind: Es tritt als Bürgermeister zurück, und alle gehen einen Schritt zurück und lächeln.
+#   Pausen: Zwischen zwei getippten Sätzen höchstens drei kurze gesprochene und zehn Sekunden.
+#   Für VORHER in pruefen.mjs: „Ich komme nicht mal hoch.“ braucht „Seid ihr fertig?“, „Deshalb ging es ja auch so schnell.“ braucht „ganz schnell sein Auto“, „Elf ist ungerade.“ braucht „Die Elf ist doch gerade.“, „Jetzt habe ich die Augen auf.“ braucht „Ich hatte die Augen zu. Noch mal.“, „Ja. Deiner.“ braucht „In der Mitte ist ja noch Platz.“, „Sind wir auch. Mit der Fahrerei.“ braucht „Ihr wart eben noch alle fertig!“, „Mir fehlt nur noch ein Herd.“ braucht „Jetzt fehlt mir nur noch ein Herd.“, „Stimmt. Ab hier nicht mehr.“ braucht „gibt es nicht mehr“, „Erst um fünf? Wir haben doch Zeit. Ende.“ braucht „Und ich möchte heute noch ein Foto von uns zweien. Wir haben doch Zeit.“, „Sehr nette Nachbarn.“ braucht „Das sind meine Nachbarn.“
+
+== startklar Noch vierzehn Stunden
+@ort strasse nachmittag
+@kostuem weste
+@tafel11 haengt
+@dorf 1 sofort
+@auf HELD .7 sofort z=1.2
+@auf KURZ 2.3 sofort z=1
+@auf LEHNE -7.4 sofort z=1.8
+@auf OPA -4.6 sofort z=1.8
+@auf BRÄUTIGAM -5.6 sofort z=1.8
+@auf RAST 5.2 sofort z=.6
+@leute liegen18
+@opa liegt18
+@rast loeffel
+@dose ruehr sofort
+@lampe aus
+@schuss uhr18 sofort
+@kurz blaettert sofort
+@vorhang auf
+# Ein bunter Nachmittag. An einer roten Ampel hängt eine Armbanduhr und tickt. Davor steht Kurz mit dem dicken Buch. Erst nur das Ticken, dann ihr Satz, dann ein Moment nichts.
+@ton uhr18
+KURZ (neutral): Noch vierzehn Stunden.
+@warte .5
+@musik rotphase
+# Von oben: Auf der ganzen Wiese liegen alle auf dem Rücken, die Hände auf den Bäuchen, zwischen leeren Kompottgläsern. Mitten darin steht als Einziges das Kind mit der Weste.
+@schuss gras18
+> Aufstehen! Heute Abend wird es grün.
+# Keiner steht auf. Lehne nickt zufrieden, im Liegen.
+@lehne nickt18
+LEHNE (froh): Das wird es doch von allein.
+> Nein, zum zehnten Mal: Morgen früh wird die Ampel abgeschlossen.
+# Nah: Kurz hat die Seite schon aufgeschlagen.
+@schuss buch18 sofort
+@kurz blaettert
+KURZ (neutral): Um fünf. Dann bleibt sie rot, bis nächstes Jahr eine neue kommt.
+@schuss gras18 sofort
+LEHNE (stutzt): Dann nehme ich mein Nicken zurück.
+> Grün wird sie nur, wenn ich vorher mit Drüben funke.
+# Noch einmal Kurz mit dem Buch, neben ihr das Kind.
+@schuss uhr18 sofort
+KURZ (neutral): Und grün bleibt sie nur, solange einer fährt und einer funkt.
+# Am Zaun steht Frau Rast mit dem Kochlöffel. Hinter ihr im Hof rührt das kleine Rührgerät in der Wanne, und daneben hängt das Kabel vom Funkgerät am Nagel.
+@schuss zaun18
+RAST (froh): Die einzige Steckdose hat der Brotteig. Heute Abend sind Sie dran.
+@schuss ruft18
+> Dann müssen alle sofort los, auch ohne Brot. Seid ihr fertig?
+# Wieder von oben. Keiner hat sich bewegt. Opa liegt mit der Mütze auf dem Bauch, der Bräutigam hebt den Kopf und lässt ihn wieder fallen.
+@schuss gras18
+OPA (muede): Fix und fertig.
+BRÄUTIGAM (muede): Ich komme nicht mal hoch.
+# Opa bleibt liegen und hält sein Telefon weit von sich.
+@opa foto sofort
+OPA (froh): Und ich möchte heute noch ein Foto von uns zweien. Wir haben doch Zeit.
+# So laut, dass es alle hören.
+> Später, Opa, erst gibt jeder zurück, was er geliehen hat, und dann wird schön eingepackt.
+@titel 1000 los
+
+== geschenke Schön eingepackt
+@ort strasse nachmittag
+@kostuem weste
+@tafel11 haengt
+@dorf 1 sofort
+@auf HELD .3 sofort z=1.2
+@auf OPA -2 sofort z=1
+@auf LEHNE -3.6 sofort z=.8
+@auf BRÄUTIGAM 2 sofort z=1
+@auf BRAUT 3.9 sofort z=.9
+@auf KURZ -9 sofort z=.8
+@lampe aus
+@schuss herz18 sofort
+@musik rotphase
+@vorhang auf los
+# Das Kind steht im Gras vor dem Eiswagen. Zwischen den Autos hängen Hängematte und Wäsche, auf einer Motorhaube steht ein Topf.
+@braeutigam papier
+BRÄUTIGAM (froh): Schön? Dann mit Herzen!
+# Von vorn: eine Reihe Pakete mit Beinen, jedes mit Schleife. Man erkennt trotzdem alles. Drei Tage lang hat jeder dem anderen etwas geliehen, und jetzt bekommt es jeder so schön zurück, wie es geht.
+@schuss pakete18 sofort
+@leute pakete sofort
+BRÄUTIGAM (froh): Bitte sehr. Und danke fürs Leihen!
+# Alle tauschen die Pakete. Unter dem nächsten Satz fliegt überall Papier, und danach steht mehr auf der Wiese als vorher.
+@leute auspacken sofort
+> Halt, ihr sollt einpacken und nicht auspacken!
+# Lehne dreht seinen Topf in der Hand. Opa hat eine Hängematte um den Hals. Dem Kind hält er selbst etwas hin: einen Pinsel und einen Topf roter Farbe. Damit malt er sonst die Erdbeere am Eiswagen nach.
+@dorf 2
+@schuss topf18 sofort
+@lehne topf
+LEHNE (froh): Da ist ja mein Topf. Jetzt fehlt mir nur noch ein Herd.
+@schuss duo18 sofort
+@opa pinsel
+OPA (froh): Meine Hängematte! Und das hier ist für dich.
+@hat pinsel
+> Für mich? Das wäre doch nicht nötig gewesen.
+# Das Kind schaut auf die Farbe und dann die Reihe der Autos entlang.
+@vorhang zu
+
+== hausnummern Ganz schnell
+@ort strasse nachmittag
+@kostuem weste
+@tafel11 haengt
+@dorf 2 sofort
+@auf HELD .3 sofort z=1.2
+@auf OPA -1.6 sofort z=1
+@auf KURZ 2.4 sofort z=1
+@auf LEHNE -3.3 sofort z=.8
+@hat pinsel
+@lampe aus
+@schuss tuer18 sofort
+@musik rotphase
+@vorhang auf
+# Von der Seite: zwei Autos hintereinander, davor das Kind mit dem Pinsel. An der Antenne vom vorderen hängen wieder die Socken, jetzt mit Schleife.
+> Jeder bekommt eine Nummer, dann findet er heute Abend ganz schnell sein Auto.
+# Drei schnelle Bilder: eine rote Eins auf der Tür vom Eiswagen, eine Neun, eine Zehn. Dann wieder die zwei Autos. Kurz bekommt aus dem Fenster der Zehn einen Umschlag und geht damit zwei Schritte nach vorn zur Neun.
+@hat malt
+@dorf 3
+@kurz post
+KURZ (neutral): Post für die Neun. Von der Zehn. Danke für die Socken.
+> Aber die stehen doch direkt hintereinander.
+KURZ (froh): Deshalb ging es ja auch so schnell.
+# Sie geht mit dem nächsten Umschlag die Reihe entlang nach hinten. Opa wartet, bis sie weg ist, und schaut dann das Kind an.
+@rueck KURZ -9 z=.6 sofort
+@schuss duo18 sofort
+OPA (prueft): In der neuen Schule haben die Türen auch Nummern. Weißt du deine schon?
+> Warte, Opa, die Elf ist ganz schief geworden.
+# Opa legt den Kopf schief und schaut sehr genau hin.
+OPA (neutral): Die Elf ist doch gerade.
+@warte .4
+# Kurz kommt ohne Umschlag zurück.
+@rueck KURZ 2.4 z=1 sofort
+@schuss elfauto18 sofort
+KURZ (streng): Elf ist ungerade.
+# Sie schlägt ihr Buch auf und zählt die Nummern nach. Opa hört es nicht, er steht noch mit schiefem Kopf vor der Elf.
+@kurz blaettert
+@schuss zaehl18 sofort
+KURZ (prueft): Und welche Nummer hat die Bauleitung?
+@schuss elfauto18 sofort
+> Gar keine, ich sitze bei Opa in der Eins.
+@schuss zaehl18 sofort
+KURZ (streng): Und wer funkt dann? Das darf nur die Bauleitung. Ich darf nur blättern.
+# Das Kind schaut zum Hof, wo das Kabel am Nagel hängt, und dann zum Eiswagen ganz vorne.
+@rueck LEHNE -1.5 z=.8 sofort
+@schuss wahl18
+> Dann komme ich eben ganz zum Schluss.
+LEHNE (prueft): Und was machen wir bis heute Abend?
+? Sagt euch Tschüss, immer schön der Reihe nach. | merke=hallo
+  LEHNE (stutzt): Tschüss? Ich habe mich noch nicht mal vorgestellt.
+? Wir üben das Losfahren einmal, aber ohne Autos und ganz langsam. | frech merke=ueben
+  LEHNE (glaubt): Langsam kann ich.
+@vorhang zu
+[ueben] @geh ueben
+
+== hallo Nur von hinten
+@merke hallo
+@ort strasse nachmittag
+@kostuem weste
+@tafel11 haengt
+@dorf 3 sofort
+@auf HELD 3.6 sofort z=1.4
+@auf OPA 2 sofort z=1
+@auf LEHNE .8 sofort z=1
+@auf KURZ -7.4 sofort z=1
+@lampe aus
+@leute reihe18
+@schuss reihe18 sofort
+@musik rotphase
+@vorhang auf
+# Genau von der Seite: Alle stehen auf der Wiese, schön der Reihe nach, einer hinter dem anderen, und jeder winkt dem Rücken davor.
+> Aber ihr steht doch schon seit drei Tagen zusammen.
+# Nah: Lehne, und vor seiner Nase der Rücken von Opa.
+@schuss hinten18 sofort
+LEHNE (neutral): Ja. Hintereinander.
+@schuss reihe18 sofort
+> Dann dreht euch bitte einmal um.
+# Alle drehen sich gleichzeitig um. Jetzt schaut jeder auf den anderen Rücken. Nah, derselbe Ausschnitt wie eben: Opa, und vor seiner Nase der Rücken von Lehne.
+@leute umdrehen
+@schuss hinten18 sofort
+@warte .4
+OPA (froh): Von hinten sehen Sie auch sehr nett aus.
+@schuss reihe18 sofort
+> Nicht alle, nur jeder zweite.
+# Je zwei stehen Nase an Nase. Lehne steht vor einer Frau mit einem Kompottglas. Er schaut auf ihre Nase, dann auf die Nummer hinter ihr.
+@musik aus
+@leute zweite
+@schuss nase18 sofort
+@warte .8
+LEHNE (froh): Hallo. Sie sind also die Drei.
+# Auf einmal reden alle. Hände werden geschüttelt, Kompott geht herum.
+@musik rotphase
+@schuss reihe18 sofort
+@leute hallo18
+> Sehr schön, und jetzt sagt ihr bitte Tschüss.
+# Von vorn: Lehne hat um zwei Leute die Arme gelegt. Alle hören auf zu reden und schauen das Kind an.
+@musik aus
+@schuss arm18 sofort
+@leute still18
+LEHNE (schreck): Wir sind doch gerade erst bei Hallo.
+@warte .3
+@vorhang zu
+@geh ortsschild
+
+== ueben Einmal herum
+@merke ueben
+@ort strasse nachmittag
+@kostuem weste
+@tafel11 haengt
+@dorf 3 sofort
+@auf HELD 3.6 sofort z=1.4
+@auf OPA 2 sofort z=1
+@auf LEHNE .8 sofort z=1
+@auf KURZ -7.4 sofort z=1
+@auf RAST 6.4 sofort z=.5
+@lampe aus
+@leute reihe18
+@schuss reihe18 sofort
+@musik rotphase
+@vorhang auf
+# Genau von der Seite: Alle stehen auf der Wiese in der Reihenfolge ihrer Autos, einer hinter dem anderen, und halten ein Lenkrad, das es nicht gibt.
+> Jeder bleibt hinter dem, der vor ihm fährt.
+# Nah: Lehne mit dem Rücken von Opa vor der Nase, die Fäuste am Lenkrad, das es nicht gibt.
+@schuss hinten18 sofort
+LEHNE (neutral): Das mache ich seit drei Tagen.
+@schuss reihe18 sofort
+> Gut, und jetzt alle langsam losfahren.
+# Alle brummen mit geschlossenem Mund und gehen los. Nach vier Schritten ist Opa auf gleicher Höhe mit der Ampel. Er tritt auf eine Bremse, die es nicht gibt, und einer läuft sacht auf den anderen auf.
+@ton brumm18
+@leute fahren18
+@musik aus
+@schuss bremse18 sofort
+@leute stau18
+OPA (neutral): Rot. Ich halte.
+@schuss reihe18 sofort
+LEHNE (neutral): Stau.
+> Dann fahrt lieber einmal um die Wiese herum.
+# Sie brummen wieder los, einmal ganz herum, am Zaun vorbei. Frau Rast winkt mit dem Kochlöffel.
+@musik rotphase
+@leute fahren18
+@schuss zaun18 sofort
+RAST (froh): Ein Umzug! Wo ziehen Sie denn alle hin?
+> Nirgendwohin, wir sind gleich wieder da.
+# Die Runde ist zu Ende. Jeder steht wieder genau vor seiner eigenen Nummer. Opa putzt sich an der Tür vom Eiswagen die Schuhe ab.
+@leute nummer1
+@schuss heim18 sofort
+@warte 1.2
+@schuss matte18 sofort
+@opa schuhe
+OPA (froh): So. Wieder zu Hause.
+@warte .4
+@vorhang zu
+
+== ortsschild Rund oder eckig
+@ort strasse gold
+@kostuem weste
+@tafel11 haengt
+@dorf 3 sofort
+@auf HELD -1.4 sofort z=1.3
+@auf LEHNE -3 sofort z=1
+@auf OPA .2 sofort z=1
+@auf KURZ 1.4 sofort z=.9
+@auf RAST 2.6 sofort z=.8
+@auf BRÄUTIGAM -9 sofort z=.8
+@auf BRAUT -10 sofort z=.7
+@lampe aus
+@schuss kram18 sofort
+@musik rotphase
+@vorhang auf
+# Tiefe Sonne. Zwischen Ampel und Eiswagen stehen Kisten und Stapel von Stühlen, darüber weht Geschenkpapier. Da kommt kein Auto durch.
+> Das muss alles weg, wir brauchen hier einen freien Platz.
+LEHNE (froh): Gern. Rund oder eckig?
+> Ganz egal, nur schnell.
+# Von oben: Die Straße ist leer. Auf der Wiese daneben steht ein Ring aus Stühlen, die Mitte ist frei und gefegt. Darüber ist eine Leine gespannt, daran hängen die Schleifen wie Fähnchen. Daneben die Autoreihe mit ihren Nummern. Es sieht aus wie ein Dorf auf einer Landkarte.
+@dorf 4
+@schuss rund18
+@lehne stuehle18
+LEHNE (froh): Rund. Da steht keiner hinten.
+# Man hört Opa schon über der Karte, dann schneidet sein Satz zu ihm (mitte18): Er steht mitten auf dem Platz und hält das Telefon weit von sich.
+@opa foto sofort
+OPA (froh): Jetzt das Foto! Wie heißt es hier?
+# Frau Rast bringt ein altes gelbes Schild, darauf Mehl und Teigreste: Sie rollt sonst den Teig darauf aus. Nur ein Wort kann man noch lesen.
+@rast schild
+@schuss ortsschild sofort
+RAST (froh): Man liest nur noch „Bad“. Der Rest ist im Brot.
+?> Bad |ort max=18
+  fuss: Schreib, was du willst. Enter hängt es auf, die Rücktaste löscht.
+  rand: ein Tier? etwas zu essen? etwas ganz anderes?
+  hilfe: RAST (froh): Irgendwie muss es ja heißen.
+  voll: LEHNE (neutral): Breiter ist das Schild nicht.
+  leer: KURZ (prueft): Nur Bad? Da fehlt noch etwas.
+  ersatz: Irgendwo
+[ort_ernst] RAST (neutral): Das ist zu wichtig für ein Schild. Erzählen Sie es lieber jemandem, den Sie mögen.
+[ort_beleidigung] KURZ (streng): So etwas schreibt der Pinsel nicht.
+[ort_sexuell] KURZ (streng): So etwas schreibt der Pinsel nicht.
+# Zwei Schläge, und das Schild steht auf einem Pfosten am Rand vom Platz. Alle lesen es.
+@lehne schild
+@dorf 5
+@schuss schild18
+OPA (froh): Da wollte ich schon immer mal hin. Stellt euch alle davor!
+# Er drückt dem Kind das Telefon in die Hand und stellt sich selbst dazu. Was man sieht, sieht man jetzt durch das Telefon: Die Köpfe am Rand sind abgeschnitten.
+@schuss foto18
+> Bitte alle zurücktreten, sonst passt ihr nicht drauf.
+# Alle machen gleichzeitig einen Schritt zurück und lächeln. Oben passt es jetzt genau. Nur in der Mitte, neben Opa, sind sie auseinandergerückt: eine Lücke, genau so breit wie ein Kind.
+@leute foto
+@leute luecke
+@warte .5
+> In der Mitte ist ja noch Platz.
+@musik aus
+OPA (neutral): Ja. Deiner.
+# Kurz nimmt dem Kind das Telefon ab, und es geht in die Lücke. Klick. Das Bild bleibt stehen: das Foto, mit dem Schild und dem selbst geschriebenen Namen.
+@kurz foto
+@rueck HELD -1.2 z=1.1
+@warte 1.2
+# Alle laufen auseinander, zurück zu ihren Kisten. Opa beugt sich zum Kind hinunter und zeigt nur ihm das Telefon. Sie flüstern.
+@rueck KURZ 9 z=.6 sofort
+@rueck LEHNE -7 z=.7 sofort
+@rueck RAST 7 z=.7 sofort
+@schuss duo18 sofort
+@opa mappe
+@musik rotphase
+@fluester an
+OPA (prueft): Deine Mutter schreibt: Wer sind die denn alle?
+> Das sind meine Nachbarn. | ruhig
+# Opa schaut auf das Telefon, dann auf das Kind.
+@warte .5
+OPA (froh): Sie schreibt: Du lachst ja.
+@fluester aus
+@warte .6
+# Von weitem, laut:
+@schuss foto18 sofort
+LEHNE (stutzt): Ich hatte die Augen zu. Noch mal.
+@vorhang zu
+
+== stimme Bis ganz nach hinten
+@ort strasse gold
+@kostuem weste
+@tafel11 haengt
+@dorf 5 sofort
+@auf HELD .2 sofort z=1.3
+@auf LEHNE -2.9 sofort z=1
+@auf KURZ -4.5 sofort z=1.2
+@auf OPA -1.3 sofort z=1
+@auf BRÄUTIGAM 1.95 sofort z=.8
+@auf BRAUT -5.2 sofort z=.8
+@lampe aus
+@schuss ruf18 sofort
+@musik rotphase
+@vorhang auf
+# Das Kind steht im Gras neben dem Ortsschild. Die Reihe der Autos läuft weit nach hinten, überall tragen sie wieder Kisten hin und her. Vorne drehen sich ein paar Köpfe um, hinten keiner.
+> Alle mal herhören!
+@lehne horcht
+@schuss kurz18 sofort
+KURZ (neutral): Ab der Fünf hört das keiner.
+# Opa zeigt auf den Lautsprecher auf dem Dach vom Eiswagen. Sein Kabel hängt herunter.
+@schuss duo18 sofort
+OPA (neutral): Der Lautsprecher braucht Strom. Und den hat der Teig.
+> Meine Stimme reicht nicht bis hinten, wer leiht mir seine?
+# Lehne tritt vor.
+@schuss lehne18 sofort
+LEHNE (neutral): Meine haben Sie.
+BRÄUTIGAM (froh): Meine auch!
+# Die ganze Reihe entlang hebt einer nach dem anderen hoch, was er gerade trägt, Hut, Glas oder Kiste, bis zum letzten Auto. Vorn, groß, macht Kurz für jeden einen Strich in ihr Buch.
+@schuss stimm18 sofort
+@leute nicken
+@musik aus
+@schuss kurz18 sofort
+KURZ (froh): Das sind alle. Damit hat der Ort einen Bürgermeister.
+# Alle schauen auf die Weste.
+@schuss duo18 sofort
+> Ich wollte nur, dass einer laut ruft.
+# Lehne holt tief Luft, legt den Kopf zurück und macht aus beiden Händen einen Trichter. Die Schleifen an der Leine fliegen zur Seite, der Bräutigam hält sich die Ohren zu. Man hört es bis ganz nach hinten: Dort werfen sie Hüte und Kisten in die Luft, und vorn klatschen Opa und der Bräutigam über dem Kopf. Das Kind dazwischen klatscht nicht.
+@schuss lehne18 sofort
+@lehne ruft18
+LEHNE (froh): Bürgermeister!
+@musik rotphase
+@schuss jubel18 sofort
+@leute klatschen18
+# Kurz hat den Finger auf einer Zeile und schaut zum ersten Mal genauer hin, erst auf das Buch, dann auf die Weste, dann auf die viel zu langen Ärmel. Auf die erste Antwort legt Opa dem Kind die Hand flach auf den Kopf. Auf die zweite Antwort rechnet sie an den Fingern.
+@schuss kurz18 sofort
+KURZ (streng): Moment. Das darf man erst mit achtzehn. Bauleitung auch.
+? Ich bin schon über hundertdreißig. | luege
+  KURZ (stutzt): Das sieht man Ihnen nicht an.
+  @opa misst18
+  OPA (froh): Doch. Genau bis hier.
+? Opa und ich sind zusammen fast achtzig, das muss reichen. | frech luege
+  KURZ (glaubt): Das reicht sogar für vier.
+# Sie schreibt es auf und geht mit dem Buch die Reihe entlang, um es allen zu zeigen. Erst als sie weit weg ist, redet das Kind.
+@rueck KURZ -12 z=.6 sofort
+@schuss duo18 sofort
+> Opa, schreib Mama, ich bin Bürgermeister geworden und kann hier nicht weg.
+# Er tippt es mit einem Finger. Es summt sofort.
+@opa tippt18
+OPA (froh): Sie schreibt: Noch eine Nacht. Um acht ist Schule. Und die Ausrede merkt sie sich.
+@vorhang zu los
+
+== abfahrt Alle am Steuer
+@ort strasse gold
+@kostuem weste
+@tafel11 haengt
+@dorf 5 sofort
+@auf HELD .2 sofort z=1.3
+@auf KURZ -4.5 sofort z=1.2
+@auf OPA -1.3 sofort z=1
+@auf LEHNE -2.9 sofort z=.9
+@auf BRÄUTIGAM 1.95 sofort z=.8
+@lampe aus
+@schuss ruf18 sofort
+@musik rotphase
+@vorhang auf los
+# Die Sonne steht ganz tief. Das Kind steht im Gras neben dem Ortsschild, und diesmal schauen alle, bis ganz nach hinten.
+# Ein einziges Bild, und mit jedem Buchstaben wird es später und das Dorf leerer: Erst kommen die Kisten in die Autos, von vorn nach hinten, dann der Ring aus Stühlen auf den Laster, dann steigt einer nach dem anderen ein, zuletzt Opa, und neben ihm ist ein Platz frei. Dann warten alle im Dunkeln.
+> Ihr packt jetzt alles ein und nichts wieder aus, jeder steigt bei seiner Nummer ein, vorne bleibt Platz, und wer fertig ist, macht das Licht an. | gross=rotphase
+@lehne laedt18 sofort
+@leute steuer
+# Lehne ruft es aus dem Laster nach hinten weiter, mit der geliehenen Stimme.
+LEHNE (froh): Licht an!
+# Ein Paar Scheinwerfer nach dem anderen geht an, von vorne bis ganz nach hinten, vierzehn. Kein Motor läuft. Auf der Wiese stehen nur noch das Schild und die Leine. Das Kind steht klein neben dem Schild und strahlt.
+@lichter18 an
+# Nah: Lehne schaut aus dem Fenster vom Laster herunter, davor steht das Kind in seinem Licht.
+@schuss frage18 sofort
+LEHNE (prueft): Und Sie? Steigen Sie nicht ein?
+? Ich bleibe hier am Funkgerät, bis alle weg sind.
+  LEHNE (stutzt): Und wer nimmt Sie dann mit?
+? Macht euch keine Sorgen, ich winke, bis keiner mehr da ist. | frech
+  LEHNE (traurig): Bis keiner mehr da ist.
+# Nah: Opa sitzt am Steuer vom Eiswagen, die Lichter sind groß und warm, davor steht das Kind und schaut zu ihm hinauf. Kurz ist von hinten gekommen, das Buch unter dem Arm.
+@schuss nah18 sofort
+OPA (froh): Du fährst doch bei mir mit. Steig ein.
+KURZ (streng): Dann funkt keiner mehr, und es wird wieder rot.
+> Fahr ruhig schon mal vor, Opa, mich holt bestimmt jemand ab.
+@musik aus
+OPA (neutral): Und bis dahin stehst du allein im Dunkeln?
+# Es wird still. Opa macht sein Licht aus, steigt aus, nimmt die Mütze ab und legt den Schlüssel hinein.
+@lichter18 opa
+@opa schluessel
+OPA (neutral): Ohne dich fahre ich nicht.
+# Die ganze Reihe: Beim Laster geht das Licht aus, dann beim nächsten, eins nach dem anderen bis ganz nach hinten, und überall gehen Türen auf.
+@schuss ruf18 sofort
+@lichter18 aus
+LEHNE (neutral): Ich auch nicht.
+# Die Lichter gehen weiter aus, im festen Takt, das letzte zögert. Mit jedem getippten Wort gehen zwei, drei Türen auf, von vorn nach hinten, und neben jedem Auto steht wieder einer.
+@leute aussteigen
+> Ihr wart eben noch alle fertig!
+# Niemand antwortet, die Mütze geht herum: Ein Schlüssel nach dem anderen fällt hinein. Der letzte ist der von Kurz.
+@schuss muetze18 sofort
+@muetze herum
+@schuss lehne18 sofort
+LEHNE (froh): Sind wir auch. Mit der Fahrerei.
+# Er legt dem Kind die Mütze in die Arme. Sie ist schwer, vierzehn Schlüssel. Dann lädt er den ersten Stuhl wieder ab.
+@schuss duo18 sofort
+@hat schluessel
+> Wenn keiner fährt, bleibt es ein ganzes Jahr rot.
+# Nah: Alle schauen zur Ampel hinauf, an der die Uhr tickt. Dann schauen alle das Kind an. Kurz ist groß, niemand lächelt.
+@schuss wissen18 sofort
+@kurz weiss
+KURZ (neutral): Das wissen wir.
+# Keiner sagt etwas, alle schauen das Kind an. Dann nimmt Lehne seinen Topf.
+@warte .8
+@schuss lehne18 sofort
+@lehne topf
+LEHNE (neutral): Mir fehlt nur noch ein Herd.
+@warte .15
+@vorhang zu
+
+== zurueck Alle einen Schritt
+@ort strasse gold
+@kostuem weste
+@tafel11 haengt
+@dorf 5 sofort
+@auf HELD .2 sofort z=1.5
+@auf KURZ 1.9 sofort z=1
+@auf OPA -1.3 sofort z=.9
+@auf LEHNE -2.7 sofort z=.8
+@auf BRÄUTIGAM 3.4 sofort z=.8
+@auf BRAUT 4.3 sofort z=.7
+@hat schluessel
+@opa foto
+@lampe aus
+@schuss foto18 sofort
+@musik rotphase
+@vorhang auf los
+# Durch das Telefon gesehen: Alle stehen wieder vor dem Ortsschild, das zweite Foto. Opa hält das Telefon weit von sich. Das Kind steht in der Mitte, diesmal ohne Lücke, die Mütze voller Schlüssel im Arm. Alle sind wieder zu nah, oben fehlen die Köpfe. Nur das Kind schaut nicht in die Kamera, sondern zu den anderen.
+OPA (froh): Noch mal das Foto. Alle da?
+> Ihr müsst aber nicht wegen mir hierbleiben.
+KURZ (neutral): Ein Dorf lässt seinen Bürgermeister nicht stehen.
+@musik aus
+> Dann trete ich eben zurück.
+# Kein Wort. Alle machen gleichzeitig einen Schritt zurück und lächeln, genau wie vorhin. Vorne bleibt das Kind allein stehen.
+@leute foto
+@warte .7
+@lehne augen18
+LEHNE (froh): Jetzt habe ich die Augen auf.
+> Nein, ich will kein Bürgermeister mehr sein!
+# Jetzt haben es alle verstanden. Kurz blättert um, auf eine leere Seite.
+@musik rotphase
+@kurz blaettert
+KURZ (neutral): Dann wählen wir neu. Ihre Stimmen, bitte.
+# Alle schauen auf dieselbe Weste.
+LEHNE (froh): Meine haben Sie.
+# Das Kind drückt Opa die Mütze in den Arm, nimmt den roten Pinsel und geht zum Ortsschild. Mit jedem getippten Buchstaben wächst der Strich, von Ecke zu Ecke. Siehe @strich.
+@hat pinsel
+@schuss schild18
+@strich
+> So, dieses Dorf gibt es nicht mehr. | sofort
+# Es ist still. Der Name ist durchgestrichen. Dann das Ende vom Ort: links das Dorf, rechts die leere Straße und die rote Ampel. Kurz geht um das Schild herum, bleibt einen Schritt dahinter stehen und nickt.
+@dorf 6
+@musik aus
+@warte .2
+@schuss ende18 sofort
+@kurz schritt
+KURZ (froh): Stimmt. Ab hier nicht mehr.
+# Der Bräutigam geht am Schild vorbei, steht kurz auf der anderen Seite, schaut sich um und kommt strahlend zurück.
+@braeutigam verreist
+BRÄUTIGAM (froh): Ich war kurz verreist!
+> Und, ist es da wenigstens grün?
+BRÄUTIGAM (froh): Rot. Wie zu Hause.
+@warte .3
+@vorhang zu
+
+== elf Jetzt ist Drüben dran
+@ort strasse abend
+@kostuem weste
+@stimme DRÜBEN funk
+@tafel11 haengt
+@dorf 6 sofort
+@auf HELD .4 sofort z=1.5
+@auf RAST 2 sofort z=1
+@auf KURZ 3.4 sofort z=.8
+@auf OPA -1.2 sofort z=.9
+@auf LEHNE -2.8 sofort z=.7
+@hat schluessel
+@lampe aus
+@schuss funk18 sofort
+@musik rotphase
+@vorhang auf los
+# Orange Abendsonne. Vorn auf der Wiese sitzt das Kind am Klapptisch, auf dem Schoß die Mütze voller Schlüssel. Hinter ihm das ganze Dorf unter den Schleifen, daneben das durchgestrichene Schild, dahinter die rote Ampel. Frau Rast kommt mit dem Ende einer langen Schnur, geht in den Hof, und das Lämpchen geht an.
+RAST (froh): Der Teig ist gerührt. Jetzt sind Sie dran.
+@rast gibt
+@dose funk
+@musik funk
+@lampe waechst
+KURZ (neutral): Noch elf Stunden.
+> Drüben, ab fünf Uhr früh bleibt die Ampel rot, und hier fährt keiner mehr, also müsst ihr los.
+DRÜBEN (froh): Erst um fünf? Wir haben doch Zeit. Ende.
+# Hinter dem Kind nicken alle zufrieden. Nur das Kind nicht.
+@musik aus
+@leute nicken
+@warte .6
+> Das sagen hier auch alle. | ruhig
+# Die Mütze rutscht ein Stück auf dem Schoß, vierzehn Schlüssel klirren leise. Das letzte Bild gehört Lehne: Er steht groß neben dem durchgestrichenen Schild und winkt langsam über die rote Ampel hinweg nach drüben.
+@warte .8
+@lehne winkt18
+LEHNE (froh): Sehr nette Nachbarn.
+@warte .8
+@schwarz

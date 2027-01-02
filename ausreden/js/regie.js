@@ -76,13 +76,13 @@ export function setzBlase() {
   z.style.cssText = `right: auto; left: ${links ? spitze - .08 * em : spitze - 1.22 * em}px; clip-path: polygon(0 0, 100% 0, ${links ? 6 : 94}% 100%)`;
 }
 /* The strip of a voice that comes from a point. Every place on the stage is tried: no face and no hair covered, nothing of what `schutz` names, close to the point, the tail as short as possible */
-function setzQuelle(b, { p: [px, py], unten, hinten, frei, nah, streng, r = 0 }) { // nah: the tail has to reach the point, somebody else might be standing right beside it.
+function setzQuelle(b, { p: [px, py], unten, hinten, frei, nah, streng, bis, breit, platz, r = 0 }) { // platz: [middle x, upper edge] in parts of the picture, this bubble has one place and is as wide as `breit`. // breit: may also be this share of the width, for a place that is one line high. // nah: the tail has to reach the point, somebody else might be standing right beside it.
  // streng: not even the edge of a face, the strip rather goes further away.
  // frei: gives more places to be left free, as in `schutz`. hinten: from behind the camera, the strip goes to the lower edge
-  const W0 = innerWidth, H0 = innerHeight, em = parseFloat(getComputedStyle(b).fontSize), z = b.querySelector('.zipfel'), leute = Object.keys(B.fig).filter(k => B.fig[k].g.visible && !hinten).map(kopf).filter(q => q.x > -q.r && q.x < W0 + q.r), schutz = [...B.st.ort()?.schutz ?? [], ...frei?.() ?? []].map(([x0, x1, y0, y1, zz, schwer = 1.5]) => { const [a, u] = B.punkt(x0, y0, zz), [c, o] = B.punkt(x1, y1, zz); return { x: (a + c) / 2, r: (c - a) / 2, o, u, schwer }; });
+  const W0 = innerWidth, H0 = innerHeight, em = parseFloat(getComputedStyle(b).fontSize), z = b.querySelector('.zipfel'), leute = Object.keys(B.fig).filter(k => B.fig[k].g.visible && !hinten).map(kopf).filter(q => q.x > -q.r && q.x < W0 + q.r), schutz = (breit ? [] /* it hangs below the picture, there is nothing to keep free */ : [...B.st.ort()?.schutz ?? [], ...frei?.() ?? []]).map(([x0, x1, y0, y1, zz, schwer = 1.5]) => { const [a, u] = B.punkt(x0, y0, zz), [c, o] = B.punkt(x1, y1, zz); return { x: (a + c) / 2, r: (c - a) / 2, o, u, schwer }; });
   const deckt = (l, y, w, h, q, a, e) => Math.max(0, Math.min(l + w, q.x + q.r) - Math.max(l, q.x - q.r)) * Math.max(0, Math.min(y + h, e) - Math.max(y, a)) / (2 * q.r * Math.max(1, e - a)); b.style.minWidth = 'min-content'; let gut = null;
-  for (const m of ['', W0 * .22 + 'px', W0 * .3 + 'px', W0 * .44 + 'px']) {
-    b.style.maxWidth = m; const w = b.offsetWidth, h = b.offsetHeight, oben = unten ? Math.max(H0 * .1, py + r + .9 * em) : H0 * .115, tief = Math.max(oben, H0 * (hinten ? .93 : unten || nah ? .8 : .7) - h);
+  if (platz) { const m = W0 * breit + 'px'; b.style.maxWidth = m; b.style.width = 'max-content'; const w = b.offsetWidth, h = b.offsetHeight; gut = { m, w, h, l: Math.max(W0 * .035, Math.min(W0 * .965 - w, W0 * platz[0] - w / 2)), y: H0 * platz[1] }; } else for (const m of ['', W0 * .22 + 'px', W0 * .3 + 'px', W0 * .44 + 'px', ...breit ? [W0 * breit + 'px'] : []]) {
+    b.style.maxWidth = m; if (breit) b.style.width = 'max-content'; /* where it hung before must not squeeze it */ const w = b.offsetWidth, h = b.offsetHeight, oben = unten ? Math.max(H0 * .1, py + r + .9 * em) : H0 * .115, tief = Math.max(oben, H0 * (bis ?? (hinten ? .93 : unten || nah ? .8 : .7)) - h);
     for (let j = 0; j <= 14; j++) for (let i = 0; i <= 40; i++) {
       const l = W0 * .035 + (W0 * .93 - w) * i / 40, y = oben + (tief - oben) * j / 14, nx = Math.max(l, Math.min(l + w, px)), ny = Math.max(y, Math.min(y + h, py)), d = Math.hypot(px - nx, py - ny); let n = Math.max(0, d - r - .8 * em) / W0 * 7 + (d < r + .4 * em ? 6 : 0) + h / H0 * 2 + (h > H0 * .27 ? 2 : 0) + (nah && hinten !== true ? Math.max(0, d - r - 4.2 * em) / H0 * 30 : 0);
       for (const q of leute) { const g = deckt(l, y, w, h, q, q.stirn, q.kinn); n += g * 14 + (streng && g > .01 ? 4 : 0) + deckt(l, y, w, h, q, q.haar, q.stirn) * 2.5; } for (const q of schutz) n += deckt(l, y, w, h, q, q.o, q.u) * q.schwer; if (!gut || n < gut.n) gut = { n, l, y, m, w, h };
@@ -96,7 +96,7 @@ function setzQuelle(b, { p: [px, py], unten, hinten, frei, nah, streng, r = 0 })
 const mag = (wer, ziel) => { const q = herkunft(wer), x = q?.x ?? B.fig[wer].Z.x; for (const k in B.fig) if (k !== wer && B.fig[k].g.visible) B.fig[k].setz({ lookX: Math.sign(x - B.fig[k].Z.x) || .3, ...(q?.blick === undefined || quellen[k] ? {} : { lookY: q.blick }) }); };
 
 /* A supporting character speaks. The letters appear with the recording; without one they appear at reading pace. weiter: another spoken line follows, so leave time to read. */
-export async function sag(wer, laune, roh, { weiter = false, kurz = false, kurzVor = null } = {}) { // kurzVor: called during the last syllable
+export async function sag(wer, laune, roh, { weiter = false, kurz = false, kurzVor = null, vorher = .3 } = {}) { // kurzVor: called during the last syllable, or `vorher` seconds before the end
   const rest = tuschRest(); if (rest > .05) await warte(rest); // never speak into the fanfare
   const text = roh.replaceAll('{NAME}', name()), f = B.fig[wer], dino = wer === 'AUDIOGUIDE' && laune === 'dino'; B.fig.AUDIOGUIDE.kralle(dino);
   if (dino) { stille(); let halt = false; aufUeberspringen(() => { halt = true; }); status.weiter = true; for (const k in B.fig) if (B.fig[k].g.visible && !k.startsWith('DINO')) B.fig[k].setz({ lookX: Math.sign(-6 - B.fig[k].Z.x) }); const D = B.fig.DINO.g.visible ? B.fig.DINO : B.fig.DINOKOPF; await D.tippt('kurz', () => halt); aufUeberspringen(null); status.weiter = false; } // first the claw, then the voice
@@ -105,7 +105,7 @@ export async function sag(wer, laune, roh, { weiter = false, kurz = false, kurzV
   const ton = await sprich(wer, roh, wer === 'HELD' ? .2 : -.2), stumm = (sp.length * 34 + 200) / 1000; let i = 0, zeit = 0, takt = 0, mund = 0;
   for (; ;) {
     const s = ton?.stand(), p = schnell ? 1 : ton ? s.anteil * 1.04 + .02 : zeit / stumm, bis = Math.min(sp.length, Math.ceil(p * sp.length)); for (; i < bis; i++) sp[i].className = '';
-    if (kurzVor && (schnell || (ton ? s.rest : stumm - zeit) < .3)) { kurzVor(); kurzVor = null; }
+    if (kurzVor && (schnell || (ton ? s.rest : stumm - zeit) < vorher)) { if (vorher > .3) { aufUeberspringen(null); status.weiter = false; } /* from now on the keys belong to what follows */ kurzVor(); kurzVor = null; }
     if (schnell || (ton ? s.fertig : zeit >= stumm)) break; const c = text[Math.max(0, i - 1)], offen = ton ? s.laut > .13 : /[a-zäöüß]/i.test(c);
     if (zeit >= mund) { mund = zeit + .085; f.sagMund(offen ? B.mundFuer(c) : 'zu'); if (offen && ++takt % 4 === 1) f.impuls({ nod: .03, tilt: (Math.random() - .5) * .05, foreL: (Math.random() - .5) * .35 }); }
     await warte(.03); zeit += .03;

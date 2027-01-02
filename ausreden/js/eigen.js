@@ -157,13 +157,14 @@ export function tastensalat(t) {
   }
 }
 
-/* ---------- the three gaps. Always the first group that fits, in this order ---------- */
+/* ---------- the gaps. Always the first group that fits, in this order ---------- */
 export const GRUPPEN = {
   was: wl('leer mensch ernst beleidigung sexuell nichts derb zahl kurz tasten dino tier essen voll offen'),
   warum: wl('leer ernst beleidigung sexuell wahr nein zahl kurz klo tasten schlaf verkehr krank schule wetter tier essen satz offen'),
-  wer: wl('leer wiewas spieler ernst beleidigung sexuell kowalke mutter figur derb zahl kurz tasten vogel lang vorne hinten offen')
+  wer: wl('leer wiewas spieler ernst beleidigung sexuell kowalke mutter figur derb zahl kurz tasten vogel lang vorne hinten offen'),
+  ort: wl('leer ernst beleidigung sexuell offen') // episode 18: the name of a place. Behind „Bad“ everything is one, nobody reads it out
 };
-export const LUECKEN = { was: { max: 60, ersatz: 'etwas sehr Altes', zahlen: 6 }, warum: { max: 60, ersatz: 'Der Aufzug klemmt', zahlen: 6 }, wer: { max: 24, ersatz: 'Yvonne', zahlen: 6 } }; // the same as in folge-6.txt, checked by pruefen.mjs
+export const LUECKEN = { was: { max: 60, ersatz: 'etwas sehr Altes', zahlen: 6 }, warum: { max: 60, ersatz: 'Der Aufzug klemmt', zahlen: 6 }, wer: { max: 24, ersatz: 'Yvonne', zahlen: 6 }, ort: { max: 18, ersatz: 'Irgendwo', zahlen: 0, wischt: true } }; // the same as in folge-6.txt and folge-18.txt, checked by pruefen.mjs
 export const NICHTAUFHAENGEN = new Set(['ernst', 'beleidigung', 'sexuell']); // the own text comes off the sign and is not kept
 const gleich = (a, b) => { const f = t => sauber(t).trim().toLowerCase().replace(/\s+/g, ' '); return !!f(a) && f(a) === f(b); };
 const heikel = (t, lu) => ernst(t, lu) ? 'ernst' : beleidigung(t) ? 'beleidigung' : sexuell(t) ? 'sexuell' : null;
@@ -197,18 +198,19 @@ function wer(t, { name, was: w0 } = {}) {
   if (schlicht(t).some(derb)) return 'derb'; if (nurZahl(t)) return 'zahl'; if (kurz(t)) return 'kurz'; if (!istName(w) && tastensalat(t)) return 'tasten'; if (w.length <= 2 && VOGEL.has(einfach(w.at(-1) ?? '')) && (w.length === 1 || FUELL.has(w[0]))) return 'vogel';
   if (w.length >= 3 || zeichen(t.trim()).length >= 16) return 'lang'; const a = t.trim().toLowerCase().match(/\p{L}/u)?.[0]; return a === 'a' ? 'vorne' : 'xyz'.includes(a ?? '-') ? 'hinten' : 'offen';
 }
-/* lu: was, warum or wer. o: { name: the player's name, was: what hangs at the pedestal } */
+const ort = t => heikel(t, 'ort') ?? 'offen';
+/* lu: was, warum, wer or ort. o: { name: the player's name, was: what hangs at the pedestal } */
 /* Three signs of the Nazis that a child also types without knowing them: nothing is said, the substitute hangs there as if nothing had been written */
 const STUMM = /^\s*(88|ss|kkk)[.!]*\s*$/i;
-export function erkenne(lu, text, o = {}) { const t = sauber(text); return !sichtbar(t) || STUMM.test(t) ? 'leer' : { was, warum, wer }[lu](t, o); }
+export function erkenne(lu, text, o = {}) { const t = sauber(text); return !sichtbar(t) || STUMM.test(t) ? 'leer' : { was, warum, wer, ort }[lu](t, o); }
 
 /* ---------- from the group to the flags of the script ---------- */
 /* which of the neutral reactions: never the one of the last time (vorher) at this gap */
 export function nummer(lu, text, vorher = 0, zufall = Math.random) {
-  const n = woerter(sauber(text)).length, darf = [1, 2, 3, 4, 5, 6].filter(k => k !== vorher && !(lu === 'was' && (k === 6 && n < 5 || k === 1 && n <= 1)) && !(lu === 'wer' && k === 6 && n > 1)); return darf[zufall() * darf.length | 0];
+  if (!LUECKEN[lu].zahlen) return 0; const n = woerter(sauber(text)).length, darf = [1, 2, 3, 4, 5, 6].filter(k => k !== vorher && !(lu === 'was' && (k === 6 && n < 5 || k === 1 && n <= 1)) && !(lu === 'wer' && k === 6 && n > 1)); return darf[zufall() * darf.length | 0];
 }
 /* an entry is { t: text, g: group, n: number for `offen` }; nothing written counts as `leer` */
 export const eintrag = (lu, e) => !e || !GRUPPEN[lu].includes(e.g) ? { t: '', g: 'leer' } : e;
 export const anzeige = (lu, e) => { const x = eintrag(lu, e); return x.t && x.g !== 'leer' && !NICHTAUFHAENGEN.has(x.g) ? x.t : LUECKEN[lu].ersatz; }; // what hangs there
-export const merkworte = (lu, e) => { const x = eintrag(lu, e); return x.g === 'offen' ? [lu + '_offen', lu + '_' + (x.n || 2)] : [lu + '_' + x.g]; };
-export const istEigenwort = w => /^(was|warum|wer)_/.test(w ?? ''), alleEigenworte = lu => [...GRUPPEN[lu].map(g => lu + '_' + g), ...[1, 2, 3, 4, 5, 6].map(n => lu + '_' + n)];
+export const merkworte = (lu, e) => { const x = eintrag(lu, e); return x.g === 'offen' && LUECKEN[lu].zahlen ? [lu + '_offen', lu + '_' + (x.n || 2)] : [lu + '_' + x.g]; };
+export const istEigenwort = w => /^(was|warum|wer|ort)_/.test(w ?? ''), alleEigenworte = lu => [...GRUPPEN[lu].map(g => lu + '_' + g), ...[1, 2, 3, 4, 5, 6].slice(0, LUECKEN[lu].zahlen).map(n => lu + '_' + n)];

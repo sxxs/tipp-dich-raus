@@ -1,6 +1,6 @@
 # Zweiter Akt „Rot ist Rot“: Lesefassung
 
-Stand: Plan für Folge 11 bis 20. Akt 3 beginnt mit Folge 21. Folge 11 bis 13 sind Szene für Szene geplant, bei 14 bis 20 stehen Problem, Verlauf und Schluss fest, dazu die letzte Szene von 20. Drehbücher gibt es noch nicht. An Kindern ist nichts geprüft.
+Stand: Folge 11 bis 18 sind gebaut, es gelten ihre Drehbücher in `folgen/`. Folge 19 und 20 sind Plan: Problem, Verlauf und Schluss stehen fest, dazu die letzte Szene von 20. Was sich daran durch 17 und 18 ändert, steht in `akt2.md`. Akt 3 beginnt mit Folge 21. An Kindern ist nichts geprüft.
 
 ## 1. Was der Akt ist
 
@@ -18,9 +18,9 @@ Eine Landstraße mit Bauzaun, Ampel, Wiese und Fußweg. Gleich daneben steht ein
 - **Opa:** grenzenlos höflich, siezt auch das Huhn. „Nach Ihnen.“
 - **Drüben:** eine amtliche Funkstimme. In Folge 13 erfährt man, dass auch dort ein Kind sitzt.
 - **Lehne:** Lastwagenfahrer mit 53 Stühlen für die Schule. „Die sind nicht zum Sitzen.“
-- **Kurz:** Ampeltechnikerin, macht alles nach Vorschrift. Fehlt die Bauleitung, muss sie sperren. „Hier ist Kurz. Es dauert länger.“
+- **Kurz:** Ampeltechnikerin, macht alles nach Vorschrift. Fehlt die Bauleitung, muss sie sperren. „Hier ist Kurz.“ „Es dauert länger.“
 - **Der Bräutigam:** will am zweiten Tag um elf heiraten, die Braut steht drüben. Er ist der Einzige mit Eile.
-- **Frau Rast** (ab dem Schluss von 16): die Wirtin. Sie wartet seit dreißig Jahren auf Gäste. „Hier hält sonst keiner.“
+- **Frau Rast** (ab dem Schluss von 16): die Wirtin. Sie wartet seit vielen Jahren auf Gäste und bewirtet jeden, auch mit nichts. „Einmal nichts. Warm oder kalt?“
 
 Stumm sind das angeschnallte Huhn, die Braut und zehn Leute aus dem Stau.
 
@@ -32,15 +32,15 @@ Stumm sind das angeschnallte Huhn, die Braut und zehn Leute aus dem Stau.
 
 **13 Die Bauleitung muss ins Bett** (dunkelblau). Beide Bauleitungen müssen am Funk dieselbe Seite nennen, und zwei von drei Versuchen gehen verloren. Der Bräutigam drängt, um acht muss das Kind schlafen. Nachts gesteht es am Funk, dass es ein Kind ist: „Ich auch.“ Den letzten Versuch heben die zwei lieber auf.
 
-**14 Nur draußen** (Tag B, Regen, im Laderaum). Dem Bräutigam ist bis elf ein Einfall versprochen, und der darf nicht Grün heißen. Im trockenen Laster sitzen alle wie in einem Bus auf je drei Stühlen. Drüben fragt nach den Kirschen auf der Torte, der Bräutigam ruft: „Ja! Ich will!“, und da ist der Einfall: heiraten über Funk. Schluss: Ein Dino mit Koffer geht bei Rot auf dem Fußweg weiter, das Huhn läuft mit.
+**14 Nur draußen** (Tag B, Regen, im Laderaum). Dem Bräutigam ist bis elf ein Einfall versprochen, und der darf nicht Grün heißen. Im trockenen Laster sitzen alle wie in einem Bus auf je drei Stühlen. Die Hochzeitstorte steht schief, der Bräutigam glaubt, es gehe um seine Braut, und ruft: „Ja! Ich will!“ Da ist der Einfall: heiraten über Funk. Schluss: Ein Dino mit Koffer und eine Ente gehen bei Rot auf dem Fußweg weiter, das Huhn läuft mit.
 
-**15 Ja. Ende.** (nass und weiß, elf Uhr). Der Bräutigam weiß kein Wort und spricht alles laut nach, was das Kind ihm vorsagt. Die Braut sagt: „Ja. Ende.“, und er erschrickt: „Es ist zu Ende?“ Danach geht er zu Fuß zu ihr. Schluss: Vierzehn Autos, dreizehn Fahrer, und die Vögel sind weg.
+**15 Ja. Ende.** (nass und weiß, elf Uhr). Der Bräutigam weiß kein Wort und spricht alles laut nach, was das Kind ihm vorsagt. Um elf stehen dieselben Sätze als Versprechen im Formular. Drüben richtet aus: „Ja. Ende.“, und er erschrickt: „Ende? Jetzt schon?“ Danach geht er zu Fuß zu ihr. Schluss: Sein Auto hat keinen Fahrer mehr, und die Vögel sind weg.
 
-**16 Alle Vögel sind schon da** (schwarzviolett, Lampions). Auf jedem Auto schlafen müde Vögel, die beste Ausrede bisher. Das Hochzeitsfest läuft deshalb flüsternd und ohne Musik. Dann fällt eine Platte aus dem Glockenspiel, und alle fliegen auf. Schluss: Aus der Vorschrift weht der Leihschein der Ampel. **Es sollte doch nur später grün werden, nicht nie.**
+**16 Alle Vögel sind schon da** (schwarzviolett, Lampions). Auf jedem Auto schlafen müde Vögel, die beste Ausrede bisher. Das Hochzeitsfest läuft deshalb flüsternd und ohne Musik, und wer sich freut, hebt beide Hände. Jeder hält eine Platte aus dem Glockenspiel fest, bis sich alle freuen. Acht Platten fallen, und alle Vögel fliegen auf. Schluss: Ganz hinten im Buch von Kurz klebt der Leihschein der Ampel. **Es sollte doch nur später grün werden, nicht nie.**
 
-**17 Hier hält sonst keiner** (Tag C, früh, Hof des Gasthauses). Das Kind will Grün, aber das Funkgerät ist leer. An der einzigen Steckdose sind nur Gäste erlaubt, und Gast ist, wer bestellt. Jede Bestellung braucht selbst Strom und ist erst morgen um sechs fertig. Schluss: Im Gästebuch stehen alle, auch Opa: „Es gibt Waffeln.“
+**17 Einmal nichts, bitte** (Tag C, früh, Hof des Gasthauses). Das Kind will Drüben warnen, aber das Funkgerät ist leer, und die einzige Steckdose gehört Frau Rast. Sie serviert sogar „Nichts, danke.“, und jede Bestellung zieht das Funkgerät aus der Dose. Mitten im wichtigsten Satz geht der Strom weg, nach „grün“: **Bis morgen früh um fünf wird es grün, oder nie mehr!** Drüben hupt vor Freude. Dann gibt das Kind die Dose für den Brotteig her, bis zum Abend. Schluss: Alle stehen für sechs Uhr im Gästebuch, auch Opa, und glauben, dass es um fünf von selbst grün wird. **Oder nie mehr.**
 
-**18 Hier wohnt man** (bunt, Dorfplatz aus Stühlen). Niemand will ein Jahr bleiben. Jeder will nur noch abwarten, was die Bauleitung selbst bestellt hat, und das dauert eine Stunde zu lang. Sie wählen das Kind zum Bürgermeister, und es muss den Beschluss gegen sich selbst verlesen. Schluss: Das Funkgerät geht wieder, und Drüben antwortet: „Wieso? Wir haben Zeit. Ende.“
+**18 Seid ihr fertig?** (bunter Nachmittag bis Abendrot, Wiese neben der Ampel). Am Abend bekommt das Kind die Steckdose, bis dahin sollen vierzehn Autos fertig zum Losfahren sein. Grün bleibt die Ampel aber nur, „solange einer fährt und einer funkt“. Aus jeder Ansage wird ein Stück Dorf: Geschenke, Nummern und Post, ein runder Platz, ein Ortsschild mit selbst geschriebenem Namen. Auf dem Foto bleibt in der Mitte Platz, und Opa sagt: „Ja. Deiner.“ Das Kind leiht sich eine laute Stimme, bekommt alle und ist Bürgermeister. Dann sitzen wirklich alle am Steuer, die Lichter sind an. Doch wer funkt, kann nicht mitfahren. Opa sagt: „Ohne dich fahre ich nicht.“, und alle legen ihre Schlüssel in seine Mütze. **Dann trete ich eben zurück.** Alle machen einen Schritt zurück und lächeln. Schluss: Das Kind hat den Ortsnamen durchgestrichen, das Funkgerät geht wieder, und Drüben antwortet: „Erst um fünf? Wir haben doch Zeit. Ende.“ **Das sagen hier auch alle.** Lehne winkt hinüber: „Sehr nette Nachbarn.“
 
 **19 Wir haben Zeit** (Lampenlicht, ein Tisch). Das Kind bekommt jede seiner Ausreden zurück. Es muss sagen, warum es Zeit hatte, und erfährt, dass beide in dieselbe Klasse kommen. Jetzt wollen beide, aber niemand will der Erste sein, der losfährt. Schluss: Das Waffeleisen löscht den Strom, eine Notbatterie reicht für einen einzigen Satz.
 
@@ -51,7 +51,7 @@ Stumm sind das angeschnallte Huhn, die Braut und zehn Leute aus dem Stau.
 Die Fassung mit sechs Folgen hatte zu wenig Bewegung. Neu sind der Regentag (14), der Abend mit den Vögeln (16), das Gasthaus (17) und das Gespräch mit Drüben (19). Dadurch gilt jetzt:
 
 - **Es bleibt jedes Mal aus einem anderen Grund rot,** und den Grund schafft ein getippter Satz.
-- **Die Richtung dreht sich nach Folge 16.** Erst will das Kind bleiben, dann will es weg. Danach stehen vier verschiedene Hindernisse: kein Strom, die Leute wollen nicht, Drüben will nicht, keiner will der Erste sein.
+- **Die Richtung dreht sich nach Folge 16.** Erst will das Kind bleiben, dann will es weg. Danach stehen vier verschiedene Hindernisse: kein Strom, die Leute fahren nicht ohne das Kind, Drüben will nicht, keiner will der Erste sein.
 - **Es gibt Gegendruck.** Bis 15 drängt der Bräutigam. Kurz ist durchgehend die Gefahr: Fliegt das Kind auf, wird die Ampel ein Jahr gesperrt. Ab 16 hängt ihre Uhr an der Ampel.
 - **Es sieht jedes Mal anders aus.** Die Straße wechselt Licht und Wetter, die Stühle wechseln die Ordnung, dazu kommen der Laderaum und der Hof.
 
@@ -78,36 +78,38 @@ Folge 10 bleibt unverändert, nur der Kommentar im Drehbuch muss angepasst werde
 Nach dem Anfang am Funk bekommt das Kind die Weste, und Lehne hält es für die Bauleitung. Es bittet die Autos zu blinken, wenn sie es eilig haben. Nur der Wagen mit den Schleifen blinkt. Dann teilen sich die Wege: Eis verteilen oder Durchsagen machen. Jede Ansage wird zu gut befolgt. Danach drücken beide Seiten zugleich, Opa ruft „Es wird grün!“ und meint das Eis im Topf, und das Kind ruft die Technikerin an.
 
 > OPA (ins Funkgerät, verbeugt sich): Nein, nein. Nach Ihnen!  
-> DRÜBEN: Sehr freundlich. Nach Ihnen. Ende.  
+> DRÜBEN: Sehr freundlich. Aber bitte. Nach Ihnen. Ende.  
 > **Wenn wir drücken, haben wir wegen euch ein schlechtes Gewissen.**  
 > DRÜBEN: Und wir wegen Ihnen. Das möchten wir nicht.  
-> **Dann drücken wir eben gleichzeitig.**  
+> **Dann eben gleichzeitig.**  
 > DRÜBEN: Gleichzeitig. Verstanden. Eins. Zwei. Drei.  
 > *Ein sattes Tock, aus dem Funkgerät ein zweites. Die Ampel flackert und bleibt rot.*  
-> OPA: „Beide Seiten gedrückt. Zur Sicherheit: Rot.“ Sehr vernünftig.  
+> OPA: „Beide Seiten gedrückt. Zur Sicherheit: Rot. Knopf gesperrt. Bitte warten.“  
+> OPA: Das hat jemand gut durchdacht.  
 > **Davon hat mir keiner etwas gesagt.**  
-> OPA: Mir schon. Es steht ja da.
+> LEHNE: Steht doch da. Ganz klein.
 
 | Satz | Vorbereitet | Zündet |
 |---|---|---|
 | Wir haben Zeit. | getippt, aus Höflichkeit | letzter Satz, Kurz im letzten Auto: „Keine Eile. Vorne sagt einer, wir haben Zeit.“ |
 | Ich darf am Steuer nicht. | Opa sitzt am Steuer | Opa steht mit der Kelle auf der Wiese. Dann legt Kurz damit auf |
 | Es wird bald grün. | getippt, als Trost | „Es wird grün!“ „Wo denn?“ „Im Topf.“ |
-| Ich sehe Rot. | Opa, zufrieden | Lehne: „Langsam sehe ich rot!“ Opa: „Von da hinten auch?“ |
+| Ich sehe Rot. | Opa, zufrieden | Lehne: „Langsam sehe ich rot!“ Opa: „Ich auch. Schön, oder?“ |
 
 ## 7. Folge 12: Stille Post
 
 **Problem:** Die Technikerin kommt, sobald es weitergeht, und es geht erst weiter, wenn sie kommt.
 
-Das Kind muss am Gerät bleiben. Opa geht selbst nach hinten, lässt jeden vor und kommt nur bis zum Kompott. Erst soll Lehne es ausrichten, und er richtet Stühle aus. Dann geht die Nachricht von Fenster zu Fenster oder als Zettel durch die Reihe (zwei Wege), und alle kommen, „aber nur kurz“. Beim dritten Mal zeigen alle auf die Ampel, und Kurz geht los. Sie braucht Licht, also dürfen sich alle „zur Probe“ setzen: ein Kino, in dem Rot läuft.
+Das Kind muss am Gerät bleiben. Opa geht selbst nach hinten, lässt jeden vor und kommt nur bis zum Kompott. Erst soll Lehne es ausrichten, und er richtet Stühle aus. Dann geht die Nachricht von Fenster zu Fenster oder als Zettel durch die Reihe (zwei Wege), und alle kommen. „Aber nur kurz.“ Beim dritten Mal zeigen alle auf die Ampel, und Kurz geht los. Sie braucht Licht, also dürfen sich alle „zur Probe“ setzen: ein Kino, in dem Rot läuft.
 
 > **Sagt ihr bitte, dass sie nach vorne kommen soll.**  
 > LEHNE: Wer sagt ihr das?  
 > **Das sagt ihr ihr!**  
 > LEHNE: Ihr ihr?  
 > **Ja, ihr ihr.**  
-> *Die zwei vordersten Köpfe drehen sich zueinander und flüstern.*  
-> **Nicht euch. Ihr, der Frau im letzten Auto.**
+> *Das Wort läuft von Fenster zu Fenster und klingt wie ein Auto, das nicht anspringt.*  
+> OPA: Da springt einer nicht an!  
+> **Nein! Ich meine die Frau im letzten Auto.**
 
 | Satz | Vorbereitet | Zündet |
 |---|---|---|
@@ -120,11 +122,11 @@ Das Kind muss am Gerät bleiben. Opa geht selbst nach hinten, lässt jeden vor u
 
 **Problem:** Ohne die Bauleitung wird es nicht grün, und die Bauleitung muss um acht ins Bett.
 
-Wer am Funk genannt wird, muss auch losfahren. Opa und der Bäcker drüben lassen aber jeden vor. Der Bräutigam hat sein Telefon vergessen, also richtet das Kind der Braut etwas aus, genau oder „etwas schöner“ (zwei Wege). Drüben fühlt sich bei jedem „du“ gemeint. Später hängt das Kind einen Zettel hinaus: **Bitte nicht stören. Hier wird über Grün nachgedacht.** Alle setzen sich in den Kreis und denken mit. Vor dem Geständnis sieht der Spieler, dass Opa wach ist.
+Wer am Funk genannt wird, muss auch losfahren. Opa und der Bäcker drüben lassen aber jeden vor. Das Telefon des Bräutigams liegt zu Hause, also richtet das Kind der Braut etwas aus, genau oder „etwas schöner“ (zwei Wege). Drüben fühlt sich bei jedem „du“ gemeint. Später hängt das Kind einen Zettel hinaus: **Bitte nicht stören. Hier wird über Grün nachgedacht.** Alle setzen sich in den Kreis und denken mit. Vor dem Geständnis sieht der Spieler, dass Opa wach ist.
 
 > **Er sagt, dass du nicht ohne ihn anfangen sollst.**  
 > DRÜBEN: Ich? Womit denn? Ich kenne ihn gar nicht. Ende.  
-> **Nicht du, Drüben. Du, liebe Braut.**  
+> **Nicht Sie! Die Braut.**  
 > DRÜBEN: Verstanden. Ich hole sie.
 
 In der Nacht, ohne Musik:
@@ -139,9 +141,9 @@ In der Nacht, ohne Musik:
 
 | Satz | Vorbereitet | Zündet |
 |---|---|---|
-| Gut, dann eben wir zuerst. | getippt, das Kind gibt nach | kommt im selben Moment aus dem Funkgerät. Kurz: „Derselbe Satz. Nicht dieselbe Seite.“ |
+| Gut, dann eben wir zuerst. | getippt, das Kind gibt nach | kommt im selben Moment aus dem Funkgerät. Kurz: „Derselbe Satz. Aber jeder meint sich selbst.“ |
 | Ende. | nach jedem Funkspruch | nachts fehlt es zum ersten Mal, und niemand sagt etwas dazu |
-| Drüben | Name der anderen Seite | „Drüben bist du.“ Dann sagen beide: „Gute Nacht, Drüben.“ |
+| Drüben | Name der anderen Seite | „Drüben bist doch du.“ Dann sagen beide: „Gute Nacht, Drüben.“ |
 | Ich habe alles gestanden. | das Geständnis am Funk | Opa: „Wir auch. Den ganzen Tag.“ |
 
 Die Eltern wissen, wo das Kind schläft. Niemand bittet um ein Geheimnis, und es erzählt Opa alles sofort.
@@ -152,38 +154,41 @@ In Akt 1 redet der Held über sich, hier spricht er für andere. Dadurch kommen 
 
 | Folge | Haltung | Vor allem | Mittlere Länge |
 |---|---|---|---|
-| 11 | ansagen | wird, wegen, später, ihr, euch | 38 Zeichen |
-| 12 | ausrichten | dass, ob, soll, ihr | 39 |
-| 13 | im fremden Auftrag duzen | du, dich, dir, wird | 41 |
+| 11 | ansagen | wird, wegen, später, ihr, euch | 33 Zeichen |
+| 12 | ausrichten | dass, ob, soll, ihr | 34 |
+| 13 | im fremden Auftrag duzen | du, dich, dir, wird | 33 |
+| 14 | du und Sie nebeneinander | trocken, draußen, drinnen, trotzdem | 41 |
+| 15 | vorsagen | nicht, sondern, wer, wenn, ihn, mich | 38 |
+| 16 | sagen, was keiner darf | solange, keiner, niemand, nie | 40 |
+| 17 | höflich absagen | möchte, hätte, könnte, lieber | 36 |
+| 18 | viele zum Aufbruch bringen | wenn, bis, alle, jeder, keiner, dann | 49 |
 
-Je Weg sind es 35 Sätze. Für 12 und 13 muss man nachzählen, sobald die Drehbücher stehen. Neue Zeichen gibt es nicht. Neu ab 12: Das Kind hört einen kurzen Satz und gibt ihn weiter, obwohl Buchstaben fehlen. In 18 schreibt der Spieler einmal selbst, nämlich den Ortsnamen. Die ersten drei Sätze von 11 achten nicht auf Groß und Klein, denn hier kann jemand neu anfangen.
+Je Weg sind es 39 bis 45 Sätze, gezählt aus den Drehbüchern. Neue Zeichen gibt es nicht. Neu ab 12: Das Kind hört einen kurzen Satz und gibt ihn weiter, obwohl Buchstaben fehlen. In 18 schreibt der Spieler einmal selbst, nämlich den Ortsnamen hinter „Bad“. Die ersten Sätze von 11 achten nicht auf Groß und Klein, denn hier kann jemand neu anfangen.
 
 ## 10. Musik
 
-Volkslieder und Walzer sind gestrichen. Angenommen hast du drei eigene Stücke: „Rotphase“ für den Tag, „Bitte kommen“ (bisher „Funk“) für Funkgespräche und „Nachtfunk“ für den Abend. Die Melodien sind jetzt leiser, volle und leise Abschnitte wechseln sich ab, und die gestopfte Trompete ist durch Jazzgitarre und Klarinette ersetzt. Das vierte Stück, „Stille Post“ für Eile, wartet auf dein Urteil.
+Volkslieder und Walzer sind gestrichen. Es gibt vier eigene Stücke, alle abgenommen: „Rotphase“ für den Tag, „Bitte kommen“ (in den Dateien `funk`) für Funkgespräche, „Nachtfunk“ für den Abend und „Stille Post“ für Eile. Die Melodien sind jetzt leiser, volle und leise Abschnitte wechseln sich ab, und die gestopfte Trompete ist durch Jazzgitarre und Klarinette ersetzt.
 
 ## 11. Aufwand
 
 **Folge 11 bis 13:** ein breiter Ort in drei Lichtern mit drei Nahbildern, sechs Figuren, zehn stumme Leute, davon fünf in je drei Haltungen, fünf neue Stimmen und vier neue Sätze mit Herrn Zahls Stimme. Dazu die Sortentafel zum Beschreiben, Stühle, Autos und das Glockenspiel. Einmalig kommen ein zweiter tippender Held, der Funkfilter und eigene Sprüche fürs Schwitzen dazu.
 
-**Folge 14 bis 20:** zwei neue Orte (Laderaum, Hof), die Braut, Frau Rast und deren Stimme als einzige neue. Dino, Ente, Bett und Vögel gibt es schon. Am teuersten ist das Bild von 16, am billigsten sind 14 und 19.
+**Folge 14 bis 20:** zwei neue Orte (Laderaum, Hof), die Braut, Frau Rast und deren Stimme als einzige neue. Dino, Ente, Bett und Vögel gibt es schon. In 18 kamen kein neuer Ort und keine neue Stimme dazu, aber Ortsschild, Nummern, Schlüsselmütze und viele gemalte Bilder.
 
-Empfehlung: Erst alle zehn Folgen einem Kind in je einem Satz erzählen. Dann nur Folge 11 bauen und zeigen.
+Noch offen: alle zehn Folgen einem Kind in je einem Satz erzählen und Folge 11 zeigen.
 
 ## 12. Schwächste Stellen
 
-1. **Folge 17 und 18.** Ob ein Kind sie als zwei Folgen erlebt, ist nicht bewiesen. Fragt es bei 17 zu früh „Und dann?“, fällt eine der Bestellungen weg.
-2. **Die Höflichkeit.** Lacht ein Kind in Folge 11 nicht über „Nach Ihnen“, trägt sie den Akt nicht. Auch 18 bis 20 hängen daran.
+1. **Folge 17 und 18.** Ob ein Kind sie als zwei Folgen erlebt, ist nicht bewiesen. In 18 kann es zwei Fragen stellen, die dort keiner beantwortet: Warum hält man das Grün nicht einfach bis fünf? Das löst 20. Und warum zieht nicht ein anderer die Weste an? Das ist noch offen.
+2. **Die Höflichkeit.** Lacht ein Kind in Folge 11 nicht über „Nach Ihnen“, trägt sie den Akt nicht. Auch 19 und 20 hängen daran.
 3. **Der letzte Versuch liegt sieben Folgen unbenutzt.** Jeder Grund dafür muss einmal laut gesagt werden.
-4. **Folge 14 ist voll:** Regen, Laster, Torte, Mutter, Einfall, Dino. Zuerst fiele der Bus weg.
-5. **Folge 12:** „Ihr ihr“ und der Fleck auf dem Zettel sind Witze zum Lesen. Außerdem kommen wie in Folge 11 alle angelaufen.
-6. **Der Bräutigam in 13** ist ein Erwachsener mit einer Sorge für Erwachsene. Ob Zehnjährige das komisch finden, zeigt erst das Vorlesen.
+4. **Folge 14 ist voll:** Regen, Laster, Torte, Mutter, Einfall, Dino.
+5. **Folge 12:** `Ja, ihr ihr.` und der Fleck auf dem Zettel sind Witze zum Lesen. Außerdem kommen wie in Folge 11 alle angelaufen.
+6. **Der Bräutigam in 13** ist ein Erwachsener mit einer Sorge für Erwachsene. Ob Zehnjährige das komisch finden, zeigt erst das Zusehen.
 7. **Kinder und eine Straße.** Schon das erste Bild muss eindeutig zeigen, dass hier nichts fährt.
 
-## 13. Was nur du entscheiden kannst
+## 13. Was entschieden ist und was offen ist
 
-1. **Soll man Drüben nie sehen?** Der Plan bleibt auf einer Seite. Es gibt einen Gegenentwurf, in dem man ab Folge 14 das Kind auf der anderen Seite spielt und mit dem Vater die Hochzeitstorte rettet. Das brächte mehr Abwechslung. Es kostet aber mehr Orte, Figuren und Stimmen und springt nach dem Geständnis zurück zum ersten Mittag. Empfehlung: eine Seite. Zwei Schreiber wären dann das Neue von Akt 3.
-2. **Wie hört Folge 13 auf?** Still mit „Gute Nacht, Drüben.“ oder mit Opas Lacher „Wir auch. Den ganzen Tag.“ Geplant ist der Lacher.
-3. **Ist „Stille Post“ als viertes Stück freigegeben?** Sonst spielt in Folge 12 „Rotphase“.
+Entschieden: Der Spieler bleibt auf einer Seite, Drüben sieht man nie. Folge 13 endet mit Opas Lacher: „Wir auch. Den ganzen Tag.“ „Stille Post“ ist freigegeben.
 
-Wen man in Akt 3 tippt, hat Zeit. Vorschlag: zwei Kinder, die sich Zettel unter der Bank schreiben, in zwei Farben.
+Offen: Wen man in Akt 3 tippt, hat Zeit. Vorschlag: zwei Kinder, die sich Zettel unter der Bank schreiben, in zwei Farben.
