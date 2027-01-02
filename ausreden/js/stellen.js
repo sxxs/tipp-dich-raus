@@ -72,7 +72,7 @@ export const STELLEN = [
   ['Folge 5: Die Ente landet', 'Er steigt vom Sockel, keiner dreht sich um', 'neun', /gibt es nicht mehr/, /Eben\. Enten/, { merk: ['diktat'] }],
   ['Folge 5: Doch.', 'Großaufnahme', 'neun', /Schade, dass er/, /ganze Nacht vor/, { merk: ['diktat'] }],
   ['Folge 5: Nur kurz weg', 'Der Abschied und das letzte Bild', 'kurzweg', /Mehr ging nicht/, /^@schwarz/, { merk: ['diktat'] }],
-  ['Folge 4: Der Klammeraffe', 'Erstes @ mit Hinweis, das H fällt aus dem Computer. Am besten selbst tippen', 'post', /In die Mitte gehört/, /^Was\? Nicht an alle/],
+  ['Folge 4: Der Klammeraffe', 'Erstes @ mit Hinweis und der eigenen Tastatur aus Pappe (am Zettel daran umschalten), das H fällt aus dem Computer. Am besten selbst tippen', 'post', /In die Mitte gehört/, /^Was\? Nicht an alle/],
   ['Folge 4: Zwanzig Eimer', 'Die Eltern rennen, Zahl verschwindet mit Sieb in der Besenkammer', 'eimer', /^@eltern eimer/, /^@auf SCHACHT/, { nimm: /20 Meter/ }],
   ['Folge 4: Das Ausrufezeichen hängt schief', 'Kowalkes Schild, dann drei Omas und ein Hund', 'eimer', /^Noch mehr Leute/, /^@ton rums/],
   ['Folge 4: Der Mechaniker', 'Neue Stimme und neue Figur: die Mutter', 'mechaniker', /Sind Sie der Mechaniker/, /Das kann dauern/, { nimm: /fegen/ }],

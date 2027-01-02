@@ -45,6 +45,7 @@ Aus Folge 5 gelernt:
 - Neue Zeichen bekommen ihren ersten Auftritt dort, wo sie im Alltag stehen: die Klammer auf dem Schild, das Zitat im Protokoll, der Schrägstrich im Formular. Erst danach nimmt sie jemand wörtlich.
 - Drei Zeichen in einer Folge gehen, wenn jedes eine eigene Wirkung hat und die Einführungen Szenen auseinanderliegen.
 - Klammern und Anführungszeichen gibt es doppelt. Wer `(` und `)` verwechselt oder `'` statt `"` drückt, bekommt einen Hinweis, keinen Tippfehler. Dass sie auf den Tasten stehen, hilft nicht jedem: Auch sie werden beim ersten Mal sofort erklärt.
+- Die Papptastatur sieht aus wie die eigene: Windows, Mac, iPad oder Android, immer mit der ganzen untersten Reihe. Was eine Taste schreibt, bestimmt das System, was draufsteht, die Tastatur. Eine Windows-Tastatur am Mac vermutet das Spiel erst nach dem falschen Griff (⌥ und Q). Den macht aber auch, wer nur Windows gewohnt ist. Deshalb gilt die Vermutung nur bis zum @, und gemerkt wird, was man selbst wählt: am Zettel „Sieht deine anders aus?“ oder in der Pause. Auf echten Geräten ist das noch nicht geprüft.
 - Hinweise zur Tastatur können falsch sein, wenn sie nicht deutsch ist. Nach dem dritten vergeblichen Versuch sagt das Spiel deshalb nur noch: Such das Zeichen.
 
 Aus Rückmeldungen gelernt (0.32.1):

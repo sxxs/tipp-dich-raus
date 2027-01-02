@@ -3,6 +3,7 @@ import * as R from './regie.js';
 import { fx, ac, bus, starte, stumm, istStumm, pegel, PEGEL } from './ton.js';
 import { spiele, vorbereiten, waehleStueck, welche, musikAkt, imAngebot } from './musik.js';
 import { pause, pausiert, warte } from './uhr.js';
+import { BRETTER, brett as tastenbrett, waehleBrett } from './tastatur.js';
 import { aufUeberspringen, hinweis, status } from './tippen.js';
 import { profil, name, namen, hatName, kannSpeichern, neueSitzung, abgleich, ohneSpeichern, probeStand } from './speicher.js';
 import { lies, spieleFolge, anzahlAntworten, laufend, aufraeumen, weiterBei } from './folge.js';
@@ -121,7 +122,7 @@ function pausenmenue() {
   const reihe = (titel, L, jetzt, nimm) => { const m = gruppe(titel); m.className = 'wahlreihe'; const zeig = () => m.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.n === jetzt())); for (const [n, t] of L) { const b = knopf(t, () => { nimm(n); zeig(); }); b.dataset.n = n; m.append(b); } zeig(); };
   reihe('Musik', [['wechsel', 'abwechselnd'], ...imAngebot().map(([n, x]) => [n, x.name]), ['aus', 'keine']], welche, n => { ac?.resume(); waehleStueck(n); }); const laut = gruppe('Lautstärke');
   for (const [n, t] of [['musik', 'Musik'], ['stimme', 'Stimmen'], ['fx', 'Geräusche']]) { const l = R.el('label', 'regler', `<span>${t}</span>`), i = R.el('input'); i.type = 'range'; i.min = 0; i.max = 150; i.value = PEGEL[n] * 100; i.oninput = () => { pegel(n, i.value / 100); if (spiel) schweig(); }; l.append(i); laut.append(l); }
-  reihe('Bild', Object.entries(B.BILD), B.welchesBild, B.waehleBild); if (spiel) { const a = R.el('a', '', 'Für Erwachsene'); a.href = 'erwachsene.html'; p.append(a); }
+  reihe('Meine Tastatur', Object.entries(BRETTER), tastenbrett, waehleBrett); reihe('Bild', Object.entries(B.BILD), B.welchesBild, B.waehleBild); if (spiel) { const a = R.el('a', '', 'Für Erwachsene'); a.href = 'erwachsene.html'; p.append(a); }
   document.body.append(d); w.focus();
 }
 function weiter() { $('#pause')?.remove(); document.activeElement?.blur(); pause(false); if (ac) for (const n of LEISER) { bus[n].gain.cancelScheduledValues(0); pegel(n, PEGEL[n]); } ac?.resume(); }
